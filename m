@@ -2,63 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB66606A682
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 10:50:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 000B8606A696
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 10:51:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qM+M6CNX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WXUW1WxC;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7taeJQ2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=NFvFgLoLUwEILXhSoUsqmpJkblG9eriPMA3P0bZlf9s=; b=qM+M6CNX+HBYcJpFzXPC79tXPP
-	papvl0Vlq7E6PBJCtd/dWVBzD2saP6Ifb+bP/iw9XvmcKdds/VQQ9VTZZ2VeaWTKjWJhYhHiOo/rD
-	/CSbmDie75533V7WBI8dVLGhtcgTkeolOLHsOoF+/6L/isLIWD2IT99lx3qmH4KwU2Qj2AVRiJnDA
-	iTTw60Q7HkgfdwSG6tcENgzXX6sZIIFX8cyfqTdyaEhI5g5FWnugf2H9/CwuaziSCqVnHK5b1v1Ij
-	Onts3skehUUnAttUoBch42asIiCuNRpqf1VW3zfMPyYrYJvMVxx34qfKfud/VwglG43KzlTFJvpQr
-	xFtzszJw==;
+	bh=VlCIqOeX3gtguefaozYz4Y86Xy87c0uQUcUbtZHRbjY=; b=WXUW1WxCsdZcE9AwjMO6Q126YW
+	vd+KbeQOXzxfN2xUYzy5qfVcZbUw9cHi3JFmnpxfWTfscyhRQpSIQrCLMVOjThjKGKMoH5+mgMxGn
+	+DZF4gV/erqsJBWkNoNSxxPCWt8zmYByJnQ1Yb7NnkJ25h+1NfqA7tobEMmoduUTjwI7EZ/P8UuIO
+	Ob4kSpV5+dQrS7YpFrA5t7bnEJhO86rDReuqDCkwWK4Qzo+/0tNVXCt+cxr5OH5YaFJ8BZIqgXvZg
+	uN5azvRz9dbFUxoD1NinSes/xMDwRooCajvt7UcYhnPqYWm7ecQyyPnA7j/TO0xvA+cnd2g+RK+C+
+	PzlR440g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi8JS-00000001x9e-1f05;
-	Mon, 28 Dec 2026 10:50:46 +0000
-Received: from [64.106.246.77] (helo=mailsc.amlogic.com)
+	id 1xi8Jp-00000001xHH-2ruA;
+	Mon, 28 Dec 2026 10:51:09 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi8JN-00000001x97-1KKh;
-	Mon, 28 Dec 2026 10:50:43 +0000
-Received: from droid17-sz (10.28.11.139) by mailsc.amlogic.com (10.8.11.35)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 28 Dec
- 2026 02:50:20 -0800
-From: Cheng Li <cheng.li@amlogic.com>
-To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-CC: <vkoul@kernel.org>, <neil.armstrong@linaro.org>, <mani@kernel.org>,
-	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
-	<khilman@baylibre.com>, <jbrunet@baylibre.com>,
-	<martin.blumenstingl@googlemail.com>, <maarten.lankhorst@linux.intel.com>,
-	<mripard@kernel.org>, <tzimmermann@suse.de>, <airlied@gmail.com>,
-	<simona@ffwll.ch>, <linux-phy@lists.infradead.org>,
-	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-amlogic@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<dri-devel@lists.freedesktop.org>
-Subject: Re: [PATCH v2 2/6] phy: amlogic: Add a new driver for the CVBS DAC (CVBS PHY)
-Date: Mon, 28 Dec 2026 10:50:07 +0000
-Message-ID: <20261228105007.3561025-1-cheng.li@amlogic.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <azItV8RIxpOd3SSo@monoceros>
-References: <20261228-cvbs-community-v2-0-aae2a041b48b@amlogic.com> <20261228-cvbs-community-v2-2-aae2a041b48b@amlogic.com> <azItV8RIxpOd3SSo@monoceros>
+	id 1xi8Jn-00000001xGu-49qB
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 28 Dec 2026 10:51:08 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 971A743C90;
+	Mon, 28 Dec 2026 10:51:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80D7C1F000DA;
+	Mon, 28 Dec 2026 10:51:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798455067;
+	bh=VlCIqOeX3gtguefaozYz4Y86Xy87c0uQUcUbtZHRbjY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Y7taeJQ2p71DWbpKfJHYrJLZAWwBJkHRaHanruhB/ijOgCcABdvhI0fj5CNp7cz/9
+	 kkRcNDJcwpe2AYK2vjhVurbsxPh2hlHyBzE7J/9qHxCkZ3pCMw1TKohxbY6qWx+nlM
+	 Hvno0b6vMkIulTEjzaQqgCNZwtTFNyVWIjMerRJf4NrxAi6VGXtF3Jj9dGVmFePgJE
+	 iyyZE48Vg3ANZgqxpimI0u838GNtBdQpUv3bbjMNzBNn8O9Ytouw5untxKHiJRCNQ9
+	 b2M8K+sa2kmtYq/2Gt3zk9tAjjHDiu2psUT8MMC9oFiw7Yk+u85qmHeqIDWMezOc1/
+	 bHPL9k8OltN/w==
+Date: Mon, 28 Dec 2026 11:51:02 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: =?utf-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>
+Cc: Mark Brown <broonie@kernel.org>, 
+	Marek Szyprowski <m.szyprowski@samsung.com>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Alexey Klimov <alexey.klimov@linaro.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Ulf Hansson <ulfh@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+	linux-samsung-soc@vger.kernel.org, Alim Akhtar <alim.akhtar@samsung.com>, 
+	Peter Griffin <peter.griffin@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org
+Subject: Re: [PATCH v9 9/9] pmdomain: samsung: add support for google,gs101-pd
+Message-ID: <20261228-handsome-super-fulmar-adeabb@quoll>
+References: <20261226-gs101-pd-v9-0-82aed26e3e52@linaro.org>
+ <20261226-gs101-pd-v9-9-82aed26e3e52@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
- (10.8.11.35)
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_025043_007171_19B98443 
-X-CRM114-Status: UNSURE (   3.84  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.1 (-)
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261226-gs101-pd-v9-9-82aed26e3e52@linaro.org>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -69,19 +75,39 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello Uwe,
 
-Thanks for the review. I've dropped the <linux/mod_devicetable.h> include
-and changed the '=' alignment in phy_meson_cvbs_dac_driver to single
-spaces as you suggested. Both will be included in v3.
+On Sat, 26 Dec 2026 08:29:02 +0000, Andr=C3=A9 Draszik wrote:
+> Now that parent-PMU regmap lookup, driver removal, DTZPC SMC
+> save/restore, and optional domain-supply regulator control are in
+> place, wire up Google GS101 power domains.
+>=20
+> On GS101, power domain local power configuration and status use a
+> single bit (BIT(0)), registers are accessed via the parent PMU's
+> regmap, and DTZPC SMC calls use offset 0x0204 from the access
+> controller base address.
+>=20
+> Add gs101_cfg and the google,gs101-pd match table entry.
+>=20
+> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
+> ---
+>  drivers/pmdomain/samsung/exynos-pm-domains.c | 10 ++++++++++
+>  1 file changed, 10 insertions(+)
+>=20
+
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
-Cheng Li
+Krzysztof
+
+
+
+
 
