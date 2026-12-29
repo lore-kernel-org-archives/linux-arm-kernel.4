@@ -2,76 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BAFC606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 15:31:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 411B6606A335
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 15:34:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yU52+NJ/;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SugV6sqp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ScScF1Sj;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JeqWtKE3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=A39fOGXZ+cdLlEFHrAKDjhiZwyrJwURCxJ/+bX+wYb8=; b=yU52+NJ/Z1PJnv
-	9Ae0coSF8p+gp3sqU/h+1199wShV+aEt9bsfgaAFutG0CwDQLeu+ayFpm7vCfz6Qhs2XEUcZQO7e5
-	N1lA27honRFL3k8rCEJesDiVfBnC4A1uCPif4joIEOw4MhEWstszHfmsQEfr4Ddq8/AyoRRCAjtw/
-	CRQTt941gw3tU3f9gOiyieQPSNBjIbeFKBpgtxiHs512QBaZ7sv0E+ofhzREYiwirNVI4C3U8jWOk
-	D+Je3Ke4760vfRTHvyCzyD1kmRuiZKdTSKUilhtd4TAZpSWO5+GX7rSgnzWzES3/mn3FaiSZwQHh6
-	TAC2Uso88N2PlqKxj4rQ==;
+	List-Owner; bh=MaSQm9rvFhT1OluLTySHdrVgAL+gUQ+fK4Yv8RHnI3A=; b=ScScF1SjmVjBCS
+	jhUc+MeRrrkhjyIYr6BpEBFg7onczEW7L7BNt3Pzhnq/z9ZCyDgn1mciHAYYDrbTvfcYSasX7Hcw9
+	p4BuH3xdNGwuY/mUMXeJboR0waAN50gXKnizHjFHeYLmXcvKyG7zc03GzGh5t0aU7YjK+K+xzFiYf
+	DR56kc+OZQx+RGoxnQ9Tbhl18A9IDZhD7Nj4zQxQYNYyV+jrsz4BgJRw9OC1N42g/5DdYxwLahoUU
+	bwzQPWlAm8DEF892vvBHy3y4+PJEqY5GveC7Ad6zF1yRJOVLlzqTe6jlJhC3ePKZBAYl9EhV2xIyI
+	aHIstx6iN4Q2T/1kQuXA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiYmM-000000047DU-2Pj0;
-	Tue, 29 Dec 2026 15:06:22 +0000
-Received: from mail-pj1-x1029.google.com ([2607:f8b0:4864:20::1029])
+	id 1xiYmk-000000047Ir-0gp8;
+	Tue, 29 Dec 2026 15:06:46 +0000
+Received: from mail-pj1-x1030.google.com ([2607:f8b0:4864:20::1030])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiYmF-000000047Br-1GjO
+	id 1xiYmR-000000047Es-3UcV
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 29 Dec 2026 15:06:20 +0000
-Received: by mail-pj1-x1029.google.com with SMTP id 98e67ed59e1d1-3bba3b1ef79so3366520a91.2
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 29 Dec 2026 07:06:15 -0800 (PST)
+	Tue, 29 Dec 2026 15:06:33 +0000
+Received: by mail-pj1-x1030.google.com with SMTP id 98e67ed59e1d1-3bc45398fbdso2068924a91.3
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 29 Dec 2026 07:06:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798556775; x=1799161575; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798556787; x=1799161587; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=A39fOGXZ+cdLlEFHrAKDjhiZwyrJwURCxJ/+bX+wYb8=;
-        b=SugV6sqpUZcPSQ9zMWy1em3toO+FQJNdRRhaYPGDaynFdLMlDuY0XrIygncHQydrX/
-         LXblZkehoP4c228bUHLSl5fYI+d96U5zykf0oQUhEtpR2vQQ+mk6l+P1UoNrLFJXnbdY
-         YOxSrO/ivKjfz8RAv/AFAk7uJZSNF9sFSOB4mOacK6084ide8bXiLHgxfAbQxqdZvkBS
-         0p2DCLFf7JAyXtcNIgdz/WxFlJIfFDSPuMK5WetS9+M34lVFl0a5kNpJgISI/VQxn0pa
-         mUciprH3m3o9oQIkUOVsx/RgTBXvfoDDZ/B3Gub1dgutM6nt/ucVXFuD8xbzm2XJBS18
-         XGVQ==
+        bh=MaSQm9rvFhT1OluLTySHdrVgAL+gUQ+fK4Yv8RHnI3A=;
+        b=JeqWtKE3c7pvp76jJ4XQhohqRGVLpURxzdLRYnFI16TO+KotrYKttklX/+ctKdKVuL
+         UwiUe1v2qAhX8RlDQ5fZZ+etvmeGvmfDRJrVYpCRQjjC7/im72Y02gcvB3ODgkLP8GPj
+         C9fsGJF66GD4Y+n4RUR5G+jnE31/8XTXce7seZSCozKxpOdz5xuGPmR669HskbxdtNvJ
+         S8p28a48O3toATErR7/MiQf8MaHFMBmm7uBylkw86+1s1b5WGTqzsr3GTGEvun5RW9q5
+         N0KNx6c7/XlV+x5gXJz6lZ0VzwWNvIXDQnxy4ukjqUgjczmdmNfuw7CF/ijZjSy00HIs
+         An8w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798556775; x=1799161575;
+        d=1e100.net; s=20260707; t=1798556787; x=1799161587;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=A39fOGXZ+cdLlEFHrAKDjhiZwyrJwURCxJ/+bX+wYb8=;
-        b=y0rulzA4ilh2JRqaezWvNq9Dcm21VLGvHJrTrlKB0PXUmi7c9ce9sqan+RMusc9yzZ
-         usZA7jqJgPZKiap2lkXfghbHO8h1MUO8YHGPhHaKinZ6LE+zb9VqxSlmuKM4SRwnwVaD
-         OgwXpYoxJqU7HvFGL82CAzZxNsIeydxrwnZvVXeKz+Cpuy5u024RL4OzI4Pd/awM02BT
-         pqnvy8NkmeIVBHSfDs5Jc5wwLpcBE4lzUbLf13aJ2YeglXx2wW/lKjvPK6Toz8AesyJ+
-         2yYq2L5tQM7V15mWDKbg8npCie9id/sIcz/pl5bINbBha29aj2Ri9yJ26t9nl6671sut
-         6BPA==
-X-Forwarded-Encrypted: i=1; AL+hErHD8ZUuoRJFr7Reos5C5Cp5vfT5pgMPHgdmUmjwmXAA2DguaZec5rhLXtrIWvHth82Ztx9kS9cDwCdq83btIisc@lists.infradead.org
-X-Gm-Message-State: AB4q+uFzxQ9iS4u6rr9R9KmC/Bi9Kkon44qxk3PDg0Csz838FpsRhiR2
-	PIubpcvrZldNt2Y1S+J+ZDHVYPNGnt7VYq1BajFaqvel/9LqWxH7U5el
-X-Gm-Gg: AZFdTZfLWrUic8Ju6xHHaTvpXjm9+EOMTWVRQfC8mgGzK/hzYqvgKkIq+6fHatN1HQq
-	K6obgKUbqP/kZK/JK2uah9MaSBN2S1NEtLmtDLNSCzuxMSCFWoh5rSNU2k6UatMcLRQC5r6pAZU
-	+m1+8STGpigdqnP6m2QIz40SnsVXAhNHiDKV6h9TnLx0FpJ2pmK7x6lPrfmtoYSGtfyWaLHyajB
-	osSoSBi7PZQ9lZDWGNnFJjqKJ2I6ccQyGjp9LvwM+LF8+rIVR/rYy/CqYZUC0Hz/S122mYeTHYx
-	hdoytaLQUfoFme8IqthlB9+dwgFPrDmQRDf4Gh1YK5imhvpyXC08qRJe7lBNG4LofWnqlVz/kB0
-	W1MhG+sAUrL9XJ6AhqIMOdBIG8h5l0DPWfjD5+reF+ssPf8Kd1NXMZK+X9VkpXHXvihz+r4kax7
-	56BdFsUW/VdZHHJ38svrbTKatuf8+Bnc4VEbOhScv3lTkaeUv4KyQlQBokL2CmDuJ4bwxpr5ehC
-	h3a59uxt86e7cc49QLnFv9d1tFXoGdwBYmIRPf0sATNsUl4qMDUkHYdCqrsusoVe4PgpHRCJdmK
-	lwCNC6iMpvH+UqppBHS2QX1Z9cvOCZ+UE/6vjRPvSJ6yy2jBBlw=
-X-Received: by 2002:a17:90b:2547:b0:3bb:8582:d37 with SMTP id 98e67ed59e1d1-3bbbb44de22mr17295792a91.19.1798556774534;
-        Tue, 29 Dec 2026 07:06:14 -0800 (PST)
+        bh=MaSQm9rvFhT1OluLTySHdrVgAL+gUQ+fK4Yv8RHnI3A=;
+        b=hd14MozOFf4rNOIyvYz3bDXXDVAhRbUeF1KkoLOZGg/kIvM94LbgO+0MhLaxeHpRv4
+         vW9ZH4BS+aBCLkIMeueX+jaYzVRVwPn6c89RaTm9OtCLuERoF02VM6GXBGphYNCZGQZi
+         opYQ5KxoP6nNYt0lZzEp67FoN1ziI0sRW2c9H67SegIj8emUMzbDK7dobMqVwBlevKxH
+         qGFQOFM98OoqBqYnMMGjSz2pekiYoh3USB/M3MeA2U7Qdoy8i2BHVXHuzGntCNT4v9S9
+         ygN/gpYFIP3e3P0YuAB1Qg9cnmQxpV829H1v7qPIhZuEgJtDuZOGL9U3VLfCI0sVv+4y
+         6YVQ==
+X-Forwarded-Encrypted: i=1; AL+hErGSig/Cthx1cm6Cux8gI6RmC4XOMcgRY34F0de8jxW1/0N/FVcDfPkCRWsPmxZ7y0nPPdQnB6cBH7snqLKDPP75@lists.infradead.org
+X-Gm-Message-State: AB4q+uHpX/G2ZIeyryWbb87elA8dFi2Q9oszzcTDwRnieE1qE84ncTMg
+	Yw265NXgxCUn02j3eFefdENB1vd8844ZUlHxxcfTChUBPMA3mYdvp+Nb
+X-Gm-Gg: AZFdTZd6vQQDLZSGMbuiKSMJmAxt8sa8FX5Rp45888jEUFc1/raE1QIH9Yl3NiWeaLv
+	OgACQMzaZPw2adtdLHrfpE5e4aiA2ivmJbYam0ZKJuy8raek5qOrK2iPKGqjKLvu/LO/r0JwcVx
+	mSZocbyaS1okWiCAFC/njgnL/8xHHJza7TUwfLgNjZCbMx+y6VWGrgu+ulgz0mtP1leLFwoGPum
+	JcAJJ4UtKu/sii1s8ex6bErI6itPw3s8zZUxoiTtKp2ozwqHat2eU9PGzIi/BzxIE68ltiP2aL7
+	z3AAWmWEAmU9+Nb9SQcp1MxNcZ+xmdriuAfpxWMLvICXtKYvmPUbtxXSCK1A0DLWmhvW1ByCSqK
+	3m/9WrLE58GcbWrXW2A5JsYBDf3/1W1l1D1465tuPjHVzCpLwb2DX/1DzwJZvJh3cv9dTJCc4kF
+	Llnyd5A1+MWOFx3bqOOENuD+OKupGZs1WKbzzKWKaw2kK1kSmCPqC/hK1sl0rOk2rS3s0mwoVm3
+	DNFXNXEHcJATRrzkR27cN2ONt6wznfwHXZ8ff7Ldt7Ob5kaw4+krlNTAzn3didC0Cf91zld5O6h
+	KHocjEL24sVIBvuE71TcV6NSvZLGns58uV5CKIdv1rrBrqTRvgc=
+X-Received: by 2002:a17:90a:a115:b0:3b9:b6a7:5e93 with SMTP id 98e67ed59e1d1-3bbbb8e34a0mr13496826a91.59.1798556786784;
+        Tue, 29 Dec 2026 07:06:26 -0800 (PST)
 Received: from cryptic.lan ([2001:569:5a81:cc00:d75:7e8c:4d66:f804])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb9190443dsm46017319a91.3.2026.12.29.07.06.13
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb9190443dsm46017319a91.3.2026.12.29.07.06.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 07:06:14 -0800 (PST)
+        Tue, 29 Dec 2026 07:06:26 -0800 (PST)
 From: Allen Pais <allen.lkml@gmail.com>
 To: Vinod Koul <vkoul@kernel.org>
 Cc: Allen Pais <allen.lkml@gmail.com>,
@@ -79,12 +79,15 @@ Cc: Allen Pais <allen.lkml@gmail.com>,
 	Arnd Bergmann <arnd@arndb.de>,
 	dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Linus Walleij <linusw@kernel.org>,
 	Frank Li <Frank.Li@kernel.org>,
+	Michal Simek <michal.simek@amd.com>,
+	Golla Nagendra <nagendra.golla@amd.com>,
+	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
+	Prasanna Kumar T S M <ptsm@linux.microsoft.com>,
 	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v6 18/29] dmaengine: ste_dma40: convert per-channel tasklet to dmaengine BH
-Date: Tue, 29 Dec 2026 07:03:50 -0800
-Message-ID: <f68dbe6bf5ef77511414b43dd9edd9cf3efe3464.1798555165.git.allen.lkml@gmail.com>
+Subject: [PATCH v6 22/29] dmaengine: zynqmp-dma: switch completion tasklet to dmaengine BH
+Date: Tue, 29 Dec 2026 07:03:54 -0800
+Message-ID: <855ec52ed8add146264594a849a34dff74b2b7d7.1798555165.git.allen.lkml@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1798555165.git.allen.lkml@gmail.com>
 References: <cover.1798555165.git.allen.lkml@gmail.com>
@@ -92,8 +95,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_070615_369506_CCDBE254 
-X-CRM114-Status: GOOD (  14.10  )
+X-CRM114-CacheID: sfid-20261229_070627_896941_1FBD203A 
+X-CRM114-Status: GOOD (  13.18  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -118,136 +121,92 @@ The handler continues to run in softirq context while dmaengine owns
 the common scheduling and teardown mechanism.
 
 Signed-off-by: Allen Pais <allen.lkml@gmail.com>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
 ---
- drivers/dma/ste_dma40.c | 29 +++++++++++++----------------
- 1 file changed, 13 insertions(+), 16 deletions(-)
+ drivers/dma/xilinx/zynqmp_dma.c | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/dma/ste_dma40.c b/drivers/dma/ste_dma40.c
-index 20803432eb0f1..c36d5d072c7d2 100644
---- a/drivers/dma/ste_dma40.c
-+++ b/drivers/dma/ste_dma40.c
-@@ -462,13 +462,11 @@ struct d40_base;
-  * @lock: A spinlock to protect this struct.
-  * @log_num: The logical number, if any of this channel.
-  * @pending_tx: The number of pending transfers. Used between interrupt handler
-- * and tasklet.
-+ * and bottom half.
-  * @busy: Set to true when transfer is ongoing on this channel.
-  * @phy_chan: Pointer to physical channel which this instance runs on. If this
-  * point is NULL, then the channel is not allocated.
-  * @chan: DMA engine handle.
-- * @tasklet: Tasklet that gets scheduled from interrupt context to complete a
-- * transfer and call client callback.
-  * @client: Cliented owned descriptor list.
-  * @pending_queue: Submitted jobs, to be issued by issue_pending()
-  * @active: Active descriptor.
-@@ -495,7 +493,6 @@ struct d40_chan {
- 	bool				 busy;
- 	struct d40_phy_res		*phy_chan;
- 	struct dma_chan			 chan;
--	struct tasklet_struct		 tasklet;
- 	struct list_head		 client;
- 	struct list_head		 pending_queue;
- 	struct list_head		 active;
-@@ -1659,7 +1656,7 @@ static struct d40_desc *d40_queue_start(struct d40_chan *d40c)
- 					d40c->pending_tx++;
- 					d40d = d40_first_queued(d40c);
- 				} while (d40d);
--				tasklet_schedule(&d40c->tasklet);
-+				dmaengine_schedule_bh(&d40c->chan);
- 				return ERR_PTR(err);
- 			}
- 			d40c->busy = true;
-@@ -1683,7 +1680,7 @@ static struct d40_desc *d40_queue_start(struct d40_chan *d40c)
- 			d40c->pending_tx++;
- 			d40c->busy = false;
- 			d40_transfer_runtime_put(d40c->base);
--			tasklet_schedule(&d40c->tasklet);
-+			dmaengine_schedule_bh(&d40c->chan);
- 			return ERR_PTR(err);
- 		}
- 	}
-@@ -1743,13 +1740,13 @@ static void dma_tc_handle(struct d40_chan *d40c)
+diff --git a/drivers/dma/xilinx/zynqmp_dma.c b/drivers/dma/xilinx/zynqmp_dma.c
+index 3b7dfa53f9725..64ccab1cc0ee6 100644
+--- a/drivers/dma/xilinx/zynqmp_dma.c
++++ b/drivers/dma/xilinx/zynqmp_dma.c
+@@ -205,7 +205,6 @@ struct zynqmp_dma_desc_sw {
+  * @dev: The dma device
+  * @irq: Linux IRQ number, or -1 when not registered
+  * @is_dmacoherent: Tells whether dma operations are coherent or not
+- * @tasklet: Cleanup work after irq
+  * @idle: Channel status
+  * @desc_size: Size of the low level descriptor
+  * @err: Channel has errors
+@@ -230,7 +229,6 @@ struct zynqmp_dma_chan {
+ 	struct device *dev;
+ 	int irq;
+ 	bool is_dmacoherent;
+-	struct tasklet_struct tasklet;
+ 	bool idle;
+ 	size_t desc_size;
+ 	bool err;
+@@ -743,7 +741,7 @@ static irqreturn_t zynqmp_dma_irq_handler(int irq, void *data)
+ 
+ 	writel(isr, chan->regs + ZYNQMP_DMA_ISR);
+ 	if (status & ZYNQMP_DMA_INT_DONE) {
+-		tasklet_schedule(&chan->tasklet);
++		dmaengine_schedule_bh(&chan->common);
+ 		ret = IRQ_HANDLED;
  	}
  
- 	d40c->pending_tx += callbacks;
--	tasklet_schedule(&d40c->tasklet);
-+	dmaengine_schedule_bh(&d40c->chan);
+@@ -752,7 +750,7 @@ static irqreturn_t zynqmp_dma_irq_handler(int irq, void *data)
  
- }
+ 	if (status & ZYNQMP_DMA_INT_ERR) {
+ 		chan->err = true;
+-		tasklet_schedule(&chan->tasklet);
++		dmaengine_schedule_bh(&chan->common);
+ 		dev_err(chan->dev, "Channel %p has errors\n", chan);
+ 		ret = IRQ_HANDLED;
+ 	}
+@@ -768,11 +766,12 @@ static irqreturn_t zynqmp_dma_irq_handler(int irq, void *data)
  
--static void dma_tasklet(struct tasklet_struct *t)
-+static void dma_tasklet(struct dma_chan *chan)
+ /**
+  * zynqmp_dma_do_tasklet - Schedule completion tasklet
+- * @t: Pointer to the ZynqMP DMA channel structure
++ * @c: Pointer to the ZynqMP DMA channel structure
+  */
+-static void zynqmp_dma_do_tasklet(struct tasklet_struct *t)
++static void zynqmp_dma_do_tasklet(struct dma_chan *c)
  {
--	struct d40_chan *d40c = from_tasklet(d40c, t, tasklet);
-+	struct d40_chan *d40c = container_of(chan, struct d40_chan, chan);
- 	struct d40_desc *d40d;
- 	unsigned long flags;
- 	bool callback_active;
-@@ -1799,7 +1796,7 @@ static void dma_tasklet(struct tasklet_struct *t)
- 	d40c->pending_tx--;
+-	struct zynqmp_dma_chan *chan = from_tasklet(chan, t, tasklet);
++	struct zynqmp_dma_chan *chan = container_of(c,
++			struct zynqmp_dma_chan, common);
+ 	u32 count;
+ 	unsigned long irqflags;
  
- 	if (d40c->pending_tx)
--		tasklet_schedule(&d40c->tasklet);
-+		dmaengine_schedule_bh(&d40c->chan);
- 
- 	spin_unlock_irqrestore(&d40c->lock, flags);
- 
-@@ -3105,14 +3102,14 @@ static void d40_chan_init(struct d40_base *base, struct dma_device *dma,
- 		INIT_LIST_HEAD(&d40c->client);
- 		INIT_LIST_HEAD(&d40c->prepare_queue);
- 
--		tasklet_setup(&d40c->tasklet, dma_tasklet);
-+		dmaengine_init_bh(&d40c->chan, dma_tasklet);
- 
- 		list_add_tail(&d40c->chan.device_node,
- 			      &dma->channels);
- 	}
- }
- 
--static void d40_kill_tasklets(void *data)
-+static void d40_kill_bh(void *data)
+@@ -823,7 +822,7 @@ static void zynqmp_dma_synchronize(struct dma_chan *dchan)
  {
- 	struct dma_device *dma = data;
- 	struct d40_chan *d40c;
-@@ -3120,7 +3117,7 @@ static void d40_kill_tasklets(void *data)
+ 	struct zynqmp_dma_chan *chan = to_chan(dchan);
  
- 	list_for_each_entry(chan, &dma->channels, device_node) {
- 		d40c = container_of(chan, struct d40_chan, chan);
--		tasklet_kill(&d40c->tasklet);
-+		dmaengine_kill_bh(&d40c->chan);
- 	}
+-	tasklet_kill(&chan->tasklet);
++	dmaengine_kill_bh(&chan->common);
  }
  
-@@ -3170,7 +3167,7 @@ static int d40_dmaengine_init(struct d40_base *base,
+ /**
+@@ -899,7 +898,7 @@ static void zynqmp_dma_chan_remove(struct zynqmp_dma_chan *chan)
  
- 	d40_ops_init(base, &base->dma_slave);
+ 	if (chan->irq >= 0)
+ 		devm_free_irq(chan->zdev->dev, chan->irq, chan);
+-	tasklet_kill(&chan->tasklet);
++	dmaengine_kill_bh(&chan->common);
+ 	if (!list_empty(&chan->common.device_node))
+ 		list_del(&chan->common.device_node);
+ }
+@@ -951,7 +950,7 @@ static int zynqmp_dma_chan_probe(struct zynqmp_dma_device *zdev,
  
--	err = devm_add_action(base->dev, d40_kill_tasklets,
-+	err = devm_add_action(base->dev, d40_kill_bh,
- 			      &base->dma_slave);
- 	if (err)
- 		goto exit;
-@@ -3190,7 +3187,7 @@ static int d40_dmaengine_init(struct d40_base *base,
- 
- 	d40_ops_init(base, &base->dma_memcpy);
- 
--	err = devm_add_action(base->dev, d40_kill_tasklets,
-+	err = devm_add_action(base->dev, d40_kill_bh,
- 			      &base->dma_memcpy);
- 	if (err)
- 		goto exit;
-@@ -3213,7 +3210,7 @@ static int d40_dmaengine_init(struct d40_base *base,
- 
- 	d40_ops_init(base, &base->dma_both);
- 
--	err = devm_add_action(base->dev, d40_kill_tasklets,
-+	err = devm_add_action(base->dev, d40_kill_bh,
- 			      &base->dma_both);
- 	if (err)
- 		goto exit;
+ 	chan->is_dmacoherent = of_dma_is_coherent(node);
+ 	zdev->chan = chan;
+-	tasklet_setup(&chan->tasklet, zynqmp_dma_do_tasklet);
++	dmaengine_init_bh(&chan->common, zynqmp_dma_do_tasklet);
+ 	spin_lock_init(&chan->lock);
+ 	INIT_LIST_HEAD(&chan->active_list);
+ 	INIT_LIST_HEAD(&chan->pending_list);
 -- 
 2.43.0
 
