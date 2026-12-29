@@ -2,80 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50D5A606A682
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 20:35:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14502606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 20:49:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lqRaWRdr;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=ntAW2EGZ;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=QrWTmrMJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hwD2KLLa;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AHzfrUL4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=jAqOlsdOmZlQfZDICDc6aaR65/WUmhSCqg2J+qlZ/tk=; b=lqRaWRdr5rlu73Jj3IH0cTvI7F
-	CZnOSVe+0VvV4Wp35J5mB4lmP3bsFCW3WR6pCJt4yVTyh9ErLkzD5TVZyFmsXCDNiMrnSBE6DZgen
-	q2GjwQ8vt16TuWng7Vb/VY5E5rby3fmzsbGMJt7pgC0INQyKIsR6ID9FLpPFbQCVusBWDuqsMWENy
-	83nqFX+RW33/kOwxoH2mjIIoAo0C5eWInSY7agH8nhc8PsCpdzK2wVcUXmqM/hnne0Cdg7yKh/WrV
-	EqjJ1JSdHoYgp4tRPfNuqHSamGevz3+NlnqzsmOg07rySqKkxpoLUDz7Dea5Zs0d4ucNwZWAPKUaV
-	W/syXFmQ==;
+	bh=2GQU2sWxnR8YTrQfcV096QYreuZZcof/uXedoPsR0NU=; b=hwD2KLLaZfRwFE6Ylqa6IURvGp
+	o8DRRNsbAPT1LJFgu1ZwaQWe6CnQ4FzrVjdiun2fNlmLC837sAastsUQvMELzWVr1JuNxc2RdNmqH
+	HxLXXmVFm4ZqDVrR1IOAfgKTXjAeIXWjMtn0+LGp6ZO2IowHCZPS0XNhFTmycvcXT2kbJqAlacsMR
+	JLABL1v5P1Fq13UJSZPtCQ+nwvtlT068l4uBULUqBIRifLF7aTp4z0FBu9UeF89aln/4p+jKPiZLS
+	k4cRH1Oh3PpHHyEtfoyYT/5XX7Bbx4r8n5P+5+6WnLQL016K1MBo5qisV+rXhD6CPLRpJcvxWxY/Z
+	R4xNXogw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiduW-00000004ZqH-3EDa;
-	Tue, 29 Dec 2026 20:35:08 +0000
-Received: from mail.mainlining.org ([5.75.144.95])
+	id 1xie8j-00000004b1T-13jH;
+	Tue, 29 Dec 2026 20:49:49 +0000
+Received: from mail-wr1-x432.google.com ([2a00:1450:4864:20::432])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiduN-00000004Zlu-0u7V
+	id 1xie8g-00000004b19-1Jzz
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 29 Dec 2026 20:35:00 +0000
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Date:Subject:From; t=1798576473; bh=jAqOlsdOmZlQfZDICDc6aaR
-	65/WUmhSCqg2J+qlZ/tk=; b=ntAW2EGZAMlIq/9Z4zIqnBUPHPbi1rnnZxxLrRSvOKaOt3phtZ
-	9pxVeWiUJ14YHzXFA7F3THQlPSZwrNBOQ6CA==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Date:Subject:From; t=1798576473; bh=jAqOlsdOmZlQfZDICDc6aaR
-	65/WUmhSCqg2J+qlZ/tk=; b=QrWTmrMJGbTTcBE+sXhH3H+8cGFqun/R9/vjKDLFOVbPnC23V4
-	n6E0PHF0v8Lw5o/CAWKNOaNcZf+8K5HIBUue9d/16gYimUm3JReHoqSTB4+6uDCIlraJS9nojoc
-	7oIh871WHed0PEoHDQDSUkIQfF4YVuGKE18sYVAMZmhpvKmezfDCQxM+aSHXBZAezNrLZmHc2mO
-	kBlVSLPWMxgxJqu1njQKojxLhGoT2jFTZDwyf6vrzYjpWfPD6ZXuyIQFHz4aoc/uvVQDYYRsn0z
-	fgzSJXm7+2VIRSB58F/D4NOGVhzZUvlUiFP3vQ2E9b0KpaP8tSJE7C9BQycuzZZWm4A==;
-Message-Instance: m=1; h=sha256:GeghYZhMeZZ42s2vmBuSFzSmlqSgEBq0HNlh6w/9
-	05w=:Lo2uCcWFIiN2Uwws4ATgJA92hP89Nb9DDi0SniU+Etc=;
-DKIM2-Signature: i=1; m=1; t=1798576473; d=mainlining.org; mf=PHNldG90YXVA bWFpbmxpbmluZy5vcmc+; rt=PGpvcm9AOGJ5dGVzLm9yZz4=,PHJvYmluLm11cnBoeUBhcm0u Y29tPg==,PHdpbGxAa2VybmVsLm9yZz4=,PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFk ZWFkLm9yZz4=,PGlvbW11QGxpc3RzLmxpbnV4LmRldj4=,PHNldG90YXVAbWFpbmxpbmluZy5v cmc+,PHJvYmluLmNsYXJrQG9zcy5xdWFsY29tbS5jb20+,PGpyb2VkZWxAc3VzZS5kZT4=,PGxp bnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==; s=v2-ed25519-20261206: ed25519-sha256:GksLIOwJ32LXIXb0lIDD/HKTX4jWLPk+Pv30tKN1+N+UF3J5NFJ5GgkBHohb +sdB5GeUqNBBebJaOH/qPj3vBQ==|v2-mldsa44-20261206:mldsa44:5XJcIWihv0DCVin1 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|v2-rsa-20261206:rsa-sha256: tLsVgF/X0TGJtPKCvDRNi/jmC4+1ehtlZdABAZO84Pdy/570PBYSZmgdhY8pGZZLOMOF/5mg jjMVpFh4oW/AAyDlMtEga5P2Cbmz03BSAQwV+ugWDEG/rS38GjYLhDqH3bZyW0rEboUCWXWg oJwRP3tz3nGSN9qGpAG5FiWEfaP3mrBgtvndTcf+NpUrS2tHAcRx8V5g1Xb7Md4xZiXOksJI
- qmrz4UYx6ipTdX7sgeareOiti1hQUdoOcaEVwIGDj10XEh8fpEyu8FIaXCxtJol3fmqOV99c c9SK0T48yOpR/DwtcAlBxQIIPrggPU0cOPkiJ7ALXMpYRz7LWesnFw==;
-From: Nickolay Goppen <setotau@mainlining.org>
-Subject: [PATCH v3 0/2] iommu: preparations for ipa2 support
-Date: Tue, 29 Dec 2026 23:34:29 +0300
-Message-Id: <20261229-qcom-iommu-dma-for-ipa2-v3-0-69a0a96a7818@mainlining.org>
+	Tue, 29 Dec 2026 20:49:47 +0000
+Received: by mail-wr1-x432.google.com with SMTP id ffacd0b85a97d-4efcbe2087dso4290966f8f.3
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 29 Dec 2026 12:49:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798577384; x=1799182184; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2GQU2sWxnR8YTrQfcV096QYreuZZcof/uXedoPsR0NU=;
+        b=AHzfrUL4Z5LoiMVQxd1ReelOlW5X5mq8ZzgzY4Fh+XMlgI0/cVDs16goujcaLtu+zg
+         M6qWXogJOdzoB7FZYiTRuos4t0mtZHc/jNLJer0N5GSLvtF3GvbuKTyDzMZFKzJZDl72
+         6TFcEbH+daEg8taWCyxCO4qv/EJ2NYv5mQ42hTMGDdVsXbQA7SPjvhM8yYc1wfhUaXsk
+         rVS6cd1UOPGJRl6Y4jiq2RnsR4eqczZW73X1lVTcpE1TEJoyVH129voiKM9EgUsIRadH
+         eEiY/bhhpZ8yxczT526Yjt38qLUzsqyNFm5GEZPzfExz8z90DWg4WNSLTrlWH6aHyR+l
+         rnOw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798577384; x=1799182184;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2GQU2sWxnR8YTrQfcV096QYreuZZcof/uXedoPsR0NU=;
+        b=R6V7k80Qc+i3WC7aD3eDpLvcYDuJPjP5XxIPw4fzw2DyYFPHPCxcZlW1kQfgb3/F2z
+         ZRg9iXn8rG5dCCW+xFEhrCSx7z+2Uoo5kdVet13OqS6VKEkDyV6en+sDkHu+d5jpPhux
+         9LS/BH+PWqkbEUPNGEaRyDPI3ANrNNwwL22kNfVizFrrjWQfzF7XkQAOZCO7C7lYEWjr
+         Uc2eiUt+Yc6DU3OcJUAmSMoc+eUP3jFvdQ38W99+aMU8KgORYzX9TbHcd9cRL2yYVQqt
+         hMyDxp8ZHkKiaAytZACrqD6kclEw80Uhbs1dY/SzW/AXE5mXxKmlAXLYfRTzxgKzW96p
+         tqAw==
+X-Forwarded-Encrypted: i=1; AL+hErF1aYmz5y0QdiA4QiZVRHaUC+ss157gIfVg+G5mj9P0WghG5vVK4BN2Xspjry+HvB010bzUu3T3/QysL3tYToA6@lists.infradead.org
+X-Gm-Message-State: AB4q+uFlrNlBxmGu1fNQtxAcRXiKLPp12Qx2wcxmxZvT1vbFIQXBmI5i
+	jiEA64stKF0WMZy1kRdh3u1fcdo0xV7ZzB1Z3d85kaArKomj7Tk89sNf
+X-Gm-Gg: AZFdTZcC4vb5N7tcMOyMDMueiA98qBDGkAHDex176ZGxIocGbat+TE7LBopB7RsOqpn
+	+aFcVwie9AY/UzRea/F0OmKMbeiltoZIkyFitQ4KJwPzk9h29iwIt8bHJXV+yDQZ+j9Fqsu427N
+	5LWVau/9TZ04nOeCRSqIX0kVN4hE5XlPlTt2LuDpxCssdhMBgVcD2RwuIqnfGBUS1ytdwmiRted
+	dIqR4jyllSunCcH2UZRfKqm7303pxeu3FLgHfxicfX2jcd+UPTqa2pkcodec6m962//OOI13mo5
+	ztwsSs28LKvWjpaqF0y2SWDZzF9RTydrHMgINkPO3nx9nOU/zOVFqPJxczFnCdFQah02gPYig52
+	vNv1ncdR2hlEUeezT95yxmMeLXttJqhbK5aWbZWhpq7M+Dx+5W7aIvUmh2vOvUpnyZ6n7t/psY1
+	kw5BWr3L86wcHbrLUR47Gp+XbMPs8EFhVcb7nuvU8qZsB6TeSkrS9SoM0Mwbw02uZjVie4S0nYx
+	l2yb1NaLqpKOutiYakc+OQxEjTNtXBnseiTsrVF32VqNAgUiI0llhHsaAdeNT3Z+iKJ0bNFDuHR
+	YhF94Qo94CpSb27IehuG8lxgTSF9KDyloMOLW0B480N4f6vYzwmWaOkYRXKJrxMJmR9ksoN4TRk
+	3ON0KIZCxVlPCB9Uynj1J78CqhVWK1rrtSnoBwf1Mx43qt5DaL7XEuJjUfqqo4twfJ4Tibyv/ch
+	mEGOQ9K/twp8SbCAlH
+X-Received: by 2002:a05:600c:4f49:b0:4bd:d20f:797c with SMTP id 5b1f17b1804b1-4bdd20f7be9mr352004845e9.3.1798577383822;
+        Tue, 29 Dec 2026 12:49:43 -0800 (PST)
+Received: from rumirand-microsoft-surfacepro.lan (136.red-80-29-143.dynamicip.rima-tde.net. [80.29.143.136])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4fe89esm756496475e9.15.2026.12.29.12.49.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 12:49:43 -0800 (PST)
+From: =?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
+To: catalin.marinas@arm.com,
+	will@kernel.org,
+	rafael@kernel.org
+Cc: mark.rutland@arm.com,
+	pavel@kernel.org,
+	lenb@kernel.org,
+	james.morse@arm.com,
+	ardb@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-pm@vger.kernel.org,
+	=?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
+Subject: [PATCH] PM: hibernate: arm64: Refuse an image that doesn't fit the memory map
+Date: Tue, 29 Dec 2026 21:49:25 +0100
+Message-ID: <20261229204925.124019-1-ramonjesusmiranda@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBQFr0K69hvaEoquvIdxUUoL39gWWyAaw
- t2luDExxuUk783MJOqAOpJjNpOgJ4zo3Qp8lxHVSddqwGZlwnJWUsYE3JW3gN7aERorwfgA2Es
- GwmgqCyG4qjhZ333QBh+b+Xx5cxzrq1ZD0qVFh3Hw4bmlJ5p2/ysThRwKXnNJWWFE3ZysRHdDh
- 67d+9CSlJrYp6z6LWOrrCq5KqlS+iD5l2xZlheC50VlIgEAAA==
-X-Change-ID: 20261227-qcom-iommu-dma-for-ipa2-7fe1a4773c83
-To: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
- "Joerg Roedel (AMD)" <joro@8bytes.org>, 
- Rob Clark <robin.clark@oss.qualcomm.com>, Joerg Roedel <jroedel@suse.de>
-Cc: Nickolay Goppen <setotau@mainlining.org>, 
- linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, 
- linux-arm-msm@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798576472; l=1888;
- i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
- bh=Lo2uCcWFIiN2Uwws4ATgJA92hP89Nb9DDi0SniU+Etc=;
- b=WbfRgvQm8BeC/Suh4TKxXp1h1IhYqfdKiRPfoo8Bun0Lo455vt/n3cSm/BvZJCs3AGD1L6C3k
- fQc4T4A72W8DxJGogBEEp5gCe6eZrew6HoveoNfhaN4d5mkxIKsjxr6
-X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
- pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_123459_263576_BC1AE86E 
-X-CRM114-Status: UNSURE (   8.92  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261229_124946_400012_47927DDD 
+X-CRM114-Status: GOOD (  24.96  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -87,59 +109,157 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds support for device grouping in qcom_iommu driver to
-support ipa2 on systems such as msm8953 and fixes probe-order bug 
-where ipa driver should be probed first, and then ipa_bam on arm-smmu 
-systems, such as sdm660. This is a prerequisite for upcoming ipa2-series
-respin.
+The firmware may reserve different pages in the boot that restores a
+hibernation image than in the boot that created it. On arm64 those pages
+are NOMAP and absent from the linear map, but the restore code only checks
+the kernel version and the amount of memory. If the image has data for one
+of those pages, the final copy in swsusp_arch_resume() faults. At that
+point the devices are stopped and exceptions are masked, so the machine
+hangs with a black screen.
 
-Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
+On a Surface Pro 11 (X1E80100) a 4 MB EFI reserved region moves when a USB
+drive is plugged in at power on. An image saved without the drive and
+resumed with it had 2 pages out of 788429 inside that region. They held the
+EFI memory attributes and memreserve tables of the saved kernel.
+
+Ard Biesheuvel described this case, USB drive included, when arm64
+hibernation was being reviewed in 2016 [1]:
+
+  The only thing that does need to happen is validating that the memory
+  map still matches our expectations, by comparing the hibernated version
+  to the memory map supplied by the current boot.
+
+x86 compares a checksum of the whole e820 table. Here a region can move
+without touching any page of the image, so check the pages of the image
+instead. Do it in prepare_image(), before loading the data and before
+stopping any device. If a page can't be mapped, refuse the image and boot
+normally. The saved session is lost, but the machine doesn't hang:
+
+  Image mismatch: memory map (1024 pages in 0x45000000-0x453fffff)
+  Failed to load image, recovering.
+  resume failed (-1)
+
+Written with the help of an AI coding assistant (Claude).
+
+Link: https://lore.kernel.org/all/CAKv+Gu-3iATexGcGCdqvvWsEya64iMpLKcDhSh-d70MfmV3ZwA@mail.gmail.com/ [1]
+Fixes: 82869ac57b5d ("arm64: kernel: Add support for hibernate/suspend-to-disk")
+Signed-off-by: Ramón Jesús Miranda <ramonjesusmiranda@gmail.com>
 ---
-Changes in v3:
-- Removed the second declaration of addr in qcom_iommu_tlb_inv_range_nosync (Sashiko).
-- Wired release_device callback (Sashiko).
-- Added spinlock into ctx and domain scans (Sashiko).
-- Disable SCTLR on leave (Sashiko).
-- Replaced 0..max_asid scans with per-domain ctx_mask bitmap (Sashiko).
-- Link to v2: https://patch.msgid.link/20261228-qcom-iommu-dma-for-ipa2-v2-0-863c61cce9a3@mainlining.org
+The log above is from QEMU (virt, 512 MB) on master ec4bfec84a86. The boot
+that resumes gets a device tree with an extra 4 MB no-map region in memory
+that the image uses. Without this patch it hangs after "Suspending
+console(s)", 2 of 2 times. With it the image is refused and the machine
+boots, 2 of 2 times. With an unchanged memory map the image is restored in
+both cases.
 
-Changes in v2:
-- Dropped export of internal dma function
-- Fixed early return in arm_smmu_device_group (Sashiko)
-- Fixed memory-management issues in qcom_iommu (Sashiko)
-- Link to v1: https://patch.msgid.link/20261227-qcom-iommu-dma-for-ipa2-v1-0-43b3a124f7bd@mainlining.org
+On the Surface Pro 11, running 7.4 with other local patches, an earlier
+version of this patch with the same check refused the image once and the
+machine booted. This version runs there too, but it has not refused any
+image: a separate local change keeps the moving region out of the image.
+Only one laptop and one USB drive model were tested. On x86 kernel/power/
+was only compile-tested.
 
-To: Will Deacon <will@kernel.org>
-To: Robin Murphy <robin.murphy@arm.com>
-To: "Joerg Roedel (AMD)" <joro@8bytes.org>
-To: Rob Clark <robin.clark@oss.qualcomm.com>
-To: Joerg Roedel <jroedel@suse.de>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: iommu@lists.linux.dev
-Cc: linux-arm-msm@vger.kernel.org
+ arch/arm64/kernel/hibernate.c |  9 +++++++++
+ include/linux/suspend.h       |  1 +
+ kernel/power/snapshot.c       | 37 +++++++++++++++++++++++++++++++++++
+ 3 files changed, 47 insertions(+)
 
----
-Nickolay Goppen (2):
-      iommu/arm-smmu: do not clobber group with ungrouped SID
-      iommu/qcom: Group devices that share context banks
-
- drivers/iommu/arm/arm-smmu/arm-smmu.c   |  30 ++-
- drivers/iommu/arm/arm-smmu/qcom_iommu.c | 390 ++++++++++++++++++++++++++------
- 2 files changed, 342 insertions(+), 78 deletions(-)
----
-base-commit: e79dd793b0596318e0edde5d622e8d6d07c58566
-change-id: 20261227-qcom-iommu-dma-for-ipa2-7fe1a4773c83
-
-Best regards,
---  
-Nickolay Goppen <setotau@mainlining.org>
+diff --git a/arch/arm64/kernel/hibernate.c b/arch/arm64/kernel/hibernate.c
+index 8c39863d2..1d1f2a903 100644
+--- a/arch/arm64/kernel/hibernate.c
++++ b/arch/arm64/kernel/hibernate.c
+@@ -344,6 +344,15 @@ static void swsusp_mte_restore_tags(void)
+ 
+ #endif	/* CONFIG_ARM64_MTE */
+ 
++/*
++ * swsusp_arch_resume() copies the image through a copy of the linear map, which
++ * leaves out what the firmware reserves in this boot (memblock NOMAP).
++ */
++bool arch_hibernation_pfn_mappable(unsigned long pfn)
++{
++	return pfn_is_map_memory(pfn);
++}
++
+ int swsusp_arch_suspend(void)
+ {
+ 	int ret = 0;
+diff --git a/include/linux/suspend.h b/include/linux/suspend.h
+index 10d69f476..1cce4552e 100644
+--- a/include/linux/suspend.h
++++ b/include/linux/suspend.h
+@@ -402,6 +402,7 @@ int hibernate_resume_nonboot_cpu_disable(void);
+ int arch_hibernation_header_save(void *addr, unsigned int max_size);
+ int arch_hibernation_header_restore(void *addr);
+ bool arch_hibernation_available(void);
++bool arch_hibernation_pfn_mappable(unsigned long pfn);
+ 
+ #else /* CONFIG_HIBERNATION */
+ static inline void register_nosave_region(unsigned long b, unsigned long e) {}
+diff --git a/kernel/power/snapshot.c b/kernel/power/snapshot.c
+index d5dba0e50..18c7e0774 100644
+--- a/kernel/power/snapshot.c
++++ b/kernel/power/snapshot.c
+@@ -2595,6 +2595,39 @@ static inline int last_highmem_page_copied(void) { return 1; }
+ static inline void free_highmem_data(void) {}
+ #endif /* CONFIG_HIGHMEM */
+ 
++__weak bool arch_hibernation_pfn_mappable(unsigned long pfn)
++{
++	return true;
++}
++
++/*
++ * The firmware memory map may differ from the one of the hibernated kernel, for
++ * example with a USB drive plugged in at power on. Restoring a page that cannot
++ * be mapped now would fault in the final copy, with no way to report it: refuse
++ * the image instead.
++ */
++static int check_image_pages_mappable(struct memory_bitmap *bm)
++{
++	unsigned long pfn, first = 0, last = 0, bad = 0;
++
++	memory_bm_position_reset(bm);
++	for (pfn = memory_bm_next_pfn(bm); pfn != BM_END_OF_MAP;
++	     pfn = memory_bm_next_pfn(bm)) {
++		if (arch_hibernation_pfn_mappable(pfn))
++			continue;
++		if (!bad++)
++			first = pfn;
++		last = pfn;
++	}
++	memory_bm_position_reset(bm);
++	if (!bad)
++		return 0;
++
++	pr_err("Image mismatch: memory map (%lu pages in %#llx-%#llx)\n", bad,
++	       (u64)PFN_PHYS(first), (u64)PFN_PHYS(last + 1) - 1);
++	return -EPERM;
++}
++
+ #define PBES_PER_LINKED_PAGE	(LINKED_PAGE_DATA_SIZE / sizeof(struct pbe))
+ 
+ /**
+@@ -2628,6 +2661,10 @@ static int prepare_image(struct memory_bitmap *new_bm, struct memory_bitmap *bm,
+ 	free_image_page(buffer, PG_UNSAFE_CLEAR);
+ 	buffer = NULL;
+ 
++	error = check_image_pages_mappable(bm);
++	if (error)
++		return error;
++
+ 	nr_highmem = count_highmem_image_pages(bm);
+ 	mark_unsafe_pages(bm);
+ 
+-- 
+2.43.0
 
 
