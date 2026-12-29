@@ -2,108 +2,121 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A09D3606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 12:08:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4F14606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 12:36:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=v0gP0flt;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qVs3STgv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eTbClgam;
+	dkim=pass (2048-bit key) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=Pjx23140
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=VagU5hPKJmpi5Pa1Vv/YrL4Ncg54lgYD6y0scX2Gt2g=; b=v0gP0flt+nMPUxYGyQ0sjOnw8u
-	5/UXfM73/DrvWOwvwDDS3vpc6ykqUqbcrZ+kWQ3evQdjW75yZoI1P+Peiq+bKWhx+0p2XXD00ZCRK
-	0yoiq/gN/1asLwxs/oqH7OAW/NYGNYTmR+/qItc6uXojoWC0v3VGaMw2Dxx9w3Krm0twY1hZkc9a1
-	6Eekkr6PNtkb6YcoVvQEF+s/CtaTn3chsDI8S4ZHBMxTeJL9Pz1QXFR/P7j5RS1aqqvszlgqA+HQl
-	wR2PxSBVHrrZAHvHNoaLWXi1s/a2VX/Zf+mBEvQ7WF7LJqFT8GNfowNOD7NBHhUEQh0c7E5sE05S+
-	m+t8EG+Q==;
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=hlIjuoz6HvIhMIxFyZcn6dXnqA3rQ7Gbl2udva4QUMo=; b=eTbClgam6kid72
+	SlvlWUGz7P29taoNgiQdTZy9MD1Tph2yw+jWV912ryMPZiXx2nFrtaLsPWTNAG8zaewiz5NZBt7Hc
+	iqNup9HkO469kYHC74M07Y4NWeWF6ffraudA9FfIMNaRylF6yNaYa7zi6VRVIcsLcOC5Ydnqwr760
+	C2fHRvMNo7wyOSjwFevTgMrfuipDHdGn5TxqVX4gEA5+poiBH8Rw/AgmeEFEod1t5rREDe5ZgprTe
+	HoSyi7NNHHmvTc8/7EeM4HVJWkPXZkuqEZlMKbw+MzaaIGaKKKt2LfZM1lmfwun1CPFgncnwc5L55
+	isU2C7OP4AC22rlI4Pwg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiVzt-00000003vIX-2WEe;
-	Tue, 29 Dec 2026 12:08:09 +0000
-Received: from mail-ej1-x632.google.com ([2a00:1450:4864:20::632])
+	id 1xiWR6-00000003wuc-0L3y;
+	Tue, 29 Dec 2026 12:36:16 +0000
+Received: from mout.gmx.net ([212.227.15.15])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiVzr-00000003vHd-1U7D
+	id 1xiWR3-00000003wtl-3K6M
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 29 Dec 2026 12:08:08 +0000
-Received: by mail-ej1-x632.google.com with SMTP id a640c23a62f3a-c525b413cceso1012787066b.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 29 Dec 2026 04:08:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798546085; x=1799150885; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VagU5hPKJmpi5Pa1Vv/YrL4Ncg54lgYD6y0scX2Gt2g=;
-        b=qVs3STgvPBYR2LTycWAjCRNPduz2+aR8EosZnbOkvQO5f+LaCt/BFXapKOf3opmOVT
-         6F11vop2Y1ZCacSTJVN3oQi8OnAbq8ut8ddPp/TPuEfi13CnXuLpwjEG5qkXOzhirqSn
-         YGYZWMbmonx/OzyR75Xqm2+4/ys1KH06hkslloTeVKn9+FfZWYJLZAcFay4pNZrAl26Z
-         HM2/s2ADWojNilpZ0AN6VbdO5uXp2gjTsgD20uD/gQintYEiGp3pKH/IFOHKcDzE6Kjm
-         /hZq2HQNnyTKTpNlTIqXuvT6DQDg0VmMM7xqyVYD+KE1811Z3vTPBnzBCFMAoUxGRKr0
-         LaAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798546085; x=1799150885;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VagU5hPKJmpi5Pa1Vv/YrL4Ncg54lgYD6y0scX2Gt2g=;
-        b=WYuxVj0Cav52SuwBD8vOUw/2lG0115Mh7RoBP8M3wxLmtN0cnvo5GZ33XPcwium0E6
-         FAT9dfE7t0hH/P53CscdcFSQIwBAuKyCU+PaszR3o0e56sZXWcx+uEnFyTcRdCDUi1EW
-         vuPo4VNYgaIJsoBK7HR70NMXx/lXU7fz8gsPpAkiI3wnhYXPaVKXVDM5ORJisVGyjr+v
-         os47kRwJl22Vy0F09Tn1vCRnSdNM0ziDj+eporqbNZY0/TyoO3PR8Q/djJTmcRJS5G2B
-         /73q8K9hy6SoMNB5S9rzoLawu3GLTGleNAngyubQWnxl1YrssG/YCcQNXv6Gsntijjsc
-         Hzew==
-X-Gm-Message-State: AB4q+uEm33Yhey+dYRDr0km7i1vCAq74qlyGlMnxi29XpB1wuU+O72kk
-	HjwED3OdNLGi2648gN6L8Kd7HbYDCkLs/EDroa7Fz3p18of9WWmnfxFc
-X-Gm-Gg: AZFdTZfQTDHiuJLokpf8vZWSHR5tS/yF24oxxoi+JKPqCp80EoqfOgA9mEazAm58Ygz
-	WDJpaQp5m7iHat07YrE+sdWlxDqi93eNxI95nC4yJIrrMqRwPd4VbTLaCUEsVLHc/aPepatjh41
-	6+6PDPMUli4ZsgVHSpoVVyRbcYqcic5srL+XZhgv//K41akaAllBbYXG9kBl2K8znkZB1Aq+4PV
-	ntP64z5wh5ySg6V6CwA46vnHoU9m/PjQCJUdHZPWcacXzovg1L3ksp1buPmEvp4ZRroEDIAiYRf
-	Q98a/Zy7cm8ylbbGjH0t8siZQ3g9LwHVHVFINKMNoMgSr8M+cXFjHHS7ghn/Y3oeTU2gsIuitBf
-	54BF81Jw8232uPmDjz/Zq2e78Zq7nGFTphvcBrRt34A9dNjAG6EmGTYzKGG/G8MalzNNfUVn6Ve
-	5nFPeMKx5hpbA+goHwihcTjj7WjrZCj0CnSB1EsMoZGFS9z3pF6JLYmnoHNaVulNSUVkQqoW8IJ
-	Ri4hQwEPyXsJ1yF090ttoJqFa4VOfUSiQzxVDfilAC9Lj7wEP/F5N081b7goSS+3fRCE17nX/BN
-	tkPWqglry7yGpsmjt7MTKh4FJPxG1ZH0H7KsIa2+0XhMhVlk2SvskYhyUr9HZqPDG3tI4VP4SV8
-	4yRhtKUK0/Zpqmhx7fjLMmb+qe8X7ezBQF24sedpL6yFjFDwdVWDpJAeMQU9Cs8S1V43igu1I1P
-	ozsyr9O3ABkh5J3go+3w4prWWzG8ikPym3+Ax0T2bf
-X-Received: by 2002:a17:907:3d55:b0:c52:490d:70e0 with SMTP id a640c23a62f3a-c59ea80ee3cmr1261498066b.37.1798546084860;
-        Tue, 29 Dec 2026 04:08:04 -0800 (PST)
-Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5a3f4116b2sm305632966b.69.2026.12.29.04.08.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 04:08:04 -0800 (PST)
-From: Utku Erol <utkuerol71@gmail.com>
-To: bpf@vger.kernel.org
-Cc: linux-arm-kernel@lists.infradead.org,
-	netdev@vger.kernel.org,
-	linux@armlinux.org.uk,
-	puranjay@kernel.org,
-	illusionist.neo@gmail.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	stable@vger.kernel.org,
-	Utku Erol <utkuerol71@gmail.com>
-Subject: [PATCH bpf] bpf, arm32: Mask the shift count for register shifts
-Date: Tue, 29 Dec 2026 15:07:58 +0300
-Message-Id: <20261229120758.854973-1-utkuerol71@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	Tue, 29 Dec 2026 12:36:15 +0000
+DKIM2-Signature: i=1; m=1; t=1798547771;
+ mf=PHdhaHJlbnN0QGdteC5uZXQ+;
+ rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
+ d=gmx.net;
+ s=s31663417:rsa-sha256:WI6+IGVscUhEIO54QJrZFl9EkOvM
+   +riDnh+xOsy9qaLN+bVq141hePtOu3aTuux1+Kwoyr5YpmBznVr1dQXeXjjQYfJPed13Lk38nOG
+   pUWfxwEdmGCAGF/2y7TD8Qj8rQJUpSHuwuCOFKGvcIb8eQ5rf06/fsog5syZoIBISHItrzI2xTc
+   KRTBIAds2b8w8YAYqWR6JKwuXruWryrivi5g7yVrcrloVPZxDE9oh+KSYCSI4ldy1iJhQnXFdcv
+   /GbQFlWZ9hGa82PpDYv2cuv/Y1W3QZwTlVMcDfQUvqp62vALr0oXVXK2tyFHLUevnKYDDxnQGyq
+   nAzTm2wnLt4G1w==;
+Message-Instance: m=1;
+ h=sha256:
+   tNty71QRK8pLWTDl1hEl8ADpkOBTL+f81Tx+Bku3Njo=:
+   squ7azMA+GG6CtLvC4U5GgMncoD39b7179mupFkikOI=,
+  sha512:
+   txIsJyc7MmE5Bedk3C6bJcGcL8pC9cVhZYrLO/cztjPucBqzKNgKXI1W/KR5AD4ywHczrXrZJ7PKmFjj5MHJ1w==:
+   BxXF7SyxvxCzmpv5BmDQl6e/9t7XWIsM3z1rehOfpQRHHK6e5c85dIZ1Zl9sUPEGUFBxCpEBYzy0Fqe0LpTLjg==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
+	s=s31663417; t=1798547694; x=1799152494; i=wahrenst@gmx.net;
+	bh=hlIjuoz6HvIhMIxFyZcn6dXnqA3rQ7Gbl2udva4QUMo=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=Pjx23140kBB/K+93pA45FisuB7ij6pwq1PtxGCwZV1pNS96il3tp8FkqOxW4wHu2
+	 S/12Qtnd1kCPYAvM7IfFUfn/O+C2Pgxb63h5mNLsEP2WCs13T7lqhfh01yT7fIZge
+	 CH9VEfqLiwm8WOnFFLy5M8/vDKDynI1K+ijRgtelDujXZ/1CtHUt2sHkfXUp4bc/i
+	 i0ETrujoa4SIuv9+QZLjS7ziGAKD13vRzIzg5ZGNm8Qh0nwYo2DxhZAV0PDaAy5GZ
+	 WJIsQ44jT6ANqX0WlMCUGR+zwrTs6QqVRrl/dmyyG9u8aY3sNvc4HJclvkR4u+JUf
+	 7Tt3byCaqEqDlhop9Q==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1MWih0-1xpAEH395s-00VnKb; Tue, 29
+ Dec 2026 13:34:54 +0100
+Message-ID: <bf2080f9-bfe1-4149-bb7a-80cece87556a@gmx.net>
+Date: Tue, 29 Dec 2026 13:34:50 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 00/28] dmaengine: bcm2835: add BCM2711 and BCM2712
+ 40-bit DMA support
+To: Andrea della Porta <andrea.porta@suse.com>, Vinod Koul <vkoul@kernel.org>
+Cc: Frank Li <Frank.Li@kernel.org>, dmaengine@vger.kernel.org,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+ Florian Fainelli <florian.fainelli@broadcom.com>, Ray Jui
+ <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, Saenz Julienne <nsaenz@kernel.org>,
+ Dave Stevenson <dave.stevenson@raspberrypi.com>,
+ Phil Elwell <phil@raspberrypi.com>, Dom Cobley <popcornmix@gmail.com>,
+ Maxime Ripard <mripard@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+ linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, David Airlie <airlied@gmail.com>,
+ dri-devel@lists.freedesktop.org, Jaroslav Kysela <perex@perex.cz>,
+ Liam Girdwood <lgirdwood@gmail.com>, linux-mmc@vger.kernel.org,
+ linux-sound@vger.kernel.org, linux-spi@vger.kernel.org,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ =?UTF-8?Q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>,
+ Mark Brown <broonie@kernel.org>,
+ Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
+ Simona Vetter <simona@ffwll.ch>, Takashi Iwai <tiwai@suse.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>, Ulf Hansson <ulfh@kernel.org>
+References: <20261127122236.4976-1-andrea.porta@suse.com>
+Content-Language: en-US
+From: Stefan Wahren <wahrenst@gmx.net>
+Autocrypt: addr=wahrenst@gmx.net; keydata=
+ xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
+ IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
+ NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
+ JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
+ TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
+ f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
+ V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
+ aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
+In-Reply-To: <20261127122236.4976-1-andrea.porta@suse.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:z2a+pg0VbzK1fQp1X4qRRNKXqRnw1hdo5B1RU+DQne6P1fzcD5h
+ HJVwCYoHaE9CA8YuEjMv4atiFRywHDmOwIErUhaHh+xVNd8bQEq3VCayveM9KEOdxNdPnMT
+ uy2GrqjcR+JgIAjx+cgmPYqKbTOmsU/yYpZGgEksvsBcAwAfEo+gPySewIItksyw3BaGc2e
+ RgxQzhHOEz8JUthtr8g8Q==
+UI-OutboundReport: notjunk:1;M01:P0:xC9iyqGBbKo=;IrAMzPgFIQs+Y6s84iJeRVT98dY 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
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_040807_423329_C058BC65 
-X-CRM114-Status: GOOD (  14.33  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261229_043614_117017_0BFC0D67 
+X-CRM114-Status: GOOD (  20.26  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,124 +127,70 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-4.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The ARM shift instructions take the count from Rs[7:0], so a count of 32
-shifts everything out and a count of 64 shifts by 64, while BPF requires
-the count to be masked with 31 for 32-bit and with 63 for 64-bit
-operations. The JIT passes the count through unmasked, so the result
-differs from the interpreter.
+Hi Andrea,
 
-For example, with the classic socket filter
+Am 27.11.26 um 13:21 schrieb Andrea della Porta:
+> The BCM2711 has 4 DMA channels with a 40-bit address range, allowing the=
+m
+> to access the whole memory of a Pi 4, and the BCM2712 has 6 of them. Thi=
+s
+> series adds support for them to the bcm2835-dma driver, on top of the
+> platform abstraction from Stefan Wahren and some features from the
+> downstream Raspberry Pi kernel.
+>
+> The main change since v2 is the handling of the slave (peripheral)
+> addresses, as requested in the v1/v2 discussions [1][2][3]: instead of
+> hardcoding the 0x4_0000_0000 offset of the 40-bit channels and relying o=
+n
+> clients passing pre-translated VideoCore bus addresses, the clients now
+> pass CPU physical addresses and the DMA driver translates them with
+> dma_map_resource(). Since the conversion of dma_map_resource() to
+> dma_map_phys() with DMA_ATTR_MMIO, the dma-direct implementation honours
+> the dma-ranges of the device, which was the open question raised by
+> Robin in [1].
+>
+> To keep old device trees working (they only describe the RAM in
+> dma-ranges), the driver detects at probe time whether the peripheral
+> window is described in dma-ranges, by looking up its own registers, and
+> otherwise falls back to reverting the translation given by the ranges of
+> the parent bus, as suggested by Dave in [3]. Addresses outside of the
+> ranges are passed through, so that out of tree clients still providing
+> bus addresses keep working with old device trees. The same fallback
+> works for the BCM2712 40-bit channels, whose bus maps the peripherals
+> 1:1, while the BCM2711 40-bit channels see the peripherals 16 GiB above
+> their VideoCore bus address, which cannot be derived from the ranges:
+> they require dma-ranges, which all the device trees describing them
+> (the downstream ones and the one added here) provide.
+>
+> Structure of the series:
+>
+>    1:     coding style
+>    2-5:   flags of the DREQ cell (binding and header) and their support
+>           from downstream (per-channel flags, wide accesses, bursts)
+>    6-7:   generic dma-channel-mask property
+>    8-13:  hardware abstraction (Stefan Wahren)
+>    14-19: slave address translation with dma_map_resource(), conversion
+>           of the clients (spi, mmc, ASoC, vc4 HDMI) and dma-ranges of
+>           BCM283x
+Don't we need to adapt vc4_dsi [1] as well?
 
-    ldi #1
-    ldx #32
-    lsh x
-    ret a
+Since the series is very long and multiple subsystems involved, I think=20
+we should focus on the preparation part (patches 1 - 13) first and split=
+=20
+the series?
 
-the interpreter returns 1 and the JIT returns 0. The filter was attached
-as uid 65534, so attaching it needs no privileges. ARSH leaks the sign
-bit instead: 0x80000000 arsh 32 gives 0x80000000 in the interpreter and
-0xffffffff on the JIT.
+Best regards
 
-The upper half of a 32-bit result is already correct, bpf_jit_needs_zext()
-is true and the verifier inserts the zero extension, so this is a wrong
-value and not an out-of-bounds access.
-
-Mask the count with 31 in the 32-bit path and with 63 in the 64-bit
-helpers.
-
-The mask is applied at the call sites because emit_alu_r() is also used
-for the 64-bit ALU operations, so it cannot tell a 32-bit shift from a
-64-bit one.
-
-The same bug exists on powerpc64 and powerpc32; fixes for both are on the
-list:
-
-https://lore.kernel.org/bpf/20261228182723.664809-1-utkuerol71@gmail.com/
-https://lore.kernel.org/bpf/20261229001500.742424-1-utkuerol71@gmail.com/
-
-This was found by differential testing of the JIT against the interpreter
-after the same problem was found on powerpc32 and powerpc64, and fixed
-with the assistance of an AI coding tool (Claude Code). Tested under
-qemu-system-arm with BPF_JIT=y and BPF_JIT_ALWAYS_ON=n, over three boots
-each. On a battery of 1152 32-bit ALU programs, 31 differed before and
-none after. On 6075 programs with 64-bit shifts by register, 954 differed
-before and none after.
-
-Fixes: 39c13c204bb1 ("arm: eBPF JIT compiler")
-Cc: stable@vger.kernel.org
-Signed-off-by: Utku Erol <utkuerol71@gmail.com>
----
- arch/arm/net/bpf_jit_32.c | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
-
-diff --git a/arch/arm/net/bpf_jit_32.c b/arch/arm/net/bpf_jit_32.c
-index 16ae9c435c61..72bf82fa9ab1 100644
---- a/arch/arm/net/bpf_jit_32.c
-+++ b/arch/arm/net/bpf_jit_32.c
-@@ -829,6 +829,13 @@ static inline void emit_a32_alu_r64(const bool is64, const s8 dst[],
- 
- 		rs = arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
- 
-+		/* Rs[7:0] is the shift count, BPF requires count & 31 */
-+		if (BPF_OP(op) == BPF_LSH || BPF_OP(op) == BPF_RSH ||
-+		    BPF_OP(op) == BPF_ARSH) {
-+			emit(ARM_AND_I(tmp2[0], rs, 0x1f), ctx);
-+			rs = tmp2[0];
-+		}
-+
- 		/* ALU operation */
- 		emit_alu_r(rd[1], rs, true, false, op, ctx);
- 		if (!ctx->prog->aux->verifier_zext)
-@@ -984,6 +991,12 @@ static inline void emit_a32_lsh_r64(const s8 dst[], const s8 src[],
- 	rt = arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
- 	rd = arm_bpf_get_reg64(dst, tmp, ctx);
- 
-+	/* Rs[7:0] is the shift count, BPF requires count & 63 */
-+	if (rt != tmp2[1])
-+		emit(ARM_MOV_R(tmp2[1], rt), ctx);
-+	emit(ARM_AND_I(tmp2[1], tmp2[1], 0x3f), ctx);
-+	rt = tmp2[1];
-+
- 	/* Do LSH operation */
- 	emit(ARM_SUB_I(ARM_IP, rt, 32), ctx);
- 	emit(ARM_RSB_I(tmp2[0], rt, 32), ctx);
-@@ -1008,6 +1021,12 @@ static inline void emit_a32_arsh_r64(const s8 dst[], const s8 src[],
- 	rt = arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
- 	rd = arm_bpf_get_reg64(dst, tmp, ctx);
- 
-+	/* Rs[7:0] is the shift count, BPF requires count & 63 */
-+	if (rt != tmp2[1])
-+		emit(ARM_MOV_R(tmp2[1], rt), ctx);
-+	emit(ARM_AND_I(tmp2[1], tmp2[1], 0x3f), ctx);
-+	rt = tmp2[1];
-+
- 	/* Do the ARSH operation */
- 	emit(ARM_RSB_I(ARM_IP, rt, 32), ctx);
- 	emit(ARM_SUBS_I(tmp2[0], rt, 32), ctx);
-@@ -1033,6 +1052,12 @@ static inline void emit_a32_rsh_r64(const s8 dst[], const s8 src[],
- 	rt = arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
- 	rd = arm_bpf_get_reg64(dst, tmp, ctx);
- 
-+	/* Rs[7:0] is the shift count, BPF requires count & 63 */
-+	if (rt != tmp2[1])
-+		emit(ARM_MOV_R(tmp2[1], rt), ctx);
-+	emit(ARM_AND_I(tmp2[1], tmp2[1], 0x3f), ctx);
-+	rt = tmp2[1];
-+
- 	/* Do RSH operation */
- 	emit(ARM_RSB_I(ARM_IP, rt, 32), ctx);
- 	emit(ARM_SUBS_I(tmp2[0], rt, 32), ctx);
-
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
--- 
-2.34.1
+[1] -=20
+https://elixir.bootlin.com/linux/v7.4/source/drivers/gpu/drm/vc4/vc4_dsi.c=
+#L1667=20
 
 
