@@ -2,103 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D99F606A685
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 01:02:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45DEB606A682
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 01:02:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WnMLhkz5;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XxkX641h
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Mvr0g5QB;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fUrWa5gm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=onPgA/ZHbylHdskywfIW2u2o5Tug0f21+j4ynIq1wak=; b=WnMLhkz5atbZhP
-	0qWKNPE7BzunkAhPMTsAMGtjpRKy+TjatxACv4K4uB4SRcH6jxYu6WngC203t/Mug+Wra8M2nKe8T
-	SkE5E09rp68D54gueKOnnlkSX2RZS77AQELT59MLEKyETehFKzZWqCPWo3Nkltes9k75n0d+AfAHC
-	O6BA821jRrfHvHpMU9OEtyBZO4d22Cc/VaWbNSlG1ZqviAcPyB59p7tHJo34CRu2z6UgEB8QY596m
-	vqSEvGt7cITHuz0Fv5eXmL/c+4IHGPCQPqUl5FrMfYV2EPpd5d47+jghDGrwg3DfiqtHlu57vz/tI
-	nCM9NjP+2mphVg4J+Png==;
+	List-Owner; bh=YURPeo2G/jv6S3bOB4vCGyLfiEEtqd47JZ5WFKidfEI=; b=Mvr0g5QBfoKsIe
+	DqGkWa4OTgmx3xS6cHhuYR9ysy5/MlPX/WVpFu2uA3U2I1dy+lcuUrxZTLYFs8GG+S7Q61S7vbrTN
+	h1tHwFtWM40ERAAD617r3tFgZzc2jph0IKhgZyZonLHKcLYS0kBOu7xUwRU5rPqtY+V/zywMB8nJt
+	OeQ39rxBVaXbEN+F2E7ySLd14D2pGJZfTxYF2usHd3aURG1wdSSyTQQfndwJo4uMFzQq62cWMG0Q9
+	nFXwg+RE0f+JCCdw3tQjTwTscu8z5DvuDXSFUasGxx3Rbg9EJWVqEKWnMM+lQuemdHKq0aarwle+n
+	HEO6Vx6rZqKz8NgFaY+Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiLbU-00000003ECr-2dD1;
+	id 1xiLbU-00000003EDS-3Drf;
 	Tue, 29 Dec 2026 01:02:16 +0000
-Received: from mail-oo1-xc30.google.com ([2607:f8b0:4864:20::c30])
+Received: from mail-oo1-xc2f.google.com ([2607:f8b0:4864:20::c2f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiLb5-00000003Dpp-0iPI
+	id 1xiLb6-00000003DuN-3m6O
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 29 Dec 2026 01:01:52 +0000
-Received: by mail-oo1-xc30.google.com with SMTP id 006d021491bc7-6b1afdf5196so2168126eaf.2
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 17:01:50 -0800 (PST)
+	Tue, 29 Dec 2026 01:01:54 +0000
+Received: by mail-oo1-xc2f.google.com with SMTP id 006d021491bc7-7321702c4f9so3211059eaf.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 17:01:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798506110; x=1799110910; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798506112; x=1799110912; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=onPgA/ZHbylHdskywfIW2u2o5Tug0f21+j4ynIq1wak=;
-        b=XxkX641hJ63cJWz04LHYIOqbKmxsNSX8YQcpmwF8aO5QBFYUh7fdv7+C3Z+6I4MfpL
-         pd73U34LFj2EJlFdpVpGx9RgDa8h6Vmqv0ouGxSQUQv6g7J42VR/2f+cBlAC4apfpBJk
-         ISpALf8npt0seUEScSTj/EfPu5LPs66SKwGGGlIeu4VrIogfqODBMgtqUkKSZnrWlBQD
-         bi6ie5aWPaCurMc7lh4RAviLK59TSbPqqYzezBf88yrIa0tjTfzY8VazoF/Gtkxu6LXU
-         hoFyx9yyhnSNdDU30FqAlqTC2GN5nxfGty2q/xO+f1x9nPq6mblU16jKhhnwz/W7jEJ/
-         YGTg==
+        bh=YURPeo2G/jv6S3bOB4vCGyLfiEEtqd47JZ5WFKidfEI=;
+        b=fUrWa5gm3wc+zMwvqRqyvOIGnWoyHbwCykD4+afbp8tNzvvDT1O1pj+1381mU9RfAJ
+         1QirmmbznzAlIkqB+A8bp0CbC9/yt+RSV7fdZvuMGP/qT4BEmwsxBmFlCYtHa2rON/5v
+         GLaiZC7WubTsylYVHiWeFgv4j7C8KSLgTKBTxgztadXrMO98DxGc+lj7rDDkQQGRnXIR
+         vSU9zbjU4kbrPboX1PJXJ4p0oY+7/9gFYiRb5k0lD+bzf9PUKq0XVI7N801xwBWYnOK0
+         t8ehWPkcn9XB8Op2BqF3cW3iSzeEWtYL2EAmSG4hcmt4AitDiHx4RXCxGLO8fGSoAZxj
+         UrzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798506110; x=1799110910;
+        d=1e100.net; s=20260707; t=1798506112; x=1799110912;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=onPgA/ZHbylHdskywfIW2u2o5Tug0f21+j4ynIq1wak=;
-        b=Q7CFKQ6DH3OEqMUD+6L9ICKUZ1dI8gLFdasOoDOyismOj731LQhuqvOIcDlxvFS9L+
-         6wWEDCc3z+eSIzePigyKyeOPeBs0525sWGnsASVBqQTwVNqaH872oVK8kC8N1R10yM3O
-         o3iYyMTjXHdYtgl2iwuw9Q1CPHVqqoyy8AKWpEn3+VrxFMjfMfYFY36TArQm+jtM44pf
-         yddCMqaDdv8Xb+s4POCx7jQm1zO9SnzpFD5mORyYQ/Ijxwrp00AOwXPOQEpbebwsK9uy
-         Z+cG2DQKzAKHX2MQeetabj8OVrNLfsP+vypuYfUGpyui4h8ZFTtIKrIHrME9qcMUFdov
-         yaiQ==
-X-Forwarded-Encrypted: i=1; AL+hErE3M/j7ShzxTcEGKHPBoMHYMmwJM2t0SD5vSi8VwJo6xusnHge8DYoPuA3hYCYvg8wZKT+KSxkRIz4qPH3Dvmb5@lists.infradead.org
-X-Gm-Message-State: AB4q+uHTXW9kj0TA4ezlBxHnkKG0+3OQcEsiRFXdK1QSXB28AkexPoDs
-	EviRlGTAAUScDvzaYOuijKzdtrN4tg9JQVSFcV4FtkcZgFkYAQQudO6o
-X-Gm-Gg: AZFdTZdJa0dfMt10hTb5RYA3W8+Cs4qcHIJ3JveGCGU0j0VAurR9dYIhHqbte6ZTvDR
-	hAev7K5TDu3XRa6yPEvyOe7uw03Gdx5NM84hxbSqUY3jKNfNhPEaJUnp2gzzEUIhmW/n5IYa2JK
-	UGPdkAsMOTOkM+7F3auQPTQ1Z4bH9xSICnNL/oBcjufCdKQGg3lkQHwgmvCrNScRLoAP7ppWJ3k
-	QehsSeEwlQK7P/lwnPUxQTnal9sY1NKLZLbh142Ls6gUv8ko3WhVRX+4zLUs6dVywCg6uB0Ci/s
-	7Qhpy1gDXssRjXNjZ7WNATf33HXKPQrwdp43ART6u4NnrnWXJM+17iVRgXtOtCUJR43O/VcGVl9
-	fL/aoCLXeLJUvAeS/uSNXvyTtgQtk49qo74A9ujjWMJozvQqxQcD8dd0JOjxXFLnnUM7JgPRGM1
-	H9kDguFOGkSTokv0wG6AdxQZSz9qGqPmhTKkCPf6GrIs6hr3JYd8sVj0hmZZO28WNnbDtpcLRoN
-	dqBE9fsWBLl6JBAt5EuIkakua3q4QtgmwXRTW/HCrbENSKxmdrrsOkkXdWphqfJ9Y8eSwxrpZJx
-	1wP/3W88Yt0jeU5IW+31+adqI3H88fZ2e6+isb/cyMz4r78k1ejbzcBPUGqW/9wUeoZf6cs35NB
-	kma7MzaVXFxvb4vCHS72YPaSwKUOpb/RnbDFaiXraXlmp4+5ZG/baPuic3nPfFOnazZRsipTOyi
-	gRLrH70l4DyyiRng2bUSyB7wy+niE7YvCEGeDNFU1fpFg+IslXGqph86BcU7ZAweghsljstlEww
-	l1P
-X-Received: by 2002:a05:6820:1391:b0:738:e578:a721 with SMTP id 006d021491bc7-73ac82668aamr16252698eaf.81.1798506109988;
-        Mon, 28 Dec 2026 17:01:49 -0800 (PST)
+        bh=YURPeo2G/jv6S3bOB4vCGyLfiEEtqd47JZ5WFKidfEI=;
+        b=bRnSip2PvQi6lcc1m6lGB5AXkR3ArNG/6fuz2CcTMhw+ukkv+S7QRzzbyQuUa1b8jC
+         YUwMEr/AhzYOc3FPGLrn42hLXyPMxpGYljac2uVqxApM9nafynq9qM+gWLVuWaqH9g2N
+         pSMSKZziBk/8j0kCLnBtG5HGHbe6yaazK69aruS9X5Ro29SFOJr/lcssU51I3HXJnLrQ
+         Jptbh+PCOjQg4uqmpLCmgMv0BaHOo7JDdAGe9XsPlakwrhfEQcEExijVC6HEtfgZ4uYJ
+         1qQ+OHkwcNq6Y7+aaBuGOHM3Qo0fKsbE5OkiqfvsU4imfNsr0TzKynKEGBFkbdcZE64Q
+         rmvQ==
+X-Forwarded-Encrypted: i=1; AL+hErE3dmvSuVjk2Em9T67FSJWgV5xLxLRVnaL4sJu0l7RZzdU8FYD/3E+E1mUwDC4GgK0oJu4oaWI4wISFLBDPWMWV@lists.infradead.org
+X-Gm-Message-State: AB4q+uGyMNXGf+llL6A3+dwPcCMixlHnvnr7jQMHh9VYYDZac1BoRnly
+	a8mQkCyCrjWQC5THUrGu8VI1WvrR7ClG/tfy5F9zXUOMLWb50c6ZcAEWDL4nnA==
+X-Gm-Gg: AZFdTZfdwvOb98lylEZ0YvigYkIEy/pdaZi2KehsEknHM3ut5sUA/Y6/ecrpP/gnF5z
+	lwaDCdN9OBHPoUYfdRB0TDb3Ghz71QuwUK2kaovKQrTak4ltlsl7IGH7XyJ3OhbDoj2DI8fP5rM
+	tcRJm3CDY3J2jmzuBkfsahoyz7z/Zf6NnyiBMHA311a4f1exoGVxoMLyEdquzU2Ma/6QYDt4jHj
+	Hq/NI387CldBdOUDpQN78TwjanIFFDkBYfs4MWMmgtBTzFMJePd7kSx9PYN0pW40WpMJvT69CE9
+	xW1sAwrtUZJEcRxEOMQzztZXIrAn8xL6SbtMWaLlzPdIxfcZJRiLgZxLJjubUlgZ1+zv3cDNDIJ
+	d3BWDWKEj72zWRpabJV8crk4oBGZ+xuGLgWYkRFng3tK6tWQX97wdF+4wXwCDfn6hCHIUxH05Wx
+	Nz337ucp/KZibHjUF4R9ykPKQqIu2yukSNEAGOBiuzun0eVMEsKCK8pl7dNTEedzetzApUCp3BQ
+	QHJqRTrla8ZQlYJ8p4yNkQVBuLHYjsHnypnqoiptyXy9UQN4t1bcFoqc7Noyxv2JdV1CyxPAXJ3
+	a7Iw5KprfRjpa4dcFsn4s2wPoBsf1lv0rkYobl/vykCIrmQr6nVpN64aWcCXVtt/LEu8ey9kf03
+	z2F9CU5o+fIt1R8kOZ7ApGp6cbhzLhYgzbzjjO6G1YPFd2uuQeIJ5LBzgwNL7446LtJ/KM4hqHQ
+	dBMsVa/pWwvfvG70dJJQJ5NqlKaIlumbzg/ZiD/7m0UWO3OT2+FDzJuWGi+H9YlkASb+hD/3rIB
+	OG1vZdtJ/OV7M4SCEtFqxE9T0Q=
+X-Received: by 2002:a05:6820:f012:b0:71e:6d0d:f9a3 with SMTP id 006d021491bc7-73ac319589dmr12554297eaf.12.1798506112117;
+        Mon, 28 Dec 2026 17:01:52 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-730571f86bfsm22743691eaf.4.2026.12.28.17.01.48
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-730571f86bfsm22743691eaf.4.2026.12.28.17.01.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 17:01:49 -0800 (PST)
+        Mon, 28 Dec 2026 17:01:51 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Mon, 28 Dec 2026 18:01:20 -0700
-Subject: [PATCH v6 13/25] i2c: cadence: Restore dividers only for a
- prepared clock increase
+Date: Mon, 28 Dec 2026 18:01:22 -0700
+Subject: [PATCH v6 15/25] i2c: rk3x: Restore dividers only for a prepared
+ clock increase
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-submit-clk-parent-abort-v1-v6-13-711ca1c55cfa@gmail.com>
+Message-Id: <20261228-submit-clk-parent-abort-v1-v6-15-711ca1c55cfa@gmail.com>
 References: <20261228-submit-clk-parent-abort-v1-v6-0-711ca1c55cfa@gmail.com>
 In-Reply-To: <20261228-submit-clk-parent-abort-v1-v6-0-711ca1c55cfa@gmail.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
  Jerome Brunet <jbrunet+clk@baylibre.com>
 Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
  James Hilliard <james.hilliard1@gmail.com>, 
- Michal Simek <michal.simek@amd.com>, Andi Shyti <andi.shyti@kernel.org>, 
- Wolfram Sang <wsa@kernel.org>, 
- Shubhrajyoti Datta <shubhrajyoti.datta@xilinx.com>, 
- linux-arm-kernel@lists.infradead.org, linux-i2c@vger.kernel.org
+ Andi Shyti <andi.shyti@kernel.org>, Wolfram Sang <wsa@kernel.org>, 
+ Heiko Stuebner <heiko@sntech.de>, Doug Anderson <dianders@chromium.org>, 
+ Max Schwarz <max.schwarz@online.de>, linux-arm-kernel@lists.infradead.org, 
+ linux-i2c@vger.kernel.org, linux-rockchip@lists.infradead.org
 X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_170151_332459_592BD8C2 
-X-CRM114-Status: GOOD (  31.84  )
+X-CRM114-CacheID: sfid-20261228_170152_991096_40B0E061 
+X-CRM114-Status: GOOD (  20.34  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -118,489 +118,101 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If the controller rejects a faster input clock or an earlier notifier
-vetoes the change, the abort handler can still rewrite the control
-register. Writing the cached value can clear HOLD during a repeated
-start or replace the live slave configuration with master settings.
+When a clock rate increase is vetoed before the controller programs
+its dividers, ABORT still enables the peripheral clock and rewrites
+the tuning and divider registers. An earlier notifier may have vetoed
+the change, or this driver may have rejected the proposed timings.
 
-Veto PRE if a master transfer is already active. Restore the old
-dividers only on an ABORT matching a prepared increase. Update just
-the live control register's divider fields and serialize slave-mode
-writes so clock changes preserve the active mode and transfer bits.
-If the controller is suspended, cache the dividers for runtime resume.
+Reject a zero input rate before calculating timings. Reserve each
+validated change and track the input rate covered by the dividers.
+Only a matching ABORT can undo an increase programmed in PRE.
 
-Reserve a master transfer before resuming the controller, so a rejected
-atomic transfer cannot overwrite its owner's registers. Count enables
-held by runtime PM and atomic transfers, restoring the controller only
-on the first enable. A failed enable must leave the count unchanged.
+If another notifier compensates for a faster parent, POST can report
+the original input rate. Recalculate the dividers if the result differs
+from the rate covered by PRE. Keep an enclosing change's dividers in
+place across nested notifications.
 
-Reject atomic transfers while the controller is in slave mode: switching
-to master requires a sleeping delay. Threaded transfers retain their
-idle-slave mode switch and restore the slave role after the transfer.
-
-A standalone POST can arrive without PRE excluding master transfers.
-Cache its dividers while a transfer owns the control register and
-install them under clk_lock when that transfer finishes. This avoids
-racing a master read-modify-write of the same register. Clock changes
-reported without PRE cannot be vetoed by this driver.
-
-Check for nested changes even while the clock is gated. Validate
-and cache the proposed dividers in PRE so a resume during the clock
-change restores values safe for the proposed rate. POST then applies
-the actual rate if the provider delivered a different one, without
-repeating the register write when PRE installed the right dividers.
-
-If the input clock speeds up after probe samples its rate, probe can
-overwrite the notifier's new dividers and run SCL faster than requested.
-Hold the input rate stable until the initial dividers are cached. Fail
-probe on notifier registration errors when CCF is enabled; otherwise
-the registration stub always returns -ENOTSUPP.
-
-Fixes: df8eb5691c48 ("i2c: Add driver for Cadence I2C controller")
-Fixes: 8b51a8e64443 ("i2c: cadence: Implement save restore")
+Fixes: 249051f49907 ("i2c: rk3x: handle dynamic clock rate changes correctly")
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
-Cc: Michal Simek <michal.simek@amd.com>
 Cc: Andi Shyti <andi.shyti@kernel.org>
 Cc: Wolfram Sang <wsa@kernel.org>
-Cc: Shubhrajyoti Datta <shubhrajyoti.datta@xilinx.com>
+Cc: Heiko Stuebner <heiko@sntech.de>
+Cc: Doug Anderson <dianders@chromium.org>
+Cc: Max Schwarz <max.schwarz@online.de>
 Cc: linux-arm-kernel@lists.infradead.org
 Cc: linux-i2c@vger.kernel.org
+Cc: linux-rockchip@lists.infradead.org
 ---
- drivers/i2c/busses/i2c-cadence.c | 243 +++++++++++++++++++++++++++++----------
- 1 file changed, 180 insertions(+), 63 deletions(-)
+ drivers/i2c/busses/i2c-rk3x.c | 26 +++++++++++++++++++++-----
+ 1 file changed, 21 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/i2c/busses/i2c-cadence.c b/drivers/i2c/busses/i2c-cadence.c
-index eb690aa16d17..a7d6b7d81959 100644
---- a/drivers/i2c/busses/i2c-cadence.c
-+++ b/drivers/i2c/busses/i2c-cadence.c
-@@ -17,6 +17,7 @@
- #include <linux/pm_runtime.h>
- #include <linux/pinctrl/consumer.h>
- #include <linux/reset.h>
-+#include <linux/spinlock.h>
- 
- /* Register offsets for the I2C device. */
- #define CDNS_I2C_CR_OFFSET		0x00 /* Control Register, RW */
-@@ -175,11 +176,16 @@ enum cdns_i2c_slave_state {
-  * @send_count:		Number of bytes still expected to send
-  * @recv_count:		Number of bytes still expected to receive
-  * @curr_recv_count:	Number of bytes to be received in current transfer
-- * @input_clk:		Input clock to I2C controller
-+ * @input_clk:		Input rate used for the cached dividers
-  * @i2c_clk:		Maximum I2C clock speed
-  * @bus_hold_flag:	Flag used in repeated start for clearing HOLD bit
-  * @clk:		Pointer to struct clk
-  * @clk_rate_change_nb:	Notifier block for clock rate changes
-+ * @clk_guard:		Clock change that reserved the controller
-+ * @clk_lock:		Serializes divider updates with clock gating and restore
-+ * @clk_users:		Clock enables held by runtime PM and atomic transfers
-+ * @clk_update_pending:	Cached dividers to install after the master transfer
-+ * @xfer_active:		Master transfer in progress
-  * @reset:		Reset control for the device
-  * @quirks:		flag for broken hold bit usage in r1p10
-  * @ctrl_reg:		Cached value of the control register.
-@@ -210,6 +216,11 @@ struct cdns_i2c {
- 	unsigned int bus_hold_flag;
+diff --git a/drivers/i2c/busses/i2c-rk3x.c b/drivers/i2c/busses/i2c-rk3x.c
+index 9ec3beced9f9..972378aa4ab1 100644
+--- a/drivers/i2c/busses/i2c-rk3x.c
++++ b/drivers/i2c/busses/i2c-rk3x.c
+@@ -179,6 +179,8 @@ struct rk3x_i2c_soc_data {
+  * @clk: function clk for rk3399 or function & Bus clks for others
+  * @pclk: Bus clk for rk3399
+  * @clk_rate_nb: i2c clk rate change notify
++ * @clk_guard: clock change that reserved the divider settings
++ * @divider_rate: input rate covered by the dividers after PRE
+  * @irq: irq number
+  * @t: I2C known timing information
+  * @lock: spinlock for the i2c bus
+@@ -202,6 +204,8 @@ struct rk3x_i2c {
  	struct clk *clk;
- 	struct notifier_block clk_rate_change_nb;
+ 	struct clk *pclk;
+ 	struct notifier_block clk_rate_nb;
 +	struct clk_notifier_guard clk_guard;
-+	raw_spinlock_t clk_lock;
-+	unsigned int clk_users;
-+	bool clk_update_pending;
-+	bool xfer_active;
- 	struct reset_control *reset;
- 	u32 quirks;
- 	u32 ctrl_reg;
-@@ -237,12 +248,19 @@ struct cdns_platform_data {
-  * cdns_i2c_init -  Controller initialisation
-  * @id:		Device private data structure
-  *
-- * Initialise the i2c controller.
-+ * Restore the controller on the first clock enable. Atomic transfers can
-+ * enable the clock on top of the runtime PM reference without resetting it.
-  *
-  */
- static void cdns_i2c_init(struct cdns_i2c *id)
- {
-+	guard(raw_spinlock_irqsave)(&id->clk_lock);
-+
-+	if (id->clk_users++)
-+		return;
-+
- 	cdns_i2c_writereg(id->ctrl_reg, CDNS_I2C_CR_OFFSET);
-+	id->clk_update_pending = false;
- 	/*
- 	 * Cadence I2C controller has a bug wherein it generates
- 	 * invalid read transaction after HW timeout in master receiver mode.
-@@ -265,6 +283,13 @@ static int cdns_i2c_runtime_suspend(struct device *dev)
- {
- 	struct cdns_i2c *xi2c = dev_get_drvdata(dev);
++	unsigned long divider_rate;
+ 	int irq;
  
-+	/* Stop notifier writes before dropping the last clock enable. */
-+	scoped_guard(raw_spinlock_irqsave, &xi2c->clk_lock) {
-+		if (!xi2c->clk_users)
-+			return 0;
-+		xi2c->clk_users--;
-+	}
-+
- 	clk_disable(xi2c->clk);
+ 	/* Settings */
+@@ -932,6 +936,9 @@ static int rk3x_i2c_clk_notifier_cb(struct notifier_block *nb, unsigned long
  
- 	return 0;
-@@ -293,6 +318,51 @@ static int cdns_i2c_runtime_resume(struct device *dev)
- 	return 0;
- }
- 
-+static int cdns_i2c_begin_xfer(struct cdns_i2c *id, bool atomic)
-+{
-+	guard(raw_spinlock_irqsave)(&id->clk_lock);
-+
-+#if IS_ENABLED(CONFIG_I2C_SLAVE)
-+	/* Switching from slave to master requires a sleepable settling delay. */
-+	if (atomic && id->dev_mode == CDNS_I2C_MODE_SLAVE)
-+		return -EAGAIN;
-+#endif
-+
-+	if (id->xfer_active)
-+		return -EAGAIN;
-+
-+	id->xfer_active = true;
-+	return 0;
-+}
-+
-+/* clk_lock protects cached dividers and every idle-time divider write. */
-+static void cdns_i2c_update_dividers(struct cdns_i2c *id)
-+{
-+	u32 live_reg;
-+
-+	lockdep_assert_held(&id->clk_lock);
-+
-+	if (id->clk_users) {
-+		/* Preserve the live role and transfer bits. */
-+		live_reg = cdns_i2c_readreg(CDNS_I2C_CR_OFFSET);
-+		live_reg &= ~(CDNS_I2C_CR_DIVA_MASK |
-+			      CDNS_I2C_CR_DIVB_MASK | CDNS_I2C_CR_CLR_FIFO);
-+		live_reg |= id->ctrl_reg & (CDNS_I2C_CR_DIVA_MASK |
-+					   CDNS_I2C_CR_DIVB_MASK);
-+		cdns_i2c_writereg(live_reg, CDNS_I2C_CR_OFFSET);
-+	}
-+	id->clk_update_pending = false;
-+}
-+
-+static void cdns_i2c_end_xfer(struct cdns_i2c *id)
-+{
-+	guard(raw_spinlock_irqsave)(&id->clk_lock);
-+
-+	id->xfer_active = false;
-+	if (id->clk_update_pending)
-+		cdns_i2c_update_dividers(id);
-+}
-+
- /**
-  * cdns_i2c_clear_bus_hold - Clear bus hold bit
-  * @id:	Pointer to driver data struct
-@@ -315,22 +385,41 @@ static inline bool cdns_is_holdquirk(struct cdns_i2c *id, bool hold_wrkaround)
- #if IS_ENABLED(CONFIG_I2C_SLAVE)
- static void cdns_i2c_set_mode(enum cdns_i2c_mode mode, struct cdns_i2c *id)
- {
--	/* Disable all interrupts */
--	cdns_i2c_writereg(CDNS_I2C_IXR_ALL_INTR_MASK, CDNS_I2C_IDR_OFFSET);
-+	scoped_guard(raw_spinlock_irqsave, &id->clk_lock) {
-+		/* Disable all interrupts */
-+		cdns_i2c_writereg(CDNS_I2C_IXR_ALL_INTR_MASK,
-+				  CDNS_I2C_IDR_OFFSET);
- 
--	/* Clear FIFO and transfer size */
--	cdns_i2c_writereg(CDNS_I2C_CR_CLR_FIFO, CDNS_I2C_CR_OFFSET);
-+		/* Clear FIFO and transfer size */
-+		cdns_i2c_writereg(CDNS_I2C_CR_CLR_FIFO,
-+				  CDNS_I2C_CR_OFFSET);
- 
--	/* Update device mode and state */
--	id->dev_mode = mode;
--	id->slave_state = CDNS_I2C_SLAVE_STATE_IDLE;
-+		/* Update device mode and state */
-+		id->dev_mode = mode;
-+		id->slave_state = CDNS_I2C_SLAVE_STATE_IDLE;
- 
--	switch (mode) {
--	case CDNS_I2C_MODE_MASTER:
--		/* Enable i2c master */
--		cdns_i2c_writereg(id->ctrl_reg_diva_divb |
--				  CDNS_I2C_CR_MASTER_EN_MASK,
--				  CDNS_I2C_CR_OFFSET);
-+		if (mode == CDNS_I2C_MODE_MASTER) {
-+			/* Enable i2c master */
-+			cdns_i2c_writereg(id->ctrl_reg_diva_divb |
-+					  CDNS_I2C_CR_MASTER_EN_MASK,
-+					  CDNS_I2C_CR_OFFSET);
-+		} else {
-+			/* Enable i2c slave */
-+			cdns_i2c_writereg(id->ctrl_reg_diva_divb &
-+					  CDNS_I2C_CR_SLAVE_EN_MASK,
-+					  CDNS_I2C_CR_OFFSET);
-+
-+			/* Setting slave address */
-+			cdns_i2c_writereg(id->slave->addr & CDNS_I2C_ADDR_MASK,
-+					  CDNS_I2C_ADDR_OFFSET);
-+
-+			/* Enable slave send/receive interrupts */
-+			cdns_i2c_writereg(CDNS_I2C_IXR_SLAVE_INTR_MASK,
-+					  CDNS_I2C_IER_OFFSET);
-+		}
-+	}
-+
-+	if (mode == CDNS_I2C_MODE_MASTER) {
- 		/*
- 		 * This delay is needed to give the IP some time to switch to
- 		 * the master mode. With lower values(like 110 us) i2cdetect
-@@ -338,21 +427,6 @@ static void cdns_i2c_set_mode(enum cdns_i2c_mode mode, struct cdns_i2c *id)
- 		 * trigger a timeout interrupt.
- 		 */
- 		usleep_range(115, 125);
--		break;
--	case CDNS_I2C_MODE_SLAVE:
--		/* Enable i2c slave */
--		cdns_i2c_writereg(id->ctrl_reg_diva_divb &
--				  CDNS_I2C_CR_SLAVE_EN_MASK,
--				  CDNS_I2C_CR_OFFSET);
--
--		/* Setting slave address */
--		cdns_i2c_writereg(id->slave->addr & CDNS_I2C_ADDR_MASK,
--				  CDNS_I2C_ADDR_OFFSET);
--
--		/* Enable slave send/receive interrupts */
--		cdns_i2c_writereg(CDNS_I2C_IXR_SLAVE_INTR_MASK,
--				  CDNS_I2C_IER_OFFSET);
--		break;
- 	}
- }
- 
-@@ -444,7 +518,9 @@ static irqreturn_t cdns_i2c_slave_isr(void *ptr)
- 			  CDNS_I2C_IXR_RX_UNF | CDNS_I2C_IXR_TX_OVF)) {
- 		id->slave_state = CDNS_I2C_SLAVE_STATE_IDLE;
- 		i2c_slave_event(id->slave, I2C_SLAVE_STOP, NULL);
--		cdns_i2c_writereg(CDNS_I2C_CR_CLR_FIFO, CDNS_I2C_CR_OFFSET);
-+		scoped_guard(raw_spinlock_irqsave, &id->clk_lock)
-+			cdns_i2c_writereg(CDNS_I2C_CR_CLR_FIFO,
-+					  CDNS_I2C_CR_OFFSET);
- 	}
- 
- 	return IRQ_HANDLED;
-@@ -1098,9 +1174,15 @@ static int cdns_i2c_master_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs,
- 	bool change_role = false;
- #endif
- 
-+	ret = cdns_i2c_begin_xfer(id, false);
-+	if (ret)
-+		return ret;
-+
- 	ret = pm_runtime_resume_and_get(id->dev);
--	if (ret < 0)
-+	if (ret < 0) {
-+		cdns_i2c_end_xfer(id);
- 		return ret;
-+	}
- 
- #if IS_ENABLED(CONFIG_I2C_SLAVE)
- 	/* Check i2c operating mode and switch if possible */
-@@ -1128,6 +1210,7 @@ static int cdns_i2c_master_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs,
- 		cdns_i2c_set_mode(CDNS_I2C_MODE_SLAVE, id);
- #endif
- 
-+	cdns_i2c_end_xfer(id);
- 	pm_runtime_put_autosuspend(id->dev);
- 	return ret;
- }
-@@ -1152,18 +1235,24 @@ static int cdns_i2c_master_xfer_atomic(struct i2c_adapter *adap, struct i2c_msg
- 		return 0;
- 	}
- 
--	ret = cdns_i2c_runtime_resume(id->dev);
-+	ret = cdns_i2c_begin_xfer(id, true);
- 	if (ret)
- 		return ret;
- 
-+	ret = cdns_i2c_runtime_resume(id->dev);
-+	if (ret) {
-+		cdns_i2c_end_xfer(id);
-+		return ret;
-+	}
-+
- 	id->atomic = true;
- 	ret = cdns_i2c_master_common_xfer(adap, msgs, num);
- 	if (!ret)
- 		ret = num;
- 
- 	id->atomic = false;
-+	cdns_i2c_end_xfer(id);
- 	cdns_i2c_runtime_suspend(id->dev);
--
- 	return ret;
- }
- 
-@@ -1312,7 +1401,7 @@ static int cdns_i2c_calc_divs(unsigned long *f, unsigned long input_clk,
- static int cdns_i2c_setclk(unsigned long clk_in, struct cdns_i2c *id)
- {
- 	unsigned int div_a, div_b;
--	unsigned int ctrl_reg;
-+	u32 ctrl_reg;
- 	int ret = 0;
- 	unsigned long fscl = id->i2c_clk;
- 
-@@ -1320,12 +1409,23 @@ static int cdns_i2c_setclk(unsigned long clk_in, struct cdns_i2c *id)
- 	if (ret)
- 		return ret;
- 
-+	guard(raw_spinlock_irqsave)(&id->clk_lock);
-+
-+	/* POST normally confirms the dividers already installed by PRE. */
-+	if (id->input_clk == clk_in)
-+		return 0;
-+
-+	id->input_clk = clk_in;
- 	ctrl_reg = id->ctrl_reg;
- 	ctrl_reg &= ~(CDNS_I2C_CR_DIVA_MASK | CDNS_I2C_CR_DIVB_MASK);
- 	ctrl_reg |= ((div_a << CDNS_I2C_CR_DIVA_SHIFT) |
- 			(div_b << CDNS_I2C_CR_DIVB_SHIFT));
- 	id->ctrl_reg = ctrl_reg;
--	cdns_i2c_writereg(ctrl_reg, CDNS_I2C_CR_OFFSET);
-+	/* A standalone POST may arrive without PRE having excluded transfers. */
-+	if (id->xfer_active)
-+		id->clk_update_pending = true;
-+	else
-+		cdns_i2c_update_dividers(id);
- #if IS_ENABLED(CONFIG_I2C_SLAVE)
- 	id->ctrl_reg_diva_divb = ctrl_reg & (CDNS_I2C_CR_DIVA_MASK |
- 				 CDNS_I2C_CR_DIVB_MASK);
-@@ -1355,9 +1455,6 @@ static int cdns_i2c_clk_notifier_cb(struct notifier_block *nb, unsigned long
- 	struct clk_notifier_data *ndata = data;
- 	struct cdns_i2c *id = to_cdns_i2c(nb);
- 
--	if (pm_runtime_suspended(id->dev))
--		return NOTIFY_OK;
--
  	switch (event) {
  	case PRE_RATE_CHANGE:
- 	{
-@@ -1366,28 +1463,36 @@ static int cdns_i2c_clk_notifier_cb(struct notifier_block *nb, unsigned long
- 		unsigned int div_a, div_b;
- 		int ret;
- 
--		ret = cdns_i2c_calc_divs(&fscl, input_clk, &div_a, &div_b);
-+		if (clk_notifier_is_prepared(&id->clk_guard, ndata))
++		if (!ndata->new_rate || clk_notifier_is_prepared(&i2c->clk_guard, ndata))
 +			return NOTIFY_STOP;
-+		/* Do not change dividers while a transfer owns the controller. */
-+		scoped_guard(raw_spinlock_irqsave, &id->clk_lock) {
-+			if (id->xfer_active ||
-+			    !clk_notifier_prepare(&id->clk_guard, ndata))
-+				return NOTIFY_STOP;
-+		}
 +
-+		if (input_clk > ndata->old_rate)
-+			ret = cdns_i2c_setclk(input_clk, id);
-+		else
-+			ret = cdns_i2c_calc_divs(&fscl, input_clk, &div_a, &div_b);
- 		if (ret) {
-+			clk_notifier_complete(&id->clk_guard, ndata);
- 			dev_warn(id->adap.dev.parent,
- 					"clock rate change rejected\n");
+ 		/*
+ 		 * Try the calculation (but don't store the result) ahead of
+ 		 * time to see if we need to block the clock change.  Timings
+@@ -941,19 +948,28 @@ static int rk3x_i2c_clk_notifier_cb(struct notifier_block *nb, unsigned long
+ 						&calc) != 0)
  			return NOTIFY_STOP;
- 		}
  
 -		/* scale up */
--		if (ndata->new_rate > ndata->old_rate)
--			cdns_i2c_setclk(ndata->new_rate, id);
--
++		if (!clk_notifier_prepare(&i2c->clk_guard, ndata))
++			return NOTIFY_STOP;
++
++		i2c->divider_rate = max(ndata->old_rate, ndata->new_rate);
+ 		if (ndata->new_rate > ndata->old_rate)
+ 			rk3x_i2c_adapt_div(i2c, ndata->new_rate);
+ 
  		return NOTIFY_OK;
- 	}
  	case POST_RATE_CHANGE:
--		id->input_clk = ndata->new_rate;
 -		/* scale down */
 -		if (ndata->new_rate < ndata->old_rate)
-+		if (clk_notifier_complete(&id->clk_guard, ndata) ||
-+		    !clk_notifier_is_prepared(&id->clk_guard, ndata))
- 			cdns_i2c_setclk(ndata->new_rate, id);
++		if (clk_notifier_complete(&i2c->clk_guard, ndata)) {
++			if (ndata->new_rate == i2c->divider_rate)
++				return NOTIFY_OK;
++		} else if (clk_notifier_is_prepared(&i2c->clk_guard, ndata) ||
++			   ndata->new_rate >= ndata->old_rate) {
++			return NOTIFY_OK;
++		}
++		if (ndata->new_rate)
+ 			rk3x_i2c_adapt_div(i2c, ndata->new_rate);
  		return NOTIFY_OK;
  	case ABORT_RATE_CHANGE:
 -		/* scale up */
 -		if (ndata->new_rate > ndata->old_rate)
-+		if (clk_notifier_complete(&id->clk_guard, ndata) &&
-+		    ndata->new_rate > ndata->old_rate)
- 			cdns_i2c_setclk(ndata->old_rate, id);
++		if (clk_notifier_complete(&i2c->clk_guard, ndata) &&
++		    ndata->old_rate && i2c->divider_rate > ndata->old_rate)
+ 			rk3x_i2c_adapt_div(i2c, ndata->old_rate);
  		return NOTIFY_OK;
  	default:
-@@ -1550,16 +1655,6 @@ static int cdns_i2c_probe(struct platform_device *pdev)
- 		return dev_err_probe(&pdev->dev, ret,
- 				     "Failed to de-assert reset.\n");
- 
--	pm_runtime_set_autosuspend_delay(id->dev, CNDS_I2C_PM_TIMEOUT);
--	pm_runtime_use_autosuspend(id->dev);
--	pm_runtime_set_active(id->dev);
--	pm_runtime_enable(id->dev);
--
--	id->clk_rate_change_nb.notifier_call = cdns_i2c_clk_notifier_cb;
--	if (clk_notifier_register(id->clk, &id->clk_rate_change_nb))
--		dev_warn(&pdev->dev, "Unable to register clock notifier.\n");
--	id->input_clk = clk_get_rate(id->clk);
--
- 	ret = of_property_read_u32(pdev->dev.of_node, "clock-frequency",
- 			&id->i2c_clk);
- 	if (ret || (id->i2c_clk > I2C_MAX_FAST_MODE_FREQ))
-@@ -1577,7 +1672,22 @@ static int cdns_i2c_probe(struct platform_device *pdev)
- 
- 	cdns_i2c_detect_transfer_size(id);
- 
--	ret = cdns_i2c_setclk(id->input_clk, id);
-+	raw_spin_lock_init(&id->clk_lock);
-+	id->clk_rate_change_nb.notifier_call = cdns_i2c_clk_notifier_cb;
-+	ret = clk_notifier_register(id->clk, &id->clk_rate_change_nb);
-+	if (ret && IS_ENABLED(CONFIG_COMMON_CLK)) {
-+		dev_err_probe(&pdev->dev, ret,
-+			      "Failed to register clock notifier\n");
-+		goto err_assert_reset;
-+	}
-+
-+	/* Keep probe from overwriting newer dividers set by the notifier. */
-+	ret = clk_rate_exclusive_get(id->clk);
-+	if (ret)
-+		goto err_clk_notifier_unregister;
-+
-+	ret = cdns_i2c_setclk(clk_get_rate(id->clk), id);
-+	clk_rate_exclusive_put(id->clk);
- 	if (ret) {
- 		dev_err(&pdev->dev, "invalid SCL clock: %u Hz\n", id->i2c_clk);
- 		ret = -EINVAL;
-@@ -1592,19 +1702,26 @@ static int cdns_i2c_probe(struct platform_device *pdev)
- 	}
- 	cdns_i2c_init(id);
- 
-+	pm_runtime_set_autosuspend_delay(id->dev, CNDS_I2C_PM_TIMEOUT);
-+	pm_runtime_use_autosuspend(id->dev);
-+	pm_runtime_set_active(id->dev);
-+	pm_runtime_enable(id->dev);
-+
- 	ret = i2c_add_adapter(&id->adap);
- 	if (ret < 0)
--		goto err_clk_notifier_unregister;
-+		goto err_disable_pm;
- 
- 	dev_info(&pdev->dev, "%u kHz mmio %08lx irq %d\n",
- 		 id->i2c_clk / 1000, (unsigned long)r_mem->start, irq);
- 
- 	return 0;
- 
--err_clk_notifier_unregister:
--	clk_notifier_unregister(id->clk, &id->clk_rate_change_nb);
-+err_disable_pm:
- 	pm_runtime_disable(&pdev->dev);
- 	pm_runtime_set_suspended(&pdev->dev);
-+err_clk_notifier_unregister:
-+	clk_notifier_unregister(id->clk, &id->clk_rate_change_nb);
-+err_assert_reset:
- 	reset_control_assert(id->reset);
- 	return ret;
- }
 
 -- 
 2.53.0
