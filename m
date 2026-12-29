@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B175606A69E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D637606A69F
 	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 20:26:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y7LFwf7E;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mUFSpFrq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=T9+/l/lM;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PtOgkcga
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=9IesRydZmTXBUIn68Td8SxF44TTT+Ep7EF4Ftz8wCOk=; b=Y7LFwf7EsuOjo7
-	9700TEfa59W1p6ntVnLjswcK6E0ZglD2yPDrHesm4sDqUYw7uQfjsZDGthUaRZUULTH0rxIAlg21+
-	/ybVk5OzHewA7Iws+uc4tb6NU9rfTsZZTOugbqiuuMVWSeY1Yfj5RGQ4JxoTZRow7+50qt8+burnG
-	JiB/l1bkH2irz2/QLYD506tJqlTk3J8Y61zcXfedF92GIhIkyZ96b5Ne0Hz/PKe/kfP9ZFBWwVzzd
-	nO7ATq40e8IfsPj4uuYavgOXzqTixOW6Eej8mBBrOkkCjlRrNbol5eTVq7V/anaK/7AhwDxpcRPJN
-	Z7Zi3aO0Q6oj28voFSpw==;
+	List-Owner; bh=qEE8QnzGAwYeOkA1uKkTBEfXRfVsOC/MWvpf8sEhxXU=; b=T9+/l/lMVXSvhf
+	AE7mis4o5c5iSP0823O9+oeHDdFes6c+5GBimEUFw8W7/S9ntOSYq2AfnAWW1pU30IymRoljYu0C9
+	2s6PfeCWnuj4mmJDhiWZz7BTAi/T1CHyorVb7ec+X1ANzk64XS/vL6sy9DwbVesqlFYYUcZH03n4T
+	KY6mecpZIi+wY7Sx5rbHTeTBVIGY8Clm7R99r7xAIEADgXqvynh7UPe0aRO60UaMrkh+SwwjxesCi
+	HWo60w8JQg6VHSIl8HH/eazVCWRIP3itrakRuoScUEz3syY8G9zL/ocmf8E7k+7k8EGk4y0hd2BYa
+	tNwPNaTWJBhmRLhM4U1Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xidmN-00000004YWK-0Ycf;
+	id 1xidmN-00000004YWe-17QM;
 	Tue, 29 Dec 2026 20:26:43 +0000
-Received: from mail-qv1-xf2c.google.com ([2607:f8b0:4864:20::f2c])
+Received: from mail-qv1-xf2f.google.com ([2607:f8b0:4864:20::f2f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xidmF-00000004YSo-08cf
+	id 1xidmG-00000004YTj-2gga
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 29 Dec 2026 20:26:36 +0000
-Received: by mail-qv1-xf2c.google.com with SMTP id 6a1803df08f44-92687ae2ee2so19959536d6.0
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 29 Dec 2026 12:26:34 -0800 (PST)
+	Tue, 29 Dec 2026 20:26:37 +0000
+Received: by mail-qv1-xf2f.google.com with SMTP id 6a1803df08f44-926854129c9so16591906d6.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 29 Dec 2026 12:26:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798575994; x=1799180794; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798575995; x=1799180795; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9IesRydZmTXBUIn68Td8SxF44TTT+Ep7EF4Ftz8wCOk=;
-        b=mUFSpFrqKanUqKMqlDcFjavoiKlBMiFCh/HV9JVB812D84IEZe3kd4adwXFuMiW+m5
-         k296jvQ96bZhepVdmJNpUzO9PO8Bg5Ajj9lu7sA2DHx3PHQVaBgTBp5JL20aWgVungLm
-         eQFJCQdFg9hOyAH8FjqY6gD1U6qbsps6fOPoQxmgBs8p9xLssW4pQpoEzBG/R2CMwj1e
-         XvjgrBvZ5sq4g8udCVZy00beqVbaQJ63zpe6O+AjPLbXV5RYqc233s0AcnvGMBLJ096J
-         4R7burndzwUZ4mIYGStUOYd3QTsYYrbsSk2QGv4tXfSfQDa071IqqAfk3DcI14O2vxFz
-         Ff4g==
+        bh=qEE8QnzGAwYeOkA1uKkTBEfXRfVsOC/MWvpf8sEhxXU=;
+        b=PtOgkcgat35ev98FCYRpyE6O27HchNfV3J4L/kRRWUo0doi+TG5Vo+lN1+9M/JIgZ2
+         J4Sx4FWWP59fqwFiD/ndH15BftwURY1pwW9vuKpi4xXh17pJi9cxR8ovPdUahxCQzVLD
+         NhKDJsDfsrLveLScw3Uxr+zPviiX7ZUJGIjntbLsGYahKh1UuNO2CuWA9Y3K8CM5BQNN
+         XxHCRb45HbxqTDYKYewqyIqnK06rB5hA5OWsK8lrtASc/AljxK2CdW5gx6bwcDYohlhN
+         ehlbWstKR/91B4GW0FKteKlW3dJtYETlC/NQS0BMWr+ZnyEDQmnvARZiicIKrqBD7Itz
+         000A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798575994; x=1799180794;
+        d=1e100.net; s=20260707; t=1798575995; x=1799180795;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9IesRydZmTXBUIn68Td8SxF44TTT+Ep7EF4Ftz8wCOk=;
-        b=Y/2OmdBxe88zXEvtEeC+IVXSIiVtJTCoUNExvyB0ZmA4W28yWYnz/eo4cPF7Xy++FZ
-         zypG11ST3hIpvO6X5YuyiD8tKvb1rT0hNDk6ECZs9qA3Ug4gjSRHLt2aKvnp8IERBrHp
-         aNtgzuba95Wks51J005zMqRV8J4PX2TGYye558AYM1LRzXXfsuNi3tuhEkmvUSt9mqid
-         NaomVto1LhLA6yeyuAeSKuHk2MJZ0Sv7S1W5IXjhA/a12nu0iPyicUnrqDgXOK2QPTDM
-         f2mQw8XpyXoPCdiMdMvVtfykUTKaUgcsXYn5lqvAqIpZFfYYQAwcEZHRRO5uwY8lqjjc
-         cukw==
-X-Forwarded-Encrypted: i=1; AL+hErFQAWAX5TUCXGG0jJ5bHvOJ8D2Opo1wxT7TdSlOT9bZNlvoG8s0wEmy4AQZid6fCse/AXF0XrJgCOIgA5jOc1r7@lists.infradead.org
-X-Gm-Message-State: AB4q+uFyfZnfzYPL13KTbCx2OXBHJ8ciOGFGwEUm6O+5z0/h8m300KN/
-	muyKL1Z/PNjPmD9P3mD/lQtF8f/Hs15fX/QVxlC/7OqKMDcewfZjJ44D
-X-Gm-Gg: AZFdTZc3OdeSgzqwXtb3vHlmSKgH+jP6N7fW3/xRArUvFNf1aI2Dq4JSJEB6tuEPMeT
-	UJ6LJbP1vcBK6mv9ssbIE0Jm0jBw3znJ0/8Bt1FpMy2F4dT5z8Vt+8VA2ayZWHMqFn4+9Y12GFs
-	uPJ1xsUH7JAUftMVCS4erYfy/MnxkKjNYMfTdWJQDlsQ4ksMQ7L8yBL1/kcoStg5WbW/Cjbu6Mt
-	L8HWD3u61Nh7jFsUD9h5smdTPWYObKzjou7oeGhbq14SuhHfh9sMS7kST3ZjK+usjxtRBV/LsIh
-	V4YMiwavg4dHFuKshMfLitJmQD5zulQTxwOjwIVXmaewBwJVwjNWd+ab8cJPRWA6xfLj3KL/6dR
-	c2XQO9fdr2Rd/oOnaTC/sUMu8McuZcP4YRJXNpHq8a+GLqgy/9W3CYCAEkVDHUg+axv5raWFcZ8
-	wlzQcvDsZj6b1mB6JGd2lRW7wWkj/o8RB3yFWu2/RdhQSB85s40xaB9yFHL8+jhrRMfaLeEE903
-	c8vtFaOUQgjAyREJWwx6V0sEdipYVvYTneREtPy7J20/bov6pdyOY/WbArC3mo779kQ/bFxIlO2
-	r2M7/TUiAdAuEfapE1IJOqyNYyznZHenJZE2iCN+AQyJzXksXJzcS0l1z4MzG+b0k6C++i4YHfA
-	/kl5S976Qqp2CyhK1XQnWwXB8IwXF6KV+nlF3EktCcYuhrT7uXFvHsd/8TvtJ
-X-Received: by 2002:a05:6214:cc5:b0:926:9247:afc5 with SMTP id 6a1803df08f44-9269247cbf3mr54606706d6.47.1798575993729;
-        Tue, 29 Dec 2026 12:26:33 -0800 (PST)
+        bh=qEE8QnzGAwYeOkA1uKkTBEfXRfVsOC/MWvpf8sEhxXU=;
+        b=eLYsUZGd2ClvZ4UqVut2hFsbyqhMUfuuJI6la97yNluvtpyVTuDwP5dfVkyVegUzKH
+         vM8ekt5+NgJe8FAxK6d7OIdxK3cJDYscja09Wb1iaQQjB6zT8xUdePYpWF12XATxvCgt
+         zom0mIPXmEV5c4iW+WMpaJEInKVXso1u7Knpg+L7SCg5iBaR+JFy+xed/p0iYOfOp52U
+         HCsUuJx7xzCK5t8Dsw7gHQrTewC1UAzMJRiYtO6kvvS34JgzSITH6ulvjVWrvGzzgCCW
+         uNpAsdSVlUHDT0UPxoSaWezfSAhkj4o9SlvlDRh7op4eaOL/jRmJbJk6BHRFamkVj6LT
+         N73g==
+X-Forwarded-Encrypted: i=1; AL+hErGXK9HakIE6Tq0Pi3XORV7EEipiOdXmYE+WOdqkSQxuG/va9VxNicLSj0EgC5dcLTcZ2aWeHDZKWkCS8Jo/bVZR@lists.infradead.org
+X-Gm-Message-State: AB4q+uFc9WhDKc/Tbxa5QDiF3cKVDUftyFyUhDpOHarXXsf4VqGr+9ea
+	+Lceyf6Ekj/5SFKMLMuI/mmEvjkfzoHZndNdxP17pryZ4U5PcOXUs90N
+X-Gm-Gg: AZFdTZeVLLQSYjWZs03zEDNWzlX3qla2kEqa1o7LyA9n1O8T+N+nTHR4qJK3KMTHxvy
+	41PfQvLoRCoexmXibjzYKyuAyDG9Eu+7de0iU63Ru6AK8d7TzcazhJB9LkBnnr7mTnA5uknEg9X
+	aryilZVTLRL4D4xzWSNh7TSsC9ruzqeMBfr0bIaJyfYGyWSQduchSmJmYoYg3oRqMTZRnlnsCvB
+	4EdhRQYF3iDme5PbmOUhmdKtlGf+rAqtEli0ybWE9YE1Q3bNI+jdWsm8QH7A6otEsI97XwdiyuY
+	Hm528gF8qkh4XLSvo4f8YrEvh2NkBbgdabihRHbISaeDSU0NEqFQlCOhmX8bM4asZQIHJSzcsT8
+	o44rG8LbcYTIbUxWHorQ2YvCD7FTXYzaEotgR+/t35G/5Zq8AoA7DFaoxHEEGQZF35YRVxZxfca
+	IUJh4LC4LDxgxy1qX5ct32ocsJoxIji0plT20bHfqtBFk6t/uBaSZ/l1vCzrGVhD44oxf8iz/QL
+	OLwQzzL+tmiLeganUBJ+8C+0+YgTg+094cvLSEFWtNZ/r1Qvu1KB8ctKW47A+xTk5RHrNbAWliM
+	MEd7oceh3ZQ+Q86YHXzrR61eM7Zo19LpuUWiT5cuC45VlSn3o3yGTT9sv4SCg77h0l3RzXY5Xh5
+	cP7nYvh+pvNGIFFw7AoCBn4CaN4+vML9dROYq3qjh6svsqelHHCvVSNq1WndZ
+X-Received: by 2002:a05:6214:cce:b0:926:5eec:c033 with SMTP id 6a1803df08f44-9265eecc20cmr301468006d6.57.1798575995404;
+        Tue, 29 Dec 2026 12:26:35 -0800 (PST)
 Received: from cachyos-mpg-x870e ([142.188.21.115])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef15f87sm268036966d6.8.2026.12.29.12.26.32
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef15f87sm268036966d6.8.2026.12.29.12.26.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 12:26:33 -0800 (PST)
+        Tue, 29 Dec 2026 12:26:34 -0800 (PST)
 From: Trijal Saha <trijalsaha2012@gmail.com>
 To: Krzysztof Kozlowski <krzk@kernel.org>,
 	Sylwester Nawrocki <s.nawrocki@samsung.com>,
@@ -92,10 +92,11 @@ Cc: Rob Herring <robh@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-samsung-soc@vger.kernel.org,
 	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 2/6] dt-bindings: pinctrl: samsung: Add gs301 and gs401 wakeup-eint
-Date: Tue, 29 Dec 2026 15:26:23 -0500
-Message-ID: <20261229202627.735341-3-trijalsaha2012@gmail.com>
+	linux-kernel@vger.kernel.org,
+	Arjun Talekar <arjun22talekar@gmail.com>
+Subject: [PATCH v2 3/6] pinctrl: samsung: Store the wakeup interrupt numbers in the bank data
+Date: Tue, 29 Dec 2026 15:26:24 -0500
+Message-ID: <20261229202627.735341-4-trijalsaha2012@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261229202627.735341-1-trijalsaha2012@gmail.com>
 References: <20261229202627.735341-1-trijalsaha2012@gmail.com>
@@ -103,8 +104,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_122635_076718_F0CCA820 
-X-CRM114-Status: GOOD (  10.24  )
+X-CRM114-CacheID: sfid-20261229_122636_696895_28745B17 
+X-CRM114-Status: GOOD (  20.88  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -124,45 +125,152 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Like on gs101, more than one pin controller of Google Tensor G3 (GS301) has
-external wakeup interrupts. Unlike on gs101, only two of the wakeup mask
-registers can be written, so add a dedicated compatible for it.
+The number of a wakeup interrupt selects its bit in the wakeup mask
+registers of the PMU. The driver gets the numbers by counting the pins of
+all banks with wakeup interrupts, in the order in which the pin controllers
+probe. This is right for gs101, but on Google Tensor G3 (GS301) and Google
+Tensor G4 (GS401) the numbers have gaps and do not follow the order of the
+controllers. Counted numbers select the wrong mask bits there, so pins like
+the wakeup request of the modem cannot wake up the system.
 
-The wakeup interrupts of Google Tensor G4 (GS401) have the same numbers, so
-add "google,gs401-wakeup-eint" with "google,gs301-wakeup-eint" as the
-fallback.
+Only the wakeup mask of gs101 uses the numbers. Store them in the bank data
+of gs101 instead of counting, as the vendor driver does. They stay the
+same, but no longer depend on the probe order.
 
+Tested-by: Arjun Talekar <arjun22talekar@gmail.com> # Google Pixel 8, Tensor G3 (gs301)
 Co-developed-by: Luka Gejak <luka.gejak@linux.dev>
 Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
 Signed-off-by: Trijal Saha <trijalsaha2012@gmail.com>
 ---
- .../bindings/pinctrl/samsung,pinctrl-wakeup-interrupt.yaml  | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../pinctrl/samsung/pinctrl-exynos-arm64.c    | 24 +++++++++----------
+ drivers/pinctrl/samsung/pinctrl-exynos.c      |  4 ----
+ drivers/pinctrl/samsung/pinctrl-exynos.h      |  6 ++++-
+ drivers/pinctrl/samsung/pinctrl-samsung.c     |  1 +
+ drivers/pinctrl/samsung/pinctrl-samsung.h     |  4 ++--
+ 5 files changed, 20 insertions(+), 19 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/pinctrl/samsung,pinctrl-wakeup-interrupt.yaml b/Documentation/devicetree/bindings/pinctrl/samsung,pinctrl-wakeup-interrupt.yaml
-index d5200b04a1dd..9b2b52ac717d 100644
---- a/Documentation/devicetree/bindings/pinctrl/samsung,pinctrl-wakeup-interrupt.yaml
-+++ b/Documentation/devicetree/bindings/pinctrl/samsung,pinctrl-wakeup-interrupt.yaml
-@@ -48,6 +48,7 @@ properties:
-       - items:
-           - enum:
-               - google,gs101-wakeup-eint
-+              - google,gs301-wakeup-eint
-               - samsung,exynos2200-wakeup-eint
-               - samsung,exynos5515-wakeup-eint
-               - samsung,exynos9610-wakeup-eint
-@@ -56,6 +57,11 @@ properties:
-               - samsung,exynosautov9-wakeup-eint
-           - const: samsung,exynos850-wakeup-eint
-           - const: samsung,exynos7-wakeup-eint
-+      - items:
-+          - const: google,gs401-wakeup-eint
-+          - const: google,gs301-wakeup-eint
-+          - const: samsung,exynos850-wakeup-eint
-+          - const: samsung,exynos7-wakeup-eint
+diff --git a/drivers/pinctrl/samsung/pinctrl-exynos-arm64.c b/drivers/pinctrl/samsung/pinctrl-exynos-arm64.c
+index 3983979631c9..73d935bd900c 100644
+--- a/drivers/pinctrl/samsung/pinctrl-exynos-arm64.c
++++ b/drivers/pinctrl/samsung/pinctrl-exynos-arm64.c
+@@ -2211,22 +2211,22 @@ const struct samsung_pinctrl_of_match_data fsd_of_data __initconst = {
  
-   interrupts:
-     description:
+ /* pin banks of gs101 pin-controller (ALIVE) */
+ static const struct samsung_pin_bank_data gs101_pin_alive[] = {
+-	GS101_PIN_BANK_EINTW(8, 0x0, "gpa0", 0x00, 0x00),
+-	GS101_PIN_BANK_EINTW(7, 0x20, "gpa1", 0x04, 0x08),
+-	GS101_PIN_BANK_EINTW(5, 0x40, "gpa2", 0x08, 0x10),
+-	GS101_PIN_BANK_EINTW(4, 0x60, "gpa3", 0x0c, 0x18),
+-	GS101_PIN_BANK_EINTW(4, 0x80, "gpa4", 0x10, 0x1c),
+-	GS101_PIN_BANK_EINTW(7, 0xa0, "gpa5", 0x14, 0x20),
+-	GS101_PIN_BANK_EINTW(8, 0xc0, "gpa9", 0x18, 0x28),
+-	GS101_PIN_BANK_EINTW(2, 0xe0, "gpa10", 0x1c, 0x30),
++	GS101_PIN_BANK_EINTW_NUM(8, 0x0, "gpa0", 0x00, 0x00, 0),
++	GS101_PIN_BANK_EINTW_NUM(7, 0x20, "gpa1", 0x04, 0x08, 8),
++	GS101_PIN_BANK_EINTW_NUM(5, 0x40, "gpa2", 0x08, 0x10, 15),
++	GS101_PIN_BANK_EINTW_NUM(4, 0x60, "gpa3", 0x0c, 0x18, 20),
++	GS101_PIN_BANK_EINTW_NUM(4, 0x80, "gpa4", 0x10, 0x1c, 24),
++	GS101_PIN_BANK_EINTW_NUM(7, 0xa0, "gpa5", 0x14, 0x20, 28),
++	GS101_PIN_BANK_EINTW_NUM(8, 0xc0, "gpa9", 0x18, 0x28, 35),
++	GS101_PIN_BANK_EINTW_NUM(2, 0xe0, "gpa10", 0x1c, 0x30, 43),
+ };
+ 
+ /* pin banks of gs101 pin-controller (FAR_ALIVE) */
+ static const struct samsung_pin_bank_data gs101_pin_far_alive[] = {
+-	GS101_PIN_BANK_EINTW(8, 0x0, "gpa6", 0x00, 0x00),
+-	GS101_PIN_BANK_EINTW(4, 0x20, "gpa7", 0x04, 0x08),
+-	GS101_PIN_BANK_EINTW(8, 0x40, "gpa8", 0x08, 0x0c),
+-	GS101_PIN_BANK_EINTW(2, 0x60, "gpa11", 0x0c, 0x14),
++	GS101_PIN_BANK_EINTW_NUM(8, 0x0, "gpa6", 0x00, 0x00, 45),
++	GS101_PIN_BANK_EINTW_NUM(4, 0x20, "gpa7", 0x04, 0x08, 53),
++	GS101_PIN_BANK_EINTW_NUM(8, 0x40, "gpa8", 0x08, 0x0c, 57),
++	GS101_PIN_BANK_EINTW_NUM(2, 0x60, "gpa11", 0x0c, 0x14, 65),
+ };
+ 
+ /* pin banks of gs101 pin-controller (GSACORE) */
+diff --git a/drivers/pinctrl/samsung/pinctrl-exynos.c b/drivers/pinctrl/samsung/pinctrl-exynos.c
+index 6b8ee7c3905d..03dbce29104f 100644
+--- a/drivers/pinctrl/samsung/pinctrl-exynos.c
++++ b/drivers/pinctrl/samsung/pinctrl-exynos.c
+@@ -679,7 +679,6 @@ static void exynos_irq_demux_eint16_31(struct irq_desc *desc)
+ 	chained_irq_exit(chip, desc);
+ }
+ 
+-static int eint_num;
+ /*
+  * exynos_eint_wkup_init() - setup handling of external wakeup interrupts.
+  * @d: driver data of samsung pinctrl driver.
+@@ -728,9 +727,6 @@ __init int exynos_eint_wkup_init(struct samsung_pinctrl_drv_data *d)
+ 			return -ENXIO;
+ 		}
+ 
+-		bank->eint_num = eint_num;
+-		eint_num = eint_num + bank->nr_pins;
+-
+ 		if (!fwnode_property_present(bank->fwnode, "interrupts")) {
+ 			bank->eint_type = EINT_TYPE_WKUP_MUX;
+ 			++muxed_banks;
+diff --git a/drivers/pinctrl/samsung/pinctrl-exynos.h b/drivers/pinctrl/samsung/pinctrl-exynos.h
+index 92bf8f0f1eb0..223f1e90cd8d 100644
+--- a/drivers/pinctrl/samsung/pinctrl-exynos.h
++++ b/drivers/pinctrl/samsung/pinctrl-exynos.h
+@@ -245,17 +245,21 @@
+ 		.name			= id			\
+ 	}
+ 
+-#define GS101_PIN_BANK_EINTW(pins, reg, id, offs, fltcon_offs) \
++#define GS101_PIN_BANK_EINTW_NUM(pins, reg, id, offs, fltcon_offs, num) \
+ 	{								\
+ 		.type			= &exynos850_bank_type_alive,	\
+ 		.pctl_offset		= reg,				\
+ 		.nr_pins		= pins,				\
+ 		.eint_type		= EINT_TYPE_WKUP,		\
+ 		.eint_offset		= offs,				\
++		.eint_num		= num,				\
+ 		.eint_fltcon_offset	= fltcon_offs,			\
+ 		.name			= id				\
+ 	}
+ 
++#define GS101_PIN_BANK_EINTW(pins, reg, id, offs, fltcon_offs)		\
++	GS101_PIN_BANK_EINTW_NUM(pins, reg, id, offs, fltcon_offs, 0)
++
+ #define ARTPEC_PIN_BANK_EINTG(pins, reg, id, offs)			\
+ 	{								\
+ 		.type			= &artpec_bank_type_off,	\
+diff --git a/drivers/pinctrl/samsung/pinctrl-samsung.c b/drivers/pinctrl/samsung/pinctrl-samsung.c
+index 0094b7350b98..05d7abd75af2 100644
+--- a/drivers/pinctrl/samsung/pinctrl-samsung.c
++++ b/drivers/pinctrl/samsung/pinctrl-samsung.c
+@@ -1165,6 +1165,7 @@ samsung_pinctrl_get_soc_data(struct samsung_pinctrl_drv_data *d,
+ 		bank->eint_type = bdata->eint_type;
+ 		bank->eint_mask = bdata->eint_mask;
+ 		bank->eint_offset = bdata->eint_offset;
++		bank->eint_num = bdata->eint_num;
+ 		bank->eint_con_offset = bdata->eint_con_offset;
+ 		bank->eint_mask_offset = bdata->eint_mask_offset;
+ 		bank->eint_pend_offset = bdata->eint_pend_offset;
+diff --git a/drivers/pinctrl/samsung/pinctrl-samsung.h b/drivers/pinctrl/samsung/pinctrl-samsung.h
+index 5390c6d1d7a5..0a8c51c3ff8f 100644
+--- a/drivers/pinctrl/samsung/pinctrl-samsung.h
++++ b/drivers/pinctrl/samsung/pinctrl-samsung.h
+@@ -141,7 +141,7 @@ struct samsung_pin_bank_type {
+  * @eint_type: type of the external interrupt supported by the bank.
+  * @eint_mask: bit mask of pins which support EINT function.
+  * @eint_offset: SoC-specific EINT register or interrupt offset of bank.
+- * @eint_num: total number of eint pins.
++ * @eint_num: number of the first wakeup interrupt of the bank.
+  * @eint_con_offset: ExynosAuto SoC-specific EINT control register offset of bank.
+  * @eint_mask_offset: ExynosAuto SoC-specific EINT mask register offset of bank.
+  * @eint_pend_offset: ExynosAuto SoC-specific EINT pend register offset of bank.
+@@ -176,7 +176,7 @@ struct samsung_pin_bank_data {
+  * @eint_type: type of the external interrupt supported by the bank.
+  * @eint_mask: bit mask of pins which support EINT function.
+  * @eint_offset: SoC-specific EINT register or interrupt offset of bank.
+- * @eint_num: total number of eint pins.
++ * @eint_num: number of the first wakeup interrupt of the bank.
+  * @eint_con_offset: ExynosAuto SoC-specific EINT register or interrupt offset of bank.
+  * @eint_mask_offset: ExynosAuto SoC-specific EINT mask register offset of bank.
+  * @eint_pend_offset: ExynosAuto SoC-specific EINT pend register offset of bank.
 -- 
 2.98.0
 
