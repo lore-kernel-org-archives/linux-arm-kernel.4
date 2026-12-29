@@ -2,86 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 389CB606A682
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 23:15:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81492606A683
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 23:15:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TlIs/Z9X;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ktdG8K7y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=meRZ6nC+;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQzWfIcU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=fNPx0DGrjr/OslaK92wFGjePjJk7hXWdpyRiHuYN8yY=; b=TlIs/Z9XSKlrKGo8bAL9vsN+J5
-	1NFBVirr8Vh1CEPm+eGl2Xgyf/hwX4HnP61UtyJi2dUCQpiIotUpCbU00fSFsLnTJcza3fcVai6mf
-	YqgIWhrZ5iLe6uhBWRpeVxCIeCgEDjtkoV6wrv7kPnFuly8c1CyypuhDvov9DtkIlYb6eITU6CAzm
-	6BJDbsre7ZE3wrBGcGx3bgZ/fc/1HOx+i9IiZnRa28P+D6RYC/dZB5so0GXQSjh6bPXM2sksQhjUy
-	uATTyhbt5kpWiMRhlCNao6c4R7nQ4XinabgEeIz7afE2dUCmzRX7ZHWyy/ndxufs5zvERXYZlK3c+
-	7UqYfYwg==;
+	bh=RudoI4zayAaBUlCalZ7fAxohrib9cckidxMpKyZazPY=; b=meRZ6nC+LeZTx+Xs+hso9LD7Gv
+	LBl8GVWAQBzZ3UxJGfx30NPbadv7rBfXswAjhNQBaFO+OkUa0dnT0l/WMQ4SkbLA+O3khhgUVuO+n
+	6sJObvlPpacCidIZyPcRa44gD3G1v8/Io5QW7D8nT2EON3cK0T5kdzcff0tvEaLPddM6RCkYFPlpT
+	24qNmLlNiBndwpr+qBKYpQHwBwD1HHmEqxZMHKGpyePfq/V1jKu7ZxSafhnOyoFArMRVFXndx7WBa
+	xeDxh4+JeOaqg3drnwYqYlyrE69xQ0uKl7YP1j85ig+rDq0cMhzhS8M4VFjCbdmmk5QiYdCjJgNLy
+	w3T15G8A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xigPU-00000004kZ4-2wJE;
+	id 1xigPU-00000004kYw-2Dl0;
 	Tue, 29 Dec 2026 23:15:16 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xigPT-00000004kYb-2XEn;
+	id 1xigPT-00000004kYa-20T8;
 	Tue, 29 Dec 2026 23:15:15 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5D99D40B28;
-	Tue, 29 Dec 2026 23:15:15 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D62C343C17;
+	Tue, 29 Dec 2026 23:15:14 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798586115;
-	b=OgL0ZSHfedEPTmXtWyK9t38t3SMrutOT0J/KNaBDhYqNZOSU9XRqOFlpfyYyWpObABxh
-	 DJRwkpaKXMeihjbF4QOpJdX6QEf1vRC4uroL3DfeUTLPKJAjKrVbBniKh35FM7I9J1kMF
-	 DBurD4s5T1HLY7GXisCiraiqI+OU2ZMpgQpPtxJDuT8ulf2YxPH1KiWShL9G1DfwpDhsc
-	 +NczCLELV+uuIb7PRpK0Vc2bu15TOecfrNcrgE+iNqnymFlDefwajZ37UwddB6e/79xOp
-	 jX+qCZN6gwvPxSLLlLxH2/pLk6puRpOOhkZBFsPGHzU9ZHdmX7OuRpsFA3VGfQ8XRnA==
+	t=1798586114;
+	b=QN710XT6V6MfelPGgXRxle7vfXWIJWHcvzkr5o3G1UI1o+XwjA5VGo8ODrZ1KvBTEzMn
+	 z9cMEsfvxC6SHqyJLIjRmu903d1EDKROUh7mLjRHoAJS6QQiLGXerNTTqlqVD3xNHeS5L
+	 37cNc7RxtoaiB3QgZEP331fP31wsy5DSsggs4WfCV6DIoOUCszvzjl7JhaqGRNn6celnP
+	 2v0utcotcNloD5ofENGmVD2n7LRH1gQH09DBlDmDPXUmCIjJSi3z+TOxcCShVe23Awhav
+	 Zqw/ln9TlJrUHQFPA2Fwaz5HH7jPyk/FVTFfKh1oRlSwQNry5XHDyvYF68/FB4Dfxeg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798586115;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fNPx0DGrjr/OslaK92wFGjePjJk7hXWdpyRiHuYN8yY=;
-	b=2mpKC6xMt9oePRffQl0Q1jedpndis/CvX+AdZXIMiIvDOl2wcq90lhjcAccy46hG7RxV
-	 KB+Whs07dB0oxII2ovEsL/MEV18GosulAx2JMPT5ujsCbEFd3c9c8YE2+w46JJF6uO3yZ
-	 bAH8CkNC7EsoXliSGOfsa8iV8mlqlIRFzXihiaT6zf0yRKWYV8t+bLNYvTYv4vJqUDe/U
-	 h6jay0Lz7zi70VjWMvu9bkTRQry8yLNFNceyYtRniF8wUIQs27ukRAQL/3eL3kWVx2AIF
-	 MnZ5TZ70yg8/R5CVvEp23cf/6d8MXldvPAGnagiI1Kx4GPkLL5qg5qA62FF6qmEcTDA==
+	c=relaxed/relaxed; t=1798586114;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=RudoI4zayAaBUlCalZ7fAxohrib9cckidxMpKyZazPY=;
+	b=vJaxdGlt0BS42f29B4mm8PRucoetJxzRE/ZrikHj0ZM2B/6WkHTrkzI1EWG23r/5SO59
+	 c7XAnCtRDI3SqqEFKceroWcAgWx39eanKnaltGWiP904HOnWFC/1mU8+2wqrSWVb4eHWC
+	 NWfRgZuJ6mxie483l4fZgd247+u/U9nb7nCN08lyemuPpTfmmbLkLTE6Cp5TmbUYPEKj5
+	 h4CbgIfA4IY+okM+WQFh0qWXjfG/C9K/xDDlmg4mobyq+eM396BpPhhNYNXXWkDMpta9G
+	 EI9dMTvKn4nurZUeZ4Xwlkiv/cVhUkGFyVxER8yWt3YFFC5EUnOrxMjT+vmkXfkK+HQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 43C061F000DC;
+	by smtp.kernel.org (Postfix) with ESMTPS id 318921F000DB;
 	Tue, 29 Dec 2026 23:15:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798586115;
-	bh=fNPx0DGrjr/OslaK92wFGjePjJk7hXWdpyRiHuYN8yY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ktdG8K7yRof3OyNoLnaQfTjs+gjG0vxGm7BIocb/aZ9XlkiAe2fraY1UyBo/9Rl+w
-	 IvLF9I72G3dToiHNZ1x7e2F3XXin4it1Ar8UZCKjt09WV6vbh+yoZMWskyG9iWjjk1
-	 zHncfyeK8O7FJBTLeUCLbX1B7KRHy+k4WHtCoxvojTNArm4c3lDls3RjVIpRS0wDBG
-	 4B/ZseurIv1tkRyt1siQzx/QMO99kRC3cOchMsaBN8IioQSlb3n6xPx0mYaG2Tlu7a
-	 aUO7v29QB6y50yBBtgxhSciKAhzGMqGQ5vytOtXUtz1e3SRAaajBhNRW3ieQUY+9Zl
-	 qSS6IHkakPMNw==
+	s=k20260515; t=1798586114;
+	bh=RudoI4zayAaBUlCalZ7fAxohrib9cckidxMpKyZazPY=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=KQzWfIcUmRu3ezgJL5mMAX6logArM6iYCIZgF8QNPJUmU86t7FMThOv+GyA2cxzih
+	 02T799hYKNiwlW6chw/dNaepb0Iww23rnIj84gHziip1cOPi0qUOwECoLEkMHKZ51P
+	 lj2U3rHV5e6mjsdYcRPrHfhCT7RnyDHZosYcd6JSt3jlRPmeUlDYqeTUYcgNM1UGpe
+	 2JZdX9uWqgw2eI69QivjJcU5NWUGRMjobUpxNs3bZken6yiOgtQWSlq9dNQazpZ0nW
+	 q0zwZ3akxCTcvNSyCw4kdXGHmykw4wrDU5noZxlKlI9wWBKZWaK9r2flIhJOj0quyl
+	 2vtC1Eam9lFSw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C4E52588FD;
+	by lkml.kernel.org (Postfix) with ESMTP id 8716A5890C;
 	Tue, 29 Dec 2026 23:15:13 +0000 (UTC)
 From: Lewis Lakerink via B4 Relay <devnull+lewis.retsim.com@kernel.org>
-Date: Wed, 30 Dec 2026 10:14:37 +1100
-Subject: [PATCH 1/2] mailbox: mtk-gpueb: clear rx_status before
- mbox_chan_received_data()
+Subject: [PATCH 0/2] mailbox: mtk-gpueb: fix rx_status race and noirq
+ suspend IRQ
+Date: Wed, 30 Dec 2026 10:14:36 +1100
+Message-Id: <20261230-upstream-mtk-gpueb-mbox-v1-0-e451d8ded5b2@retsim.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-upstream-mtk-gpueb-mbox-v1-1-e451d8ded5b2@retsim.com>
-References: <20261230-upstream-mtk-gpueb-mbox-v1-0-e451d8ded5b2@retsim.com>
-In-Reply-To: <20261230-upstream-mtk-gpueb-mbox-v1-0-e451d8ded5b2@retsim.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBBG4auUWTvQRrTqVcRFE//UUdKGTCKF0
+ rsbdfkt3ltJkQRKl2alhLeozFNFt2vIPYZpBMu9mkxrjp3Zt1yi5oQhcMgvHmOB5WDnheHP/eH
+ kXW/hqNYxwcvyO19vf2uxT7j83dG2fQAbOyG/ewAAAA==
+X-Change-ID: 20261230-upstream-mtk-gpueb-mbox-ef9758fc7bec
 To: Jassi Brar <jassisinghbrar@gmail.com>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
@@ -91,17 +94,16 @@ Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
  linux-kernel@vger.kernel.org, Lewis Lakerink <lewis@retsim.com>, 
  stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798586112; l=3249;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798586112; l=2325;
  i=lewis@retsim.com; s=default; h=from:subject:message-id;
- bh=Adeg5uVzTMdY6IKgTwvlHOeFM1HcZ9heQ5tEKvEg4YE=;
- b=gfkQyFkyRMUzUluWRWvOJE5l3yLgIvkT91LIERreD8MWq47xtucuizJnMJjEWTx8E/gF4A7a4
- ExI4VBK9vigDITHb3MyfMGE+DFRD+goSmsmAPsVMXjikybDq0V9XI4f
+ bh=TAJV5NPBIIo3LCLc6vILf3JpoK8chE2GUzgXXpoIxRM=;
+ b=MG5RmI8OnWuo4dzRlVzlzBy2iO+fp4eWK+rZ4Xc2iv3xeYXk6fi1sWf8X8lbuFPs7lcnmodVN
+ emfB8Xow81IDc4OC3EZ9LNYiEsRnbcrzangU2UFtWs6gosSiYjMQV6w
 X-Developer-Key: i=lewis@retsim.com; a=ed25519;
  pk=CexlkDNYh7/WrDMRbcGAlwteGmxj/CqQNuMsW1iGNOs=
 X-Endpoint-Received: by B4 Relay for lewis@retsim.com/default with
  auth_id=2048
 X-Original-From: Lewis Lakerink <lewis@retsim.com>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -121,74 +123,60 @@ X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Lewis Lakerink <lewis@retsim.com>
+Hi all,
 
-mtk_gpueb_mbox_thread() calls mbox_chan_received_data() before clearing
-ch->rx_status, so the client's rx_callback runs while ch->rx_status is
-still GPUEB_MBOX_FULL.
+This series fixes two bugs in mtk-gpueb-mailbox that I ran into while
+getting s2idle working on a Lenovo Chromebook Plus 14
+(google,navi-sku5, MT8196):
 
-In mtk-mfg-pmdomain, mtk_mfg_mbox_rx_callback() completes rx_done and
-wakes mtk_mfg_send_ipi() on another CPU. During mtk_mfg_power_on(),
-mtk_mfg_power_control() is immediately followed by mtk_mfg_set_oppidx()
-on the same gpufreq channel. If that second send reaches
-mtk_gpueb_mbox_send_data() before the IRQ thread clears ch->rx_status,
-atomic_read(&ch->rx_status) is still non-zero and send_data() returns
--EBUSY.
+1. mtk_gpueb_mbox_thread() clears ch->rx_status after calling
+   mbox_chan_received_data(), which races against back-to-back IPIs
+   from woken callers and can leave a stack-allocated message pointer
+   stranded in chan->msg_data[].
+2. mtk_gpueb_mbox_startup() doesn't pass IRQF_NO_SUSPEND, so
+   mtk-mfg-pmdomain power_off() / power_on() IPIs time out inside
+   genpd_{suspend,resume}_noirq() once suspend_device_irqs() masks the
+   mailbox IRQ.
 
-Because mtk-mfg-pmdomain has tx_block set to false on the gpufreq
-channel and this controller uses txdone_poll, msg_submit() in
-drivers/mailbox/mailbox.c leaves the stack-allocated message pointer
-from mtk_mfg_set_oppidx() in chan->msg_data[] with chan->active_req
-still MBOX_NO_MSG, and doesn't start poll_hrt. mbox_send_message() still
-returns a non-negative ring-buffer index, so mtk_mfg_send_ipi() waits
-500 ms and fails with -ETIMEDOUT, returning while chan->msg_data[] still
-points at the popped stack frame.
+Regarding the pending MT6983 GPU series, Venkat Yadlapati's December
+2026 submission ("mailbox: mtk-gpueb: Add MT6983") adds a per-variant
+irq_no_suspend flag for MT6983 only. Since MT8196 hits the same
+genpd_suspend_noirq() timeout, patch 2 passes IRQF_NO_SUSPEND
+unconditionally so MT8196 and stable kernels get the fix too, and the
+MT6983 series can drop the variant flag if this lands first.
 
-Clear ch->rx_status from GPUEB_MBOX_FULL to 0 with atomic_cmpxchg()
-before calling mbox_chan_received_data(). Using atomic_cmpxchg() avoids
-overwriting GPUEB_MBOX_BLOCKED if mtk_gpueb_mbox_shutdown() runs
-concurrently, and orders the clear before the callback even for clients
-that don't use a lock or completion. Because buf is already copied out
-of MMIO, GPUEB_MBOX_CTL_IRQ_CLR is already written, and IRQF_ONESHOT
-keeps the IRQ masked until mtk_gpueb_mbox_thread() returns, clearing
-rx_status here doesn't allow concurrent RX re-entry.
+I compile-tested both patches individually on vanilla v7.4 with
+ARCH=arm64 LLVM=1 W=1 and got zero warnings, and boot-tested this exact
+series on the MT8196 Chromebook running v7.4 with the cabochon/linux
+rauru-7.3 patch stack and local mtk-mfg-pmdomain GHPM/clock fixes
+(details in each patch). I haven't tested full s2idle on vanilla v7.4
+without those mtk-mfg-pmdomain fixes.
 
-On a Lenovo Chromebook Plus 14 (google,navi-sku5, MT8196) running v7.4
-with the cabochon/linux rauru-7.3 patches and local mtk-mfg-pmdomain
-GHPM/clock fixes, mtk_mfg_power_on() hit "Failed to set OPP 51:
--ETIMEDOUT" 7 times across 4 of 5 boots before this change (I didn't log
--EBUSY directly). Moving the clear before mbox_chan_received_data()
-stopped the timeouts across 6 subsequent boots, excluding an
-intermediate failed clock-gating test boot. Five of those boots ran an
-earlier atomic_set() version (including 11,556 genpd power cycles on one
-boot), and a follow-up boot ran this exact atomic_cmpxchg() patch across
-600 genpd power cycles and 5/5 s2idle cycles, all with zero mailbox
-errors.
+Following Documentation/process/generated-content.rst, I used an AI
+coding assistant to help audit the mailbox/genpd concurrency paths,
+suggest the atomic_cmpxchg() refinement, draft the commit messages and
+cover letter, and run the clean v7.4 build and checkpatch checks. I did
+all the hardware debugging and testing on my MT8196 Chromebook, and I've
+reviewed every line of the patches myself.
 
-Fixes: dbca0eabb821 ("mailbox: add MediaTek GPUEB IPI mailbox")
-Cc: stable@vger.kernel.org
+Thanks,
+Lewis
+
 Signed-off-by: Lewis Lakerink <lewis@retsim.com>
 ---
- drivers/mailbox/mtk-gpueb-mailbox.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Lewis Lakerink (2):
+      mailbox: mtk-gpueb: clear rx_status before mbox_chan_received_data()
+      mailbox: mtk-gpueb: request IRQ with IRQF_NO_SUSPEND
 
-diff --git a/drivers/mailbox/mtk-gpueb-mailbox.c b/drivers/mailbox/mtk-gpueb-mailbox.c
-index cb5d830f76..6640ae33bc 100644
---- a/drivers/mailbox/mtk-gpueb-mailbox.c
-+++ b/drivers/mailbox/mtk-gpueb-mailbox.c
-@@ -116,8 +116,8 @@ static irqreturn_t mtk_gpueb_mbox_thread(int irq, void *data)
- 
- 		mtk_gpueb_mbox_read_rx(buf, ch);
- 		writel(BIT(ch->num), ch->ebm->mbox_ctl + GPUEB_MBOX_CTL_IRQ_CLR);
-+		atomic_cmpxchg(&ch->rx_status, GPUEB_MBOX_FULL, 0);
- 		mbox_chan_received_data(&ch->ebm->mbox.chans[ch->num], buf);
--		atomic_set(&ch->rx_status, 0);
- 		return IRQ_HANDLED;
- 	}
- 
+ drivers/mailbox/mtk-gpueb-mailbox.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+---
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+change-id: 20261230-upstream-mtk-gpueb-mbox-ef9758fc7bec
 
--- 
-2.53.0.697.g625c4fb2daa
+Best regards,
+--  
+Lewis Lakerink <lewis@retsim.com>
 
 
 
