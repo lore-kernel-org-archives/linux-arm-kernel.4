@@ -2,86 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5477606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 01:32:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15E3F606A335
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 01:32:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TVQVUrcX;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oxXW1s/2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YlS+7TlM;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x+Ghvu09
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=udIsioWsvmO+LHxUHyiY+CjNhy/F9fUe4t4JVt0UACc=; b=TVQVUrcXEfIORz
-	z0vQJyjkC88eAkEzfV7Kkd4hITeyCJXgn5BS9ZUXP7k97/toEgDMw5noDj7dMJM8z4o9ZtRQld6dF
-	Bh9guIfPsCBfooSZvdMcMO/iiT4SAHNjD3/tYUWmYKPbZVNivPHQhOOszD2+SU/rJXDjqX7V+xNF5
-	yLOXAfgNL2sG2ruBVozN3OkxFajn6i8fawmNUPlhe55lwm/uvkU+qZ+i+lXtAI7Sloj5p3QfsgJsc
-	MhSc2cG0GTOPbtQwhvOU6mYoDqgGewHYtOZrrbX7PWN+grT31M8UFUJqBnNDLSOSD54KWUJWOGYX9
-	tVjbU0QHANsMKHvMPjNw==;
+	List-Owner; bh=kkLV1iVtx66/Xf4V8YMzgwRtt0w3C/NVnYXrj/hDwFw=; b=YlS+7TlM4YuZ9J
+	yOhpqlPmcgovJnXQ1DBF3nMZQWp+NYuUyYlxzCIe/+MXoy0DZk+IpnQtDsyif2WKYJxZro1yQ7AAg
+	glq59F4GCAWGbvWl8uYpdzNfscNQQKubW40Qpuxm3xvgJknLisgL7Y1iEMX6cx43qM+IICP10rGjZ
+	KRiL6mXDhy+Ktenzx2/2Hic/Wuqdt64Q6JWIuR5TN7BLmrBInM9a8BgKCS2CVkQgfQkj8UEy+ozYT
+	A8EJO9gI6sh02DpCTtBYqp+MFdc/BPZt/8jJ8a90aWsGj3d4aGshJUA5EjDSWOeGh9mUoaw812BIW
+	B5XNtlQY1s460yUz1UNw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiM4U-00000003Gqw-3d8y;
+	id 1xiM4U-00000003GrC-41dp;
 	Tue, 29 Dec 2026 01:32:14 +0000
-Received: from mail-pj1-x1036.google.com ([2607:f8b0:4864:20::1036])
+Received: from mail-pf1-x434.google.com ([2607:f8b0:4864:20::434])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiM4K-00000003GmD-0SRm
+	id 1xiM4L-00000003Gmp-1yPJ
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 29 Dec 2026 01:32:05 +0000
-Received: by mail-pj1-x1036.google.com with SMTP id 98e67ed59e1d1-3bbf7ca2ef8so2170261a91.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 17:32:03 -0800 (PST)
+	Tue, 29 Dec 2026 01:32:06 +0000
+Received: by mail-pf1-x434.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso3902563b3a.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 17:32:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798507923; x=1799112723; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798507924; x=1799112724; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=udIsioWsvmO+LHxUHyiY+CjNhy/F9fUe4t4JVt0UACc=;
-        b=oxXW1s/2OrvaNzxn2QxXV+atWHLVUgkFynttew0jPkE+gZrDkSBwC6WyynkH+9eCpB
-         k93XWMB2r2XGN3o4la4SJiextbR3/eecvCGzO/kLiMVVAb9o0C7PtFQDp3MeeskG7x62
-         Ml6HN1gs8/+Mxbwf7/c3BN8WHuHiCBcsbalsNBpdLQxQmm2pFDx43a5I2ics1IhZJCKb
-         zQesKe3Rx9vX72WzNvc0OSCJw8ZF8XCJyaCOiM+eySXCQzMPnSVbWJruSF16gCs2k2SG
-         ZEMlVuCp2BsR3vd3Fh5RpHNHRfREt+tmeqQu1a1xyGfhBGgg052gFVSSzWPYmG4KphBe
-         6Psg==
+        bh=kkLV1iVtx66/Xf4V8YMzgwRtt0w3C/NVnYXrj/hDwFw=;
+        b=x+Ghvu09oohgOTfsiafBE8BPALgpdGIey9Y4mQKAH22hAU/YiU/TqZsoOarvEuwJyr
+         YYp+Uz3ViVSkVtLkZpWiTBjWZsAM7iWhhNqKad7dKD/7ZeGd2S0vbbIhlmasPhGrtHgf
+         jyKEzMti9ZU6NKfemx/LcwhJ7vL0FhsZAlAPbXaIZfKToavyIfsXqfpUR4/n3ZgZIPGe
+         LBewenfJ0LgSbFc0J8FZ7xbqltoMkloFm77lunrGWqmfwqXodFiU1o/qDwOy+j9kXlVR
+         oeIZXlLDMzeOl/Lm71ET5yOpJjqfgRIYI9MjOGO07ZnFzYEZdKOhaUgWw6Qiekp1AzHc
+         Vi9Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798507923; x=1799112723;
+        d=1e100.net; s=20260707; t=1798507924; x=1799112724;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=udIsioWsvmO+LHxUHyiY+CjNhy/F9fUe4t4JVt0UACc=;
-        b=B+cgVuNZcbsaPAHmjvfsvmfJsBrcZckff19UGOmJUBp1zzOylQpbYvRvXnZQXqVN+/
-         TWg55uUUKS4MdI5TqlEmC/1n9TE0kSui6UVoGbF6wdMaqQmvr5wUncrDt6Upv+JY1djI
-         q4aJt8FCsni8lppp+1qJD8yUdxDtPpBUeE9cU6WgEsjilSyoYgieOQJeC2pOtRAeFeVC
-         pfrMnMcb0zrZ5NqeOha7/iJHFOFGXraBmM81xbBRxrsb5rk1/MWIpsXRI6gmMrziboAx
-         b6b4M68DVGSnRgZs3A4oKfvVSeCgouqDM8D23RnTgJ7/A7oooNBe5ukdX06UwPsiE4Ry
-         Ui7w==
-X-Forwarded-Encrypted: i=1; AL+hErHFPvb4F0h+ulaOwJUOBJnBG/cxUrxS9Hi+IADQh7/TmF2yUZUcAfn/bCrloEEi7vRrkz5+PNqYsGLfbIJxSRNa@lists.infradead.org
-X-Gm-Message-State: AB4q+uGJDdhthe+FmjiiV8zkzpKdJHLzjDb8o1pq9ah2sjUuWTIzOZEi
-	oHWAmOyVe2LQ6Ngccg2daWWtxeTgn9mc/z7lJqERYK8rBoUqD3nNkZsb
-X-Gm-Gg: AZFdTZd6gtGmGbXDMUq7GPFG+3rLcMzdHDlnd61BV1/u2MQhWQuZXBmFgOq3P/w7qnY
-	LwnW4XDme+0jKsg023Cbbi7kRfiDqPiRHsHnETxiJqTaKUrWrptoxxjVAizz5O7ZBlaNYgaLFhz
-	anLWcADWgbFDys8HpZM/WGeC4wzv1y1dvwAgr+i/J0RMeJi/TIp542u1f4FLqIF5H3tOBtbwUEa
-	XkVxzCtfUSkymuMuWtLQ9pOZSKSG1JYyrncDvTpX/URaf7oyWs6qSVniG7xSw8C56LPfRdcDZc8
-	aksviwCVN3MuneB8krb2j2rdk+wCu5o9bkQqs9hU9sAoTH4LxV8dLjg9TZDO93LoddvDePN/sjc
-	bjSl0U3TSeBL1kv2BNClnvv8hPvs7va7d8/QeeN87E+VUJvkySrEE+vg7Q6OdMz7ITTV1sGwz6c
-	LICFnsloLz602Z7GxPHE/JpFCaYhAMzusPHyNDO2unwqDEnXBnt+hSchkU/HyzwYsk2J6PYHYGj
-	nNjAnq9q8XA7R3JUfkGpdYxjSsPqqymoFTItcNd2P64tko5NWKUEu5FXCs3milcbkF/omwDZUVp
-	KLiQ5d7X7+p8aMXvgZVO3WDeyWtf2jP89+1NOgfbtHYfbGLJwpvpNW+WtRcxZhJLg/jwpJNdIXD
-	bc/yCXggYG+JwLZoGteuTBjwoJEYd5K/JoxcD8pg30Q==
-X-Received: by 2002:a17:90b:3811:b0:3b3:fe22:273d with SMTP id 98e67ed59e1d1-3bbbb7d25aemr18065984a91.41.1798507922998;
-        Mon, 28 Dec 2026 17:32:02 -0800 (PST)
+        bh=kkLV1iVtx66/Xf4V8YMzgwRtt0w3C/NVnYXrj/hDwFw=;
+        b=rSk+rHzU1ZILNzc4NSnrgVCGkYmrfrTWmQtQZ5dPp5wI9wjg6Gw2mBd2Qdpn8tl3jL
+         FimrzMpkTMZTGT5QkA5rh7X2kHitpsL7qaeCmUf5kYK6JK9LXdmtDbx234Ajy9hN+wWl
+         uEQXugNAY6doBy2A4hJutJiQwXGQarF3uXOqTz2YjbbSnl2buRLnDxmvcz0uM/u53dWZ
+         8oI4RZj7BsBnkdNmhW1Gf/SlYzADlgz9IkoczUgog/0R9guO+kZnhxoiejTWLEISo2/3
+         IsmOJDIYpwX9WtQ4JqgusAiJryW59kClWJTwfbKO7fvMyqnrjYbyb60bWx6o9d5iA01W
+         Brlw==
+X-Forwarded-Encrypted: i=1; AL+hErEnwMBDHh1ilyWeoz1zFIK6HfRQJ2KG0c4aNPnEhnmZ8M0zLd7824DaNyMy5HE1pA4sE6qDuAZY3AiVLRq9xtlO@lists.infradead.org
+X-Gm-Message-State: AB4q+uGMQDMcpfs7gcgO7dmCs47BF17IiVOyfQcTDkZ9W681i5R4QZL7
+	cTnNj2KtIV0U1Yluym0Vv7033jE7f5+574leCW10p1jGN231VnlqzKBL
+X-Gm-Gg: AZFdTZczI/ECRpSlnrQnvP4oGmm98pZwKHin37fQ/SLe8N9U42yDTVobZv+tAz2AqYA
+	PzXRYQuX7PQW2Qul/OFzrQTWDp3RONeG3TlP7+o6UGRVbolYXTQlEqM0abqcEDr+PSclSVUhqGg
+	Nr2SHfGKu+eRw0V6v7+rBtnMrzM6qGOff/zzpXHZOZEVmXeKTl0Pb+ViDhrPz8awZMDV+jwFGLn
+	1Ja85H0v9FAwNz/Z9tFiOFfx50Z3OPzjEmm0TlJKY6OxaW+ymusER9ftB/PoEVoeOtFsZhDNRuX
+	Ie7ReH3mDzN24aegwbEg63vrSqVrFy3Ix42XYTlJbsgbYKdBKkqKvyCa9ex7EdlKmJkMoOMD5XX
+	qQKH/j0uVYbVCrY0g5Pf7bdO9XbVFoPWjLyBJwNiCzWsEyc6DwPhT7G1u8kCYnHdZEBcfvtnK0Z
+	DbJNLUj+jnO2yVNKy6aUvOFvUL141fpqJmejIP0fpfy4Jk1bPqt0FqshTuKUAdbK1xDpdvpZRIx
+	qjk5iEPeaK2vyzg1UEZ+VIYplLM+/ZGBExb+Fw/XCCL/MXEPk/nLQzYq5CmFLVio5lTvCE+14ir
+	YlvzAsxSvXbdH0yNyJRqtteY0tWCSVAi//oSpRc01P/DlXtu9vkIMjvzNAKqkSt9dms8MN244BL
+	jysuDZmy/VNaIyg9gDvZUDkvUWc/2qLJ1nkZpPNMn
+X-Received: by 2002:a17:90b:5109:b0:3b3:c04e:4b61 with SMTP id 98e67ed59e1d1-3bbbb7c5becmr17001731a91.47.1798507924351;
+        Mon, 28 Dec 2026 17:32:04 -0800 (PST)
 Received: from localhost (32.16.125.34.bc.googleusercontent.com. [34.125.16.32])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7c841951sm44145707a91.14.2026.12.28.17.32.01
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6fb3441asm45264810a91.5.2026.12.28.17.32.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 17:32:02 -0800 (PST)
+        Mon, 28 Dec 2026 17:32:03 -0800 (PST)
 From: Chia-I Wu <olvaffe@gmail.com>
-Date: Mon, 28 Dec 2026 17:31:39 -0800
-Subject: [PATCH v2 1/5] firmware: qcom: make PAS get_rsc_table optional
+Date: Mon, 28 Dec 2026 17:31:40 -0800
+Subject: [PATCH v2 2/5] iommu/arm-smmu-qcom: use identity mapping for X1E
+ Q6V5 in EL2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-mica-adsp-v2-1-4605bb83dce9@gmail.com>
+Message-Id: <20261228-mica-adsp-v2-2-4605bb83dce9@gmail.com>
 References: <20261228-mica-adsp-v2-0-4605bb83dce9@gmail.com>
 In-Reply-To: <20261228-mica-adsp-v2-0-4605bb83dce9@gmail.com>
 To: Sumit Garg <sumit.garg@oss.qualcomm.com>, 
@@ -97,17 +98,17 @@ Cc: linux-arm-msm@vger.kernel.org, iommu@lists.linux.dev,
  linux-arm-kernel@lists.infradead.org, dri-devel@lists.freedesktop.org, 
  linux-remoteproc@vger.kernel.org, Chia-I Wu <olvaffe@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5463; i=olvaffe@gmail.com;
- h=from:subject:message-id; bh=0a7BW1k2as088lW4wGdpln85CmPWVbuWEsQCbhkIqMw=;
- b=owGbwMvMwCV2uuv6dHcvAWnG02pJDNnGvH231ivo5Pw48Syo+PYsmfVuN2oe8+x9mrjlTsRJZ
- 47T/k3CHaUsDGJcDLJiiiw7lT5/DcwovHxHuHEdzBxWJpAhDFycAjARf3FGhmt39s1c3jfDUSb9
- detUY/7Q8Ncuu17Nj+477eBRe1lceBUjw+2TOsdENWRSn7bs3ZsqsJq7NdQph+PatdbIE2b/+jh
- 4uQE=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1653; i=olvaffe@gmail.com;
+ h=from:subject:message-id; bh=mXynNJqGm0W9qK85W7tcnMGxF6M2TTUMRGYrKSCAutI=;
+ b=owGbwMvMwCV2uuv6dHcvAWnG02pJDNnGvH2npjcqlGlaZLUd/OttsjL+5s9zx8OfMf2Jl5dnX
+ Mcb/HVyRykLgxgXg6yYIstOpc9fAzMKL98RblwHM4eVCWQIAxenAEzEx4uRYXfDYq6jU0+ukVxl
+ Ou2I9qol/c3yBt55Wc1yXTGZyyf4rGdkeDLZ5vn1dRsX7pZYG37Kf/uvU6G2B0Ik5hd+dxHc8G1
+ eOjsA
 X-Developer-Key: i=olvaffe@gmail.com; a=openpgp;
  fpr=8C8F791802BBB330399230F27CB6CD58BE1B6831
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_173204_162972_7F964F8A 
-X-CRM114-Status: GOOD (  18.41  )
+X-CRM114-CacheID: sfid-20261228_173205_511830_CEFE3D17 
+X-CRM114-Status: GOOD (  13.46  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -127,137 +128,50 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Make qcom_pas_ops.get_rsc_table optional and add
-qcom_pas_is_get_rsc_table_available to check for it.
-
-The callback is NULL when the SCM backend is active and lacks
-QCOM_SCM_PIL_PAS_GET_RSCTABLE support. Because arm-smmu-qcom uses
-qcom_scm directly, export qcom_scm_is_pas_get_rsc_table_available for
-arm-smmu-qcom.
+When in EL2 but SCM lacks QCOM_SCM_PIL_PAS_GET_RSCTABLE, we have no
+choice but to fall back to IOMMU_DOMAIN_IDENTITY.
 
 Assisted-by: LLM
 Signed-off-by: Chia-I Wu <olvaffe@gmail.com>
 ---
- drivers/firmware/qcom/qcom_pas.c       | 15 +++++++++++++++
- drivers/firmware/qcom/qcom_pas.h       |  3 ++-
- drivers/firmware/qcom/qcom_scm.c       | 17 ++++++++++++++++-
- include/linux/firmware/qcom/qcom_pas.h |  1 +
- include/linux/firmware/qcom/qcom_scm.h |  1 +
- 5 files changed, 35 insertions(+), 2 deletions(-)
+ drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/firmware/qcom/qcom_pas.c b/drivers/firmware/qcom/qcom_pas.c
-index 7fb3eae7cedd6..ebf3df9821e72 100644
---- a/drivers/firmware/qcom/qcom_pas.c
-+++ b/drivers/firmware/qcom/qcom_pas.c
-@@ -178,6 +178,8 @@ struct resource_table *qcom_pas_get_rsc_table(struct qcom_pas_context *ctx,
- 		return ERR_PTR(-ENODEV);
- 	if (!ctx)
- 		return ERR_PTR(-EINVAL);
-+	if (!ops_ptr->get_rsc_table)
-+		return ERR_PTR(-EOPNOTSUPP);
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+index 583bd58fc7b5c..3a743ce3d89ce 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+@@ -436,6 +436,12 @@ static const struct of_device_id qcom_smmu_client_of_match[] __maybe_unused = {
+ 	{ }
+ };
  
- 	return ops_ptr->get_rsc_table(ops_ptr->dev, ctx, input_rt,
- 				      input_rt_size, output_rt_size);
-@@ -327,6 +329,19 @@ bool qcom_pas_is_available(void)
- }
- EXPORT_SYMBOL_GPL(qcom_pas_is_available);
- 
-+/**
-+ * qcom_pas_is_get_rsc_table_available() - Check if PAS resource table
-+ *					   retrieval is available
-+ *
-+ * Return: true if qcom_pas_get_rsc_table() is supported by the active PAS
-+ * backend, otherwise false.
-+ */
-+bool qcom_pas_is_get_rsc_table_available(void)
-+{
-+	return ops_ptr && ops_ptr->get_rsc_table;
-+}
-+EXPORT_SYMBOL_GPL(qcom_pas_is_get_rsc_table_available);
++static const struct of_device_id qcom_smmu_pas_client_of_match[] __maybe_unused = {
++	{ .compatible = "qcom,x1e80100-adsp-pas" },
++	{ .compatible = "qcom,x1e80100-cdsp-pas" },
++	{ }
++};
 +
- void qcom_pas_ops_register(struct qcom_pas_ops *ops)
- {
- 	if (!qcom_pas_is_available())
-diff --git a/drivers/firmware/qcom/qcom_pas.h b/drivers/firmware/qcom/qcom_pas.h
-index 481343669e1da..12d535fd32179 100644
---- a/drivers/firmware/qcom/qcom_pas.h
-+++ b/drivers/firmware/qcom/qcom_pas.h
-@@ -15,7 +15,8 @@ struct device;
-  * @supported:			Peripheral supported callback.
-  * @init_image:			Peripheral image initialization callback.
-  * @mem_setup:			Peripheral memory setup callback.
-- * @get_rsc_table:		Peripheral get resource table callback.
-+ * @get_rsc_table:		Optional peripheral get resource table callback.
-+ *				Backends that do not support it leave it unset.
-  * @prepare_and_auth_reset:	Peripheral prepare firmware authentication and
-  *				reset callback.
-  * @auth_and_reset:		Peripheral firmware authentication and reset
-diff --git a/drivers/firmware/qcom/qcom_scm.c b/drivers/firmware/qcom/qcom_scm.c
-index ee2d801892b0c..7771610401e6f 100644
---- a/drivers/firmware/qcom/qcom_scm.c
-+++ b/drivers/firmware/qcom/qcom_scm.c
-@@ -1014,7 +1014,7 @@ static struct qcom_pas_ops qcom_pas_ops_scm = {
- 	.supported		= qcom_scm_pas_supported,
- 	.init_image		= qcom_scm_pas_init_image,
- 	.mem_setup		= qcom_scm_pas_mem_setup,
--	.get_rsc_table		= qcom_scm_pas_get_rsc_table,
-+	.get_rsc_table		= NULL,
- 	.auth_and_reset		= qcom_scm_pas_auth_and_reset,
- 	.prepare_and_auth_reset	= qcom_scm_pas_prepare_and_auth_reset,
- 	.set_remote_state	= qcom_scm_pas_set_remote_state,
-@@ -1038,6 +1038,19 @@ static bool qcom_scm_is_pas_available(void)
- 	return true;
- }
+ static const char * const qcom_smmu_500_tlbival_errata[] = {
+ 	"qcom,eliza-smmu-500",
+ 	"qcom,glymur-smmu-500",
+@@ -617,10 +623,14 @@ static void qcom_smmu_write_s2cr(struct arm_smmu_device *smmu, int idx)
  
-+/**
-+ * qcom_scm_is_pas_get_rsc_table_available() - Check if PAS resource table
-+ *					       retrieval is available via SCM
-+ *
-+ * Return: true if QCOM_SCM_PIL_PAS_GET_RSCTABLE is available, otherwise false.
-+ */
-+bool qcom_scm_is_pas_get_rsc_table_available(void)
-+{
-+	return __qcom_scm_is_call_available(__scm->dev, QCOM_SCM_SVC_PIL,
-+					    QCOM_SCM_PIL_PAS_GET_RSCTABLE);
-+}
-+EXPORT_SYMBOL_GPL(qcom_scm_is_pas_get_rsc_table_available);
+ static int qcom_smmu_def_domain_type(struct device *dev)
+ {
+-	const struct of_device_id *match =
+-		of_match_device(qcom_smmu_client_of_match, dev);
++	if (of_match_device(qcom_smmu_client_of_match, dev))
++		return IOMMU_DOMAIN_IDENTITY;
 +
- static int __qcom_scm_pas_mss_reset(struct device *dev, bool reset)
- {
- 	struct qcom_scm_desc desc = {
-@@ -2846,6 +2859,8 @@ static int qcom_scm_probe(struct platform_device *pdev)
++	if (of_match_device(qcom_smmu_pas_client_of_match, dev) &&
++	    !qcom_scm_is_pas_get_rsc_table_available())
++		return IOMMU_DOMAIN_IDENTITY;
  
- 	if (qcom_scm_is_pas_available()) {
- 		qcom_pas_ops_scm.dev = scm->dev;
-+		if (qcom_scm_is_pas_get_rsc_table_available())
-+			qcom_pas_ops_scm.get_rsc_table = qcom_scm_pas_get_rsc_table;
- 		qcom_pas_ops_register(&qcom_pas_ops_scm);
- 	}
- 
-diff --git a/include/linux/firmware/qcom/qcom_pas.h b/include/linux/firmware/qcom/qcom_pas.h
-index d80aa2b43def8..1d922826e612e 100644
---- a/include/linux/firmware/qcom/qcom_pas.h
-+++ b/include/linux/firmware/qcom/qcom_pas.h
-@@ -36,6 +36,7 @@ static inline void __iomem *qcom_pas_ctx_map(struct qcom_pas_context *ctx)
+-	return match ? IOMMU_DOMAIN_IDENTITY : 0;
++	return 0;
  }
  
- bool qcom_pas_is_available(void);
-+bool qcom_pas_is_get_rsc_table_available(void);
- void qcom_pas_context_init(struct qcom_pas_context *ctx, struct device *dev,
- 			   u32 pas_id, phys_addr_t mem_phys, size_t mem_size);
- struct qcom_pas_context *devm_qcom_pas_context_alloc(struct device *dev,
-diff --git a/include/linux/firmware/qcom/qcom_scm.h b/include/linux/firmware/qcom/qcom_scm.h
-index 48e627079e978..e1d08a062729a 100644
---- a/include/linux/firmware/qcom/qcom_scm.h
-+++ b/include/linux/firmware/qcom/qcom_scm.h
-@@ -60,6 +60,7 @@ enum qcom_scm_ice_cipher {
- #define QCOM_SCM_PERM_RWX (QCOM_SCM_PERM_RW | QCOM_SCM_PERM_EXEC)
- 
- bool qcom_scm_is_available(void);
-+bool qcom_scm_is_pas_get_rsc_table_available(void);
- 
- int qcom_scm_set_cold_boot_addr(void *entry);
- int qcom_scm_set_warm_boot_addr(void *entry);
+ static int qcom_sdm845_smmu500_reset(struct arm_smmu_device *smmu)
 
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
