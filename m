@@ -2,96 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9956B606A6A2
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 17:39:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADBF3606A335
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 17:46:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tmj435EU;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tW2Rdmj3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tZc8pK+N;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dk5wAzne
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+wJciog6M3Um8HUz+oOgwgExQ4oPIdGs8Yi3/NhVa9A=; b=tmj435EUSo+xY4mJePEIlAYYZ+
-	kbV9oOxRfcIcuJXXNsCLrIJ/gXKqKGDQvmNGCy7xIqRNMAbVKG1g5GNdsPfjb2d/dsFuZk1HvfSYj
-	tOKffEGwapwhJf8aupSRh0KtKCZLDXLGjrIJfbfvJSf+kGlkIKRg/mgzoYvpLEOX0mUb/BHUA4Amz
-	UnDOJUIC02B7zC4qTKhGIx3QvxbYLJeQ8oGg6/8nkSikltKIAeDfTL1hLV12fZrd87AP0XR3xKQkY
-	JrQsB+xSiA7Pf/mkZdQPiPvxeoj2fKTlgSq67wdOJKdxwDeJXRE73ou/QO+BXVRsvUAu4pZ2x5maM
-	HePKRuPA==;
+	bh=z/MKns6CfQxWznEQHU/ZMb597oOa7QSoKNHrfIA4W4A=; b=tZc8pK+NWpfMYZRgE/tUx5TQJq
+	lALUcLQ5Vk8/oXEFl7JbzyQh0PW0S1uHHONlXT5xGv7yOL6BpifDnhroTXYxYDWYLGl9DHUL4Dylk
+	2aCq9Ww0pMmYZlbv367JpOApNh39fxhroRQDulqgM9PgQDbBcTFrZIQhVusMVQa08DkZHP1WoJ7sh
+	Lp4P9PoQIfp1VyYmnmFFhxIbAUcWO2TWRQ+LmPSUyHbK5bLP/JABoB/JntUNBLFz0Q0jmz4bh/9X3
+	e/tYw5cH20t58SrobMbBZ/jp3g7ip/e9GsxfDsf3otaj/+WHtoau7DrFPXQwXonby5oOpgrrUFA4o
+	xLpXgD1A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xibAU-00000004N9Y-1U7p;
-	Tue, 29 Dec 2026 17:39:26 +0000
-Received: from mail-qk1-x72b.google.com ([2607:f8b0:4864:20::72b])
+	id 1xibHe-00000004NTT-1b4F;
+	Tue, 29 Dec 2026 17:46:50 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xibAR-00000004N9C-2KsF
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 29 Dec 2026 17:39:24 +0000
-Received: by mail-qk1-x72b.google.com with SMTP id af79cd13be357-95157d59e0cso700972085a.2
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 29 Dec 2026 09:39:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798565962; x=1799170762; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+wJciog6M3Um8HUz+oOgwgExQ4oPIdGs8Yi3/NhVa9A=;
-        b=tW2Rdmj3rHayu0a+H9Z/fQ8jZSaXa+br+XqpMl15sPhEUaAdPJSA7Um0YZ1ZRcGRk2
-         OB58A0OXjnAnttwzCJ8J1fvVT4n9+i9QqlC2LhkZqZIwxQxf8FjUkgMSYb12+f68Q/bB
-         Et043iGLoek6kqO1o6Tf51iZc0hjnOT9jd93kVoWnJAUwUlDS1aYP4681H6BeeyjxDhH
-         FP7j8IpCH9gmHWrW+b5YNclVjBKAXzyRttxNVCPHax7Dkv8/LzEiOdabH/+J1cysV93K
-         9NgIPpGDJf+R2oEo1V8dKIEfpy4rscx1b0RXcAx01aDtog7ZpEYUo0fHStIYCupgq8Ai
-         IxGA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798565962; x=1799170762;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+wJciog6M3Um8HUz+oOgwgExQ4oPIdGs8Yi3/NhVa9A=;
-        b=E8TkUQ/KQ22mQfFGtf8Wl9WlyuT4S0XKQy2wUZNbDNOuzmdYtVmCVYBzCDUuc4S4MF
-         BZfY8jL+iz9t1q94UQfFN948sLAg78UAsjxXlqy+BEdp7BVB0vreVuzQNnUOn3KkOZL5
-         JxwVHfQPdTagyc0MR0E4pkaESAjvORTKl++zPhgc8JThwjN5M5swJ44iHu8pQwrSsi0F
-         /PVOT4KXm24uEF7Ei5e3U54Ghh49J3UTgdMfLoz7MvXSemrHTpgMVhguFnGulGgNlfK9
-         0hD0ejA7GZc5Piui+xVye7EuOd1bBUfDIaYWUOK8KN96VDXIAjVvOcL078uhq0Fzto0x
-         PCNA==
-X-Forwarded-Encrypted: i=1; AL+hErEITW/QUo+wLyE2zCPS3HIXEMhbQXnDv+JHm5bGeaAWd1/MyTuPUghGsqhlWgVlnuZ48UoxKncynp7XKy8JqBSk@lists.infradead.org
-X-Gm-Message-State: AB4q+uFDW0YxH7irBscPB06jZP6au2JSvRhsxmzfSJ1neri3OHK0ij0w
-	ASr7qtP6M2SU0fU80qxqpcav39x7lALEItpmj4PFu3lLmKDpRFnKU4D7F3lmDnkBFTI=
-X-Gm-Gg: AZFdTZdRXi4ddy846c1kgThAg69/aOGsTugHLFQeQHA+NT7vYN4cd73R+yCx490zqmz
-	SCilqUGEnprtUPrVCT1fEXt9ipmih5UitgM5mWxMrN3Uk3B/4e9nK9wqE/pNPMvDX41piXcywML
-	kVn5HH698kJm2feod+LhIYv8jmEKWiOnvKb25iWGUR1OFrfjsYaSKqIX4Ysw6jHtid210jYF46L
-	1dhlxJJ4bOel+6FA6jZdsCOsV3RLGguN1URN7GnbA8z9+BMcPoRKye+bzmTLZ6y5pvyRMxVzqUw
-	qM768kqBJEs7TRMBalgjG0pn4u/hPddkmR7d2bKwgu1fXS/bZTM1VnWvV8NlaL9sfDAnt7GqhMk
-	jR8ftLShAGbxkA9TgqJxmnoErWT6MsUi17Eyn6EtxKNFnXImbMUSRX5nb/Mo/ScvhmQN3uFC/R9
-	5Xc2SPoW/FjMDKYllbTtokyuL5iPiBv87j8F6TnO7fxrwJqwJYpdWmHJG1AOSqd3SLehwhKTO3U
-	LJwezyHxDMPKnaxFI5xjjNT3emhE3+EG7UdP9TuyWzUSjebKRIYFZo5Bv2CX+iZJCdjOxdye5fB
-	xJ2cdXeB5WuvLFHEj16R1Riokv23F3H9N9d6xoD/5tlk7cj02XMW6qk=
-X-Received: by 2002:a05:620a:28c8:b0:94c:ab02:5af0 with SMTP id af79cd13be357-9562be12260mr4440869285a.49.1798565961926;
-        Tue, 29 Dec 2026 09:39:21 -0800 (PST)
-Received: from zephyrus.home ([174.95.48.236])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-954c98c3c34sm1972660585a.0.2026.12.29.09.39.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 09:39:21 -0800 (PST)
-From: Jun Bo Bi <jambonmcyeah@gmail.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Will Deacon <will@kernel.org>,
-	Joerg Roedel <joro@8bytes.org>
-Cc: Robin Murphy <robin.murphy@arm.com>,
-	iommu@lists.linux.dev,
-	linux-arm-msm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Jun Bo Bi <jambonmcyeah@gmail.com>
-Subject: [PATCH] iommu/arm-smmu-qcom: Add SM8650 MDSS compatible
-Date: Tue, 29 Dec 2026 12:39:03 -0500
-Message-ID: <20261229173903.3088112-1-jambonmcyeah@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	id 1xibHc-00000004NSc-3oqC;
+	Tue, 29 Dec 2026 17:46:48 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 7D15644273;
+	Tue, 29 Dec 2026 17:46:48 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798566408;
+	b=o3mjh8LWMRw+S/ekJmnAnzQbFQlqR7kjRNWlx4Ip7HiMy4+YFAKjt7YrWDgR+gdJzvIi
+	 zqEInADwVevCGjzl4XXbZjBk9zCtDHYRD+3pjfXREYMwILZus0F7LTbIvwN65w0HCliBD
+	 ix2Nn+S0yJojmZbB+pmA7+gw1TgIDgkrV49PGRYiaFEfandde0Ef+UXDIKPR30sYz4+9f
+	 LMwn0MTw/jlGCXzJnuntrrCUXPvjYOmTC8t1lg7kBNMO2oQ28kdZv8Pln7URWRCCqYHM3
+	 yieoBCQ1S9T+a7CPLERUXisbtp7AQ/ocubqjdckBBTev6fOsEwKPsNpCr5xhLBhXlwA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798566408;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=z/MKns6CfQxWznEQHU/ZMb597oOa7QSoKNHrfIA4W4A=;
+	b=LJE8zelTZ2365RRTcGEJmZjpTd+NjUbkYHwA/IzLtIMvbJTZUCw8G/8C3NKnACYXZG/y
+	 TeiOipOZWw5iezEFtPJLVa1yxjgjxwbWJdFVZwZTkTf/xet/6qNdaSOk+GKdEs+6wdcQO
+	 Q2h1JyIaJiCyrki/vIThWFwu1q4QoeNt4ZmnRbM3TLUCeBYH9tqeNpnRXKpRy/B+QUpJD
+	 tfgwbPsm6R7ZLmfktuAzb5p2G88CE0yXc7lzHtObZmW5ipLIX0XuCOgFm5/rjXe/o/IWN
+	 tDBSOePIzzHaKH2Prpg2vV5D2QP1M39p02HMxczDkdYctxAWFfO9MHCLWeN5A5XRpfQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D82731F000DB;
+	Tue, 29 Dec 2026 17:46:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798566408;
+	bh=z/MKns6CfQxWznEQHU/ZMb597oOa7QSoKNHrfIA4W4A=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=dk5wAzne2TI84q2NJLf5KZJI4P1AeLXP47jnSfp9temkypgg+KTJ22SE6RJWX30zH
+	 840LWrwoMZdDWpbuWTtJx5oruaPuwWWvgKlWVGuI6Jdn1vr6CKWUggqm+ZUB+4qqQn
+	 FwkMBCV5e8S5zeerVDan2lUBPyd+SpY5h+YwH654QTuHRWBuSF39SeBZPpod+/36kx
+	 YZ6ixX9pof3lzEEGTAZ1VcBx/0OqBExw+SFx+KI0EDikuv3oQogsedAL+OhSmxBAUd
+	 83Mpu5WuBn4KRm+UxkfP7nWUlvF+0tvknrWSHpkBQEk6pH0CmoibP08mShSGGljrLa
+	 QpHHKkYo1PNrg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 66ED458831;
+	Tue, 29 Dec 2026 17:46:47 +0000 (UTC)
+From: Brad Fitzpatrick via B4 Relay <devnull+brad.danga.com@kernel.org>
+Date: Tue, 29 Dec 2026 17:46:48 +0000
+Subject: [PATCH v4 2/3] dt-bindings: arm: rockchip: add NanoPi R3S-LTS
+ board
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_093923_599921_9413498E 
-X-CRM114-Status: GOOD (  10.56  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-bradfitz-vop2-endpoint-interface-id-v4-2-6810e8ddb453@danga.com>
+References: <20261229-bradfitz-vop2-endpoint-interface-id-v4-0-6810e8ddb453@danga.com>
+In-Reply-To: <20261229-bradfitz-vop2-endpoint-interface-id-v4-0-6810e8ddb453@danga.com>
+To: devicetree@vger.kernel.org, Sandy Huang <hjc@rock-chips.com>, 
+ =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
+ Andy Yan <andyshrk@163.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
+ Damon Ding <damon.ding@rock-chips.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Shawn Lin <shawn.lin@rock-chips.com>, dri-devel@lists.freedesktop.org, 
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ Brad Fitzpatrick <brad@danga.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798566406; l=1135;
+ i=brad@danga.com; s=20261011; h=from:subject:message-id;
+ bh=xh/1H6oxEA+ZBCsqI6sMlYd3+uAiuY1eFHekIHiZHLY=;
+ b=1SIgAPTO7xMwzsBR6X46Nx3NLn12bwo1cp5v61gdzTDlbyuM3R8FYDsoOCbUoQcv8DF+IQe9E
+ nugJcMPzPjnAs+S17sL0bSvLLjahteLLI76lXjVOVawXEf6rvuh0jrT
+X-Developer-Key: i=brad@danga.com; a=ed25519;
+ pk=RL25YdOUenVJzQaiZDrw/Aqu9ZEwUQBon30yMHGsIKY=
+X-Endpoint-Received: by B4 Relay for brad@danga.com/20261011 with
+ auth_id=2018
+X-Original-From: Brad Fitzpatrick <brad@danga.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -101,41 +116,48 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: brad@danga.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the SM8650 MDSS compatible to the clients list, as it also needs an
-identity domain at boot. Otherwise the scanout of the framebuffer left by
-the bootloader faults as soon as the SMMU probes, and the Lenovo TB710FU
-hangs.
+From: Brad Fitzpatrick <brad@danga.com>
 
-Signed-off-by: Jun Bo Bi <jambonmcyeah@gmail.com>
+The LTS revision of the NanoPi R3S is distinct hardware from the original
+(FriendlyELEC's comparison shows it gained an HDMI output, a speaker
+interface, and a third button), so it gets its own board compatible
+for the upcoming board dts.
+
+Signed-off-by: Brad Fitzpatrick <brad@danga.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 ---
-Found and written with the help of Claude Code. Tested on a Lenovo TB710FU:
-it hangs at boot without this patch.
+ Documentation/devicetree/bindings/arm/rockchip.yaml | 5 +++++
+ 1 file changed, 5 insertions(+)
 
- drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c | 1 +
- 1 file changed, 1 insertion(+)
+diff --git a/Documentation/devicetree/bindings/arm/rockchip.yaml b/Documentation/devicetree/bindings/arm/rockchip.yaml
+index a24949b163cff..a79d938d361c5 100644
+--- a/Documentation/devicetree/bindings/arm/rockchip.yaml
++++ b/Documentation/devicetree/bindings/arm/rockchip.yaml
+@@ -364,6 +364,11 @@ properties:
+           - const: friendlyarm,nanopi-r3s
+           - const: rockchip,rk3566
+ 
++      - description: FriendlyELEC NanoPi R3S-LTS
++        items:
++          - const: friendlyarm,nanopi-r3s-lts
++          - const: rockchip,rk3566
++
+       - description: FriendlyElec NanoPi4 series boards
+         items:
+           - enum:
 
-diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
-index 583bd58fc..a034863b8 100644
---- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
-+++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
-@@ -432,6 +432,7 @@ static const struct of_device_id qcom_smmu_client_of_match[] __maybe_unused = {
- 	{ .compatible = "qcom,sm8350-mdss" },
- 	{ .compatible = "qcom,sm8450-mdss" },
- 	{ .compatible = "qcom,sm8550-mdss" },
-+	{ .compatible = "qcom,sm8650-mdss" },
- 	{ .compatible = "qcom,x1e80100-mdss" },
- 	{ }
- };
 -- 
-2.56.1
+2.43.0
+
 
 
