@@ -2,102 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14502606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 20:49:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3723606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 21:08:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hwD2KLLa;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AHzfrUL4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=S4sZnbsF;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VPGPk2S5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=2GQU2sWxnR8YTrQfcV096QYreuZZcof/uXedoPsR0NU=; b=hwD2KLLaZfRwFE6Ylqa6IURvGp
-	o8DRRNsbAPT1LJFgu1ZwaQWe6CnQ4FzrVjdiun2fNlmLC837sAastsUQvMELzWVr1JuNxc2RdNmqH
-	HxLXXmVFm4ZqDVrR1IOAfgKTXjAeIXWjMtn0+LGp6ZO2IowHCZPS0XNhFTmycvcXT2kbJqAlacsMR
-	JLABL1v5P1Fq13UJSZPtCQ+nwvtlT068l4uBULUqBIRifLF7aTp4z0FBu9UeF89aln/4p+jKPiZLS
-	k4cRH1Oh3PpHHyEtfoyYT/5XX7Bbx4r8n5P+5+6WnLQL016K1MBo5qisV+rXhD6CPLRpJcvxWxY/Z
-	R4xNXogw==;
+	bh=6S/lLexdJiwV0PsXzIT1hL4FqIeZR/EYncslQ/TZpeY=; b=S4sZnbsFYpJLnWSvDrBZ6waqcv
+	Dqf9Jcu8QlxD7Oqt3G5GXny0m3KaRKaYPz8N2yqkfqilmTNxN62jzxEozX9bsJA+r0mVS+pZBo6PO
+	CpMj/vWXBibTN3lpQ5koPPStBkFxacVN4123uTc2FvzCr260sZmeHN0YgjZtbet6zNQdMO9OF2YH9
+	5Hb/DU5hiD/dxDtOEy6uSkzf3ttYU8UsZiOhP1cI7+YF8v0ulg6tXU7gPSLOKCAkZnAsS6WHCcrDa
+	/LVBy+9dAw5rxjBpyQBCAC176XA4io9pmcOoXuwIxZuaiTazv7H3pQuV/9ACrl0xYsDyOhS1JgHXh
+	xgMpsYvg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xie8j-00000004b1T-13jH;
-	Tue, 29 Dec 2026 20:49:49 +0000
-Received: from mail-wr1-x432.google.com ([2a00:1450:4864:20::432])
+	id 1xieQg-00000004c6I-1KjH;
+	Tue, 29 Dec 2026 21:08:22 +0000
+Received: from mail-wr1-x42b.google.com ([2a00:1450:4864:20::42b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xie8g-00000004b19-1Jzz
+	id 1xieQc-00000004c5k-3VIG
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 29 Dec 2026 20:49:47 +0000
-Received: by mail-wr1-x432.google.com with SMTP id ffacd0b85a97d-4efcbe2087dso4290966f8f.3
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 29 Dec 2026 12:49:45 -0800 (PST)
+	Tue, 29 Dec 2026 21:08:20 +0000
+Received: by mail-wr1-x42b.google.com with SMTP id ffacd0b85a97d-4efce145bdbso3932551f8f.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 29 Dec 2026 13:08:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798577384; x=1799182184; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2GQU2sWxnR8YTrQfcV096QYreuZZcof/uXedoPsR0NU=;
-        b=AHzfrUL4Z5LoiMVQxd1ReelOlW5X5mq8ZzgzY4Fh+XMlgI0/cVDs16goujcaLtu+zg
-         M6qWXogJOdzoB7FZYiTRuos4t0mtZHc/jNLJer0N5GSLvtF3GvbuKTyDzMZFKzJZDl72
-         6TFcEbH+daEg8taWCyxCO4qv/EJ2NYv5mQ42hTMGDdVsXbQA7SPjvhM8yYc1wfhUaXsk
-         rVS6cd1UOPGJRl6Y4jiq2RnsR4eqczZW73X1lVTcpE1TEJoyVH129voiKM9EgUsIRadH
-         eEiY/bhhpZ8yxczT526Yjt38qLUzsqyNFm5GEZPzfExz8z90DWg4WNSLTrlWH6aHyR+l
-         rnOw==
+        d=gmail.com; s=20260707; t=1798578496; x=1799183296; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6S/lLexdJiwV0PsXzIT1hL4FqIeZR/EYncslQ/TZpeY=;
+        b=VPGPk2S5Hi/D0T2uYD8s+PkPuh9kwHLZWi2cuCYiUMywQ6AQ6OxHSEv97wvwVL0kk6
+         a//bRa1DO4qxnxC+dRKmJK1kDtRLA0fO0AOVIK4YJvwUZFvCsYSvmXfmMGSgQdOJcpjC
+         Li4YlfDVhH4juq9HBAjfm/xDI5scefSO3gknzEYufi2mblfCNp1WXTE3jlc8uJ+LWBKN
+         7YZuknZWVwQLMUNLy9PkzU6vpchjR0zVWIayk8sNibS3AMekYkDITzMHetcxRKAYR57W
+         RbmvFEUzvyzeIlB+BzROD+BtbkArnRLuvJLN7QuD56AG5tl08HUwbBQWdsMh4zMOSoSY
+         X3Gw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798577384; x=1799182184;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=2GQU2sWxnR8YTrQfcV096QYreuZZcof/uXedoPsR0NU=;
-        b=R6V7k80Qc+i3WC7aD3eDpLvcYDuJPjP5XxIPw4fzw2DyYFPHPCxcZlW1kQfgb3/F2z
-         ZRg9iXn8rG5dCCW+xFEhrCSx7z+2Uoo5kdVet13OqS6VKEkDyV6en+sDkHu+d5jpPhux
-         9LS/BH+PWqkbEUPNGEaRyDPI3ANrNNwwL22kNfVizFrrjWQfzF7XkQAOZCO7C7lYEWjr
-         Uc2eiUt+Yc6DU3OcJUAmSMoc+eUP3jFvdQ38W99+aMU8KgORYzX9TbHcd9cRL2yYVQqt
-         hMyDxp8ZHkKiaAytZACrqD6kclEw80Uhbs1dY/SzW/AXE5mXxKmlAXLYfRTzxgKzW96p
-         tqAw==
-X-Forwarded-Encrypted: i=1; AL+hErF1aYmz5y0QdiA4QiZVRHaUC+ss157gIfVg+G5mj9P0WghG5vVK4BN2Xspjry+HvB010bzUu3T3/QysL3tYToA6@lists.infradead.org
-X-Gm-Message-State: AB4q+uFlrNlBxmGu1fNQtxAcRXiKLPp12Qx2wcxmxZvT1vbFIQXBmI5i
-	jiEA64stKF0WMZy1kRdh3u1fcdo0xV7ZzB1Z3d85kaArKomj7Tk89sNf
-X-Gm-Gg: AZFdTZcC4vb5N7tcMOyMDMueiA98qBDGkAHDex176ZGxIocGbat+TE7LBopB7RsOqpn
-	+aFcVwie9AY/UzRea/F0OmKMbeiltoZIkyFitQ4KJwPzk9h29iwIt8bHJXV+yDQZ+j9Fqsu427N
-	5LWVau/9TZ04nOeCRSqIX0kVN4hE5XlPlTt2LuDpxCssdhMBgVcD2RwuIqnfGBUS1ytdwmiRted
-	dIqR4jyllSunCcH2UZRfKqm7303pxeu3FLgHfxicfX2jcd+UPTqa2pkcodec6m962//OOI13mo5
-	ztwsSs28LKvWjpaqF0y2SWDZzF9RTydrHMgINkPO3nx9nOU/zOVFqPJxczFnCdFQah02gPYig52
-	vNv1ncdR2hlEUeezT95yxmMeLXttJqhbK5aWbZWhpq7M+Dx+5W7aIvUmh2vOvUpnyZ6n7t/psY1
-	kw5BWr3L86wcHbrLUR47Gp+XbMPs8EFhVcb7nuvU8qZsB6TeSkrS9SoM0Mwbw02uZjVie4S0nYx
-	l2yb1NaLqpKOutiYakc+OQxEjTNtXBnseiTsrVF32VqNAgUiI0llhHsaAdeNT3Z+iKJ0bNFDuHR
-	YhF94Qo94CpSb27IehuG8lxgTSF9KDyloMOLW0B480N4f6vYzwmWaOkYRXKJrxMJmR9ksoN4TRk
-	3ON0KIZCxVlPCB9Uynj1J78CqhVWK1rrtSnoBwf1Mx43qt5DaL7XEuJjUfqqo4twfJ4Tibyv/ch
-	mEGOQ9K/twp8SbCAlH
-X-Received: by 2002:a05:600c:4f49:b0:4bd:d20f:797c with SMTP id 5b1f17b1804b1-4bdd20f7be9mr352004845e9.3.1798577383822;
-        Tue, 29 Dec 2026 12:49:43 -0800 (PST)
-Received: from rumirand-microsoft-surfacepro.lan (136.red-80-29-143.dynamicip.rima-tde.net. [80.29.143.136])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4fe89esm756496475e9.15.2026.12.29.12.49.43
+        d=1e100.net; s=20260707; t=1798578496; x=1799183296;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6S/lLexdJiwV0PsXzIT1hL4FqIeZR/EYncslQ/TZpeY=;
+        b=uCABI90eGO0DwiEuWDKftfjh/ExcSTEPcgyuoGOpjdEApTj7KVGwQr+m392aCj5VF9
+         WLaWr7oXmDMXu3uOgL+EO7T5f3sJ4eUa5iZbvsT4feYjJuQ0iCNuttCYPxzLxlru3GC9
+         /VQHzMy/+Wj2f0gsWmVjVd2U8pLmLmGb4L3xSMCg1xb8HtC7sYnr6jgFvVoNkiAaYm+R
+         8Rz93CXKKIPacUxPNpO+uLw+eAO7u274thZPJi8hC/YNTSaPCXl9zFvBCeOKw0MTgOq1
+         5qj5xAkt03FZ9emA9P8wY+O1WxAQgjWtar58xRb/n+wpC8iSafupCS5umYSmWCitSKFs
+         CNyA==
+X-Forwarded-Encrypted: i=1; AL+hErFw+K9X1Pg9ct4nDsIDs3ghPBgqAItRC3SfoKS7VE4oaO1zhRpS09/qY2IPpqaBBwdFAqhL3oWkCAlaISbfFnov@lists.infradead.org
+X-Gm-Message-State: AB4q+uGm7uqtSOgF3aOqoHBqL2yavPzVEjNH4nUnDcEf7HFKd71nPDtV
+	dfyCHvVe1AuKon4AfFrHpBQeN83NdO+4Ze3xZ2prT6lmqhY2UuOqin5Q
+X-Gm-Gg: AZFdTZftKPfCdQHwXnAJHJZovHQp3V7CruamFmc8DRY+jXVDKVWtcOpcYdF3CZBJIGG
+	on3fuXks5D0Vn5kN6ogWghTyLZVYQ2qJAF3NPMj1X30O2jYlWheQrVOd4+PhHmZc6kz0Zq+HgIH
+	B7JIHRZ2lb4zFzjY0nASjA+mQGoFIhRq6gzBWjQg02iPjAJtCLE1WdpcPuaLXDY1e6PSJkQkGOC
+	JqPzQWHbzrs4UHj5izWth2ozzBaQiF3b0aRpmVPn+K6gM5mzOY8e8ffrLqh86nRkK7GePsq5Mfp
+	TSeofU8XKIfnGFuSZN4DzMk+9ffhN+BLPhorbopqGGS0hvwPPsk9INFj8XwWIaJLcNgHyOg7CDl
+	e0SaVQEgWRl/PxPeZPVP2BprWmOSQ17VlLU+7CicrbMkzhBYY/ogak4gLinkMCAdMWPxhGdVNjn
+	P46j8WX+Bk/1V1VooUkDoprLlqLDpRiGDFNrEYApsvcLH+lL2dqyB1Z45W/mpxJeoMo4nWK0ece
+	uhyKfqr6OOY8U1SlwTP/TXDwhBDM5XP3wHZncdsNy0bq0lIFY4K/p+OZuJUUCs4TqmpfVczJulo
+	/De2PH2vcf7SvOU8jGTzu14XW0h3fRLgMfJKCT+nkFZYmLCQuVvnzjqBikEtxLbXF1bs/oJgxnq
+	LFdXoR6YUnd/YJIN5NwWbto0GPOt3kYdG+uQMA2rEhDYTe5AP4BUbgRWb9Q==
+X-Received: by 2002:a05:600c:3509:b0:4bf:3937:a99 with SMTP id 5b1f17b1804b1-4bf39370d84mr98633905e9.11.1798578496119;
+        Tue, 29 Dec 2026 13:08:16 -0800 (PST)
+Received: from fast-linux-poke (2a02-1810-4e2e-a00-dcd6-2c06-bf3c-f73c.ip6.access.telenet.be. [2a02:1810:4e2e:a00:dcd6:2c06:bf3c:f73c])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef02241455sm66180665f8f.23.2026.12.29.13.08.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 12:49:43 -0800 (PST)
-From: =?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
-To: catalin.marinas@arm.com,
-	will@kernel.org,
-	rafael@kernel.org
-Cc: mark.rutland@arm.com,
-	pavel@kernel.org,
-	lenb@kernel.org,
-	james.morse@arm.com,
-	ardb@kernel.org,
+        Tue, 29 Dec 2026 13:08:14 -0800 (PST)
+From: Igor Klochko <igor.klochko@gmail.com>
+To: daniel.lezcano@kernel.org,
+	tglx@kernel.org
+Cc: wens@kernel.org,
+	jernej.skrabec@gmail.com,
+	samuel@sholland.org,
+	megi@xff.cz,
+	felixonmars@archlinux.org,
+	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-pm@vger.kernel.org,
-	=?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
-Subject: [PATCH] PM: hibernate: arm64: Refuse an image that doesn't fit the memory map
-Date: Tue, 29 Dec 2026 21:49:25 +0100
-Message-ID: <20261229204925.124019-1-ramonjesusmiranda@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	linux-sunxi@lists.linux.dev,
+	Igor Klochko <igor.klochko@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] clocksource/drivers/timer-sun4i: Never program an interval of 1 tick
+Date: Tue, 29 Dec 2026 22:08:05 +0100
+Message-ID: <20261229210805.189766-1-igor.klochko@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_124946_400012_47927DDD 
-X-CRM114-Status: GOOD (  24.96  )
+X-CRM114-CacheID: sfid-20261229_130818_952919_94B4210C 
+X-CRM114-Status: GOOD (  20.80  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -117,149 +115,90 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The firmware may reserve different pages in the boot that restores a
-hibernation image than in the boot that created it. On arm64 those pages
-are NOMAP and absent from the linear map, but the restore code only checks
-the kernel version and the amount of memory. If the image has data for one
-of those pages, the final copy in swsusp_arch_resume() faults. At that
-point the devices are stopped and exceptions are masked, so the machine
-hangs with a black screen.
+A sun5i board (PocketCHIP) stopped scheduling during a long write to NAND. It
+still answered pings, but every sleep and timeout lasted forever. The tick
+was overdue and no timer interrupt was pending:
 
-On a Surface Pro 11 (X1E80100) a 4 MB EFI reserved region moves when a USB
-drive is plugged in at power on. An image saved without the drive and
-resumed with it had 2 pages out of 788429 inside that region. They held the
-EFI memory attributes and memreserve tables of the saved kernel.
+  TMR0_CTRL 0x85, TMR0_INTV_VALUE 238271, TMR0_CUR_VALUE 1
 
-Ard Biesheuvel described this case, USB drive included, when arm64
-hibernation was being reviewed in 2016 [1]:
+Tests on the unused timer 2 of the same SoC, with the register accesses of
+this driver, show how it gets there:
 
-  The only thing that does need to happen is validating that the memory
-  map still matches our expectations, by comparing the hibernated version
-  to the memory map supplied by the current boot.
+ - The timer is stopped when its counter is at 1. Its interrupt is already
+   pending at this point.
+ - The next start has no effect, the timer does not count.
+ - The interrupt handler acknowledges the interrupt and programs the next
+   event. This start works, unless the interval of the start before it was
+   1. In that case the timer stays dead, with no interrupt left to recover
+   from it.
 
-x86 compares a checksum of the whole e820 table. Here a region can move
-without touching any page of the image, so check the pages of the image
-instead. Do it in prepare_image(), before loading the data and before
-stopping any device. If a page can't be mapped, refuse the image and boot
-normally. The saved session is lost, but the machine doesn't hang:
+An interval of 1 is what sun4i_clkevt_next_event() programs for the
+shortest event since commit d21808328225 ("clocksource/drivers/timer-sun4i:
+Advertise a real minimum delta"). The core asks for that event since commit
+d6e152d905bd ("clockevents: Prevent timer interrupt starvation"), which
+uses min_delta_ticks directly. Before that, min_delta_ns kept every event
+at 1 us or more, which is far above the limit at 24 MHz.
 
-  Image mismatch: memory map (1024 pages in 0x45000000-0x453fffff)
-  Failed to load image, recovering.
-  resume failed (-1)
+Raise the minimum delta by one more tick, so that the shortest interval is
+2. The start after a stop at 1 still has no effect then, but the pending
+interrupt always recovers from it.
 
-Written with the help of an AI coding assistant (Claude).
+Results for the sequence above, about 780000 runs each:
 
-Link: https://lore.kernel.org/all/CAKv+Gu-3iATexGcGCdqvvWsEya64iMpLKcDhSh-d70MfmV3ZwA@mail.gmail.com/ [1]
-Fixes: 82869ac57b5d ("arm64: kernel: Add support for hibernate/suspend-to-disk")
-Signed-off-by: Ramón Jesús Miranda <ramonjesusmiranda@gmail.com>
+  shortest interval 1: stopped at 1 in 31841 runs, dead in 31841
+  shortest interval 2: stopped at 1 in 32379 runs, dead in 0
+
+Fixes: d21808328225 ("clocksource/drivers/timer-sun4i: Advertise a real minimum delta")
+Cc: stable@vger.kernel.org # 7.1+
+Signed-off-by: Igor Klochko <igor.klochko@gmail.com>
 ---
-The log above is from QEMU (virt, 512 MB) on master ec4bfec84a86. The boot
-that resumes gets a device tree with an extra 4 MB no-map region in memory
-that the image uses. Without this patch it hangs after "Suspending
-console(s)", 2 of 2 times. With it the image is refused and the machine
-boots, 2 of 2 times. With an unchanged memory map the image is restored in
-both cases.
 
-On the Surface Pro 11, running 7.4 with other local patches, an earlier
-version of this patch with the same check refused the image once and the
-machine booted. This version runs there too, but it has not refused any
-image: a separate local change keeps the moving region out of the image.
-Only one laptop and one USB drive model were tested. On x86 kernel/power/
-was only compile-tested.
+Notes:
+Validation and text for this patch was AI assisted.
 
- arch/arm64/kernel/hibernate.c |  9 +++++++++
- include/linux/suspend.h       |  1 +
- kernel/power/snapshot.c       | 37 +++++++++++++++++++++++++++++++++++
- 3 files changed, 47 insertions(+)
+    Tested the register sequence, on an R8 (PocketCHIP), timer 2, through /dev/mem.
+    Other SoCs that use this driver (A10, A23, V3s, F1C100s, D1) were
+    not tested.
+    
+    "Wait for pending reload before CTRL write" by Ondrej Jirman reports the same
+    symptom on an A13. Waiting for TMR0_RELOAD does not help in the sequence
+    above: 15393 of 15393 stops at 1 ended dead. The bit was never set when the
+    timer was stopped in my tests. So this may be a second problem, or the same
+    one.
+    https://ratatoskr.run/linux-sunxi/2026/07/17318628/t
+    
+    An alternative is one more start and stop in sun4i_clkevt_time_stop() when
+    the counter is at 1. It also gives 0 dead timers and avoids the start without
+    effect, but needs one more register read for every event.
+    
+    Kernels before 7.1, and the longterm branches up to 6.18.y as of today, do not
+    have d6e152d905bd and should not need this.
 
-diff --git a/arch/arm64/kernel/hibernate.c b/arch/arm64/kernel/hibernate.c
-index 8c39863d2..1d1f2a903 100644
---- a/arch/arm64/kernel/hibernate.c
-+++ b/arch/arm64/kernel/hibernate.c
-@@ -344,6 +344,15 @@ static void swsusp_mte_restore_tags(void)
+ drivers/clocksource/timer-sun4i.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/clocksource/timer-sun4i.c b/drivers/clocksource/timer-sun4i.c
+index c2d04ab7c..9624b9ab3 100644
+--- a/drivers/clocksource/timer-sun4i.c
++++ b/drivers/clocksource/timer-sun4i.c
+@@ -207,8 +207,13 @@ static int __init sun4i_timer_init(struct device_node *node)
+ 	/* clear timer0 interrupt */
+ 	sun4i_timer_clear_interrupt(timer_of_base(&to));
  
- #endif	/* CONFIG_ARM64_MTE */
++	/*
++	 * A timer that is stopped when its counter is at 1 does not count
++	 * after the next start. The pending interrupt gets it going again, but
++	 * not if that start had an interval of 1. So never program less than 2.
++	 */
+ 	clockevents_config_and_register(&to.clkevt, timer_of_rate(&to),
+-					TIMER_SYNC_TICKS + 1, 0xffffffff);
++					TIMER_SYNC_TICKS + 2, 0xffffffff);
  
-+/*
-+ * swsusp_arch_resume() copies the image through a copy of the linear map, which
-+ * leaves out what the firmware reserves in this boot (memblock NOMAP).
-+ */
-+bool arch_hibernation_pfn_mappable(unsigned long pfn)
-+{
-+	return pfn_is_map_memory(pfn);
-+}
-+
- int swsusp_arch_suspend(void)
- {
- 	int ret = 0;
-diff --git a/include/linux/suspend.h b/include/linux/suspend.h
-index 10d69f476..1cce4552e 100644
---- a/include/linux/suspend.h
-+++ b/include/linux/suspend.h
-@@ -402,6 +402,7 @@ int hibernate_resume_nonboot_cpu_disable(void);
- int arch_hibernation_header_save(void *addr, unsigned int max_size);
- int arch_hibernation_header_restore(void *addr);
- bool arch_hibernation_available(void);
-+bool arch_hibernation_pfn_mappable(unsigned long pfn);
- 
- #else /* CONFIG_HIBERNATION */
- static inline void register_nosave_region(unsigned long b, unsigned long e) {}
-diff --git a/kernel/power/snapshot.c b/kernel/power/snapshot.c
-index d5dba0e50..18c7e0774 100644
---- a/kernel/power/snapshot.c
-+++ b/kernel/power/snapshot.c
-@@ -2595,6 +2595,39 @@ static inline int last_highmem_page_copied(void) { return 1; }
- static inline void free_highmem_data(void) {}
- #endif /* CONFIG_HIGHMEM */
- 
-+__weak bool arch_hibernation_pfn_mappable(unsigned long pfn)
-+{
-+	return true;
-+}
-+
-+/*
-+ * The firmware memory map may differ from the one of the hibernated kernel, for
-+ * example with a USB drive plugged in at power on. Restoring a page that cannot
-+ * be mapped now would fault in the final copy, with no way to report it: refuse
-+ * the image instead.
-+ */
-+static int check_image_pages_mappable(struct memory_bitmap *bm)
-+{
-+	unsigned long pfn, first = 0, last = 0, bad = 0;
-+
-+	memory_bm_position_reset(bm);
-+	for (pfn = memory_bm_next_pfn(bm); pfn != BM_END_OF_MAP;
-+	     pfn = memory_bm_next_pfn(bm)) {
-+		if (arch_hibernation_pfn_mappable(pfn))
-+			continue;
-+		if (!bad++)
-+			first = pfn;
-+		last = pfn;
-+	}
-+	memory_bm_position_reset(bm);
-+	if (!bad)
-+		return 0;
-+
-+	pr_err("Image mismatch: memory map (%lu pages in %#llx-%#llx)\n", bad,
-+	       (u64)PFN_PHYS(first), (u64)PFN_PHYS(last + 1) - 1);
-+	return -EPERM;
-+}
-+
- #define PBES_PER_LINKED_PAGE	(LINKED_PAGE_DATA_SIZE / sizeof(struct pbe))
- 
- /**
-@@ -2628,6 +2661,10 @@ static int prepare_image(struct memory_bitmap *new_bm, struct memory_bitmap *bm,
- 	free_image_page(buffer, PG_UNSAFE_CLEAR);
- 	buffer = NULL;
- 
-+	error = check_image_pages_mappable(bm);
-+	if (error)
-+		return error;
-+
- 	nr_highmem = count_highmem_image_pages(bm);
- 	mark_unsafe_pages(bm);
- 
+ 	/* Enable timer0 interrupt */
+ 	val = readl(timer_of_base(&to) + TIMER_IRQ_EN_REG);
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
 -- 
-2.43.0
+2.98.0
 
 
