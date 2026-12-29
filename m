@@ -2,75 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85C99606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 16:34:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BCA2606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 16:35:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GPRRefVy;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=kqbio7FG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=b/BD/qGL;
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=RE4OqIxH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=NOlKTPvMDP7MLVpjrJdWs4KwCzBdAmsIxBSW96WsoDw=; b=GPRRefVyW3OlxP
-	n7uku16DgQvhHrN0uA5uDN+iW+UA19WEw0TZ3vc2aajHrhsfEvgqdRunxi8bJhXWbpEy06DuOctFu
-	sVqbGNS1ooPLsUrzz5TX3Izpx7yOMfzdCFwu25frrPHPP9JddwW9liCrXkL5K6187IoJFqm2Z4QGG
-	o5JYNkEFKhR8IZ6FWNFcXohgZjcV4zFHXMXUmjBBkDc48B15BL28FeEedXcYs0XxlNXguOCFEx0SN
-	E61TOdbROVBolO3i2knkuJw5RbqRXcwIJJFMQXoM7TlZvs2syR5W/ORBVLVtsbsNPEoKNY86PmdRf
-	ONwBZlxCaGVa/m0NJhBw==;
+	List-Owner; bh=rDCd0S8GCaCGAr27bUUj/EHkYcrrgUxfLH1v742ACcE=; b=b/BD/qGLMz4/F6
+	5LQai9bGDt6xK+TgqCNDqiBqbIwuxpP1a+sHpQZwODvtGUBKgQzA7OirwZ1AYltmXAnQSAB7A/GYM
+	XsTjvgeM2WocxDacbSkk+0QD/xOoPZ+2+FRG1X7f8M+TqCeZL3iZLDX6RXY/9NIdp+L6nk2d3yt5V
+	XbfsyuP27QYK/UzIPSURIRdI4imxg6S7jBteI1mO/jLCexFJECueO4Rn5ux33pgpeHNtOeOkXVIIv
+	my/I/v3ShGYLPs7rSrP9DIXYIKAnyYWS/fAYCsKvRR5JucY+5rjlrNad+nMklHOPoOX83i0K4SOwW
+	8OXN5cFjdz6qFZlLLUgQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xia9w-00000004Gtn-0pwg;
-	Tue, 29 Dec 2026 16:34:48 +0000
-Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331])
+	id 1xiaAL-00000004HAw-3uS9;
+	Tue, 29 Dec 2026 16:35:13 +0000
+Received: from mail-wm1-x336.google.com ([2a00:1450:4864:20::336])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xia9r-00000004Grc-20Iz
+	id 1xia9w-00000004Gsx-15oV
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 29 Dec 2026 16:34:44 +0000
-Received: by mail-wm1-x331.google.com with SMTP id 5b1f17b1804b1-49d05d51553so45282475e9.2
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 29 Dec 2026 08:34:43 -0800 (PST)
+	Tue, 29 Dec 2026 16:34:49 +0000
+Received: by mail-wm1-x336.google.com with SMTP id 5b1f17b1804b1-4bd84544573so42588695e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 29 Dec 2026 08:34:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1798562082; x=1799166882; darn=lists.infradead.org;
+        d=amarulasolutions.com; s=google; t=1798562086; x=1799166886; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NOlKTPvMDP7MLVpjrJdWs4KwCzBdAmsIxBSW96WsoDw=;
-        b=kqbio7FGZEehxEhanWQx45kRgWpobEGZXw++bxtrqq2gQPpVmWBryZEuNo0hzcYPXW
-         Q89DKcTawmFVtRSkF/QoVyrWGpjrbr/ncb6YlEafEUjR5+wvgV2QdX0xlW7KUMHFK0Mg
-         cYJ/lpBynrDbSg4cXe/zFbLHm4UFs8abUO+ek=
+        bh=rDCd0S8GCaCGAr27bUUj/EHkYcrrgUxfLH1v742ACcE=;
+        b=RE4OqIxHqtIOHYKXO+l1YerUkZK/OXhkP3iJPtfp/nQ0XxmSTCIrIk5XFn5H+VXsLS
+         5KL4sBIlc6xElUlFI9kCYFSRCbmOUvpV6eLUpMVnGsj/cKfbWpHJ/9pZj4DetF8mmueB
+         XbW1dAXXiQ8D3wuFAfAvYZkbIZtS4WtPvsXoM=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798562082; x=1799166882;
+        d=1e100.net; s=20260707; t=1798562086; x=1799166886;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NOlKTPvMDP7MLVpjrJdWs4KwCzBdAmsIxBSW96WsoDw=;
-        b=QIlW2EZ3PGhYHXeBXL1CxMwq3UbQ1pd7QlXIkx0qmXAVm80eCmV9Z+z/Ru/DRjPOwB
-         XcWvDSNlbji/IwtvbbpnHAMqiAmaX/n5fmVYERYGDXBo2x8R8GC7r0PZFz1qirakS+XT
-         CCp8JiXld3Dgn46iM7ExeC4SaH4BHHHQ4fiddDkwA6RFoBXAACgocJUHlIItbKBDE2IA
-         9Gj5QvWEqMtuXLvmmVMrGkv5Yzr0L4iZ9Il/vlFwSP2OL6kkG0o0qv8LMiPcfUsUZiOF
-         qmm4M4Tdwa/A8Q9tDgtyxlrcJTu8icNJewv3ZuiEeQUfHHFxo+pO2VVNBUU7IK2gozcS
-         du5A==
-X-Forwarded-Encrypted: i=1; AL+hErFJWLI65Up9kwY6/SPjNn2O6xwF3BDZtCTPjdfks2BrvZ+RHljwlnEoEPgQlz/1JczLqP/V2unyULAY5clkAKhY@lists.infradead.org
-X-Gm-Message-State: AB4q+uH5soust0SlGGFM9B4iA4hgYqg0JlkAw+/dWUysmYVxwp+1vo3a
-	ZcGIcEWh3ds45V48RtQa4pFSI46IKmQNTUetep6upp8nix0GxwnyYzMCH6gOMhbG/rc=
-X-Gm-Gg: AZFdTZd7NRx3jpvcWdA9b0LAmlsuNTNOFoaUuijfJEZdwwIIyO+7nXK1ltxvfgm00Zn
-	fxS85h7oGEJ/kwDG6Ew6SmRr33dSdEvp5vL6OcDaBFE6rfPugTEGunZh1MO/6ya57V5KUHNlMg/
-	KxnSYKNIfHL/U5khKlQT3cUEoG7/2V7LiNh8yyjDCBAJirBj+ChNmFe9wBR3lmjJ5Q5271Jb9PS
-	OBswlJKtIQIwBZ8bViPFwB27GQGlPncrQaSgD4Mizyy0shITMIKO4mCGz4QW1e36zJXRQ38z+OS
-	3eh70NC2AB5Z+mzqLZzplsqAhac65ztjvsfXYUyPRyxrV3Fu7yhiflS7B6iY87VRnrpqBpBwrq+
-	HaNP8X+I05I/faqFCZEic6qtMLLGghCLSJM+cJTkl7Pma5XOBHxw642aB4aj7uOPNfPFuAGo4p8
-	u8RK7F1fpL47CojECAQHh/NLcRI+y33OiQjNPU+A8JJ3Bjv6yU9FX5+2wInEKdyHh7MztD2gm/f
-	2mmEMiJ7+exsODSSuWLHZ7Y+rW9V9VnNswMWQRc60ptZpNDi3gVGOp6MJ7f5WB5H/GrxBDzztMI
-	gcVW9SuKqLNzEiw4TYQpyXaOpVbOXPN1reBsIlOJy6nMsCvCo2JToJBzZRwFj2yqZo2vKbj86u1
-	1UPpl6T/6Hi2dnulQNSTaROdTpNg1SfH0O4kpbhnOQ8hpUbOPH2isRVrv3lPEHcL26R4zhFaODr
-	6QCVMHzYjAN0UJdaWxoTkZsRL9gR4b9cG9C0/CDB4QPWI1
-X-Received: by 2002:a05:600c:8b6c:b0:4bc:2f60:29e4 with SMTP id 5b1f17b1804b1-4bdcf8e8545mr367016485e9.34.1798562081707;
-        Tue, 29 Dec 2026 08:34:41 -0800 (PST)
+        bh=rDCd0S8GCaCGAr27bUUj/EHkYcrrgUxfLH1v742ACcE=;
+        b=JO98xm9sL688aG5XG4hS6GBuQKqMki3rvDm8tXfaYwVn4TE0f86zLYXX8wZDL+BzaW
+         jGbk1O0JYt5X6veRi0XlzTAt2nmj7LzGeZkOU2oCLcKZAZJaxPNJUH1W4C8WLAa/JGWx
+         OdBfFeJXwl9eILXZQkHeWnnIp4ZQeVrpEb6xHaeAtadMTilHjwR3HaKIYNIgrr7lmqG2
+         tq0wnBQcS94tXesKLI7fyFUrUIsWYvIWJJPbM45hwTItdAspzjgi5vzV7ms1min71WVm
+         AbM7ZTXNtSAlM55QNf5uyXjrLeLbTMzagz+K/cgsppJK3TqMzEta2vao6dI5TkCgE8d6
+         VqZA==
+X-Forwarded-Encrypted: i=1; AL+hErGy/m9eVBXIuzkVFgPPvAflULGpsORLpcPwHIlO3f6h5K/7UHyZP6QRIscLCxp2Eyb54q/cCTvypokgN47p0FXa@lists.infradead.org
+X-Gm-Message-State: AB4q+uGXKSsBKCfMzYqYmI9cdr92upg8ItKHQyqPRINWXDgcDvTuwtx+
+	SPFlXPagVqP/SA1UueejY+YzXt4nZEnR6dxqsZ0z78007WEUg3uSDFOm+cEDJd0RqMI=
+X-Gm-Gg: AZFdTZcFzYHEBw0SClevUF07jM3uEHlAJkULaWATyiuN2UiraEjnl519uo0U9feB7Cm
+	Pn16iOM4REw6nh5Nlq1RAAH6RmrT4jlUro1Q7H9wl2t+jIe6AW9Wywo2rD2PbBs/C9IgxHJ1q7f
+	Vi8cMT0PwTODqt+QXjSS+wDrkF7Q9wtmn48sOwMfi8C3EjTZ9cv47vlAuZ1WNMbgoYMMksipsVt
+	ixgWlGYgTwEtcPXp4m+kVEe7gynK0RPi9ih1r5ekLIGy8yI7swPUs6Kq9bl70C4QAgxGH+u2Wom
+	lOZcEAuH1MlmgKmsj1ws3v5vIrYlgeW0iKJ/dIs7glXpyiFf5kPQ148u0U07dveawPmcjOT97Vb
+	F0m9L9d1+CTD1MJpYtI+932rtAccPj9ajKEcYOl4SaFgmWbizr3D2q77Tsv/aLaFwA124RX6qe+
+	BRpaBLbEfexLN/3bQPcb9SmSXHJD5Pq7YF7I6xseEfBcBBCh9mRbMO0wsbxTw2ys3+n9VHgGMWE
+	INe5lfr5NSbxxqut64URjJvg9935nR+9a+hl6vGC2JQRZuKr9wKByWXBf83hTd/6oasvbGT/f/l
+	LO5PF5qpKDX1OQevu1W4VbOXqVFU+u79qm19fT26a9zozKJB3tImlxwKhq+1EXcvjZg9QZ3E3Di
+	ThMa94Ban6/2CCLNtx/mGzHD01wzU4H4BgE6P2dCI2picYdH8u4eXcGttGuMFhjHJZk1gPamUlc
+	p8u4QI1ZLMpeUM9Xm0Ui6HySpUWR/wA4i4XDrEesIBIMfe
+X-Received: by 2002:a05:600c:8b74:b0:4bc:2528:e971 with SMTP id 5b1f17b1804b1-4bdcf89135amr345888625e9.11.1798562086535;
+        Tue, 29 Dec 2026 08:34:46 -0800 (PST)
 Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-79-20-99-72.retail.telecomitalia.it. [79.20.99.72])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm851597905e9.13.2026.12.29.08.34.40
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm851597905e9.13.2026.12.29.08.34.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 08:34:41 -0800 (PST)
+        Tue, 29 Dec 2026 08:34:46 -0800 (PST)
 From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 To: Maxime Ripard <mripard@kernel.org>
 Cc: linux-amarula@amarulasolutions.com,
@@ -90,9 +90,9 @@ Cc: linux-amarula@amarulasolutions.com,
 	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 3/6] drm/lcdif: Implement hw state readout
-Date: Tue, 29 Dec 2026 17:34:10 +0100
-Message-ID: <20261229163429.400131-4-dario.binacchi@amarulasolutions.com>
+Subject: [RFC PATCH 6/6] drm/lcdif: Skip the modeset for an equivalent mode
+Date: Tue, 29 Dec 2026 17:34:13 +0100
+Message-ID: <20261229163429.400131-7-dario.binacchi@amarulasolutions.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261229163429.400131-1-dario.binacchi@amarulasolutions.com>
 References: <20261229163429.400131-1-dario.binacchi@amarulasolutions.com>
@@ -100,8 +100,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_083443_609312_EAA48DFB 
-X-CRM114-Status: GOOD (  23.63  )
+X-CRM114-CacheID: sfid-20261229_083448_361721_881BE2F4 
+X-CRM114-Status: GOOD (  19.59  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -121,415 +121,99 @@ X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Read out the state of the CRTC and of the primary plane from the
-hardware, so that the first modeset can be skipped when the bootloader
-has already set up the display.
+The clock of a mode read out from the hardware is the one of the
+closest standard refresh rate, which may differ by a few kHz from the
+one of the panel mode. The first commit of a client is then a full
+modeset, although the pixel clock already runs at the rate the panel
+mode asks for, and the state read back after it does not match.
+
+Consider two modes equivalent when they have the same timings and the
+rate of the pixel clock does not change. Clear mode_changed for such
+a mode when the CRTC stays active, and ignore the clock difference in
+the state comparison.
 
 Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+
 ---
 
- drivers/gpu/drm/mxsfb/lcdif_drv.c |  19 +-
- drivers/gpu/drm/mxsfb/lcdif_kms.c | 293 ++++++++++++++++++++++++++++++
- 2 files changed, 311 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/mxsfb/lcdif_kms.c | 43 +++++++++++++++++++++++++++++--
+ 1 file changed, 41 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/mxsfb/lcdif_drv.c b/drivers/gpu/drm/mxsfb/lcdif_drv.c
-index 4849326eea61..3b3276b01364 100644
---- a/drivers/gpu/drm/mxsfb/lcdif_drv.c
-+++ b/drivers/gpu/drm/mxsfb/lcdif_drv.c
-@@ -17,6 +17,7 @@
- 
- #include <drm/clients/drm_client_setup.h>
- #include <drm/drm_atomic_helper.h>
-+#include <drm/drm_atomic_state_readout_helper.h>
- #include <drm/drm_bridge.h>
- #include <drm/drm_bridge_connector.h>
- #include <drm/drm_drv.h>
-@@ -40,10 +41,25 @@ static const struct drm_mode_config_funcs lcdif_mode_config_funcs = {
- 	.atomic_check		= drm_atomic_helper_check,
- 	.atomic_commit		= drm_atomic_helper_commit,
- 	.hw_reset		= drm_mode_config_helper_hw_reset,
-+	.atomic_sro_readout_state = drm_atomic_helper_sro_readout_state,
- };
- 
- static const struct drm_mode_config_helper_funcs lcdif_mode_config_helpers = {
- 	.atomic_commit_tail = drm_atomic_helper_commit_tail_rpm,
-+	.atomic_sro_build_state = drm_atomic_helper_sro_build_state,
-+	.atomic_sro_install_state = drm_atomic_helper_sro_install_state,
-+};
-+
-+static struct drm_crtc *
-+lcdif_encoder_get_current_crtc(struct drm_encoder *encoder)
-+{
-+	struct lcdif_drm_private *lcdif = to_lcdif_drm_private(encoder->dev);
-+
-+	return &lcdif->crtc;
-+}
-+
-+static const struct drm_encoder_funcs lcdif_encoder_funcs = {
-+	.atomic_sro_get_current_crtc = lcdif_encoder_get_current_crtc,
- };
- 
- static int lcdif_attach_bridge(struct lcdif_drm_private *lcdif)
-@@ -73,7 +89,8 @@ static int lcdif_attach_bridge(struct lcdif_drm_private *lcdif)
- 					     "Failed to get bridge for endpoint%u\n",
- 					     of_ep.id);
- 
--		encoder = drmm_plain_encoder_alloc(lcdif->drm, NULL,
-+		encoder = drmm_plain_encoder_alloc(lcdif->drm,
-+						   &lcdif_encoder_funcs,
- 						   DRM_MODE_ENCODER_NONE, NULL);
- 		if (IS_ERR(encoder))
- 			return dev_err_probe(dev, PTR_ERR(encoder),
 diff --git a/drivers/gpu/drm/mxsfb/lcdif_kms.c b/drivers/gpu/drm/mxsfb/lcdif_kms.c
-index f9f72b9cbd8a..d784486848da 100644
+index d784486848da..ce60c463f51a 100644
 --- a/drivers/gpu/drm/mxsfb/lcdif_kms.c
 +++ b/drivers/gpu/drm/mxsfb/lcdif_kms.c
-@@ -11,10 +11,14 @@
- #include <linux/iopoll.h>
- #include <linux/media-bus-format.h>
- #include <linux/pm_runtime.h>
-+#include <linux/slab.h>
- #include <linux/spinlock.h>
- 
- #include <drm/drm_atomic.h>
- #include <drm/drm_atomic_helper.h>
-+#include <drm/drm_atomic_state_readout.h>
-+#include <drm/drm_atomic_state_readout_helper.h>
-+#include <drm/drm_atomic_uapi.h>
- #include <drm/drm_bridge.h>
- #include <drm/drm_color_mgmt.h>
- #include <drm/drm_connector.h>
-@@ -25,6 +29,7 @@
- #include <drm/drm_framebuffer.h>
- #include <drm/drm_gem_atomic_helper.h>
- #include <drm/drm_gem_dma_helper.h>
-+#include <drm/drm_gem_framebuffer_helper.h>
- #include <drm/drm_plane.h>
- #include <drm/drm_print.h>
- #include <drm/drm_vblank.h>
-@@ -44,6 +49,14 @@ to_lcdif_crtc_state(struct drm_crtc_state *s)
- 	return container_of(s, struct lcdif_crtc_state, base);
+@@ -444,12 +444,35 @@ static void lcdif_crtc_mode_set_nofb(struct drm_crtc_state *crtc_state,
+ 	lcdif_set_mode(lcdif, lcdif_crtc_state->bus_flags);
  }
  
-+/* The bus flags that can be read out from the hardware */
-+#define LCDIF_BUS_FLAGS_MASK	(DRM_BUS_FLAG_DE_LOW | \
-+				 DRM_BUS_FLAG_PIXDATA_DRIVE_NEGEDGE)
-+
-+static const struct drm_framebuffer_funcs lcdif_readout_fb_funcs = {
-+	.destroy = drm_gem_fb_destroy,
-+};
-+
- /* -----------------------------------------------------------------------------
-  * CRTC
-  */
-@@ -603,6 +616,173 @@ static void lcdif_crtc_hw_reset(struct drm_crtc *crtc)
- 	pm_runtime_put_sync(drm->dev);
- }
- 
-+static bool lcdif_is_running(struct lcdif_drm_private *lcdif)
++/*
++ * The clock of a mode read out is the one of a standard refresh rate, so
++ * compare the rates the controller runs at.
++ */
++static bool lcdif_mode_equal(struct lcdif_drm_private *lcdif,
++			     const struct drm_display_mode *cur_mode,
++			     const struct drm_display_mode *new_mode)
 +{
-+	return (readl(lcdif->base + LCDC_V8_DISP_PARA) & DISP_PARA_DISP_ON) &&
-+	       (readl(lcdif->base + LCDC_V8_CTRLDESCL0_5) & CTRLDESCL0_5_EN);
++	if (!drm_mode_match(cur_mode, new_mode,
++			    DRM_MODE_MATCH_TIMINGS |
++			    DRM_MODE_MATCH_FLAGS |
++			    DRM_MODE_MATCH_3D_FLAGS |
++			    DRM_MODE_MATCH_ASPECT_RATIO))
++		return false;
++
++	return cur_mode->clock == new_mode->clock ||
++	       clk_round_rate(lcdif->clk, new_mode->clock * 1000) ==
++	       clk_get_rate(lcdif->clk);
 +}
 +
-+static int lcdif_readout_mode(struct lcdif_drm_private *lcdif,
-+			      struct drm_display_mode *mode)
-+{
-+	u16 hfront_porch, hback_porch, vfront_porch, vback_porch;
-+	u16 hsync_len, vsync_len;
-+	unsigned long pixel_clock;
-+	u32 ctrl, reg;
-+
-+	reg = readl(lcdif->base + LCDC_V8_DISP_SIZE);
-+	mode->hdisplay = FIELD_GET(DISP_SIZE_DELTA_X_MASK, reg);
-+	mode->vdisplay = FIELD_GET(DISP_SIZE_DELTA_Y_MASK, reg);
-+
-+	reg = readl(lcdif->base + LCDC_V8_HSYN_PARA);
-+	hfront_porch = FIELD_GET(HSYN_PARA_FP_H_MASK, reg);
-+	hback_porch = FIELD_GET(HSYN_PARA_BP_H_MASK, reg);
-+
-+	reg = readl(lcdif->base + LCDC_V8_VSYN_PARA);
-+	vfront_porch = FIELD_GET(VSYN_PARA_FP_V_MASK, reg);
-+	vback_porch = FIELD_GET(VSYN_PARA_BP_V_MASK, reg);
-+
-+	reg = readl(lcdif->base + LCDC_V8_VSYN_HSYN_WIDTH);
-+	hsync_len = FIELD_GET(VSYN_HSYN_WIDTH_PW_H_MASK, reg);
-+	vsync_len = FIELD_GET(VSYN_HSYN_WIDTH_PW_V_MASK, reg);
-+
-+	if (!mode->hdisplay || !mode->vdisplay || !hsync_len || !vsync_len)
-+		return -EINVAL;
-+
-+	mode->hsync_start = mode->hdisplay + hfront_porch;
-+	mode->hsync_end = mode->hsync_start + hsync_len;
-+	mode->htotal = mode->hsync_end + hback_porch;
-+	mode->vsync_start = mode->vdisplay + vfront_porch;
-+	mode->vsync_end = mode->vsync_start + vsync_len;
-+	mode->vtotal = mode->vsync_end + vback_porch;
-+
-+	/* The clock rate is rounded and may not match the one of the mode */
-+	if (!drm_atomic_helper_sro_find_refresh_rate(lcdif->drm, lcdif->clk,
-+						     mode->htotal, mode->vtotal,
-+						     &pixel_clock))
-+		return -EINVAL;
-+
-+	mode->clock = pixel_clock / 1000;
-+
-+	/* An active high sync signal can't be told from an unspecified one */
-+	ctrl = readl(lcdif->base + LCDC_V8_CTRL);
-+	if (ctrl & CTRL_INV_HS)
-+		mode->flags |= DRM_MODE_FLAG_NHSYNC;
-+	if (ctrl & CTRL_INV_VS)
-+		mode->flags |= DRM_MODE_FLAG_NVSYNC;
-+
-+	mode->type |= DRM_MODE_TYPE_DRIVER;
-+	drm_mode_set_name(mode);
-+	drm_mode_set_crtcinfo(mode, 0);
-+
-+	return 0;
-+}
-+
-+static int lcdif_readout_bus(struct lcdif_drm_private *lcdif,
-+			     struct lcdif_crtc_state *lcdif_crtc_state)
-+{
-+	u32 ctrl = readl(lcdif->base + LCDC_V8_CTRL);
-+	u32 para = readl(lcdif->base + LCDC_V8_DISP_PARA);
-+
-+	switch (para & DISP_PARA_LINE_PATTERN_MASK) {
-+	case DISP_PARA_LINE_PATTERN_RGB565:
-+		lcdif_crtc_state->bus_format = MEDIA_BUS_FMT_RGB565_1X16;
-+		break;
-+	case DISP_PARA_LINE_PATTERN_RGB888:
-+		lcdif_crtc_state->bus_format = MEDIA_BUS_FMT_RGB888_1X24;
-+		break;
-+	case DISP_PARA_LINE_PATTERN_UYVY_H:
-+		lcdif_crtc_state->bus_format = MEDIA_BUS_FMT_UYVY8_1X16;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	if (ctrl & CTRL_INV_DE)
-+		lcdif_crtc_state->bus_flags |= DRM_BUS_FLAG_DE_LOW;
-+	if (ctrl & CTRL_INV_PXCK)
-+		lcdif_crtc_state->bus_flags |= DRM_BUS_FLAG_PIXDATA_DRIVE_NEGEDGE;
-+
-+	return 0;
-+}
-+
-+static int lcdif_crtc_readout_state(struct drm_crtc *crtc,
-+				    struct drm_atomic_sro_state *state,
-+				    struct drm_crtc_state *crtc_state)
-+{
-+	struct lcdif_drm_private *lcdif = to_lcdif_drm_private(crtc->dev);
-+	struct drm_device *drm = lcdif->drm;
-+	struct drm_display_mode mode = {};
-+	int ret = 0;
-+
-+	pm_runtime_get_sync(drm->dev);
-+
-+	if (!lcdif_is_running(lcdif))
-+		goto out;
-+
-+	ret = lcdif_readout_mode(lcdif, &mode);
-+	if (ret)
-+		goto out;
-+
-+	ret = lcdif_readout_bus(lcdif, to_lcdif_crtc_state(crtc_state));
-+	if (ret)
-+		goto out;
-+
-+	ret = drm_atomic_set_mode_for_crtc(crtc_state, &mode);
-+	if (ret)
-+		goto out;
-+
-+	drm_mode_copy(&crtc_state->adjusted_mode, &mode);
-+	crtc_state->active = true;
-+
-+out:
-+	pm_runtime_put_sync(drm->dev);
-+	return ret;
-+}
-+
-+static void lcdif_crtc_install_state(struct drm_crtc *crtc,
-+				     struct drm_crtc_state *crtc_state)
-+{
-+	struct lcdif_drm_private *lcdif = to_lcdif_drm_private(crtc->dev);
-+
-+	if (!crtc_state->active)
-+		return;
-+
-+	/* Take the reference lcdif_crtc_atomic_enable() would have taken */
-+	pm_runtime_get_sync(lcdif->drm->dev);
-+
-+	drm_crtc_vblank_on(crtc);
-+}
-+
-+static bool lcdif_crtc_compare_state(struct drm_crtc *crtc,
-+				     struct drm_printer *p,
-+				     struct drm_crtc_state *expected,
-+				     struct drm_crtc_state *actual)
-+{
-+	struct lcdif_crtc_state *l_expected = to_lcdif_crtc_state(expected);
-+	struct lcdif_crtc_state *l_actual = to_lcdif_crtc_state(actual);
-+	bool ret = drm_atomic_helper_crtc_compare_state(crtc, p, expected,
-+							actual);
-+	u32 bus_flags = l_expected->bus_flags & LCDIF_BUS_FLAGS_MASK;
-+
-+	/* The bus configuration of a disabled CRTC is not read out */
-+	if (!expected->active && !actual->active)
-+		return ret;
-+
-+	STATE_CHECK_U32_X(ret, p, crtc->name, l_expected, l_actual, bus_format);
-+
-+	if (bus_flags != l_actual->bus_flags) {
-+		drm_atomic_helper_print_state_mismatch(p, crtc->name,
-+						       "bus_flags",
-+						       "expected %08x, got %08x",
-+						       bus_flags,
-+						       l_actual->bus_flags);
-+		ret = false;
-+	}
-+
-+	return ret;
-+}
-+
- static void lcdif_crtc_atomic_destroy_state(struct drm_crtc *crtc,
- 					    struct drm_crtc_state *state)
+ static int lcdif_crtc_atomic_check(struct drm_crtc *crtc,
+ 				   struct drm_atomic_commit *state)
  {
-@@ -681,6 +861,9 @@ static const struct drm_crtc_funcs lcdif_crtc_funcs = {
- 	.atomic_destroy_state = lcdif_crtc_atomic_destroy_state,
- 	.enable_vblank = lcdif_crtc_enable_vblank,
- 	.disable_vblank = lcdif_crtc_disable_vblank,
-+	.atomic_sro_readout_state = lcdif_crtc_readout_state,
-+	.atomic_sro_install_state = lcdif_crtc_install_state,
-+	.atomic_sro_compare_state = lcdif_crtc_compare_state,
- };
++	struct lcdif_drm_private *lcdif = to_lcdif_drm_private(crtc->dev);
+ 	struct drm_device *drm = crtc->dev;
+ 	struct drm_crtc_state *crtc_state = drm_atomic_get_new_crtc_state(state,
+ 									  crtc);
++	struct drm_crtc_state *old_crtc_state = drm_atomic_get_old_crtc_state(state,
++									      crtc);
+ 	struct lcdif_crtc_state *lcdif_crtc_state = to_lcdif_crtc_state(crtc_state);
+ 	bool has_primary = crtc_state->plane_mask &
+ 			   drm_plane_mask(crtc->primary);
+@@ -461,6 +484,14 @@ static int lcdif_crtc_atomic_check(struct drm_crtc *crtc,
+ 	bool format_set = false, flags_set = false;
+ 	int ret, i;
  
- /* -----------------------------------------------------------------------------
-@@ -721,6 +904,114 @@ static void lcdif_plane_primary_atomic_update(struct drm_plane *plane,
- 	}
- }
++	/* The new mode programs the running controller as the old one. */
++	if (crtc_state->mode_changed && crtc_state->active &&
++	    !crtc_state->active_changed && !crtc_state->connectors_changed &&
++	    lcdif_mode_equal(lcdif, &old_crtc_state->mode, &crtc_state->mode) &&
++	    lcdif_mode_equal(lcdif, &old_crtc_state->adjusted_mode,
++			     &crtc_state->adjusted_mode))
++		crtc_state->mode_changed = false;
++
+ 	/* The primary plane has to be enabled when the CRTC is active. */
+ 	if (crtc_state->active && !has_primary)
+ 		return -EINVAL;
+@@ -761,9 +792,17 @@ static bool lcdif_crtc_compare_state(struct drm_crtc *crtc,
+ {
+ 	struct lcdif_crtc_state *l_expected = to_lcdif_crtc_state(expected);
+ 	struct lcdif_crtc_state *l_actual = to_lcdif_crtc_state(actual);
+-	bool ret = drm_atomic_helper_crtc_compare_state(crtc, p, expected,
+-							actual);
++	struct lcdif_drm_private *lcdif = to_lcdif_drm_private(crtc->dev);
+ 	u32 bus_flags = l_expected->bus_flags & LCDIF_BUS_FLAGS_MASK;
++	bool ret;
++
++	if (lcdif_mode_equal(lcdif, &actual->mode, &expected->mode))
++		actual->mode.clock = expected->mode.clock;
++	if (lcdif_mode_equal(lcdif, &actual->adjusted_mode,
++			     &expected->adjusted_mode))
++		actual->adjusted_mode.clock = expected->adjusted_mode.clock;
++
++	ret = drm_atomic_helper_crtc_compare_state(crtc, p, expected, actual);
  
-+static int lcdif_plane_primary_readout_state(struct drm_plane *plane,
-+					     struct drm_atomic_sro_state *state,
-+					     struct drm_plane_state *plane_state)
-+{
-+	struct lcdif_drm_private *lcdif = to_lcdif_drm_private(plane->dev);
-+	struct drm_device *drm = lcdif->drm;
-+	struct drm_crtc *crtc = &lcdif->crtc;
-+	struct drm_crtc_state *crtc_state;
-+	struct drm_gem_dma_object *dma_obj;
-+	struct drm_framebuffer *fb;
-+	dma_addr_t dma_addr;
-+	u32 reg, format;
-+	size_t size;
-+	int ret = 0;
-+
-+	crtc_state = drm_atomic_sro_get_crtc_state(state, crtc);
-+	if (!crtc_state)
-+		return -ENODEV;
-+
-+	pm_runtime_get_sync(drm->dev);
-+
-+	if (!lcdif_is_running(lcdif))
-+		goto out;
-+
-+	reg = readl(lcdif->base + LCDC_V8_CTRLDESCL0_5);
-+	switch (reg & CTRLDESCL0_5_BPP_MASK) {
-+	case CTRLDESCL0_5_BPP_16_RGB565:
-+		format = DRM_FORMAT_RGB565;
-+		break;
-+	case CTRLDESCL0_5_BPP_16_ARGB1555:
-+		format = DRM_FORMAT_XRGB1555;
-+		break;
-+	case CTRLDESCL0_5_BPP_16_ARGB4444:
-+		format = DRM_FORMAT_XRGB4444;
-+		break;
-+	case CTRLDESCL0_5_BPP_24_RGB888:
-+		format = DRM_FORMAT_RGB888;
-+		break;
-+	case CTRLDESCL0_5_BPP_32_ARGB8888:
-+		format = DRM_FORMAT_XRGB8888;
-+		break;
-+	case CTRLDESCL0_5_BPP_32_ABGR8888:
-+		format = DRM_FORMAT_XBGR8888;
-+		break;
-+	default:
-+		/* The YCbCr formats are not supported */
-+		ret = -EINVAL;
-+		goto out;
-+	}
-+
-+	fb = kzalloc_obj(*fb);
-+	if (!fb) {
-+		ret = -ENOMEM;
-+		goto out;
-+	}
-+
-+	/* The plane can be neither scaled nor positioned */
-+	reg = readl(lcdif->base + LCDC_V8_CTRLDESCL0_1);
-+
-+	fb->dev = plane->dev;
-+	fb->format = drm_format_info(format);
-+	fb->width = FIELD_GET(CTRLDESCL0_1_WIDTH_MASK, reg);
-+	fb->height = FIELD_GET(CTRLDESCL0_1_HEIGHT_MASK, reg);
-+
-+	reg = readl(lcdif->base + LCDC_V8_CTRLDESCL0_3);
-+	fb->pitches[0] = FIELD_GET(CTRLDESCL0_3_PITCH_MASK, reg);
-+
-+	reg = readl(lcdif->base + LCDC_V8_CTRLDESCL_HIGH0_4);
-+	dma_addr = (u64)FIELD_GET(CTRLDESCL_HIGH0_4_ADDR_HIGH_MASK, reg) << 32 |
-+		   readl(lcdif->base + LCDC_V8_CTRLDESCL_LOW0_4);
-+
-+	size = (size_t)fb->pitches[0] * fb->height;
-+	dma_obj = drm_atomic_helper_sro_create_gem_dma_object(plane->dev,
-+							      dma_addr, size);
-+	if (IS_ERR(dma_obj)) {
-+		kfree(fb);
-+		ret = PTR_ERR(dma_obj);
-+		goto out;
-+	}
-+
-+	fb->obj[0] = &dma_obj->base;
-+
-+	ret = drm_framebuffer_init(plane->dev, fb, &lcdif_readout_fb_funcs);
-+	if (ret) {
-+		drm_gem_object_put(fb->obj[0]);
-+		kfree(fb);
-+		goto out;
-+	}
-+
-+	plane_state->fb = fb;
-+	plane_state->crtc = crtc;
-+	plane_state->visible = true;
-+	plane_state->crtc_w = fb->width;
-+	plane_state->crtc_h = fb->height;
-+	plane_state->src_w = fb->width << 16;
-+	plane_state->src_h = fb->height << 16;
-+	plane_state->src.x2 = plane_state->src_w;
-+	plane_state->src.y2 = plane_state->src_h;
-+	plane_state->dst.x2 = plane_state->crtc_w;
-+	plane_state->dst.y2 = plane_state->crtc_h;
-+
-+	crtc_state->plane_mask |= drm_plane_mask(plane);
-+
-+out:
-+	pm_runtime_put_sync(drm->dev);
-+	return ret;
-+}
-+
- static bool lcdif_format_mod_supported(struct drm_plane *plane,
- 				       uint32_t format,
- 				       uint64_t modifier)
-@@ -741,6 +1032,8 @@ static const struct drm_plane_funcs lcdif_plane_funcs = {
- 	.atomic_create_state = drm_atomic_helper_plane_create_state,
- 	.atomic_duplicate_state	= drm_atomic_helper_plane_duplicate_state,
- 	.atomic_destroy_state	= drm_atomic_helper_plane_destroy_state,
-+	.atomic_sro_readout_state = lcdif_plane_primary_readout_state,
-+	.atomic_sro_compare_state = drm_atomic_helper_plane_compare_state,
- };
- 
- static const u32 lcdif_primary_plane_formats[] = {
+ 	/* The bus configuration of a disabled CRTC is not read out */
+ 	if (!expected->active && !actual->active)
 -- 
 2.43.0
 
