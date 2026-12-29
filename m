@@ -2,60 +2,145 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36AB9606A682
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 02:56:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12BE1606A682
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 03:08:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QORERHlW;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=ETt9iWcT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IPmPw6t0;
+	dkim=pass (1024-bit key, unprotected) header.d=tesla.com header.i=@tesla.com header.a=rsa-sha256 header.s=selector1 header.b=DosEWohD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Subject:Cc:From:To:Date:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:
+	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=c8RObt0IsMJ6kTxD6J+dx0KV35D7z7G1p6kX/CCG+XM=; b=QORERHlWwoPW7VmAwI/r6NCEZz
-	lgds1tCd2hCG6tfYWtGA56ob81TNwPo/WQ0jvWdLy/xGZMbcppvJo7N76Byp04F4a2HBTuNpV7x+U
-	2ao725vQ8c/cH7gX9b/iFm4ozPCGH9NXiD1VAhAmTI5Sm7z8bwDS5D9UlUxjsWZEb1krnaJuApPyq
-	X6UoIilKVMopDgl2LB7iK8XXWZgZVISe1D+e+1H8/AqnS6puxGEoJUTc/iFfMHYwuFyoUfTODu0r6
-	UfTLSmb87vXI9e5pZ6TOKS6ff2KEov14ZenqLZzyEComronfmBOqYo7Kdidj2bWYTT87pmqvO4WNa
-	MdB2w2Mw==;
+	bh=ssTytFtu+wG/BWWG+Bt5CE7ugKz6xVOcJveOUYvzfAw=; b=IPmPw6t0GSnxCNA/KraxAAwfH9
+	h9KROCL7F3uR0ZW+jgg1XCQPUITH1Ke4Pe/LrMFZgvExXEKBq9oS3cPW4RGv+v5e2ig16N/zDA5Gp
+	DPQxymHyn/dhV3QfAD4CwBSjE25THmZzldJjz/F4WpeXZsQmRLxoTzbRyeLnqvywpo+w0mz6GT6mD
+	t/9kujW1bk3kNw72WFFHM0dTwdIRWepdHrvH2B1X3QIXRKxa6/HolVonGt04HnIylmv0c+YjhrphI
+	oEwngDTAmrRfrdGjo4+mtSsxQKNawbqUHjCxbayGhoUx7QMl4tBEufqajoDZl4RnmVpDpVfhteQxF
+	jN6jnd7Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiNOH-00000003KSM-3UdS;
-	Tue, 29 Dec 2026 02:56:45 +0000
-Received: from mail-106121.protonmail.ch ([79.135.106.121])
+	id 1xiNZ4-00000003LEJ-3JIx;
+	Tue, 29 Dec 2026 03:07:54 +0000
+Received: from mail-westusazlp170100005.outbound.protection.outlook.com ([2a01:111:f403:c001::5] helo=BYAPR05CU005.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiNOE-00000003KRa-3Q4p
+	id 1xiNZ1-00000003LDw-0qED
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 29 Dec 2026 02:56:44 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1798512997; x=1798772197;
-	bh=c8RObt0IsMJ6kTxD6J+dx0KV35D7z7G1p6kX/CCG+XM=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=ETt9iWcT0CSkRC702hnn1IpiqhMMd+RSfGf3ASuiQiuTEVunr8vmns4pnx6gujQKA
-	 M2WtVcc+lVkfr+J/Hj0oYJ2RPOqBmr1gnoWdX91Du81Dt5rA280yCIvfkEWVBV/qAC
-	 sWQvb5Lc3BS6QzPq+y6ewZnOqls8UeHeDhozN953GwFMPilIUlsva6WQ1Ta8vq6ZUt
-	 QQVAkY1FSBUt2w4eJE4Jq6shTs45aGjBLx/oirbWggPMjPeVHjdHTNGfkcQRBWB4K1
-	 ZEmPFlpMVArXr5sbMNuU6RXFNbpTMZpMX+FGQkqmj+bTIpqialioOv1PDN94rcSIEB
-	 g+AzkXZDFKR0g==
-Date: Tue, 29 Dec 2026 02:56:31 +0000
-To: Sandy Huang <hjc@rock-chips.com>, =?utf-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, Andy Yan <andyshrk@163.com>
-From: Cole Munz <Munzzyy1@proton.me>
-Cc: Chaoyi Chen <chaoyi.chen@rock-chips.com>, Damon Ding <damon.ding@rock-chips.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, alchark <alchark@flipper.net>, dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH] drm/rockchip: vop2: Clear stale sync polarity on RK3576
-Message-ID: <c76243af0047b8ae88158890309230145d0730e0.1798512978.git.Munzzyy1@proton.me>
-Feedback-ID: 209578162:user:proton
-X-Pm-Message-ID: bdcd5fe961d55ac52d32d37bea9686ae09746250
+	Tue, 29 Dec 2026 03:07:53 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=S12xZzn4Ai4lpASNXlRyXe+kice3EZmjeFuxcNjgaIUkoE4pCB8wPSg/p3k/FcT6VUpUmQqjMR5cyU3YVcIBl3O4h3liIkHyP38Zko8Owsp1POwn8M6hGItjq/61N8C2WOZHg1qEKMbV8FxbeNprp+sYL4pX7IsPU0WGh205/av5IzYgmOEhjPhh4jjCo//6XwH9c0bFEPQUtmq+KWbbSV4GbNAjS3fHOiuZJnlYpb/6o7B9K5hns3W9TVbk78hcKiVw1AAZExCIk/980bnKuwEIJ4La4c6a6921Ee9gcLNfsvX4J1rp+hxpy7ZV4NfR43cd9kHZVTz690oTke6CNQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ssTytFtu+wG/BWWG+Bt5CE7ugKz6xVOcJveOUYvzfAw=;
+ b=XUj5f1xzAnhp3mqHdeVy3oxKtCf6BB1IG6PHAFlF4/aG1sfhRYP1fBEcW38nSZMO3G52l4AINhYa21DXumLYjUBYxz/LEOPdHTpM7cTSCIhgp/uNs41amRrUsk+WHQxFTk457LISDduvm0A7yDj8qr759mm5YFVtKFkYLKOL66Pr/aZovpfk+suS6I7zZqNeGJeWi20/Rb3fJh8EEbO6vxMT6vKyX7nEWf8Ia+mCnE/NZUOYicTEF+RcjLOlEpSztR1/CNsMaotSN2o+8aiaAVCuU1wrRh42IK/9bG2FiNx14GGF8k0gSF1kof+aej0+AyatcWUHdtE1sIQAaHOcVg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=tesla.com; dmarc=pass action=none header.from=tesla.com;
+ dkim=pass header.d=tesla.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tesla.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ssTytFtu+wG/BWWG+Bt5CE7ugKz6xVOcJveOUYvzfAw=;
+ b=DosEWohD3XIM82o+ejB+Vlqmms7L3GRBvH+2Ai3olxJjHcm1p5HtrbM4oZR5LoMOxGPzKHsusteA+H2SGZGQEAblCKI4mFPw56t2rPhynCI9RTiZLbXxvXYDh7Xzb64yT0q3o+s65A+g+l+6tMKVwMHkVxwoRjRRZeIXc/CLTf0=
+Received: from SJ5PPF0B811DB11.namprd16.prod.outlook.com
+ (2603:10b6:a0f:fc02::ac7) by SJ0PR16MB4721.namprd16.prod.outlook.com
+ (2603:10b6:a03:429::6) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Tue, 29 Dec
+ 2026 03:07:44 +0000
+Received: from SJ5PPF0B811DB11.namprd16.prod.outlook.com
+ ([fe80::63c2:7bf1:b4dd:fd4f]) by SJ5PPF0B811DB11.namprd16.prod.outlook.com
+ ([fe80::63c2:7bf1:b4dd:fd4f%2]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
+ 03:07:44 +0000
+From: Charlie Jenkins <charjenkins@tesla.com>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+CC: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin
+	<mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Sasha Levin <sashal@kernel.org>, Johan Alvarado <contact@c127.dev>,
+	=?iso-8859-1?Q?Bj=F6rn_T=F6pel?= <bjorn@kernel.org>, Christian Marangi
+	<ansuelsmth@gmail.com>, "Nazle Asmade, Muhammad Nazim Amirul"
+	<muhammad.nazim.amirul.nazle.asmade@altera.com>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>, "linux-stm32@st-md-mailman.stormreply.com"
+	<linux-stm32@st-md-mailman.stormreply.com>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>
+Subject: Re: [PATCH] net: stmmac: skip end-of-burst TX IC while the TX timer
+ is pending
+Thread-Topic: [PATCH] net: stmmac: skip end-of-burst TX IC while the TX timer
+ is pending
+Thread-Index: AQHdkpi967ALgVfgFkWefe9s4a6dlbdqcnMAgAjr44A=
+Date: Tue, 29 Dec 2026 03:07:44 +0000
+Message-ID: <azMj_XBWnBpxETun@LUSHFWLN903JX.teslamotors.com>
+References: <20261222-stmmac_burst-v1-1-c247e3500dd2@tesla.com>
+ <4667e6e5-410f-42d3-bd69-99060647f0ee@bootlin.com>
+In-Reply-To: <4667e6e5-410f-42d3-bd69-99060647f0ee@bootlin.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=tesla.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: SJ5PPF0B811DB11:EE_|SJ0PR16MB4721:EE_
+x-ms-office365-filtering-correlation-id: 0f876808-c3d1-4a97-2fa2-08df6558e8a3
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|261223233116899003|366016|23010399003|376014|7416014|1800799024|11063799006|56012099006|4143699003|261009223027099003|6133799003|4133799003|38070700021|22082099003|18002099003|261026130827099003|261022115727099003|261026121527099003|261021135927099003|261028144727099003|261022105027099003|261021130227099003|261022113327099003|261021121427099003|261021123027099003|261022075727099003|261026135527099003|261021133027099003|261026140227099003|261102123227099003|10067099003;
+x-microsoft-antispam-message-info: LL6B1nj3aL3jlRhHzfSs+E9NWa6g27QDSEKH8rxV6Paroq5DdT+1uZ0xgqrJL5pqM75DjMME/KMkOIDizEAYk/xOBR49Hbay35MIEAFTeEViGUzEPD2xlbvJiqrR2vk13SshOJlnzZM1kMUOZOoIQe8n40z6hAwczS44IMhFz8NuFXbuZSpa7ihI++3ik4rzmiPRUsYxucTGqV97639lCz4rpFvdMYZ6C8R2ONwPi8XHi1+1Q7JGraQTfTd2vX3Afbv1yIYe2tUL4RcziEJWh0c1wIkZYAW+QBLLBSceU3ZW0IM9WsGNiD8+/RQqP/D3D3tMwnIcmEtZtKfCVXYuSIZWBbcvtaHlCX+a4zm7hJAd+HWdA0B956JszB0MFtHGxlXy0f1AnGmL49cP1gXy5f4fAs/WcO4vjRBS3VHivWIOCY7XymxtwTQixj5k9brTB3sQvpAji/Sxdx2XbXJugChs0Sbs4tQrIBCNK6iNhFmUbvEh1dOh35qXMllUwfuc6JViTuxMaCuU2eTdVGSp7TFXr4v5FN2pjiXGU/VgttCKApoWmKCcbYYWrLhqLS5q4zU1sPTmk0TddDhviJGb7FAlgl7XQSDswKDM5ovTQy+a82h3PUXHLD/L45WJkK0ZakR7mqwxDq/VEaDcZK7BMehMfk/CBeZ8/A5E3fXs+Ns=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ5PPF0B811DB11.namprd16.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(366016)(23010399003)(376014)(7416014)(1800799024)(11063799006)(56012099006)(4143699003)(261009223027099003)(6133799003)(4133799003)(38070700021)(22082099003)(18002099003)(261026130827099003)(261022115727099003)(261026121527099003)(261021135927099003)(261028144727099003)(261022105027099003)(261021130227099003)(261022113327099003)(261021121427099003)(261021123027099003)(261022075727099003)(261026135527099003)(261021133027099003)(261026140227099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?EX5vbib5EvCqrhfjvlhog4sRm/tUacxJfjti6A1ifxSGbNfNBDKvsgSWA1?=
+ =?iso-8859-1?Q?oNccB44WSx4VstsmRbBUx+/aa8Te73v+/ItNNK3ciR1n4SwvAFcePBeYFW?=
+ =?iso-8859-1?Q?/s3fj+5MjaFtyO04WWPRQnPN5zHsE2ISJhv9u5jbcR5XGuWzuE9EmzqfxX?=
+ =?iso-8859-1?Q?ynXq+K5toLGrHm8FqYjNm93hd77l38K8FNREj1xBvR1DW591ddrORFXW1F?=
+ =?iso-8859-1?Q?QXOp9UEmKckTFbJzl3jDTeZeElsLZtp0NzXnBu78rIUplhylltq90Q3nvj?=
+ =?iso-8859-1?Q?aPUB0nCZS+g40AfERJK7dZPdF0rA+3RnZk9Nu+8LPcuOaT3KRWHMEhlD0T?=
+ =?iso-8859-1?Q?uAv0P+4+lVjzGL+j9KUhvK62WyDgXPf9cMmqn7s+VOYBIjLoKoG/Z9Upzj?=
+ =?iso-8859-1?Q?oFq4NtlqftXi9ncJrKRUU1v+ZJ2bQVbfdvH/x1bMWA48+kWB0uRjpev3eN?=
+ =?iso-8859-1?Q?b3rcl2TxFii3c7tgBI6uopK5QKLRjs9M0Vy8HdPJbs+Z83pdDa5uHETvKS?=
+ =?iso-8859-1?Q?5xM7MsMRZYJ//qK7XOZWwReY62N8L5c4BrnNwpOAnprzQSedK987IbD4jq?=
+ =?iso-8859-1?Q?Mc6KS7FEXx5mh3BskSarV/kdEoGtQGdIQpIypz6Q/6/l7gL3nVnbjv+k87?=
+ =?iso-8859-1?Q?e+Bx7yWitCO762Oxm6LRSAnsVcMPwE5Dd5Wnm0zfRk+13U2PN/imICSWYd?=
+ =?iso-8859-1?Q?gsb8Ze8nNB9WlDyw9oC0eHw+N7cglo5Vvtd0GKQmGOMAwbtKQB/FroWcgu?=
+ =?iso-8859-1?Q?J7kEP3x/AuuIwp8Y/knj4n5ojIlEOV0LKUo6yWqJkPkKbbUWdJOcpYQRKB?=
+ =?iso-8859-1?Q?BUD28WQ0qL/7hbaQIIg6dppC4X+MjPXrM1fyVTvAVAiR1EVxwnAD9GRn80?=
+ =?iso-8859-1?Q?c/DTsKAIqwYY+S+KsrMAi692r79/6OW5eXIsWGAQzHAspoauM/Z79D01nX?=
+ =?iso-8859-1?Q?v9s+3ZLu48KS0AmigmiqAQOoFHp/JaM0FWfyUtwgZk/8Uad0dx+qfraqp0?=
+ =?iso-8859-1?Q?dESeIcPO0TYhMwMO3qQiSNINzlviwFw2yUBLsndTWBBcMAzfl4iObwuZ34?=
+ =?iso-8859-1?Q?mi2cvmBTNWlfjClG2kfhqyY/V8yyCV1IqE0dz3vvFd7xBA6F2xfKWRUgGN?=
+ =?iso-8859-1?Q?/hRJwThNdRC6MhWkwvfgPYoa+6mFMRPaFOUg9ExZsGlQoF4VSCKY90jN4y?=
+ =?iso-8859-1?Q?3PBeIKK8c9h1IEHalGab+48/FmiEzh9wby1XbLtmN1tg4E8DiDoF2f8HAE?=
+ =?iso-8859-1?Q?LjD67QLw5ylMrxTDcnqx8zANTXtn4oXY15nKwl10In2moTybJ2vLM/E/lp?=
+ =?iso-8859-1?Q?QNwuS2sl0jyOZr/+bTJvdmf6O2ksV0XzWDKj92cV/3s5IdCeHIIt7oaET5?=
+ =?iso-8859-1?Q?I//g9fd3YNQSvknnMIOIaDQrIWqt+yfoJbBvWRUXAX0b29FeyNHxOMqNu6?=
+ =?iso-8859-1?Q?iUH1Ds9+U4WX852lgakOxYx/z0Och/PWBu6AsvoSJGGdBvLdA7wx8P9zD/?=
+ =?iso-8859-1?Q?QKGfqnJXy/QY1lExOAdLJOf+/KfzTLp9p0t7fEXBKkpYgL/1eNKozi1GcZ?=
+ =?iso-8859-1?Q?h87MBpov8+byhoCS5SdEch/Rj7w5gjl1xfOXELnH++3Gwfadk0gD7pgHJz?=
+ =?iso-8859-1?Q?bJibnqajho0+pvXBaxTFWeasb7uNzhZo+DjAwIn/UBMnt1IFl9DKp//vTa?=
+ =?iso-8859-1?Q?C0YLDAxNF2rjJS6uA9Ed56FjvA4xKKRfohJSvoMcaoEJ2JwAi9UIj+pLlr?=
+ =?iso-8859-1?Q?Pot0X+ptNw4JVeH09zSxbR/19CbcjCDw625SkCngXdbZKF?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-ID: <E7A70F70FECAB944A16772B5A86D9F7D@namprd16.prod.outlook.com>
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+X-OriginatorOrg: tesla.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: SJ5PPF0B811DB11.namprd16.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0f876808-c3d1-4a97-2fa2-08df6558e8a3
+X-MS-Exchange-CrossTenant-originalarrivaltime: 29 Dec 2026 03:07:44.3942
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 9026c5f4-86d0-4b9f-bd39-b7d4d0fb4674
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 2mQRS+66EFzWSNqWZ1M6zCXUWJqmsyh8UE8QWybZOxvTLGT+av0zVktZCJPqawjU/e6SCo7Pz/FuxlD3Z1xG9Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR16MB4721
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_185643_009669_2313B316 
-X-CRM114-Status: GOOD (  10.78  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261228_190751_276000_78ADF16E 
+X-CRM114-Status: GOOD (  39.09  )
+X-Spam-Score: -3.4 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -66,61 +151,180 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-22.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-rk3576_set_intf_mux() reads the interface control register back, clears
-the fields it is about to program and ORs in the new values. It never
-clears RK3576_DSP_IF_PIN_POL, so the sync polarity bits can be set but
-not cleared again. After a mode with positive sync has run, a later mode
-with negative hsync or vsync keeps the old positive polarity.
+On Wed, Dec 23, 2026 at 11:53:20AM +0100, Maxime Chevallier wrote:
+> Hi Charlie,
+>
+> On 12/23/26 05:47, Charlie Jenkins via B4 Relay wrote:
+> > From: Charlie Jenkins <charjenkins@tesla.com>
+> >
+> > Commit d21a374995df ("net: stmmac: raise TX completion interrupt at the=
+ end
+> > of an xmit burst") sets the IC bit on the last frame of every xmit burs=
+t.
+> > Traffic that is sent one frame per xmit then gets an IC on every frame =
+and
+> > tx-frames coalescing no longer has any effect. Without coalescing, thes=
+e
+> > extra interrupts can start starving other processes.
+> >
+> > If the TX coalescing timer is already pending, a TX clean is guaranteed
+> > within tx-usecs, so the end-of-burst IC is not needed. Only set it when=
+ the
+> > timer is idle. A frame sent after an idle period will complete immediat=
+ely.
+> >
+> > Fixes: d21a374995df ("net: stmmac: raise TX completion interrupt at the=
+ end of an xmit burst")
+> > Signed-off-by: Charlie Jenkins <charjenkins@tesla.com>
+> > ---
+> > On my hardware with a udp/tcp mixed workload:
+> >
+> >                                pkts/irq   pkts/ic
+> >   Before d21a374995df           24.20      24.41
+> >   After d21a374995df            2.22       2.11
+> >   After this series             8.23       6.18
+> >
+> > Before commit d21a374995df ("net: stmmac: skip end-of-burst TX IC while=
+ the
+> > TX timer is pending"), the IC rate was close to the default tx-frames
+> > setting of 25. After it, every burst raises its own interrupt, one for
+> > every ~2 packets here, and one per packet for traffic that is never
+> > batched.
+> >
+> > This series is a middle ground. Packets sent while the TX coalescing ti=
+mer
+> > is already pending are coalesced, while a packet sent after an idle per=
+iod
+> > still raises an interrupt and completes promptly.
+>
+> There's still the possibility that this regresses the BBR use-case that
+> d21a374995df fixed though ?
+>
+> If we want to even things out even further, I think we could lower the de=
+fault
+> value for the tx coalescing to something like 1ms now.
+>
+> The value of 5ms that was problematic for Johan came from another perform=
+ance
+> regression on ipq806x, reported by Christian [1]. However, this problem h=
+as
+> been solved since then by Nazim [2], I tested on ipq806x and indeed the p=
+erf
+> regression is gone on ipq806x even with a 1ms coalescing timer.
+>
+> I haven't tested BBR with this series though, but it'd make sense to lowe=
+r
+> the default timer to 1ms alongside this change.
 
-This matches a report on an RK3576 board where every switch from a +h+v
-mode to one with a negative sync sends the monitor to standby, while
-booting straight into the same mode works.
+Yes the 1ms default seems reasonable alongside this patch. I don't appear t=
+o
+get the BBR slowdown on my hardware (Tesla FSD SoC) so if you can test it t=
+hat
+would be great.
 
-Clear the field first, as rk3568_set_intf_mux() already does.
+>
+> [1]: https://lore.kernel.org/netdev/20231018123550.27110-1-ansuelsmth@gma=
+il.com/
+> [2]: https://lore.kernel.org/netdev/20260529064659.32287-1-muhammad.nazim
+>
+>
+> Side note, you're missing the tree name in the patch, please follow this =
+:
+>
+> https://docs.kernel.org/process/maintainer-netdev.html
+>
+> net-next is closed for now, it'll re-open in 2 weeks, please re-send at t=
+hat moment.
 
-I don't have RK3576 hardware, so this is not tested on a board. It is
-build tested for arm64. I also ran the function in a userspace harness
-over six boot and mode switch sequences: two ended with the wrong
-polarity bits before the change, none after it.
+Oops, I will resend in two weeks with the tree name in the patch, thank you=
+!
 
-An LLM coding assistant found the bug from the report and wrote the fix,
-the harness and this changelog.
+- Charlie
 
-Link: https://github.com/flipperdevices/flipperone-linux-build-scripts/issu=
-es/198
-Fixes: 944757a4cba6 ("drm/rockchip: vop2: Add support for rk3576")
-Cc: stable@vger.kernel.org
-Signed-off-by: Cole Munz <Munzzyy1@proton.me>
----
- drivers/gpu/drm/rockchip/rockchip_vop2_reg.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c b/drivers/gpu/drm=
-/rockchip/rockchip_vop2_reg.c
-index c44648e1bc0d..ecf1b36e9d13 100644
---- a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
-+++ b/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
-@@ -1526,6 +1526,7 @@ static unsigned long rk3576_set_intf_mux(struct vop2_=
-video_port *vp, int id, u32
- =09ctrl &=3D ~RK3576_DSP_IF_DCLK_SEL_OUT;
- =09ctrl &=3D ~RK3576_DSP_IF_PCLK_DIV;
- =09ctrl &=3D ~RK3576_DSP_IF_MUX;
-+=09ctrl &=3D ~RK3576_DSP_IF_PIN_POL;
- =09ctrl |=3D RK3576_DSP_IF_CFG_DONE_IMD;
- =09ctrl |=3D if_dclk_sel | if_pixclk_div;
- =09ctrl |=3D RK3576_DSP_IF_CLK_OUT_EN | RK3576_DSP_IF_EN;
-
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
---=20
-2.56.1
-
-
+>
+> Thanks,
+>
+> Maxime
+>
+> > ---
+> >  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 20 +++++++++++++++=
+-----
+> >  1 file changed, 15 insertions(+), 5 deletions(-)
+> >
+> > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/driver=
+s/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > index 296ada1990f90..2b6c91dae3b71 100644
+> > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > @@ -3372,18 +3372,24 @@ static int stmmac_init_dma_engine(struct stmmac=
+_priv *priv)
+> >     return ret;
+> >  }
+> >
+> > +static struct napi_struct *stmmac_tx_napi(struct stmmac_priv *priv,
+> > +                                     struct stmmac_tx_queue *tx_q)
+> > +{
+> > +   struct stmmac_channel *ch =3D &priv->channel[tx_q->queue_index];
+> > +
+> > +   return tx_q->xsk_pool ? &ch->rxtx_napi : &ch->tx_napi;
+> > +}
+> > +
+> >  static void stmmac_tx_timer_arm(struct stmmac_priv *priv, u32 queue)
+> >  {
+> >     struct stmmac_tx_queue *tx_q =3D &priv->dma_conf.tx_queue[queue];
+> >     u32 tx_coal_timer =3D priv->tx_coal_timer[queue];
+> > -   struct stmmac_channel *ch;
+> >     struct napi_struct *napi;
+> >
+> >     if (!tx_coal_timer)
+> >             return;
+> >
+> > -   ch =3D &priv->channel[queue];
+> > -   napi =3D tx_q->xsk_pool ? &ch->rxtx_napi : &ch->tx_napi;
+> > +   napi =3D stmmac_tx_napi(priv, tx_q);
+> >
+> >     /* Arm timer only if napi is not already scheduled.
+> >      * Try to cancel any timer if napi is scheduled, timer will be arme=
+d
+> > @@ -4707,7 +4713,9 @@ static netdev_tx_t stmmac_tso_xmit(struct sk_buff=
+ *skb, struct net_device *dev)
+> >             set_ic =3D true;
+> >     else if (!tx_coal)
+> >             set_ic =3D false;
+> > -   else if (!netdev_xmit_more())
+> > +   else if (!netdev_xmit_more() &&
+> > +            (!hrtimer_active(&tx_q->txtimer) ||
+> > +             napi_is_scheduled(stmmac_tx_napi(priv, tx_q))))
+> >             set_ic =3D true;
+> >     else if (tx_packets > tx_coal)
+> >             set_ic =3D true;
+> > @@ -5014,7 +5022,9 @@ static netdev_tx_t stmmac_xmit(struct sk_buff *sk=
+b, struct net_device *dev)
+> >             set_ic =3D true;
+> >     else if (!tx_coal)
+> >             set_ic =3D false;
+> > -   else if (!netdev_xmit_more())
+> > +   else if (!netdev_xmit_more() &&
+> > +            (!hrtimer_active(&tx_q->txtimer) ||
+> > +             napi_is_scheduled(stmmac_tx_napi(priv, tx_q))))
+> >             set_ic =3D true;
+> >     else if (tx_packets > tx_coal)
+> >             set_ic =3D true;
+> >
+> > ---
+> > base-commit: 8092f60a2062c617212ef365fc78259a89286a02
+> > change-id: 20261221-stmmac_burst-de28b76f9d71
+> >
+> > Best regards,
+> > --
+> > Charlie Jenkins <charjenkins@tesla.com>
+>
 
