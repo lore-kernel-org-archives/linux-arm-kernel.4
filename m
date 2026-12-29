@@ -2,107 +2,121 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D549606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25944606A68E
 	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 16:34:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mFT7DhVM;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=Sm1JzzeY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4tY8a+sW;
+	dkim=pass (2048-bit key) header.d=gaarai-com.20260707.gappssmtp.com header.i=@gaarai-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=pX7WIrfk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=LaWcEPGbCgW0Q48LQgcPWiOHXyZydxvcI3tffeKnM58=; b=mFT7DhVMpvKGzF
-	pQ/hcfDnJ4n2K/eo3tsklK47tJFM33SLklpeTnOKxn5MZWvVEM0sHgUQKveMVdh+XsMZVRkHCH2PQ
-	W7omRH3nqjZn/LShZ7mXhl+kV8b5qzUQjeAMIbX1vioMAQ6Y7YsDgdO71HjMY14KDuM1pFgU3mIzE
-	0iokG9+MWEM73ii70pMRztAK5YD4Ax6nrrSif0DOFEo1G8fydC53XPPBMroJ9ndf/sxFAWhN3HB5q
-	ntUizTa3BqUkjmx9ujZoR8txSScJNZYd+FHOHy9Hw1cbWh7NkF//utGUW/SxehZCva6DVKxLxVIPK
-	teYd9r6tcye6IboTycLQ==;
+	List-Owner; bh=rdZTmslhPq7OeZKxTfecjGEFAz63lRmLnKDF7XPrUQE=; b=4tY8a+sWf4qM8a
+	myyxEQuPboeo3fJ97nLJ9NFonaub5hLXy30bzUJ6PMBdHjpMS0UhWiLAYyIP8UIJajsbh3p+cDglU
+	AhZbFQ26hi7UJd6kh6db6XcRZRI3fux6lu2ft6pqizYDt8+At/CXKinB+kL43v2kLqsuF47m/kCV+
+	DJki7XDTD1wlgRCaZM3jzsuRmtYopQhGvZbPb5qP182ewufIKG6YSzdrh4ijHN25ZvLvjv+zq/PQW
+	8f2EhZ/8fOkpWnClcrr+p/Lxkd1RKTwM7icmKFuWGgoxNe1ab5KIKFZGUl5Z5KvNsBOihIyCQm8ZS
+	gwj3baqJL8nG4Afl24lQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xia9v-00000004Gt9-3oQF;
-	Tue, 29 Dec 2026 16:34:47 +0000
-Received: from mail-wm1-x334.google.com ([2a00:1450:4864:20::334])
+	id 1xia9w-00000004GtQ-06Cc;
+	Tue, 29 Dec 2026 16:34:48 +0000
+Received: from mail-qk1-x735.google.com ([2607:f8b0:4864:20::735])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xia9p-00000004GqN-22jl
+	id 1xia9p-00000004Gqc-46aG
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 29 Dec 2026 16:34:42 +0000
-Received: by mail-wm1-x334.google.com with SMTP id 5b1f17b1804b1-4bf379eea15so12853495e9.2
+	Tue, 29 Dec 2026 16:34:43 +0000
+Received: by mail-qk1-x735.google.com with SMTP id af79cd13be357-953020da262so952380685a.2
         for <linux-arm-kernel@lists.infradead.org>; Tue, 29 Dec 2026 08:34:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798562080; cv=none;
+        d=google.com; s=arc-20260327;
+        b=T5v1lDFYy1N+oU29q4H4yZSNV8o58zrLHa6hJvYrXIMdC4XlMzTLkNDNy/ZpTGTIzL
+         BtdpIhZy284FywnHo7NA69NEQ66zxG6/10c1YESPDmuuWcf9D1vpNpvDDSkywcCn6LWE
+         G2JKpk9KZj1OxCCEBeg4zScg0rHn/TOkumuB/porQifQjh26DgzMOXXzkC2tH8NRMqeJ
+         gnFvp//frNmHfC2mT6ew0aKR2YbRKe5Fy0xbQ2oPNfAecCFjXwRR+848wHQgIOWTAIAk
+         k/ZlJbjL4geP5OMhk5rpwVyi3HN7tu1Szewp2kFfqcv3do6EaCSD+sKsudwTnwROm/Uv
+         a8VA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=rdZTmslhPq7OeZKxTfecjGEFAz63lRmLnKDF7XPrUQE=;
+        fh=egsqwe3+vyfb1s9GrAhuYe66fraGXASr8vN2iTIkVGA=;
+        b=EXoP9A5tQnIaYjsmYQKfG3QbyEhyhyHmBsO2tiY3V1HOtqieBlxYgczrJOYpYlddEh
+         eC0pQ17cQWJV/vGaGAnhz6sIh4EQWmfEbxjE9xZJuAMBGIvFcWABYV/UYv1Ous6f/08E
+         2gm0lrTXTLzY3rE87oM0cELDNCv0dETn9n5ByAuLQQ/K4KFCj4f2bzvBraFullvwmoKb
+         eO85JEo59PGIV7KQZBCQBbNEkM3s797ontnzC7o2882znDimfI1bzPVaQ8a+LZDFvL09
+         2ktZtKQO3hkUPzxR0Nt0yZqTTZzCHfGIf4lsuC5TIz41T8NyUAVQCXP+tvLSsm3/d2kW
+         ekpA==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1798562080; x=1799166880; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LaWcEPGbCgW0Q48LQgcPWiOHXyZydxvcI3tffeKnM58=;
-        b=Sm1JzzeYy41kqX5ENGR0dQpcQ2SsopnDtI6Xcue0sWhDr8SsRG/zBIA6KqvFeElVZd
-         DwBARvCs+cDtajsSP9tXCrzaxME+kLl+r/g+74/hZBGDUH/zvuaRx4sIMqsoqGNYmWnd
-         FzvDpZU0EVjwy+/QrELdk1/Oj0oe4Sc6RYUK4=
+        d=gaarai-com.20260707.gappssmtp.com; s=20260707; t=1798562080; x=1799166880; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rdZTmslhPq7OeZKxTfecjGEFAz63lRmLnKDF7XPrUQE=;
+        b=pX7WIrfkzZ3MqzZdFN8aUpCAaI3cctDzyIZI66p3KKY4pv0evJrrxAj2uY1Am93p/C
+         L6l5/Lms5DauZhExinhDMfPVmEqaINohndUg3+18Uaa7ZoTsaD/YHtCswwTIxvoKeUC6
+         BA6he0f8yk9Hz+1teLOD1JqT3Wer/i1JNrqVklVpe0+AP50Zdx1D1WuKcqHg9c/sWPq8
+         oGRWEt63kJ8aBYLqqLQn6m557rabbNdoMyt9GiTvGrIU0aRxecas+LqPSmSEJrKgVzlb
+         9eZAGEEMFHQQdYgNQRzY7kRGyiK9v2czkmTAWKVjhhsQhR4T2irnCxUyFTcNoIZ+84u6
+         VIGw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798562080; x=1799166880;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LaWcEPGbCgW0Q48LQgcPWiOHXyZydxvcI3tffeKnM58=;
-        b=agfVcPwfipFH5qTPDCIJ400OEUCFSQDdagslY55yR9tIS9ek2RrCjnmZQz/xE63LrM
-         D68JOagRv1o67yKLtrnswXwB4FKTVYs6yOZ2fiK00kdleQvWmZ7kZqleB5yvKjpYxVcw
-         EqJaukATYag72Rllv2ZhuKNDx6uh7W2leXw0J5J/mXClCIPxNEDDOqrPKmtbWNJB/wnc
-         ZyG6y6tY50cw3Rw2HzXoggXgYNJH3B+AYdfzpwXq7EB6NQ3VzflJIVp8IIGf3ctn+o5s
-         OALGOag9b798BTYx8D7Rm/jaYU3y7jEy/v547HO53FELv7sfHTGiu9e1I25/2+fOS9uW
-         Ksvg==
-X-Forwarded-Encrypted: i=1; AL+hErFPlkNIJpZWy/1sjF0Zd41/0xAcqNJcYWQ7cVANX82mq8tPpP6IEP1TDeoT6qa3jIpUkP+JAs6RM4luKDLn1A5+@lists.infradead.org
-X-Gm-Message-State: AB4q+uECBjwvjpnzoOcbeHAiA7WR6V1lTF5jZbI2x61GOCfxFlrt76a3
-	guZOrXHTiQNyzkqino1iA2VvtJpyP458pilPzWzmrehfvVNyZCTGmvfs1vmBtFRmnVg=
-X-Gm-Gg: AZFdTZe2pfIQS964GsdaVdtn+2AX9U+V3crdbXxPuf9M3NwpgNjK9dxdf4LwCJr/B1v
-	IeJhglrdvQYtaGtIzQgbBK7PQvoHW08gC2x4MTIGXwshmEIdEw/nnxwOFSHISoJmCzzfCeejo1B
-	K7E235hq4M44ZxhHQDrwqWw+z3rnlOHjazg9QqMDBN1NlMcr0VwGIqIDM/rpH0RDdPoSqrJlY6y
-	pRD8kVmOCd/MvBmit3rr82+xP/XuHh3/2kksLuFOs10zhpm3GLpnhJpj6M/mC1x5qYUcfgpmhe8
-	BG2TeMux0OG+cCw5SPv2UqFCkN+oie2AHcuDA9K0yfmWf4dUh9MQziZcDi44UtE+i16YDyMejG/
-	O/+zZtGvY1rk+jvgEkovLx48OE50AVdzeq5BwOdpPgbIiMIOCRpjUKLYy6irSY/QIgb+hO81iR0
-	e2yMi6wtx4im5IVLlTxoLpic0aYk9V5odIPBbpQqCNfymvCRidBfJ/jQ1bOxeUrcQyPgS3f2JRM
-	10jZpiYjAADmSRuYIAwkQsRYEXPM6+WwCB6AoDYNCU7Mt8UWnJcTo3ktaDSFsPTAB2GPGDWEELV
-	PoQXJVN1nP1d46Ttgz+sU724Muk3ht9W98kgHqNOG1n8oyQmp2ktsZ0SSkRegtC6QeXENVZRhtX
-	ce3+d+DgCti28Ia5bdV7aiQtkaDsEIABN7Bv2Kbe3ii9Qnbln/2++r2103QfZsHjAkPY6J6FPxw
-	85PNNanbbvC2ykUGjePIJLF1l+7kx++bvj0pLd3mmtymdoPeYUZ2yUwF12O23fpHkKWw==
-X-Received: by 2002:a05:600c:1989:b0:4bd:b2e4:98a1 with SMTP id 5b1f17b1804b1-4bdcf8aae73mr361382515e9.14.1798562079923;
-        Tue, 29 Dec 2026 08:34:39 -0800 (PST)
-Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-79-20-99-72.retail.telecomitalia.it. [79.20.99.72])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm851597905e9.13.2026.12.29.08.34.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 08:34:39 -0800 (PST)
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-To: Maxime Ripard <mripard@kernel.org>
-Cc: linux-amarula@amarulasolutions.com,
-	michael@amarulasolutions.com,
-	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	David Airlie <airlied@gmail.com>,
-	Fabio Estevam <festevam@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Marek Vasut <marex@denx.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Simona Vetter <simona@ffwll.ch>,
-	Stefan Agner <stefan@agner.ch>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	dri-devel@lists.freedesktop.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 2/6] drm/lcdif: Stop the controller in hw_reset
-Date: Tue, 29 Dec 2026 17:34:09 +0100
-Message-ID: <20261229163429.400131-3-dario.binacchi@amarulasolutions.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261229163429.400131-1-dario.binacchi@amarulasolutions.com>
-References: <20261229163429.400131-1-dario.binacchi@amarulasolutions.com>
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rdZTmslhPq7OeZKxTfecjGEFAz63lRmLnKDF7XPrUQE=;
+        b=P1XRWQxFoIyFgHAdrOmXfWtby96O6DFDgAkdnJgaCQVc1UhjygFAQdT/Rya8Iiejlk
+         D2/M4HSpDnQ3OC4m8McWtQ6BRXL5/24M/DbxuDqHYERgaabfGEoObojzrvzGA3FwYOiQ
+         Pd9OhFV6y62Hrqemeei7V3xG3uHv4Prb0Sp4SFbt4I/1wh7NieaXBx0xrBlGZEcXxsu+
+         ucFoXvHaTctZK0f9c/o1Qwx5N9EQGIVbYn/9TOJ8nnbEXxJHWn+t9JxFxBjAoHUlVXd0
+         F8H0/iwGbVAbyIvhrso/0oN8UT4195KWZLHDzrW7dCSs9SPEh72Rn8uEIBqS8C7np4D6
+         fjjg==
+X-Forwarded-Encrypted: i=1; AL+hErFQFwC0YNwwTLdQ8T3mVvJMopTBFqLVW/tSaBUx3noWljzgkAvLZ1H/O0SGkkyev63G/KzEeMEMBM92lJJrId7k@lists.infradead.org
+X-Gm-Message-State: AB4q+uHSaSl2r1FCZ59uB3DozuenL/DgJ8LY/wahHV5ZIJTdtfdxLYbJ
+	NWxgCl6EtPYcP04bnTdqpSzStBBcSCcGRFdL04i1FeusvBNqHcq03USUFYPe1OKFROZAMD+GqoV
+	Hn+eJd8w3IkqnvW7/hhP/ONmGIa9qZeydIdo6I75S
+X-Gm-Gg: AZFdTZc7NklgLLsXuVJ/Gj3EyIeWnxAI2Rl3lFfeEXi5W+G0Kuy+SHdB/QfyYE4WnBu
+	Zlxb5Ycrsa7qLFfAjir42sCAR5hsONVbTuCn7Q1PPc4AeKUNKi52+Qzd7NHPBpW1xAn39XKxCAc
+	EardIEdvcggWZ8iVg32oBbadO0wspuxnPvj+Aonn3wd3XujDSENyHMueTHprOMs+XyfNthJ5hb6
+	miTIZE0ZRZRaCmjRpntoxc0RZYS4UuAeBedBKGljcaEzleuzt1GMKY4bnz/ChuVhZB7ShYzxM+F
+	vG1rz/B7zG2g90Vh9qrkYe6EZtztJgDAj0X0Zo6MxcqfMxqlD6zqoaIJrMznGLy2NJVPNDokqwi
+	kyiBCvyqU6VUjli+agiD9rrzXrbswZNlu+b0DhkmeF4WbSQU4gMjK5dz+UtFqgXoOdhYnd1fGif
+	wEjCuLb5900yAuBNgz
+X-Received: by 2002:a05:620a:4409:b0:949:70ec:7e98 with SMTP id
+ af79cd13be357-9562ad92145mr4149950985a.40.1798562080518; Tue, 29 Dec 2026
+ 08:34:40 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261226-r36max-st7703-v1-0-cf923fe4b369@gaarai.com>
+ <20261226-r36max-st7703-v1-1-cf923fe4b369@gaarai.com> <179846220666.103090.17846600133109144060.b4-reply@b4>
+In-Reply-To: <179846220666.103090.17846600133109144060.b4-reply@b4>
+From: Chris Jean <gaarai@gaarai.com>
+Date: Tue, 29 Dec 2026 10:34:29 -0600
+X-Gm-Features: Aa3M54q_XD-8LagyzlVVSebD7voANP2RbTLzttNM-awNrUNgd1P0C_U9MN482s0
+Message-ID: <CALNFm-ACK3HwygiO4Q_9nFTZ9tFQbWUUo8ydYdwNDX-MLVuF7A@mail.gmail.com>
+Subject: Re: [PATCH 1/3] dt-bindings: vendor-prefixes: Add Aislpc
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, =?UTF-8?Q?Guido_G=C3=BCnther?= <agx@sigxcpu.org>, 
+	Purism Kernel Team <kernel@puri.sm>, Ondrej Jirman <megi@xff.cz>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	Heiko Stuebner <heiko@sntech.de>, devicetree@vger.kernel.org, 
+	dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_083441_569180_EFC7AB97 
-X-CRM114-Status: GOOD (  15.14  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261229_083442_125067_41D45190 
+X-CRM114-Status: UNSURE (   8.30  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,79 +127,18 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When the hardware state can't be read out, a controller left running
-by the bootloader is reprogrammed while running on the first enable.
-Stop it in the hw_reset hook.
+On Mon, Dec 28, 2026 at 6:50=E2=80=AFAM Krzysztof Kozlowski <krzk@kernel.or=
+g> wrote:
+> This does not belong to commit msg, but changelog.
 
-Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
----
+Thanks, will move it below the --- line in v2.
 
- drivers/gpu/drm/mxsfb/lcdif_drv.c |  2 ++
- drivers/gpu/drm/mxsfb/lcdif_kms.c | 15 +++++++++++++++
- 2 files changed, 17 insertions(+)
-
-diff --git a/drivers/gpu/drm/mxsfb/lcdif_drv.c b/drivers/gpu/drm/mxsfb/lcdif_drv.c
-index 8e263e6589e6..4849326eea61 100644
---- a/drivers/gpu/drm/mxsfb/lcdif_drv.c
-+++ b/drivers/gpu/drm/mxsfb/lcdif_drv.c
-@@ -26,6 +26,7 @@
- #include <drm/drm_gem_framebuffer_helper.h>
- #include <drm/drm_managed.h>
- #include <drm/drm_mode_config.h>
-+#include <drm/drm_modeset_helper.h>
- #include <drm/drm_module.h>
- #include <drm/drm_of.h>
- #include <drm/drm_probe_helper.h>
-@@ -38,6 +39,7 @@ static const struct drm_mode_config_funcs lcdif_mode_config_funcs = {
- 	.fb_create		= drm_gem_fb_create,
- 	.atomic_check		= drm_atomic_helper_check,
- 	.atomic_commit		= drm_atomic_helper_commit,
-+	.hw_reset		= drm_mode_config_helper_hw_reset,
- };
- 
- static const struct drm_mode_config_helper_funcs lcdif_mode_config_helpers = {
-diff --git a/drivers/gpu/drm/mxsfb/lcdif_kms.c b/drivers/gpu/drm/mxsfb/lcdif_kms.c
-index c67f58a408d0..f9f72b9cbd8a 100644
---- a/drivers/gpu/drm/mxsfb/lcdif_kms.c
-+++ b/drivers/gpu/drm/mxsfb/lcdif_kms.c
-@@ -589,6 +589,20 @@ static void lcdif_crtc_atomic_disable(struct drm_crtc *crtc,
- 	pm_runtime_put_sync(drm->dev);
- }
- 
-+static void lcdif_crtc_hw_reset(struct drm_crtc *crtc)
-+{
-+	struct lcdif_drm_private *lcdif = to_lcdif_drm_private(crtc->dev);
-+	struct drm_device *drm = lcdif->drm;
-+
-+	pm_runtime_get_sync(drm->dev);
-+
-+	/* The bootloader may have left the controller running */
-+	if (readl(lcdif->base + LCDC_V8_DISP_PARA) & DISP_PARA_DISP_ON)
-+		lcdif_disable_controller(lcdif);
-+
-+	pm_runtime_put_sync(drm->dev);
-+}
-+
- static void lcdif_crtc_atomic_destroy_state(struct drm_crtc *crtc,
- 					    struct drm_crtc_state *state)
- {
-@@ -655,6 +669,7 @@ static const struct drm_crtc_helper_funcs lcdif_crtc_helper_funcs = {
- 	.atomic_flush = lcdif_crtc_atomic_flush,
- 	.atomic_enable = lcdif_crtc_atomic_enable,
- 	.atomic_disable = lcdif_crtc_atomic_disable,
-+	.hw_reset = lcdif_crtc_hw_reset,
- };
- 
- static const struct drm_crtc_funcs lcdif_crtc_funcs = {
--- 
-2.43.0
-
+Chris
 
