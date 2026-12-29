@@ -2,74 +2,116 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 919D5606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 08:56:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30BD6606A686
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 08:59:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WqqRZluF;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=DLw7sIod
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qlC4s1VX;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gUaoyHLZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:
-	Subject:From:To:Cc:Message-Id:Date:Content-Type:Content-Transfer-Encoding:
-	Mime-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=NaQzlcs0iUxWZB4PMhLelXa8ssdLz+5ifZI+dF8oyGc=; b=WqqRZluFbo5uZE
-	Ue0sjNHYrbyXsGOndO8ilNeGm+5B2KBtWa9ufX1axY/8DyOQxzHhZNo8texBX/morerYG/AFGOWVS
-	tUlTo+RB5ZmpM1wu620PYHgyisxJmpemwq4ongqHeaeTlKGrcaIKEYAzZ8a7xPDBmZzOBlzb2WV3I
-	vOGe3uDHqK/36dddEtSl1jqAelGJ4CWKhjalFs/1aNqhPhgPvdVH8m+GH8KEcqpWLyfybJD9i4F54
-	hv4pn1ragWKn1GDaaPK9qU1dxqZYG3uie1z47UFxrdp6uL1bLti/JuTvp9eDokFG7ShPV3PtK1aIE
-	Yqsg39V/5ZckYMOp60bg==;
+	List-Owner; bh=tsSL5VVqZsjiq6/hVKK1MtAT7mKRRwBvsUJaUE2DwII=; b=qlC4s1VXBG8auF
+	QNjEo69BzkNIkVjVnPiMGCJk7LY1/oy4ouj93TmsI7xBcbH3D1LDO9EieazjP0dP84o1GjAHNO556
+	UVGqNB3O4pA3VhesnQw9N7s74abMq3aLp9Z/GbxE65AxAfbyuw+eLb+YgQDXdAtSFeosyC/7/4/jo
+	+yAzRgx66fcNkCbfOy8Cs1G7GNDJUd1chwKMJu+dbAe9L9xbZd6uMUQrO/6uqHIviQjlReKVflpHT
+	dkR9h148xQQeoz0E/B5mIlUqaTwONfXwgdHes/33Xx8qeS/OVk606tmudHvofbyInogFKDNVu+GeC
+	ddxmHc6TmNoDGFoFGCMg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiT0i-00000003gca-2mrb;
-	Tue, 29 Dec 2026 08:56:48 +0000
-Received: from smtpout-04.galae.net ([185.171.202.116])
+	id 1xiT36-00000003gt8-3V9k;
+	Tue, 29 Dec 2026 08:59:16 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiT0f-00000003gbD-2zff;
-	Tue, 29 Dec 2026 08:56:47 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 62821C12D6E;
-	Tue, 29 Dec 2026 08:56:39 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id D960160772;
-	Tue, 29 Dec 2026 08:56:39 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2C61B11550051;
-	Tue, 29 Dec 2026 09:56:31 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798534598; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=NaQzlcs0iUxWZB4PMhLelXa8ssdLz+5ifZI+dF8oyGc=;
-	b=DLw7sIodCbDZ1eJR4IYI0oO0s3Y83R0mFiRbIbof9aiQG05J/+lDIabscKnQxTeZNFHs9j
-	xBva3b2P9NBO8tuoAJRD13oNLqZqOyAmJrFmQ75Mxd5VX3xUjyEo79BZHHtDIkTwIpNXOC
-	uhnpqY0lQdM2eyUPBbUex12FHSH8OnfuAvkmIrUJlwymUNvDZiMza+0+CylXgQqkqkzqd4
-	XwfnJbVBMPlrk68RWCV+0NpiXGrivF1X6piLxxYxi5UP4SdOl+RKoJApTXl4ACFLy8GeXu
-	YgVRVXKpOMd6Zm0a35djM+r4Z3jp/sZWghkuZrVR0asjUd0xDI+VFv2bs2yaOg==
+	id 1xiT36-00000003gsj-0HpI
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 29 Dec 2026 08:59:16 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 899AF4026D;
+	Tue, 29 Dec 2026 08:59:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D36E1F000D9;
+	Tue, 29 Dec 2026 08:59:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798534755;
+	bh=tsSL5VVqZsjiq6/hVKK1MtAT7mKRRwBvsUJaUE2DwII=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=gUaoyHLZCDpnpo+GZt/AnJm7my9XmK4dB/Wegfxa4qgJ93vpQLMelZAgDvtM0AvJ/
+	 JoxG5Fbo6gqcxu6fPe7LPhsYAmCUZTjcwAPHgDb2dhDF/p51FAJzqhBDkjM1d7TbgO
+	 AU/Azk/p3ZDELSalrJCP6hH8aSyLbt3QtGJyTR43kFh+ovGyXxuT6s6/W1/fJEZmV5
+	 q4QH3YdfMFCtpGzgdNUZNg5hzVFT2o7rDvKi805Q+gI9FJH+eldRYghuG1RnGnEbKo
+	 Mp+hGgCyNCiFX7MCROA1hlZcWfAOrx87jGsoyR+iESHs+m4A+MejpUdbAQWz7G3jyO
+	 TLDv2oPf+itow==
+Message-ID: <9491bbdf-4022-409e-90b4-4bfa57f3f033@kernel.org>
+Date: Tue, 29 Dec 2026 09:59:05 +0100
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/5] dt-bindings: pinctrl: samsung: Add zuma and zumapro
+ pinctrl compatibles
+To: Luka Gejak <luka.gejak@linux.dev>, Trijal Saha <trijalsaha2012@gmail.com>
+Cc: Sylwester Nawrocki <s.nawrocki@samsung.com>,
+ Peter Griffin <peter.griffin@linaro.org>, Linus Walleij <linusw@kernel.org>,
+ Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Alim Akhtar <alim.akhtar@samsung.com>,
+ =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
+ Tudor Ambarus <tudor.ambarus@linaro.org>, Marcus Ramberg <marcus@means.no>,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-samsung-soc@vger.kernel.org, linux-gpio@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261226165841.95848-1-trijalsaha2012@gmail.com>
+ <20261226165841.95848-2-trijalsaha2012@gmail.com>
+ <20261229-healthy-courageous-uakari-6a3bbc@quoll>
+ <5B003C25-B525-4B15-ADDD-F5970A3671F3@linux.dev>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <5B003C25-B525-4B15-ADDD-F5970A3671F3@linux.dev>
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 29 Dec 2026 09:56:31 +0100
-Message-Id: <DNX3AWV351I0.ROIT4KYHE995@bootlin.com>
-Cc: "Cristian Ciocaltea" <cristian.ciocaltea@collabora.com>, "Maxime Ripard"
- <mripard@kernel.org>, "Luca Ceresoli" <luca.ceresoli@bootlin.com>,
- <hjc@rock-chips.com>, <heiko@sntech.de>, <airlied@gmail.com>,
- <daniel@ffwll.ch>, <dri-devel@lists.freedesktop.org>,
- <linux-arm-kernel@lists.infradead.org>,
- <linux-rockchip@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-To: "Sasha Levin" <sashal@kernel.org>, <patches@lists.linux.dev>,
- <stable@vger.kernel.org>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH AUTOSEL 7.3-6.18] drm/rockchip: rk3066_hdmi: Convert to
- devm_drm_bridge_alloc() API
-X-Mailer: aerc 0.22.0
-References: <20261221171316.1184659-1-sashal@kernel.org>
- <20261221171316.1184659-439-sashal@kernel.org>
-In-Reply-To: <20261221171316.1184659-439-sashal@kernel.org>
-X-Last-TLS-Session-Version: TLSv1.3
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_005645_897766_EB1F1C50 
-X-CRM114-Status: GOOD (  14.68  )
-X-Spam-Score: -2.1 (--)
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,50 +122,57 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon Dec 21, 2026 at 5:55 PM CET, Sasha Levin wrote:
-> From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
->
-> [ Upstream commit 5c0cdbee4fa4a621f871d6dc825e759db08a1a4a ]
->
-> Bridge drivers are expected to use devm_drm_bridge_alloc() instead of
-> devm_kzalloc() for allocating and partially initializing a private
-> driver struct embedding a struct drm_bridge.
->
-> Perform the API conversion and drop the now redundant manual
-> initialization of the drm_bridge funcs pointer, following the pattern
-> established by commit 9c399719cfb9 ("drm: convert many bridge drivers
-> from devm_kzalloc() to devm_drm_bridge_alloc() API").
->
-> Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-> Acked-by: Maxime Ripard <mripard@kernel.org>
-> Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
-> Link: https://patch.msgid.link/20261001-bridge-alloc-conv-v1-1-f0a1fe040a=
-86@collabora.com
-> Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
-> ---
->
-> LLM Generated explanations, may be completely bogus:
->
-> I've finished the investigation and am writing up the verdict. In v7.3.6
-> this "conversion" is really the fix for a crash when the RK3066 HDMI
-> driver binds.
+On 29/12/2026 09:56, Luka Gejak wrote:
+> Hi Krzysztof,
+> 
+> On December 29, 2026 9:29:17 AM GMT+01:00, Krzysztof Kozlowski
+> <krzk@kernel.org> wrote:
+>> On Sat, Dec 26, 2026 at 11:58:37AM -0500, Trijal Saha wrote:
+>>> Add the "google,zumapro-pinctrl" compatible to the dt-schema bindings
+>>> documentation. Like on gs101, the registers are only accessible while
+>> the
+>>> bus clock runs, so the clock is required.
+>>>
+>>> The pin controllers of zuma (Google Tensor G3) have the same banks, so
+>> add
+>>> "google,zuma-pinctrl" with the one of zumapro as the fallback.
+>>
+>> Naming feels odd - I see no "zuma" on Wikipedia as model name, so
+>> probably you wanted gsx01.
+>>
+> 
+> We used the names from Google's device trees. In zuma.dtsi the root
+> compatible for Tensor G3 is "google,zuma" and in zumapro.dtsi it's
+> "google,zumapro" for Tensor G4. I couldn't find a gsx01 model number for
+> either SoC there.
+> 
+> https://android.googlesource.com/kernel/devices/google/zuma/+/eb90f286/dts/
+> https://android.googlesource.com/kernel/devices/google/zumapro/+/23fcad2b/dts/
 
-Uh? I'm not aware of any bugs fixed by this patch and I don't see why it
-should be in a stable branch. It's converting from an old to a new API, so
-it's a good patch but not a fix AFAIK.
+Trivial search or Wiki gives you model, no? We don't take downstream
+namings which are completely different than upstream. You must align
+your work from downstream to upstream, so to GS101.
 
-Luca
+> 
+>> Anyway, please provide in a reply the link to the SoC patchset because I
+>> cannot find it in my mailbox.
+>>
+> 
+> As far as I know we haven't posted the SoC patches yet. Trijal has the
+> initial Tensor G4 and Pixel 9 support here, including the pin controller
+> nodes in zumapro.dtsi.
 
---
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+No problem, this patchset will wait then. pinctrl is unusable alone and
+there is no benefit in maintaining drivers which are unusable.
+
+Best regards,
+Krzysztof
 
