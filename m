@@ -2,102 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AF6B60A3835
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 01:02:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B42B606A683
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 01:02:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cNDqKYoR;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A3+sUUhV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iaA6M8rM;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GQ1CKLk2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=+YNilRa+FhA6u9f/vo6GZk5Y4vBCZ+BKcwGGHwoRcl4=; b=cNDqKYoRSbTrX4
-	yvfE2d07ZAMwkDdWtpLgzgh3rhNvo6MBm1vy6M0Qdia3zTLaZTcOjNe6gms3Iyvt7Mnbvojxpa76A
-	nOko+Sy4zkdPGN/lrl4w05nIXDDjMkbgDruIjeAbQowzZOO1r2xRzsrW1TGi1HRPofQrwtQCAbbzy
-	AmBvPXRS+VD/8peMG+NCnLLdCIrMqbAqCX+YMKpi/ZL3ecPU9cwC+pKxwq35dXlxM6jrt9MVTCbzb
-	O2Oupm8+Ucr1Y9JLy81x7wtAW2TlJyRwDgemQS3DqX+bnDIa9FwZqkDfLLiqjawK6WA2eG7dix8hr
-	u5urAq8Jr5Fh3/e0gKrg==;
+	List-Owner; bh=gxEWDRadV+qGpFzHaLIdpgYY8zv4sQCi7oA4nAA8fNc=; b=iaA6M8rMbqF24g
+	bFMfZQSjOwPdQQaHlzKGl9VL+9qoclz+7hk+G5KajA0x8AckiWWPirQLd8A+EcDadI8S1DX9o3L9q
+	7qUvgIyQHAjE4WZAFCXtVL0VU4ClC4yJHCzbdT4dYemFVxCuAcQ3cWrivH2jpql3W7Bt356ZCCAIy
+	XS1zXn8vWtCcG2Vv5mAkW0iTeudnrcnEwX0JjnHhBgrCQojDViWKZLCFanvtnlrNsaEvmpaPPIxlv
+	Rq6944/qcOyfyVtCTTwurCtwRrFfQZtv1dAVHYTytgaP4j94BLzl6ld3eLKLqR0lIlvyOMiVD17HC
+	14gDEQ+Z+xWiPLGFwGJA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiLb4-00000003DpW-15UU;
-	Tue, 29 Dec 2026 01:01:50 +0000
-Received: from mail-oo1-xc32.google.com ([2607:f8b0:4864:20::c32])
+	id 1xiLbT-00000003EBe-0zBs;
+	Tue, 29 Dec 2026 01:02:15 +0000
+Received: from mail-oo1-xc35.google.com ([2607:f8b0:4864:20::c35])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiLax-00000003DkE-1VBD
+	id 1xiLb2-00000003Dnp-2aKG
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 29 Dec 2026 01:01:44 +0000
-Received: by mail-oo1-xc32.google.com with SMTP id 006d021491bc7-7321702c4f9so3211012eaf.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 17:01:43 -0800 (PST)
+	Tue, 29 Dec 2026 01:01:50 +0000
+Received: by mail-oo1-xc35.google.com with SMTP id 006d021491bc7-71d6627acb3so3405711eaf.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 17:01:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798506102; x=1799110902; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798506108; x=1799110908; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+YNilRa+FhA6u9f/vo6GZk5Y4vBCZ+BKcwGGHwoRcl4=;
-        b=A3+sUUhVtBBibjwpGpONq2LFSLdDJOPYmwm3m843Gb5WrBiLXi0d2uFt6eVYr506ri
-         Xt0zoQyOH0sfNvx5McOiVEV5Xduk7R2vSD26TPI1Yzgr8MyFWczz5JV3M0YI43Ue7tFL
-         9WGGv8uoUqgKs/HJ+pdikfAaDW+Sjub8iwwodDVuIFfI8XG1LnHPkcakDJFpUzQ7E0jk
-         oU5C86jSalIeYOIAZgercpO31B/aXVdTFkOJeYbADJ7NuIhjcs+SKARjse8geBBPide9
-         nNXg3ZNlUvXlWRIyT8bWEz9yW3FHqKX157eAp+tJVAeRKMvD2CK6MZVyxjjXOlGOtkhR
-         ABDw==
+        bh=gxEWDRadV+qGpFzHaLIdpgYY8zv4sQCi7oA4nAA8fNc=;
+        b=GQ1CKLk2F1ssF56hQLPuIvZngQD0trpBaNln2Zf4BlDVr4VzA6IIKbgT/3xct0SvQ1
+         z350/Fj1z3bmkkCf+1251P5jYmxnQywVvMsplUBfUVJtzWWOeQnzDNzMxF+4jbXu5+gR
+         EKwhV9JyGdd4pfotztaeKC07QCHBmAza34+S+UVP8JPbGpLywpmTVcfg7eDsYEXG33kG
+         H9DsCQP1HfcYm2ykDyVWl5W5o5QJLlCZhK6IOmzC5TjGeC3ltyMWkenBTfGe9T+wiIL6
+         ER27j+IPwA5Ra7BaMjFF8s0C27RTD6EmptOBhhc4HUjG0pMbM46OfW/X/rDPRZd0OgJJ
+         7hvw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798506102; x=1799110902;
+        d=1e100.net; s=20260707; t=1798506108; x=1799110908;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+YNilRa+FhA6u9f/vo6GZk5Y4vBCZ+BKcwGGHwoRcl4=;
-        b=FS21id1UjDPEDoyhYPDwObxHg0ts4eSeRkziZyruiU60+uX2DU961SLALdc321Sg9o
-         wqWwvic5fZCneAaMTlmPZIb78FvvYtrhDtICxw6n/qflV6fKwSDqKYfJLlg3f1te7eyC
-         uHsyykcDkRO7QsQbDIzsaynqNVbrZAvRYchiafe+jRumf8I5N4VrA4UY/a7qG5zmB+z5
-         9PjpFGShX3yql2hT0SIpeuYsyFnbfaEHJWw9CJZsDDCs/MWX/UnCTBzc4Pio8ep85YEX
-         4aOkcY9xxCjjWp4QDQEYeK7SJSoaJ7KutZjFK3zye26RMKzn3ERxEfOV8/2g9hEZqkJW
-         hyaQ==
-X-Forwarded-Encrypted: i=1; AL+hErHeIB8s8Kw7uk6ylzSAm33YnrCgK6NE3GQrxE+M+GkSQXXiiVyJuybY11DtoYLEAWK3bCdjatZD6HeUd+ZxqGTg@lists.infradead.org
-X-Gm-Message-State: AB4q+uHcdKAv31f6BbMsPBoE0XFtA+O+WWR5fV5uUA3ZQBCa3KNfDgZA
-	KOQMaqIaW47/3jkrmdY/xAvKphmbTJTEMwieAQjcui3Toc56ASSHQy2P
-X-Gm-Gg: AZFdTZenom8oiJo8N5MxWepvCbq2DWJ83Xn9kJyQXHXCuSmP22P3CBGtLrIQTxq4/bh
-	dmDbVDkVJLglxDEZ0TlfnESsUChduhB1na7vDSfbQ6Y33UKwBDCm+bVa9X1MoQNtf9/o/RiD70F
-	Y1a398y6EgSwBxUWQ3wuXZFlnSzh9eZUte1FpYv4l0XYOXPniJHY0VAxkj6AG0uJ/vQbXc40uKK
-	BPmPEwUlXUi+DOhd+5bc6QpdCatZlNgT3/oNYETFKnOrTGj+eTMiF4zV7yVOAtGXhnO8snBaq41
-	Rii9vRZKXLxi6y99BVT+E7TgjK5q/piLYuumI18ntHtY0SyvsDyGLURSamOtcqMOV2Eq1utqAD5
-	BiYo6jVGo4UtebAEK3BRg1s6xypNsGhIMTfgWuEzhr7nptbp6UaDZzYP4AWdzi07cZnxkn/rJi/
-	asNqIu2jnchr/IFXeIZKkUhnloOK0hDXmOhZ5Mhj/GcoBY/RyugZmhIEwFD5TbhdmxNKNQ/IXs3
-	0krMW6RAozla8ndp7DFauYOrz14FrkZWj5GW62jqB7o+gvb9MRCZkmKhVbn/5aVmzJH3JI7ax9Y
-	8Xnk5ZmlGdG7PvsvgTY1yq+J9PnG0lE2ch92wjsKF6FBRwROylHzNsInY/ybV5A7EwfkZYJDBLx
-	yRMGL0ZffZs6YTc1PmyoAsI2mrIXYYCFYLHqP/1thwBCIYBqaImReqqEJyYA/PyB34IlmxM1eD6
-	ZAgiTTpHNv8yiKIyUJao63hNY2zvOaPMvDvaqmg0KCohGYywIrEWL7A9+sXbNrms7SUmmIpROzM
-	iBF
-X-Received: by 2002:a05:6820:2221:b0:71b:7deb:6545 with SMTP id 006d021491bc7-73ac319571amr12729701eaf.15.1798506102196;
-        Mon, 28 Dec 2026 17:01:42 -0800 (PST)
+        bh=gxEWDRadV+qGpFzHaLIdpgYY8zv4sQCi7oA4nAA8fNc=;
+        b=XKxi/opMzLzFoVk/XdgjWXweqkP8xauyU+d6G/cOlNYQlZ88eTvtKYVSGr/ce153ZE
+         UAWL9sbqfS8i2BidclMrNyPqMpe0WybTNXgcn8DTdI8Wbi+A1LMeQV09HWtHMJTAv17R
+         c5SmUaPYTrz50QQhy4DsuA8EOdXuJ1vadIA57OVWu7pLAM5Du8vEXLQDrsGp792eFbCz
+         JmidrcDcrig+n1PHIVcvHaza0Gi6pWriocamc2lKPzba27nYo2LWDpcCY5S+SoJD3igP
+         tJ4o+UCRtfF1fYiYWsILwhOE0ySrFrAZff9JEZGWVDG2iF1vDHACMhUyGAEZFGSVj+J1
+         /8Lw==
+X-Forwarded-Encrypted: i=1; AL+hErFbBKO0v3cHTZMLnKgUarL6RGwJtzMiTSlRA5CcGGxhpGEFLYQK6YdbxQcAqjeQ1U27ptXCuEb+KdZX8hR4gWOi@lists.infradead.org
+X-Gm-Message-State: AB4q+uEPKSgvmTmZHh/pQ88Ry1r465Z/sr67q+ntLmvJqLHa9yaMqnJM
+	8FhAtpxz/N3a2lZrznux1PGyw51CFH0W++EfVvcQrqoY7XpgLjWlO7Bs
+X-Gm-Gg: AZFdTZfGkOGJd3dCeloJ/QhNrd/h95jxZKLgRKlv5syh8MRenSBSHhyTHGf5f4L6xu/
+	VPYnxcM0GEYArO8u5lMthv038AK5fAFsX/zRegZGWdrRFxuPVG2lZDe71eZTlDWjDIA5yqG8eZ9
+	OOmWtPuA6h4c2iEJNipC4f0m5M2J1elX6zmSgK/4w+oSshdp6y21W2n45an9dKGTav6r5PVthIv
+	v5NI4SlCxCPSfc9OG+huIRgWVSUaUU7aP8VpNMBT3SAHhUDoHSxEhTS+cDn5oXIZi4jCbkiy8MM
+	X0Xi82A/r3Xkvm0Rn9HvqMFoNaBanKimFlZjArHYCEvtri8ji6E3Wd6Brx1pxmxK5cjyrJL2Yw9
+	jEVo0W52QghsgjOF4vR/281WFWn6AyvBXAPJCWG4xswRd9nhxCEQ9CahveSmGzjh86D0uYVhvee
+	OFffN64FoFreW6vrv+ZDiUr34kjH3lWYzN1LmzAmuzGm2NU284hC9h5WVWXvtFRoQ3JKt6puz7k
+	nnm2Y3ipGWavYV6CrpKJ0iC6QPcoN4wu79WKzTWtVYh9i3YslY7R9gydaOSvNeRGzyH9QREx9UT
+	48YHiDwkRIqO3Wz5UTZNNkjKFY1Q03YoGsj1uafMS/cJ2KGMsQ4hri3R8ghxBCoQkb319UVYqD4
+	rm8cjl0QfmXsugQaSzICunfTq0NhPDbdh/mIndgzu44yA/eQDCYvJjNaeyOo72pEZ8uJ8wv5Bhz
+	QhS+z8r+A7G4yCWVgskpf3Y+ZLMHZInHAPES8DTMkpceDI18LC7o6yKAfbSvc0bTO6vNSRxGE5R
+	0m65w==
+X-Received: by 2002:a05:6820:c746:b0:734:6432:7828 with SMTP id 006d021491bc7-73ac400296fmr14736586eaf.31.1798506107898;
+        Mon, 28 Dec 2026 17:01:47 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-730571f86bfsm22743691eaf.4.2026.12.28.17.01.41
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-730571f86bfsm22743691eaf.4.2026.12.28.17.01.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 17:01:41 -0800 (PST)
+        Mon, 28 Dec 2026 17:01:47 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Mon, 28 Dec 2026 18:01:13 -0700
-Subject: [PATCH v6 06/25] clocksource/drivers/cadence-ttc: Pair prescaler
- writes with their clock change
+Date: Mon, 28 Dec 2026 18:01:18 -0700
+Subject: [PATCH v6 11/25] i2c: cadence: Reject input clocks beyond the
+ maximum SCL divisor
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-submit-clk-parent-abort-v1-v6-6-711ca1c55cfa@gmail.com>
+Message-Id: <20261228-submit-clk-parent-abort-v1-v6-11-711ca1c55cfa@gmail.com>
 References: <20261228-submit-clk-parent-abort-v1-v6-0-711ca1c55cfa@gmail.com>
 In-Reply-To: <20261228-submit-clk-parent-abort-v1-v6-0-711ca1c55cfa@gmail.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
  Jerome Brunet <jbrunet+clk@baylibre.com>
 Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
  James Hilliard <james.hilliard1@gmail.com>, 
- Thomas Gleixner <tglx@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Michal Simek <michal.simek@amd.com>, linux-arm-kernel@lists.infradead.org
+ Michal Simek <michal.simek@amd.com>, Andi Shyti <andi.shyti@kernel.org>, 
+ Wolfram Sang <wsa@kernel.org>, 
+ Shubhrajyoti Datta <shubhrajyoti.datta@xilinx.com>, 
+ linux-arm-kernel@lists.infradead.org, linux-i2c@vger.kernel.org
 X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_170143_446918_78402493 
-X-CRM114-Status: GOOD (  22.88  )
+X-CRM114-CacheID: sfid-20261228_170148_665092_3AE57E81 
+X-CRM114-Status: GOOD (  13.63  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -117,229 +118,58 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A veto before the TTC has saved its prescaler can make ABORT overwrite
-the live control register with an earlier value. A rejected nested
-request can also overwrite the value needed by an outstanding change.
+With a 56.4 MHz input clock and a 10 kHz SCL target, the controller
+can run the bus at 2.56 MHz. The largest divisor would require an
+input clock of at most 56.32 MHz to keep SCL at or below 10 kHz.
 
-Validate the rate ratio and prescaler using local state. Reject zero
-rates before calculating the ratio. Save the original control register
-and input rate once this notifier has reserved the change. Restore the
-register on ABORT only if that PRE wrote the prescaler.
+The range check rounds the required divider product down to 256,
+but the search rounds up and finds no valid pair. It then returns
+success with both divider fields set to zero, selecting the fastest
+bus speed.
 
-If another notifier compensates for a faster parent, the resulting
-input rate can differ from the proposal. On a matching POST, use the
-original rate and prescaler to scale to the actual input rate. Restore
-the saved register directly if the input stayed at its old rate.
+Compare the input clock directly against the limits before searching
+for dividers. Reject a zero target before dividing by it as well.
 
-For a standalone POST after hardware reparenting, scale the live
-prescaler using the old and new rates reported by that notification.
-Ignore a nested POST while an enclosing preparation is outstanding.
-
-Fixes: b3e90722f6f5 ("clocksource/cadence_ttc: Overhaul clocksource frequency adjustment")
+Fixes: df8eb5691c48 ("i2c: Add driver for Cadence I2C controller")
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
-Cc: Thomas Gleixner <tglx@kernel.org>
-Cc: Daniel Lezcano <daniel.lezcano@kernel.org>
 Cc: Michal Simek <michal.simek@amd.com>
+Cc: Andi Shyti <andi.shyti@kernel.org>
+Cc: Wolfram Sang <wsa@kernel.org>
+Cc: Shubhrajyoti Datta <shubhrajyoti.datta@xilinx.com>
 Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-i2c@vger.kernel.org
 ---
- drivers/clocksource/timer-cadence-ttc.c | 144 ++++++++++++++++----------------
- 1 file changed, 70 insertions(+), 74 deletions(-)
+ drivers/i2c/busses/i2c-cadence.c | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/clocksource/timer-cadence-ttc.c b/drivers/clocksource/timer-cadence-ttc.c
-index 3c50d6892849..d8873b598ac4 100644
---- a/drivers/clocksource/timer-cadence-ttc.c
-+++ b/drivers/clocksource/timer-cadence-ttc.c
-@@ -82,8 +82,10 @@ struct ttc_timer {
- 		container_of(x, struct ttc_timer, clk_rate_change_nb)
- 
- struct ttc_timer_clocksource {
-+	struct clk_notifier_guard clk_guard;
-+	unsigned long		old_rate;
-+	unsigned long		prescaler_rate;
- 	u32			scale_clk_ctrl_reg_old;
--	u32			scale_clk_ctrl_reg_new;
- 	struct ttc_timer	ttc;
- 	struct clocksource	cs;
- };
-@@ -234,6 +236,34 @@ static int ttc_resume(struct clock_event_device *evt)
- 	return 0;
- }
- 
-+static int ttc_calc_clk_ctrl(unsigned long old_rate, unsigned long new_rate,
-+			     u32 ctrl, u32 *new_ctrl)
-+{
-+	unsigned long low = min(old_rate, new_rate);
-+	unsigned long high = max(old_rate, new_rate);
-+	unsigned long factor;
-+	u32 psv;
-+
-+	if (!low)
-+		return -EINVAL;
-+
-+	factor = DIV_ROUND_CLOSEST(high, low);
-+	if (!is_power_of_2(factor) || abs_diff(high, factor * low) > MAX_F_ERR)
-+		return -EINVAL;
-+
-+	psv = (ctrl & TTC_CLK_CNTRL_PSV_MASK) >> TTC_CLK_CNTRL_PSV_SHIFT;
-+	if (new_rate < old_rate)
-+		psv -= ilog2(factor);
-+	else
-+		psv += ilog2(factor);
-+
-+	if (psv & ~(TTC_CLK_CNTRL_PSV_MASK >> TTC_CLK_CNTRL_PSV_SHIFT))
-+		return -EINVAL;
-+
-+	*new_ctrl = (ctrl & ~TTC_CLK_CNTRL_PSV_MASK) | (psv << TTC_CLK_CNTRL_PSV_SHIFT);
-+	return 0;
-+}
-+
- static int ttc_rate_change_clocksource_cb(struct notifier_block *nb,
- 		unsigned long event, void *data)
+diff --git a/drivers/i2c/busses/i2c-cadence.c b/drivers/i2c/busses/i2c-cadence.c
+index 0c6887da47d1..336e25ad2fed 100644
+--- a/drivers/i2c/busses/i2c-cadence.c
++++ b/drivers/i2c/busses/i2c-cadence.c
+@@ -1254,18 +1254,13 @@ static const struct i2c_algorithm cdns_i2c_algo = {
+ static int cdns_i2c_calc_divs(unsigned long *f, unsigned long input_clk,
+ 		unsigned int *a, unsigned int *b)
  {
-@@ -241,88 +271,54 @@ static int ttc_rate_change_clocksource_cb(struct notifier_block *nb,
- 	struct ttc_timer *ttc = to_ttc_timer(nb);
- 	struct ttc_timer_clocksource *ttccs = container_of(ttc,
- 			struct ttc_timer_clocksource, ttc);
-+	unsigned long rate;
-+	u32 ctrl, new_ctrl;
+-	unsigned long fscl = *f, best_fscl = *f, actual_fscl, temp;
++	unsigned long fscl = *f, best_fscl = *f, actual_fscl;
+ 	unsigned int div_a, div_b, calc_div_a = 0, calc_div_b = 0;
+ 	unsigned int last_error, current_error;
  
- 	switch (event) {
- 	case PRE_RATE_CHANGE:
--	{
--		u32 psv;
--		unsigned long factor, rate_low, rate_high;
+-	/* calculate (divisor_a+1) x (divisor_b+1) */
+-	temp = input_clk / (22 * fscl);
 -
--		if (ndata->new_rate > ndata->old_rate) {
--			factor = DIV_ROUND_CLOSEST(ndata->new_rate,
--					ndata->old_rate);
--			rate_low = ndata->old_rate;
--			rate_high = ndata->new_rate;
--		} else {
--			factor = DIV_ROUND_CLOSEST(ndata->old_rate,
--					ndata->new_rate);
--			rate_low = ndata->new_rate;
--			rate_high = ndata->old_rate;
--		}
--
--		if (!is_power_of_2(factor))
--				return NOTIFY_BAD;
--
--		if (abs(rate_high - (factor * rate_low)) > MAX_F_ERR)
--			return NOTIFY_BAD;
--
--		factor = __ilog2_u32(factor);
--
--		/*
--		 * store timer clock ctrl register so we can restore it in case
--		 * of an abort.
--		 */
--		ttccs->scale_clk_ctrl_reg_old =
--			readl_relaxed(ttccs->ttc.base_addr +
--			TTC_CLK_CNTRL_OFFSET);
--
--		psv = (ttccs->scale_clk_ctrl_reg_old &
--				TTC_CLK_CNTRL_PSV_MASK) >>
--				TTC_CLK_CNTRL_PSV_SHIFT;
--		if (ndata->new_rate < ndata->old_rate)
--			psv -= factor;
--		else
--			psv += factor;
--
--		/* prescaler within legal range? */
--		if (psv & ~(TTC_CLK_CNTRL_PSV_MASK >> TTC_CLK_CNTRL_PSV_SHIFT))
-+		ctrl = readl_relaxed(ttc->base_addr + TTC_CLK_CNTRL_OFFSET);
-+		if (ttc_calc_clk_ctrl(ndata->old_rate, ndata->new_rate, ctrl, &new_ctrl) ||
-+		    !clk_notifier_prepare(&ttccs->clk_guard, ndata))
- 			return NOTIFY_BAD;
+-	/*
+-	 * If the calculated value is negative or 0, the fscl input is out of
+-	 * range. Return error.
+-	 */
+-	if (!temp || (temp > (CDNS_I2C_DIVA_MAX * CDNS_I2C_DIVB_MAX)))
++	/* Check the input clock range before rounding the divisor. */
++	if (!fscl || input_clk < 22 * fscl ||
++	    input_clk > 22 * fscl * CDNS_I2C_DIVA_MAX * CDNS_I2C_DIVB_MAX)
+ 		return -EINVAL;
  
--		ttccs->scale_clk_ctrl_reg_new = ttccs->scale_clk_ctrl_reg_old &
--			~TTC_CLK_CNTRL_PSV_MASK;
--		ttccs->scale_clk_ctrl_reg_new |= psv << TTC_CLK_CNTRL_PSV_SHIFT;
--
--
--		/* scale down: adjust divider in post-change notification */
--		if (ndata->new_rate < ndata->old_rate)
--			return NOTIFY_DONE;
--
--		/* scale up: adjust divider now - before frequency change */
--		writel_relaxed(ttccs->scale_clk_ctrl_reg_new,
--			       ttccs->ttc.base_addr + TTC_CLK_CNTRL_OFFSET);
-+		ttccs->old_rate = ndata->old_rate;
-+		ttccs->scale_clk_ctrl_reg_old = ctrl;
-+		ttccs->prescaler_rate = max(ndata->old_rate, ndata->new_rate);
-+		/* Increase the divisor before the clock speeds up. */
-+		if (ttccs->prescaler_rate != ttccs->old_rate)
-+			writel_relaxed(new_ctrl, ttc->base_addr + TTC_CLK_CNTRL_OFFSET);
- 		break;
--	}
-+
- 	case POST_RATE_CHANGE:
--		/* scale up: pre-change notification did the adjustment */
--		if (ndata->new_rate > ndata->old_rate)
--			return NOTIFY_OK;
-+		if (clk_notifier_complete(&ttccs->clk_guard, ndata)) {
-+			if (ndata->new_rate == ttccs->prescaler_rate)
-+				break;
- 
--		/* scale down: adjust divider now - after frequency change */
--		writel_relaxed(ttccs->scale_clk_ctrl_reg_new,
--			       ttccs->ttc.base_addr + TTC_CLK_CNTRL_OFFSET);
--		break;
-+			/* Scale from the original prescaler, not PRE's temporary one. */
-+			rate = ttccs->old_rate;
-+			ctrl = ttccs->scale_clk_ctrl_reg_old;
-+		} else {
-+			if (clk_notifier_is_prepared(&ttccs->clk_guard, ndata))
-+				return NOTIFY_DONE;
-+			/* Hardware reparenting can also send POST without PRE. */
-+			rate = ndata->old_rate;
-+			ctrl = readl_relaxed(ttc->base_addr + TTC_CLK_CNTRL_OFFSET);
-+		}
- 
-+		if (ndata->new_rate == rate) {
-+			new_ctrl = ctrl;
-+		} else if (ttc_calc_clk_ctrl(rate, ndata->new_rate, ctrl, &new_ctrl)) {
-+			pr_warn_ratelimited("TTC: cannot compensate for %lu Hz\n", ndata->new_rate);
-+			break;
-+		}
-+		writel_relaxed(new_ctrl, ttc->base_addr + TTC_CLK_CNTRL_OFFSET);
-+		break;
- 	case ABORT_RATE_CHANGE:
--		/* we have to undo the adjustment in case we scale up */
--		if (ndata->new_rate < ndata->old_rate)
--			return NOTIFY_OK;
--
--		/* restore original register value */
--		writel_relaxed(ttccs->scale_clk_ctrl_reg_old,
--			       ttccs->ttc.base_addr + TTC_CLK_CNTRL_OFFSET);
--		fallthrough;
--	default:
--		return NOTIFY_DONE;
-+		if (clk_notifier_complete(&ttccs->clk_guard, ndata) &&
-+		    ttccs->prescaler_rate != ttccs->old_rate)
-+			writel_relaxed(ttccs->scale_clk_ctrl_reg_old,
-+				       ttc->base_addr + TTC_CLK_CNTRL_OFFSET);
-+		break;
- 	}
- 
- 	return NOTIFY_DONE;
-@@ -339,6 +335,7 @@ static int __init ttc_setup_clocksource(struct clk *clk, void __iomem *base,
- 		return -ENOMEM;
- 
- 	ttccs->ttc.clk = clk;
-+	ttccs->ttc.base_addr = base;
- 
- 	err = clk_prepare_enable(ttccs->ttc.clk);
- 	if (err) {
-@@ -357,7 +354,6 @@ static int __init ttc_setup_clocksource(struct clk *clk, void __iomem *base,
- 	if (err)
- 		pr_warn("Unable to register clock notifier.\n");
- 
--	ttccs->ttc.base_addr = base;
- 	ttccs->cs.name = "ttc_clocksource";
- 	ttccs->cs.rating = 200;
- 	ttccs->cs.read = __ttc_clocksource_read;
+ 	last_error = -1;
 
 -- 
 2.53.0
