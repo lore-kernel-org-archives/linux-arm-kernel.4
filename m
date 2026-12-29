@@ -2,85 +2,114 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F00E9606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 07:17:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3044606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 07:19:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m+UkduHz;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=qwerdf.com header.i=@qwerdf.com header.a=rsa-sha256 header.s=s1458948 header.b=HydSJqRl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=28Nr4XP0;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZtclzsW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Pza52DNILz/KD4GXqJy75bO5stUI/+UBOmnB4nY0kRM=; b=m+UkduHzXILSYI69vhAOGpthgc
-	tJ629fciCI3m1P5TS3ZDQTA1D8tR2cj1RyZT2S1cYvMxkSTiq1ZUKMi15vx2it8lPPbgb1+hMZ5ng
-	noTSJhfQXaQoF6AtVW2Jgfxgfw1lkl34T6GiMcJc4shz/svuKDnWpEyWZzp5lgJXMDZxemxdg1sCt
-	vd6YiJz+1/g3qscvclwwxuN87sFU2YksHEOj6i4ErQUEkPFMhychgvGsM2o92NLcj4j0CGuCPCwg/
-	c8Yo3AZ3j9XodZgzBohsiKZNJTWdZ0L6Nxuq3gwGs1ZvjhFy1Jc/+tkYm2lLH21HxDgJn6lVXLgpN
-	gHNHQyfw==;
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=uWqio6STPMSlisho5T+rTLOaniH7xmX8F0OuALa3YQQ=; b=28Nr4XP0A/q9Vi
+	HfJ1afc+rougntbVjhwcxiB7UAqelE4LSB+WtjJfTTx8hiFHf1Iy/cCiwHJzChxwVlpD7MOtKwIHS
+	J/385GoZyVzBJnqQ8T7nuKJ8agAPHABLbefl161Q8PeqfmzZhvB/yqOnquR4TxfvA5q7yGDO76Iyp
+	JhsHyhb/xSn8JB3Us4ficnvV9NyvKq7rQCfVrsHXcvRAzZ0+oFus9uTNNYItbfli/Dif0zjJW5vSZ
+	CYOfjj0cThSeR14wUc+bgFx038t/TJhbnDAMsh1Tq0TaM6c6Gk4OcnOqvi9xpJtCHLiLRgU6M089j
+	tovJfjPcIIeyodSBKc2A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiRSz-00000003WPB-2T7w;
-	Tue, 29 Dec 2026 07:17:53 +0000
-Received: from a4i636.smtp2go.com ([158.120.82.124])
+	id 1xiRU3-00000003WWS-3M5o;
+	Tue, 29 Dec 2026 07:18:59 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiRSx-00000003WOR-0sHp
+	id 1xiRU2-00000003WWD-4ANc
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 29 Dec 2026 07:17:52 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qwerdf.com;
- i=@qwerdf.com; q=dns/txt; s=s1458948; t=1798528667; h=from : subject :
- to : message-id : date : list-unsubscribe : list-unsubscribe-post;
- bh=Pza52DNILz/KD4GXqJy75bO5stUI/+UBOmnB4nY0kRM=;
- b=HydSJqRln4GdbqWz724UUAeNE2P/bLtv6gnHPbqtdeORNc+VWhTaYWMLwvbHKHv0eU94c
- Ku9FNy3+qyNCCDkxeNbADF0JO7Cc1c5TSQkR9ggisPptG3gCBWltqjg8jLVNPTTmqU3IJS3
- IK3YZRyS6/92D8Ooo201vlJa5dnfZyOWP2Phe5hj74aY8fTbhLudW8xn59Cfpc3DMjbRJo+
- 0ZHCTFr5KGW+C+UlflLRDkY74oRS6Gl+ourA8+AgkA+1qkRYi1uAN3eNa2ZiJ5Y6mhy+JuG
- qhR5dikyI302+s41aDe9ZyJyPe6J+t8jdBtWpxYO+KQBkRDpp6GCv2ePOM1g==
-Received: from [10.190.253.92] (helo=qwerdf.com)
-	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
-	(Exim 4.100.3)
-	(envelope-from <oss@qwerdf.com>)
-	id 1xiRSa-AIkwcC8qW5A-KNRT;
-	Tue, 29 Dec 2026 07:17:29 +0000
-From: Xiaozhong Zhou <oss@qwerdf.com>
-To: Daniel Golle <daniel@makrotopia.org>,
-	Qingfang Deng <dqfext@gmail.com>,
-	SkyLake Huang <SkyLake.Huang@mediatek.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Simon Horman <horms@kernel.org>,
-	Aleksander Jan Bajkowski <olek2@wp.pl>,
-	Benjamin Larsson <benjamin.larsson@genexis.eu>,
-	"Chester A . Unal" <chester.a.unal@arinc9.com>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	Lorenzo Bianconi <lorenzo@kernel.org>
-Subject: [PATCH net] Revert "net: phy: mediatek: enable interrupts on AN7581"
-Date: Tue, 29 Dec 2026 07:17:13 +0000
-Message-ID: <20261229071713.226007-1-oss@qwerdf.com>
-X-Mailer: git-send-email 2.43.0
+	Tue, 29 Dec 2026 07:18:59 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 759FD4326F;
+	Tue, 29 Dec 2026 07:18:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99FC21F000DA;
+	Tue, 29 Dec 2026 07:18:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798528738;
+	bh=uWqio6STPMSlisho5T+rTLOaniH7xmX8F0OuALa3YQQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=CZtclzsW8HoUXmAT8SpzAZLINynhe3hRf1wem4i/fbseMr8k2QJh+6dN/fAK/BdYO
+	 FGgao/9PPzwb3k67eYedklRomxSRS1zZl3B+ai4XAW18Hbgk4GOtU3xW6lNA3Pu8ok
+	 AnsXIKOx39XNAd4KfiGMNjlOXHhVAA6hwCwWeKRtnnvz1N3A0j6CaROpdYlCwxQJGo
+	 LIMrlec0uy7QVJJMzAYDH/xBi/hN6JHeh7HwDv6ewkluH3j+PExBbuLLzZayYWChQS
+	 8fnTxjRx5foxPb6yjK6On/Ib1u9o5Ut2PETIA4K2nVfBdmkCcMoho75ojAp4tuFgrz
+	 sM8yVY8GHRzhQ==
+Message-ID: <a3f94f07-63cb-44f7-a760-db73fe269282@kernel.org>
+Date: Tue, 29 Dec 2026 08:18:46 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 1458948m:1458948axAZ4Xe:1458948sk2gY__-A9
-X-smtpcorp-track: 16hwufaEkiyg.Kv9V2JpCIq7W.DWRKxg8C71v
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_231751_334666_18BF2EA4 
-X-CRM114-Status: GOOD (  14.28  )
-X-Spam-Score: -2.0 (--)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] dt-bindings: clock: ast2600: Fix PCIe reset definitions
+To: "William A. Kennington III" <william@wkennington.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>,
+ Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
+ Billy Tsai <billy_tsai@aspeedtech.com>,
+ Jacky Chou <jacky_chou@aspeedtech.com>, linux-clk@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-aspeed@lists.ozlabs.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261222205600.1-1-william@wkennington.com>
+ <20261224-memorable-numbat-of-drama-f90683@quoll>
+ <20261229035521.2429642-1-william@wkennington.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261229035521.2429642-1-william@wkennington.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -91,110 +120,48 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This reverts commit 2e229771543b2b20e1fe29da00df80c917469449.
+On 29/12/2026 04:55, William A. Kennington III wrote:
+> On Thu, Dec 24, 2026 at 10:42:36AM +0000, Krzysztof Kozlowski wrote:
+>>> Fix the bit numbers for ASPEED_RESET_PCIE_DEV_O (20) and
+>>
+>> These are not bit numbers but ABI. You need to fix your drivers.
+> 
+> To be clear, because we used the same bits for the DT ABI as we did with
+> hardware, we now need to do the remapping in the driver because we got
+> them wrong initially?
 
-That commit enabled interrupt handling on MTK_GPHY_ID_AN7581 assuming
-internal switch PHY interrupts behave like MT7988. Unlike AN7581,
-sibling PHYs EN7528 and AN7583 in mtk-ge-soc.c remain on polling.
+If these are hardware values, just drop them, because these are not
+really bindings. No need for any remapping, just remove.
 
-Discovered in real use on a Nokia XG-040G-MD (Airoha AN7581) running
-an OpenWrt-based Linux 7.4 kernel (with unmodified mtk-ge-soc.c and
-unmodified mt7530 IRQ handling) and an out-of-tree OpenWrt device tree
-declaring "airoha,en7581-switch" with interrupt-controller per
-Documentation/devicetree/bindings/net/dsa/mediatek,mt7530.yaml
-(mt7530-mmio with REGMAP_IRQ, GIC_SPI 31 / GICv3 INTID 63,
-IRQ_TYPE_LEVEL_HIGH). Observed with the external lan1 PHY admin-down,
-link-change interrupts on the internal gigabit ports (lan2-lan4) stall:
-after link-down the interface retains carrier=1, and after link-up
-(with the link partner at 1000Mb/s Full) the port stays stuck in
-NO-CARRIER with 100% packet loss.
+> 
+> Sending this remapping in the clk driver in v2.
+> 
+> This will unfortunately be confusing as the Aspeed SDK kernel [1] uses
+> the remapped IDs already for these device tree bits.
+> 
+> [1] https://github.com/AspeedTech-BMC/linux/commit/77459a9770ffa45af9106b257bb1938700d6e7f4
+> 
+>>> +#define ASPEED_RESET_PCIE_DEV_OE	21
+>>
+>> And where do you update any users of this? If there are no users, that's
+>> not even a binding.
+> 
+> I believe all of the users are from non-upstreamed SDK code. I know we
+> use many of those drivers in our downstream tree which is why it's an
+> issue for me.
 
-Reproducer and register observations on lan3 (gsw_phy3, interrupts =
-<3>) with lan1 admin-down:
-- Bring lan3 link down or up while monitoring /proc/interrupts and
-  /sys/class/net/lan3/carrier: GICv3 INTID 63 does not increment and
-  carrier does not update.
-- MT7530_SYS_INT_EN (0x7008) reads 0x0000001c. MT7530_SYS_INT_STS
-  (0x700c) persistently reads 0x00080000 at idle (bit 19, masked in
-  0x7008 and unmapped in mt7530_irqs[]) and becomes 0x00080008 when
-  port bit 3 latches during a lan3 link change.
-- An explicit W1C write of 0x00080000 to 0x700c leaves bit 19 stuck at
-  0x00080000 and does not prevent subsequent link-flap stalls.
-- Reading port registers outside the 0x7000 system-control block
-  (MT7530_PMSR_P(), MT753X_PMCR_P(), MT7530_PCR_P()) does not wake
-  GICv3 INTID 63, whereas a single 32-bit CPU read of MT7530_SYS_CTRL
-  (0x7000), MT7530_SYS_INT_EN (0x7008), or MT7530_SYS_INT_STS (0x700c)
-  immediately delivers GICv3 INTID 63 and updates carrier (on 0x700c
-  the read returns 0x00080008 before regmap_irq_thread() clears bit 3
-  back to 0x00080000). That immediate delivery also rules out misrouted
-  GIC_SPI 31 wiring or inverted IRQ polarity in DT.
+I was speaking about this as a binding - if there are no users of it,
+then again proof this is not a binding.
 
-Because MT7531_PHY_IAC (0x701c) sits in the same 0x7000 system-control
-register block, periodic MDIO polling of another active external PHY on
-the switch MDIO bus may mask this stall during casual testing, though
-that interaction was not directly A/B tested.
 
-Reverting in mtk-ge-soc.c is preferred over skipping mt7530_setup_irq()
-for ID_EN7581 because existing device trees declare interrupt-controller
-on the switch and per-PHY interrupts, which would cause
-fwnode_mdiobus_phy_device_register() to hit -EPROBE_DEFER without an
-irq_domain; mt7530.c also cannot suppress it via bus->irq[] because
-fwnode_mdiobus_phy_device_register() overwrites phy->irq from the
-per-PHY DT interrupts property. Since MTK_GPHY_ID_AN7581 is an
-AN7581-internal PHY whose removed callbacks only defer IRQ management
-to the parent switch IRQ controller, cleanly reverting it avoids adding
-a new mt7530 quirk for a regression fix and lets phylib fall back to
-PHY_POLL in phy_probe() (matching EN7528 and AN7583) while keeping
-device trees intact until the switch IRQ delivery issue is understood.
-
-Hardware validation on Nokia XG-040G-MD (same Linux 7.4 kernel) verified
-PHY_POLL operation by removing the gsw_phy2-4 interrupts properties in
-DT: lan2-lan4 attach with irq=POLL, GICv3 INTID 63 stays at 0, and lan3
-recovers automatically across 3/3 consecutive link-down/link-up cycles
-with 0% packet loss and unchanged load average (0.00). Dropping
-.config_intr and .handle_interrupt produces the same runtime PHY_POLL
-state: fwnode_irq_get() maps the virq, then
-phy_probe()/phy_attach_direct() overrides phydev->irq to PHY_POLL
-without calling phy_request_interrupt() or unmasking MT7530_SYS_INT_EN.
-This driver-level revert itself has not been separately boot-tested on
-the device.
-
-Fixes: 2e229771543b ("net: phy: mediatek: enable interrupts on AN7581")
-Cc: stable@vger.kernel.org
-Signed-off-by: Xiaozhong Zhou <oss@qwerdf.com>
----
-Notes:
-- Coordination with net-next: Christian Marangi's pending v8 series
-  splitting Airoha PHYs into drivers/net/phy/mediatek/airoha-ge-soc.c
-  currently copies .config_intr and .handle_interrupt onto
-  AIROHA_GPHY_ID_AN7581; Cc'ing Christian so v9 does not re-introduce
-  them.
-
- drivers/net/phy/mediatek/mtk-ge-soc.c | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/drivers/net/phy/mediatek/mtk-ge-soc.c b/drivers/net/phy/mediatek/mtk-ge-soc.c
-index 026ac20d..35d5a495 100644
---- a/drivers/net/phy/mediatek/mtk-ge-soc.c
-+++ b/drivers/net/phy/mediatek/mtk-ge-soc.c
-@@ -1572,8 +1572,6 @@ static struct phy_driver mtk_socphy_driver[] = {
- 	{
- 		PHY_ID_MATCH_EXACT(MTK_GPHY_ID_AN7581),
- 		.name		= "Airoha AN7581 PHY",
--		.config_intr	= genphy_no_config_intr,
--		.handle_interrupt = genphy_handle_interrupt_no_ack,
- 		.probe		= an7581_phy_probe,
- 		.led_blink_set	= mt798x_phy_led_blink_set,
- 		.led_brightness_set = mt798x_phy_led_brightness_set,
--- 
-2.43.0
-
+Best regards,
+Krzysztof
 
