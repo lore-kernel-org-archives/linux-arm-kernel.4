@@ -2,96 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E7F6606A6AD
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 17:26:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C1A5606A6AD
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 17:26:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J//GZ1u5;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=S/i/jDXx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=psIkhhMr;
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=SSwzSQtk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=GG5ZVs781ga5NbSFgPAvP1B7296CmRbvDsnmn9w0nx0=; b=J//GZ1u5HSC3/k
-	IcTTsiLwdxS8OCTKsMQJqMGIQS6RGpsQpjr62rxzK2fttdZufALLdNND1XA2MAqfzXRaJ7w73MOBc
-	9amqvRM7f/nQZUQcoKmfHwk/MOyssgeo2grIpp5Kje169VbypmHgkbAONP/MReiRF2IfktRLhD2fc
-	TN6wGZZwHyCBbeDDN8FIAQIxYbYVlJclq8BojaeDcPdKKu+3T4haOfdtrejvBUng8JnayXIbcu7R8
-	a+TpU0/cppbRTGeRrn4VhTuGU3yZdvosOn7MU4kecRvqSm4boZea73pZJkTnRURO1Cjen/MffE8Cd
-	OVHwrqohy+64xfwCo3uQ==;
+	List-Owner; bh=K8nl/2CGmbbddfFrchJuw9TE5kvkIl6l+LLejJMzKAQ=; b=psIkhhMrhN0hB2
+	SE6HoMY0+8b4QA6idAtIuPkQnzKQVUEhZ23N1EaV2e+uLfgGa6P17/GrjrXWJdOh1tXeG2ravPWVq
+	024V6OQTnodnYB0tQmk8Wlhns1CcyzUlfXNL3t3SvUtNK4wT3RjFqMMnI5KLah59W5BO7szGdaEiK
+	BUpDeUh6koXOKNTZndCO+u9wEqV4aW+GpTXvRxUDZZeheGOZI0pQ0kAMI0bEQbXDB6GrMRoVcSl38
+	Pqs/BwE6mvHbIgrzPi/D6a2Va6en41j7KuHndTMo7z3f0/rUm0nSYRhxGKrLT0aLzt4B+3rksWRpM
+	J2KQGRy+YH0rSL8XRuTA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiaxr-00000004LjT-0q8b;
-	Tue, 29 Dec 2026 17:26:23 +0000
-Received: from mail-oo1-xc62.google.com ([2607:f8b0:4864:20::c62])
+	id 1xiayB-00000004Lni-1RiW;
+	Tue, 29 Dec 2026 17:26:43 +0000
+Received: from mail-pl1-x664.google.com ([2607:f8b0:4864:20::664])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiaxo-00000004Lil-1VLh
+	id 1xiay8-00000004Ln0-149N
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 29 Dec 2026 17:26:21 +0000
-Received: by mail-oo1-xc62.google.com with SMTP id 006d021491bc7-73d0b393271so3642756eaf.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 29 Dec 2026 09:26:20 -0800 (PST)
+	Tue, 29 Dec 2026 17:26:42 +0000
+Received: by mail-pl1-x664.google.com with SMTP id d9443c01a7336-2f74b3a1c2bso44122655ad.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 29 Dec 2026 09:26:39 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798565179; x=1799169979;
+        d=1e100.net; s=20260707; t=1798565199; x=1799169999;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=GG5ZVs781ga5NbSFgPAvP1B7296CmRbvDsnmn9w0nx0=;
-        b=ZCUDwKn6Yy7QXYj01r2x23i4pnkZ1pBkk15dYTyCCAKce/PTIr8mGGZZdzStshOMcU
-         SMVQzZT/JM4JEjeVG/rw4i6xWkvRr05UfinOr3uPIcfLShZETycyTvGi4Hcicdl0ugw+
-         p26zE6o2gajJmJ+ih7Ow3C6mVagnPX16w7gTdrDD9k/HT16dduCTtRliXRu3xudf5qje
-         LhQPdh/5F8qRMsNwCEDGGVb0c9xeDRdvLpguhte7B8yOdQxxx2xu5i45ezxElWw3DhWB
-         zrUBnpEFaoiVtXVsdvZ16HMTh2XmifheyUh2n8SJxvwRe8CO/RbCPNUOJIq1+ixdDk28
-         w1HQ==
-X-Forwarded-Encrypted: i=1; AL+hErHOfI/afng/ataT4u+fIbmAuIX1mmbgaQ7SSU+BlXgMJGyNN8vvMiq3YJpvvFxvWRL+d37iOTrCxH3MC1mImbyd@lists.infradead.org
-X-Gm-Message-State: AB4q+uGEov+LCecHZosLHzAKxtoY7dEv1pI0fhAs4HaaWlSELPpNzU9i
-	T7FWiTapTXRPjG2dWif2Fv+i7NmL8ykJqYpwLK1swrJDz2gE0qJv0S/0tf6Z2WXQbVDz6J9fhNI
-	NROFPkvox22ah11lhMkpONQVSrNPPp0MqXntCRnjHzVYFxNJO2tWkT3TvDeH9vEDl/nHtK/JWKi
-	NA4ENj14zZrHbjoMdoow1phMpD58fmbYmXM+SgkC32fQs+vymnetl24gIk4jGhUMeMAPPBcd72E
-	3NUDCG7TjUQjeYCrGtTwgs/tswIyaYDXfQ=
-X-Gm-Gg: AZFdTZdIfzi/hbHgrREK679NVfo+6pFfUAJ9zgCSUWqrn9mpiinGLRCg+2XnLOnDnbO
-	6WDrOLEBKehsU3jjB6HgJcwirF72wpJU+4UU8tkgJovASMbC3hYwHkX9W1DYSZAkjs2DEF9qrTB
-	ixM4+VhZGOBPPKWMyU2d2j2E7Nj7lOkoCZ0vaTMygOlpXqTascFCZC0dbe3siDarxwDo+XT261o
-	3PBogb0x0EEBwq4BQuqlHJmn/OzF267cXfFTaaOfXr0YxSfY8RkTKVYvpD6HHNuhVHHY9ikBATK
-	PAwfHeqCuZ+NtWHGdqK4pQtgpu+gvzTZv/c0ZWQQGp8a4LigWAFnOf6Hq//iEBvr/VcFaFyhS7E
-	xUsy8k4FSV5r2pCaN13C8kpbDhyAf3WwjHaGoYbmH+y73WxOkCJTIQLbKGgdgf0vQ58N9beHby4
-	2tgGVRhu/kqDG9soMp4w8A0wfdrce8sDGcj33BptROr96XrkHbwUc=
-X-Received: by 2002:a05:6820:2d49:b0:731:3ae8:93ad with SMTP id 006d021491bc7-73ac6f273c1mr17395279eaf.60.1798565179210;
-        Tue, 29 Dec 2026 09:26:19 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-94.dlp.protect.broadcom.com. [144.49.247.94])
-        by smtp-relay.gmail.com with ESMTPS id 006d021491bc7-734e9f2aba5sm526902eaf.22.2026.12.29.09.26.17
+        bh=K8nl/2CGmbbddfFrchJuw9TE5kvkIl6l+LLejJMzKAQ=;
+        b=vxb3CGHx6JKWvOWyYB/n0ByDwSH4LFNKSCAarIvlTT0ttmi1aFfPwosF1Cnc2zGePH
+         t9oeTKA1XM/vm7UDxw0l5q48JlM5sRpIukmvb4Wz6j3OLHfCJ/8/BoayQGJjz2CQgFSZ
+         OQMe9RNegrdwBDTqqZV7TjrKKNUfNelNplbh6SrI0YIilTdOjPyKR2LHOlMJ4ugxl0HL
+         V6s5NlmT3Ta0l8JY3I9bF15VjWEzixVSY04C6ju8xhzXFu0Q+FxT8dAxFWOLsoqzO/UE
+         rzMwspc3ZfsptbyZ5H0IWTw5tOUJhN9OCstNc40xyYwS7RrKU6QBalz/KP0FxaLSFqHW
+         rxMg==
+X-Forwarded-Encrypted: i=1; AL+hErHX5qrLMIV5vtFL5m8todxhxSWmCZ3zwVTkvPkR11Ixx2w+ROId/1oLUf1tr7foQOJxpojt0JJFnL5Pv/CpH5Uk@lists.infradead.org
+X-Gm-Message-State: AB4q+uHmAFk7ToXTgTM+muGCWRv1rpUdOu28XdNDGh6b/C4WZFYVKTlk
+	bcPDR+UkUa7yEm2JxaCjRHE/7tgqn09q2N20ST+QblgNn/y8Q7ho0w5ivGSZJ9eimJwd7oBfGfP
+	uMx26bXrKWQ1w0Pbl29fsNVSb4WmWhNtbURAmfloPBkeru2Mp6EzCYCzPqirvLKJi48hcZAI4qN
+	nZFYE7kCMg/R90ZPp6F3mhDe9aLg19sBnEheRluanFr3FZWj1pq+ETcm+DVq8FTix1T/iYjbjoQ
+	d83DKiyiMHzoQ5AAY3cbc9qoV823BR48/8=
+X-Gm-Gg: AZFdTZdqjand3eWEs2G3kxu7PEn/RcyfxyCTpsfe42CYUoR3bvrLXyOFqzZDfrdbjOC
+	i4SX8I9o5MmZOvJZCtoJU5ncRgvjACI3o0xRDSoODpg/hWgjMo9oUCvo01fL6MQmFzkJF6K+LRe
+	l9Dza2iVb708c8xL88ZhY5D8WIuJ6lfdTvWSZUkaX8dJYldwLSzkPGDWtM8DWT4J46Z4G3B9lxp
+	qz3wTYUwStubsn9ILPFk9yDDNPtp+vpUDWb3X6+f/ICdUdhg/Q8S2sBmqewb+SNRRqETaeh6uKC
+	/VhM93vfKpzfRZv4Rq/G6ygd+JCud/opS5IhZ8DHiAvfg13MQeNrOu20p669sjfmLLd/fH7ZV+5
+	AWkCVHhVUUZ8ySZseD1MQboZDuzckgT0bBztmdw9aGqHAjah7lvdL6m80C+14wuFV1livNt4uvJ
+	awXytXEmD7ci6xgVD66k2Y8ZGMLcB9dd5pAo0ae0kl1dpte4so
+X-Received: by 2002:a17:90b:1c8c:b0:3ac:b867:81df with SMTP id 98e67ed59e1d1-3bbbb7d1855mr17578632a91.39.1798565199257;
+        Tue, 29 Dec 2026 09:26:39 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-0.dlp.protect.broadcom.com. [144.49.247.0])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3bcd0e982ccsm573501a91.3.2026.12.29.09.26.38
         for <linux-arm-kernel@lists.infradead.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 29 Dec 2026 09:26:19 -0800 (PST)
+        Tue, 29 Dec 2026 09:26:39 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38d15a426ccso5791439eec.0
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 29 Dec 2026 09:26:17 -0800 (PST)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38d15a426ccso5791769eec.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 29 Dec 2026 09:26:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1798565177; x=1799169977; darn=lists.infradead.org;
+        d=broadcom.com; s=google; t=1798565197; x=1799169997; darn=lists.infradead.org;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GG5ZVs781ga5NbSFgPAvP1B7296CmRbvDsnmn9w0nx0=;
-        b=S/i/jDXxa+SnSdO79UfHn4tDhbgY++DGcDRBEv6BvyBT4k+khsUwqfTAuQScywuEkV
-         Ar9NnEqa+IQFZD9njLa3ztWseeAzDb5kss/KibjQUqVNiYaOw6BFVP/RxQNnpXCKhn8N
-         ulB60M6lhCu9pkAoMPKPoIWmQQ/3y/yQlCvWI=
-X-Forwarded-Encrypted: i=1; AL+hErEYrHxtsSm9Jo94uR2w16uMdz9RaJT/D3K6SJNiMCW6Kr4AllFJ7AcPZ8edWp0I/1YPgLBHgVx+/zX64ZDwIzSK@lists.infradead.org
-X-Received: by 2002:a05:7300:578b:b0:38a:8823:f54b with SMTP id 5a478bee46e88-38b277d112fmr34480526eec.30.1798565176859;
-        Tue, 29 Dec 2026 09:26:16 -0800 (PST)
-X-Received: by 2002:a05:7300:578b:b0:38a:8823:f54b with SMTP id 5a478bee46e88-38b277d112fmr34480473eec.30.1798565176187;
-        Tue, 29 Dec 2026 09:26:16 -0800 (PST)
+        bh=K8nl/2CGmbbddfFrchJuw9TE5kvkIl6l+LLejJMzKAQ=;
+        b=SSwzSQtk7r/KI1+vZKKOYxmIAe+0DXh+Q8Y6fZxm19lN5jFXGF8gBWPj9QD+79t8nw
+         l1+ZXl+ZzSVsBTt85FXEtY9+ICtnN4LK/NdzxORZND7P1sOFNpaBCvZFxXc1Ec/avqFl
+         K30xPYXu8bSNcUce+PQxfaOcmrU0rpSw6yESM=
+X-Forwarded-Encrypted: i=1; AL+hErH+XxuPR58mfri4mMXQZp2o8q142Gk3R/vRe/e3BojrneMACK4BQZXkqWiY8/44sbobnTHKcpcrMto/3HAeUu2q@lists.infradead.org
+X-Received: by 2002:a05:693c:8848:b0:38d:1d8d:7c81 with SMTP id 5a478bee46e88-38d1d8d9352mr16378774eec.0.1798565197301;
+        Tue, 29 Dec 2026 09:26:37 -0800 (PST)
+X-Received: by 2002:a05:693c:8848:b0:38d:1d8d:7c81 with SMTP id 5a478bee46e88-38d1d8d9352mr16378731eec.0.1798565196511;
+        Tue, 29 Dec 2026 09:26:36 -0800 (PST)
 Received: from [192.168.10.3] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24c0asm37612044eec.18.2026.12.29.09.26.13
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm58952470eec.8.2026.12.29.09.26.34
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 09:26:15 -0800 (PST)
-Message-ID: <75ee23e2-52a9-4779-914e-2572c9b7890c@broadcom.com>
-Date: Tue, 29 Dec 2026 09:26:12 -0800
+        Tue, 29 Dec 2026 09:26:35 -0800 (PST)
+Message-ID: <26bfa7db-c7f1-4f26-8209-c7c2f2c02d69@broadcom.com>
+Date: Tue, 29 Dec 2026 09:26:30 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/7] pmdomain: bcm: bcmbca-pmb: Add BCM47622 support
+Subject: Re: [PATCH 4/7] reset: bcmbca-pmb: Add BCM47622 support
 To: Ho Jie Feng <hjf3108@gmail.com>, Lee Jones <lee@kernel.org>,
  Linus Walleij <linusw@kernel.org>
 Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -112,7 +112,7 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  linux-doc@vger.kernel.org, linux-clk@vger.kernel.org,
  linux-pm@vger.kernel.org
 References: <20261224073316.285601-1-hjf3108@gmail.com>
- <20261224073316.285601-4-hjf3108@gmail.com>
+ <20261224073316.285601-5-hjf3108@gmail.com>
 Content-Language: en-US
 From: Florian Fainelli <florian.fainelli@broadcom.com>
 Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
@@ -147,13 +147,14 @@ Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
  MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
  7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
  95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
-In-Reply-To: <20261224073316.285601-4-hjf3108@gmail.com>
+In-Reply-To: <20261224073316.285601-5-hjf3108@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_092620_419653_C5EE2563 
-X-CRM114-Status: GOOD (  19.90  )
+X-CRM114-CacheID: sfid-20261229_092640_312249_CE176450 
+X-CRM114-Status: UNSURE (   8.20  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -3.0 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -165,94 +166,20 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
 
 On 12/23/2026 11:32 PM, Ho Jie Feng wrote:
-> The BCM47622 uses the same zone control layout as the BCM6846.
-> 
-> Move the domain table to match data and add BCM47622 specific data.
+> Add the PVTMON acquisition reset of the BCM47622.
 > 
 > Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
-> ---
->   drivers/pmdomain/bcm/Kconfig      |  5 ++--
->   drivers/pmdomain/bcm/bcmbca-pmb.c | 42 +++++++++++++++++++++++++++----
->   2 files changed, 40 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/pmdomain/bcm/Kconfig b/drivers/pmdomain/bcm/Kconfig
-> index fb0c2baea156..66b92e875490 100644
-> --- a/drivers/pmdomain/bcm/Kconfig
-> +++ b/drivers/pmdomain/bcm/Kconfig
-> @@ -38,8 +38,9 @@ config BCMBCA_PMB_POWER
->   	default MFD_BCMBCA_PMB
->   	select PM_GENERIC_DOMAINS
->   	help
-> -	  Provide power domains for BCM6846 blocks through the shared PMC3
-> -	  Power Management Bus regmap, including the XRDP packet processor.
-> +	  Provide power domains for BCM6846 and BCM47622 blocks through the
-> +	  shared PMC3 Power Management Bus regmap, including the XRDP packet
-> +	  processor of BCM6846 and the SPU crypto engine of BCM47622.
->   
->   config BCM63XX_POWER
->   	bool "BCM63xx power domain driver"
-> diff --git a/drivers/pmdomain/bcm/bcmbca-pmb.c b/drivers/pmdomain/bcm/bcmbca-pmb.c
-> index 9a631b7b0360..d95a4a52b265 100644
-> --- a/drivers/pmdomain/bcm/bcmbca-pmb.c
-> +++ b/drivers/pmdomain/bcm/bcmbca-pmb.c
-> @@ -1,16 +1,18 @@
->   // SPDX-License-Identifier: GPL-2.0-only
-> -/* Broadcom BCM6846 BPCM power zones, accessed through the PMC3 PMB regmap. */
-> +/* Broadcom BCMBCA BPCM power zones, accessed through the PMC3 PMB regmap. */
->   
->   #include <linux/bits.h>
->   #include <linux/mfd/bcmbca-pmb.h>
->   #include <linux/module.h>
->   #include <linux/platform_device.h>
->   #include <linux/pm_domain.h>
-> +#include <linux/property.h>
->   #include <linux/regmap.h>
->   
-> +#include <dt-bindings/power/brcm,bcm47622-pmb.h>
->   #include <dt-bindings/power/brcm,bcm6846-pmb.h>
->   
-> -/* BCM6846 BPCM zone control, in PMB words, with eight words per zone. */
-> +/* BCM6846/BCM47622 BPCM zone control, in PMB words, with eight words per zone. */
->   #define BCM6846_ZONE_CONTROL(zone)	(32 + (zone) * 8)
->   #define BCM6846_ZONE_DPG_EN		BIT(8)
->   #define BCM6846_ZONE_POWER_DOWN		BIT(9)
-> @@ -33,6 +35,11 @@ struct bcmbca_pmb_power_data {
->   	unsigned int flags;
->   };
->   
-> +struct bcmbca_pmb_power_variant {
-> +	const struct bcmbca_pmb_power_data *domains;
-> +	unsigned int num_domains;
-> +};
-> +
->   struct bcmbca_pmb_power_domain {
->   	struct generic_pm_domain genpd;
->   	struct device *dev;
-> @@ -86,6 +93,26 @@ static const struct bcmbca_pmb_power_data bcm6846_domains[] = {
->   	},
->   };
->   
-> +static const struct bcmbca_pmb_power_variant bcm6846_power_variant = {
-> +	.domains = bcm6846_domains,
-> +	.num_domains = ARRAY_SIZE(bcm6846_domains),
-> +};
-> +
-> +static const struct bcmbca_pmb_power_block bcm47622_crypto[] = { { 0, 1, 1 } };
-
-I would use designated initializer names here to make it easier to 
-review and understand how this gets assigned. Moving forward as more 
-blocks get possibly added, it will be more maintainable IMHO. With that:
 
 Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
 -- 
