@@ -2,109 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93C7E606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 22:37:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 389CB606A682
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 23:15:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=T7M990n9;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Atb+Cd6G
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TlIs/Z9X;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ktdG8K7y
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RLuBkxCjGnVY3h+Jb9e00/IzotqN6iPUgEpkEhufHUs=; b=T7M990n9wFqXOCb3M3n5ULdAyn
-	GmSHDOpm5+NCzlvHPRo3ICh9UAYawUVRvXDyx41E44t8T9SGRmNxBkw4J6+Zmsc6uUQM9vCT9tozn
-	5c7f0JIpLO4J+lzWJ/oSnyr4PwsTAwEsqznzWor5+wW/jR/8Q7CORmwYktgRoDbJNwRykVYd+U63e
-	JyliImrhZpLjyvQkyH++Dis6XJlONbyZlenp7aXalSi12JfLHsjzha9WICyd0aEdH0gXTkZCkSVUw
-	6oEfTsvMgo8QBla867/b9/GGfcT1kIKDdsA8yGjA1kfCdmLvxlWRGZesg/Bc6pit6LMw5fkCRBWf8
-	StIV0Ypw==;
+	bh=fNPx0DGrjr/OslaK92wFGjePjJk7hXWdpyRiHuYN8yY=; b=TlIs/Z9XSKlrKGo8bAL9vsN+J5
+	1NFBVirr8Vh1CEPm+eGl2Xgyf/hwX4HnP61UtyJi2dUCQpiIotUpCbU00fSFsLnTJcza3fcVai6mf
+	YqgIWhrZ5iLe6uhBWRpeVxCIeCgEDjtkoV6wrv7kPnFuly8c1CyypuhDvov9DtkIlYb6eITU6CAzm
+	6BJDbsre7ZE3wrBGcGx3bgZ/fc/1HOx+i9IiZnRa28P+D6RYC/dZB5so0GXQSjh6bPXM2sksQhjUy
+	uATTyhbt5kpWiMRhlCNao6c4R7nQ4XinabgEeIz7afE2dUCmzRX7ZHWyy/ndxufs5zvERXYZlK3c+
+	7UqYfYwg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xifp1-00000004iu0-1vqY;
-	Tue, 29 Dec 2026 22:37:35 +0000
-Received: from mail-ed1-x529.google.com ([2a00:1450:4864:20::529])
+	id 1xigPU-00000004kZ4-2wJE;
+	Tue, 29 Dec 2026 23:15:16 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xifoy-00000004itE-47Pj
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 29 Dec 2026 22:37:34 +0000
-Received: by mail-ed1-x529.google.com with SMTP id 4fb4d7f45d1cf-6d27e65e629so10591494a12.0
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 29 Dec 2026 14:37:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798583851; x=1799188651; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RLuBkxCjGnVY3h+Jb9e00/IzotqN6iPUgEpkEhufHUs=;
-        b=Atb+Cd6GSx29IcPz2fJiC9oE7/SiK0oPnGSuF7L3ao493iY5y1uDjnx8yIGsgFEqAW
-         uDN7jUc0N5tKkzk9lWLTvBVWAuSdj/20rZDSbPITEm+rXMUqVq5jjnrQwohiTCeuU1q8
-         ACt3VOh3LgjU20esT+bHuCqkLlxx4QrnNDDviy1NUnZFjx/N00ecNWvPppyBIKzw/BwL
-         BEA4Gt+7Z3XfmacH78l1c8eTKglEowetgTAtG1cuq8Ot6kzeirz8cZ7/HkKjRlMyR3ej
-         ukpPKAykKgxVI13XRbVeKZbDxj8IoZ0sZ8CCznib8ku/9sPONziln/nyiiza4rWUzhgp
-         j3+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798583851; x=1799188651;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RLuBkxCjGnVY3h+Jb9e00/IzotqN6iPUgEpkEhufHUs=;
-        b=V6FCM0PyJU8N+snQDzeZT0ZOxYs24QZO+Q7f4l6f5HW+y4ZJsyeLvOfMLFLsbnyDj3
-         yIGbDPegI9d2PsFGtQ425TjHU2RapH0nIk7Va2h3ARoi1bLj7ZEFF9BwKipvx8plnePY
-         IYBC5yIBFcijugO/Jv8RcjicBAe9EQroZm+uhpqjOiq+kLcJxVcgZzXCqLmdHGp0i+0M
-         CpvG2bcAVbqK9odFQ/do+EnYHpSak5KsqL2Ca6OVTfSCWbb8zC5/wYXf61eyM1/xazEz
-         HIh/T0sr7bVNfIWPNQV42YbS8baXzQITo1Z3fH1DJ0oUldTewakht+EvWpmx6Zi41fyR
-         ihzg==
-X-Forwarded-Encrypted: i=1; AL+hErHTGxh1gORvTv1Xom4oZSZFr297aA28buhUh/CwgXlnrgjM+/E4VY8v3gz5ukfXP5pKRPvR5UsTzcgvjo7lJBiA@lists.infradead.org
-X-Gm-Message-State: AB4q+uFzS4shF8EFX5ihMtexotpgrZhcGGTn1EWgf3OdM4+8Bd4/YgOL
-	wGW6bzEROzBiF8ZA3O1hp7oOHiK/6gwtYsMWngTzTFTo08bXZtsfZRax
-X-Gm-Gg: AZFdTZeCz6Wy68iH0Y+6dFtWlUpmTMvjP5rMY1XW9Q1NgIFhQqf2MZfUfJZ3Gq6KgSy
-	iZoe3HEqWj7hzt6MRJE72KXfr7dVdco0LtLImD6Kji6HzOjVsime0w+N7reoJr98Rv9RH3UrHW8
-	2kVcYPYMt4QWMOAXrv6B4FTX0XoPpPtv2J2wYCW1aiM/5Et4l4prd4GiL4nr7Ib9rWLKuu1UDxg
-	Y0hE4jeid1KNGajuACnRg1Z+VGftOPkqZUNKsU64wHcd5yFLQSy+w2Co1LJ9B6DX9miT2cHrWe/
-	orfg1YHu/KKMrw0Z8nKgXTKyWXvhWVCHn+1q0m1Y/qbn83fwQJytqdVVwvxD0vkdTGq+w4NWMn8
-	eJu8AbL237cGZs6TTe6JkfVEV9UlzmFVOzjUEyBtd9dSZLdkALiFDLBmdneCH/2hyCFJqZKTqTm
-	kE0qGUC5nzR8HZDpDhF3HvhzAQosSd9gXfthGS4R75yBGkMyteeENMYs2fk/GD5J+2XEIqfa/eD
-	OrjTO7ZQJRB8OAxd6uJP3ZIJuMPvVn27BgEdIoRIPubRsTgTISM2LSs09IgiEcg9Z0SDjzPkrAl
-	Uv0f41Fru7xK8TFI/Fw7WZ+q3DwQZMmiI1tzwp7jP3Tqb8XWBqjnWskGvj8psoQg7BZZO3eeKk0
-	ky8rtgiMbkDQKyuVA3cUp/cmmZFt87X3RnZx/7tdpNbLUs2OX3jO6WU9f9D3+MI+cZq610lqzci
-	j+tsequJCO2sK1bjPrmnE+FJCQZqoeIU53NLZoxZSO
-X-Received: by 2002:a05:6402:916:b0:6d4:a781:15a4 with SMTP id 4fb4d7f45d1cf-6d4a7812077mr10654805a12.22.1798583850608;
-        Tue, 29 Dec 2026 14:37:30 -0800 (PST)
-Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2b6931892sm7205112a12.12.2026.12.29.14.37.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 14:37:29 -0800 (PST)
-From: Utku Erol <utkuerol71@gmail.com>
-To: ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	linux@armlinux.org.uk,
-	puranjay@kernel.org,
-	illusionist.neo@gmail.com
-Cc: martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	bpf@vger.kernel.org,
-	davem@davemloft.net,
-	linux-arm-kernel@lists.infradead.org,
-	Utku Erol <utkuerol71@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH bpf] bpf, arm32: Do not increment tailcall count when prog is NULL
-Date: Wed, 30 Dec 2026 01:37:25 +0300
-Message-Id: <20261229223725.1655672-1-utkuerol71@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	id 1xigPT-00000004kYb-2XEn;
+	Tue, 29 Dec 2026 23:15:15 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 5D99D40B28;
+	Tue, 29 Dec 2026 23:15:15 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798586115;
+	b=OgL0ZSHfedEPTmXtWyK9t38t3SMrutOT0J/KNaBDhYqNZOSU9XRqOFlpfyYyWpObABxh
+	 DJRwkpaKXMeihjbF4QOpJdX6QEf1vRC4uroL3DfeUTLPKJAjKrVbBniKh35FM7I9J1kMF
+	 DBurD4s5T1HLY7GXisCiraiqI+OU2ZMpgQpPtxJDuT8ulf2YxPH1KiWShL9G1DfwpDhsc
+	 +NczCLELV+uuIb7PRpK0Vc2bu15TOecfrNcrgE+iNqnymFlDefwajZ37UwddB6e/79xOp
+	 jX+qCZN6gwvPxSLLlLxH2/pLk6puRpOOhkZBFsPGHzU9ZHdmX7OuRpsFA3VGfQ8XRnA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798586115;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fNPx0DGrjr/OslaK92wFGjePjJk7hXWdpyRiHuYN8yY=;
+	b=2mpKC6xMt9oePRffQl0Q1jedpndis/CvX+AdZXIMiIvDOl2wcq90lhjcAccy46hG7RxV
+	 KB+Whs07dB0oxII2ovEsL/MEV18GosulAx2JMPT5ujsCbEFd3c9c8YE2+w46JJF6uO3yZ
+	 bAH8CkNC7EsoXliSGOfsa8iV8mlqlIRFzXihiaT6zf0yRKWYV8t+bLNYvTYv4vJqUDe/U
+	 h6jay0Lz7zi70VjWMvu9bkTRQry8yLNFNceyYtRniF8wUIQs27ukRAQL/3eL3kWVx2AIF
+	 MnZ5TZ70yg8/R5CVvEp23cf/6d8MXldvPAGnagiI1Kx4GPkLL5qg5qA62FF6qmEcTDA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 43C061F000DC;
+	Tue, 29 Dec 2026 23:15:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798586115;
+	bh=fNPx0DGrjr/OslaK92wFGjePjJk7hXWdpyRiHuYN8yY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ktdG8K7yRof3OyNoLnaQfTjs+gjG0vxGm7BIocb/aZ9XlkiAe2fraY1UyBo/9Rl+w
+	 IvLF9I72G3dToiHNZ1x7e2F3XXin4it1Ar8UZCKjt09WV6vbh+yoZMWskyG9iWjjk1
+	 zHncfyeK8O7FJBTLeUCLbX1B7KRHy+k4WHtCoxvojTNArm4c3lDls3RjVIpRS0wDBG
+	 4B/ZseurIv1tkRyt1siQzx/QMO99kRC3cOchMsaBN8IioQSlb3n6xPx0mYaG2Tlu7a
+	 aUO7v29QB6y50yBBtgxhSciKAhzGMqGQ5vytOtXUtz1e3SRAaajBhNRW3ieQUY+9Zl
+	 qSS6IHkakPMNw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C4E52588FD;
+	Tue, 29 Dec 2026 23:15:13 +0000 (UTC)
+From: Lewis Lakerink via B4 Relay <devnull+lewis.retsim.com@kernel.org>
+Date: Wed, 30 Dec 2026 10:14:37 +1100
+Subject: [PATCH 1/2] mailbox: mtk-gpueb: clear rx_status before
+ mbox_chan_received_data()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_143733_045665_0BC101C2 
-X-CRM114-Status: GOOD (  14.86  )
-X-Spam-Score: -1.9 (-)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261230-upstream-mtk-gpueb-mbox-v1-1-e451d8ded5b2@retsim.com>
+References: <20261230-upstream-mtk-gpueb-mbox-v1-0-e451d8ded5b2@retsim.com>
+In-Reply-To: <20261230-upstream-mtk-gpueb-mbox-v1-0-e451d8ded5b2@retsim.com>
+To: Jassi Brar <jassisinghbrar@gmail.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
+ Venkat Yadlapati <venkat.yadlapati@gmail.com>, 
+ linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Lewis Lakerink <lewis@retsim.com>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798586112; l=3249;
+ i=lewis@retsim.com; s=default; h=from:subject:message-id;
+ bh=Adeg5uVzTMdY6IKgTwvlHOeFM1HcZ9heQ5tEKvEg4YE=;
+ b=gfkQyFkyRMUzUluWRWvOJE5l3yLgIvkT91LIERreD8MWq47xtucuizJnMJjEWTx8E/gF4A7a4
+ ExI4VBK9vigDITHb3MyfMGE+DFRD+goSmsmAPsVMXjikybDq0V9XI4f
+X-Developer-Key: i=lewis@retsim.com; a=ed25519;
+ pk=CexlkDNYh7/WrDMRbcGAlwteGmxj/CqQNuMsW1iGNOs=
+X-Endpoint-Received: by B4 Relay for lewis@retsim.com/default with
+ auth_id=2048
+X-Original-From: Lewis Lakerink <lewis@retsim.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,99 +111,84 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: lewis@retsim.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The JIT stores the incremented tail_call_cnt before it checks the prog
-array slot for NULL, so a tail call to an empty slot uses up one of the
-MAX_TAIL_CALL_CNT tail calls although nothing was called. The interpreter
-stopped doing that in commit 3733f4be2870 ("bpf: Do not increment
-tailcall count when prog is NULL").
+From: Lewis Lakerink <lewis@retsim.com>
 
-As a result, a program that does 33 tail calls to an empty slot and then
-one to a populated slot reaches the target in the interpreter, but falls
-through on the JIT. The limit is reached too early, never too late.
+mtk_gpueb_mbox_thread() calls mbox_chan_received_data() before clearing
+ch->rx_status, so the client's rx_callback runs while ch->rx_status is
+still GPUEB_MBOX_FULL.
 
-Move the increment and the store after the NULL check. The counter now
-stays live in TMP_REG_1 across the prog lookup, so do the lookup in
-TMP_REG_2. That holds at most copies of the array pointer and the index,
-which are not used after the prog pointer is loaded. The number of
-emitted instructions does not change.
+In mtk-mfg-pmdomain, mtk_mfg_mbox_rx_callback() completes rx_done and
+wakes mtk_mfg_send_ipi() on another CPU. During mtk_mfg_power_on(),
+mtk_mfg_power_control() is immediately followed by mtk_mfg_set_oppidx()
+on the same gpufreq channel. If that second send reaches
+mtk_gpueb_mbox_send_data() before the IRQ thread clears ch->rx_status,
+atomic_read(&ch->rx_status) is still non-zero and send_data() returns
+-EBUSY.
 
-Found using my test setup and fixed with AI assistance (Claude).
-Tested by comparing the JIT with the interpreter under qemu-system-arm
-(cortex-a15) with BPF_JIT=y and BPF_JIT_ALWAYS_ON=n, over three boots each.
-With 33, 34 and 40 tail calls to an empty slot before the valid one, the
-JIT differed from the interpreter before and matches it after. The limit of
-33 successful tail calls is unchanged. The path for CPUs older than ARMv5TE
-was not tested.
+Because mtk-mfg-pmdomain has tx_block set to false on the gpufreq
+channel and this controller uses txdone_poll, msg_submit() in
+drivers/mailbox/mailbox.c leaves the stack-allocated message pointer
+from mtk_mfg_set_oppidx() in chan->msg_data[] with chan->active_req
+still MBOX_NO_MSG, and doesn't start poll_hrt. mbox_send_message() still
+returns a non-negative ring-buffer index, so mtk_mfg_send_ipi() waits
+500 ms and fails with -ETIMEDOUT, returning while chan->msg_data[] still
+points at the popped stack frame.
 
-Fixes: 39c13c204bb1 ("arm: eBPF JIT compiler")
+Clear ch->rx_status from GPUEB_MBOX_FULL to 0 with atomic_cmpxchg()
+before calling mbox_chan_received_data(). Using atomic_cmpxchg() avoids
+overwriting GPUEB_MBOX_BLOCKED if mtk_gpueb_mbox_shutdown() runs
+concurrently, and orders the clear before the callback even for clients
+that don't use a lock or completion. Because buf is already copied out
+of MMIO, GPUEB_MBOX_CTL_IRQ_CLR is already written, and IRQF_ONESHOT
+keeps the IRQ masked until mtk_gpueb_mbox_thread() returns, clearing
+rx_status here doesn't allow concurrent RX re-entry.
+
+On a Lenovo Chromebook Plus 14 (google,navi-sku5, MT8196) running v7.4
+with the cabochon/linux rauru-7.3 patches and local mtk-mfg-pmdomain
+GHPM/clock fixes, mtk_mfg_power_on() hit "Failed to set OPP 51:
+-ETIMEDOUT" 7 times across 4 of 5 boots before this change (I didn't log
+-EBUSY directly). Moving the clear before mbox_chan_received_data()
+stopped the timeouts across 6 subsequent boots, excluding an
+intermediate failed clock-gating test boot. Five of those boots ran an
+earlier atomic_set() version (including 11,556 genpd power cycles on one
+boot), and a follow-up boot ran this exact atomic_cmpxchg() patch across
+600 genpd power cycles and 5/5 s2idle cycles, all with zero mailbox
+errors.
+
+Fixes: dbca0eabb821 ("mailbox: add MediaTek GPUEB IPI mailbox")
 Cc: stable@vger.kernel.org
-Signed-off-by: Utku Erol <utkuerol71@gmail.com>
+Signed-off-by: Lewis Lakerink <lewis@retsim.com>
 ---
- arch/arm/net/bpf_jit_32.c | 21 +++++++++++----------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+ drivers/mailbox/mtk-gpueb-mailbox.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/arm/net/bpf_jit_32.c b/arch/arm/net/bpf_jit_32.c
-index c0d81ff2224f..fe256f3578f5 100644
---- a/arch/arm/net/bpf_jit_32.c
-+++ b/arch/arm/net/bpf_jit_32.c
-@@ -1414,7 +1414,6 @@ static int emit_bpf_tail_call(struct jit_ctx *ctx)
- 	/*
- 	 * if (tail_call_cnt >= MAX_TAIL_CALL_CNT)
- 	 *	goto out;
--	 * tail_call_cnt++;
- 	 */
- 	lo = (u32)MAX_TAIL_CALL_CNT;
- 	hi = (u32)((u64)MAX_TAIL_CALL_CNT >> 32);
-@@ -1422,9 +1421,6 @@ static int emit_bpf_tail_call(struct jit_ctx *ctx)
- 	emit(ARM_CMP_I(tc[0], hi), ctx);
- 	_emit(ARM_COND_EQ, ARM_CMP_I(tc[1], lo), ctx);
- 	_emit(ARM_COND_CS, ARM_B(jmp_offset), ctx);
--	emit(ARM_ADDS_I(tc[1], tc[1], 1), ctx);
--	emit(ARM_ADC_I(tc[0], tc[0], 0), ctx);
--	arm_bpf_put_reg64(tcc, tmp, ctx);
+diff --git a/drivers/mailbox/mtk-gpueb-mailbox.c b/drivers/mailbox/mtk-gpueb-mailbox.c
+index cb5d830f76..6640ae33bc 100644
+--- a/drivers/mailbox/mtk-gpueb-mailbox.c
++++ b/drivers/mailbox/mtk-gpueb-mailbox.c
+@@ -116,8 +116,8 @@ static irqreturn_t mtk_gpueb_mbox_thread(int irq, void *data)
  
- 	/* prog = array->ptrs[index]
- 	 * if (prog == NULL)
-@@ -1432,18 +1428,23 @@ static int emit_bpf_tail_call(struct jit_ctx *ctx)
- 	 */
- 	BUILD_BUG_ON(imm8m(offsetof(struct bpf_array, ptrs)) < 0);
- 	off = imm8m(offsetof(struct bpf_array, ptrs));
--	emit(ARM_ADD_I(tmp[1], r_array, off), ctx);
--	emit(ARM_LDR_R_SI(tmp[1], tmp[1], r_index, SRTYPE_ASL, 2), ctx);
--	emit(ARM_CMP_I(tmp[1], 0), ctx);
-+	emit(ARM_ADD_I(tmp2[0], r_array, off), ctx);
-+	emit(ARM_LDR_R_SI(tmp2[1], tmp2[0], r_index, SRTYPE_ASL, 2), ctx);
-+	emit(ARM_CMP_I(tmp2[1], 0), ctx);
- 	_emit(ARM_COND_EQ, ARM_B(jmp_offset), ctx);
+ 		mtk_gpueb_mbox_read_rx(buf, ch);
+ 		writel(BIT(ch->num), ch->ebm->mbox_ctl + GPUEB_MBOX_CTL_IRQ_CLR);
++		atomic_cmpxchg(&ch->rx_status, GPUEB_MBOX_FULL, 0);
+ 		mbox_chan_received_data(&ch->ebm->mbox.chans[ch->num], buf);
+-		atomic_set(&ch->rx_status, 0);
+ 		return IRQ_HANDLED;
+ 	}
  
-+	/* tail_call_cnt++, only once the tail call is known to succeed */
-+	emit(ARM_ADDS_I(tc[1], tc[1], 1), ctx);
-+	emit(ARM_ADC_I(tc[0], tc[0], 0), ctx);
-+	arm_bpf_put_reg64(tcc, tc, ctx);
-+
- 	/* goto *(prog->bpf_func + prologue_size); */
- 	BUILD_BUG_ON(offsetof(struct bpf_prog, bpf_func) >
- 		     ARM_INST_LDST__IMM12);
- 	off = offsetof(struct bpf_prog, bpf_func);
--	emit(ARM_LDR_I(tmp[1], tmp[1], off), ctx);
--	emit(ARM_ADD_I(tmp[1], tmp[1], ctx->prologue_bytes), ctx);
--	emit_bx_r(tmp[1], ctx);
-+	emit(ARM_LDR_I(tmp2[1], tmp2[1], off), ctx);
-+	emit(ARM_ADD_I(tmp2[1], tmp2[1], ctx->prologue_bytes), ctx);
-+	emit_bx_r(tmp2[1], ctx);
- 
- 	/* out: */
- 	if (out_offset == -1)
+
 -- 
-2.34.1
+2.53.0.697.g625c4fb2daa
+
 
 
