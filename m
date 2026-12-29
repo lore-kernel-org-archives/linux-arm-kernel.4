@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A02F606A335
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 22:30:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A97F3606A335
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 22:30:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U+zXACwj;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=AADohWJT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KRpb9prZ;
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=PSGLb4Ck
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,52 +14,52 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=LooIQ+bdf9nxXUlKOdWJYq/fV0v7zSeNiPyG9qgMAS4=; b=U+zXACwj3conCvqBv9SS2cG/2j
-	Dq1MRnpZc4gv+lmYLx9UZQo6KpRj997bHhepiuPs5BZ3gQ3CWc5SWGwxSL3CGM7oGP7wFti1wWy+8
-	BEpjUY2Hv3R/TVIGxZGLIUp5SCe0SXp7wiSHJ2ffLR104kXKklj9SAjg9D0ghS2Ia5ALNjp/rw7DN
-	iHwmDdTh1DLpMxXhGG9x1da1qHtS/iBkIZuQVj8p0ppDNgS5OXMI6nHrdsHl8wFC4EhcbFG+79+pI
-	ckad6l30bFTkgd9wcxDemr6RQRh4SlgOkI3C6yQNY1P6FzxvNtuOVNXCnY2dYFJsU1vEJcnFlDwPr
-	TgM5b94Q==;
+	bh=IGoVGgae9IqtkydPDIUE9jZcpe/OF/xhvOwWS6Wj7xM=; b=KRpb9prZxDn+bvsqJu8LJSTQzc
+	WVA22ysYqlz9z8JeUf57AjPp4EhDUL5HsUfD2SFxw1ayx1lbJdj4Rj9/C/dSprKtkuhq+18UpfK8i
+	cpk9FvLwChtmvh0+CrI0lnC9I6cyRS+ZQ0dAu3efm8Q1llMO+x0hPl7oM1daqeGeuqSddbaTQK6nn
+	qVOP+Fj3mkda/YKps+LJ+FiyDS/m3m0KHCnidViyqrtSoqTfYctzxrdF4kLHZ0GPiVLiCvqyhqyFV
+	aX90WPI5uHMLZ+hh3RHfsdEijn4DruZS4ASiGKFE6LFzpIj5aVw1Rm4TfX3vAxga6cuFm0LI0rC0u
+	wgJj4s5w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xifiH-00000004i7J-20Mq;
-	Tue, 29 Dec 2026 22:30:37 +0000
+	id 1xifiQ-00000004iAs-2OlD;
+	Tue, 29 Dec 2026 22:30:46 +0000
 Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com ([52.26.1.71])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xifiE-00000004i6T-30gg
+	id 1xifiG-00000004i6T-2a5y
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 29 Dec 2026 22:30:36 +0000
+	Tue, 29 Dec 2026 22:30:38 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1798583434; x=1830119434;
+  t=1798583436; x=1830119436;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=LooIQ+bdf9nxXUlKOdWJYq/fV0v7zSeNiPyG9qgMAS4=;
-  b=AADohWJTBEiuSOyTml0v3N7ValJusaAFG9yU8dgPigzRQqZYn8Naryba
-   2uF8GbPKPna6GBV5cPxR/a7RkyP07R9KOitpUe+ew8Uip1kEtb6uAyfqN
-   /H/KTUKDYS/LEggZYDaGyuBxWGa+mZaw41v1NV6SadfLb0HQ0LMX795Mc
-   3vHQLU9Zxc89a4AycUOChOYsNCiyDBdL7D0gawe3ycCQK/la5vLlPFnt1
-   mFfxD/JS9YKbrv1GKJzkL3G8XBhegb0H6Qh1dOmLGFFGrXs+g2raIut5L
-   OQ7Q+rqZtpkSUlcKxXMPQMepyj3G1MyyIuxyr9WTPO4+Y+lCW4hBeEeB5
-   g==;
-X-CSE-ConnectionGUID: hqdCMw+zTICdQnyzVSMaVg==
-X-CSE-MsgGUID: dGh/3WPvT+eeHOkDaDuwcA==
+  bh=IGoVGgae9IqtkydPDIUE9jZcpe/OF/xhvOwWS6Wj7xM=;
+  b=PSGLb4CkqVKhu0n9qjZ3VtMDdVa3l1PFyhPBEBRYb5AxVKkkvNq4DrCi
+   q/fcs/CiNTqlrND6rWc9BLEDKoGE67EcCkK6MiZjw5OXnmJmelJ3X6XpP
+   N69SqaEFescmJurCr6Mi1qKe88TG/scUfOXRIqIuHXquu1chdpo8prOJr
+   i/lrwjl0KFwWZvhBFmxNBZCkntRF+10SZuJgDYzSeDuRQL3AYPeYm665J
+   tS50Ez6HFsU6SOUf7Bd1J7djLt/aC9YgWIvlfMHM6QwVHR0rYWGkBUrOC
+   5F4amfZAylCookdyU4oOEdxTxX37LrV0GOYn+YxItMwZwdgJgEAEIu1XU
+   Q==;
+X-CSE-ConnectionGUID: ZjCCJg9wTIyfctNKvTcXAQ==
+X-CSE-MsgGUID: aNO4P5k6TbaGf+Hwr8MjUg==
 X-IronPort-AV: E=Sophos;i="6.29,135,1794873600"; 
-   d="scan'208";a="38460836"
+   d="scan'208";a="38460839"
 Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 22:30:31 +0000
-Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:4184]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.50.42:2525] with esmtp (Farcaster)
- id 6bd5100f-f418-4664-aaff-5e4e4b88ed46; Tue, 29 Dec 2026 22:30:30 +0000 (UTC)
-X-Farcaster-Flow-ID: 6bd5100f-f418-4664-aaff-5e4e4b88ed46
+  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 22:30:32 +0000
+Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:14510]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.33.24:2525] with esmtp (Farcaster)
+ id f5df8857-9b2f-4ca0-ab36-56084f54ad41; Tue, 29 Dec 2026 22:30:32 +0000 (UTC)
+X-Farcaster-Flow-ID: f5df8857-9b2f-4ca0-ab36-56084f54ad41
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Tue, 29 Dec 2026 22:30:30 +0000
+ Tue, 29 Dec 2026 22:30:32 +0000
 Received: from dev-dsk-wanjay-2c-d25651b4.us-west-2.amazon.com (172.19.198.4)
  by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Tue, 29 Dec 2026 22:30:30 +0000
+ Tue, 29 Dec 2026 22:30:31 +0000
 From: Jay Wang <wanjay@amazon.com>
 To: <stable@vger.kernel.org>
 CC: Jason Gunthorpe <jgg@nvidia.com>, Will Deacon <will@kernel.org>, "Mostafa
@@ -69,21 +69,21 @@ CC: Jason Gunthorpe <jgg@nvidia.com>, Will Deacon <will@kernel.org>, "Mostafa
 	Joerg Roedel <joro@8bytes.org>, Jean-Philippe Brucker <jpb@kernel.org>,
 	<iommu@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
 	<linux-kernel@vger.kernel.org>
-Subject: [PATCH 6.18.y] iommu/arm-smmu-v3: Handle ARM erratum for CONT under invalidation with SVA
-Date: Tue, 29 Dec 2026 22:30:28 +0000
-Message-ID: <20261229223028.15486-1-wanjay@amazon.com>
+Subject: [PATCH 6.12.y] iommu/arm-smmu-v3: Handle ARM erratum for CONT under invalidation with SVA
+Date: Tue, 29 Dec 2026 22:30:30 +0000
+Message-ID: <20261229223030.15535-1-wanjay@amazon.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261107050817-failed-6.18-84c6089a365f@kernel.org>
-References: <20261107050817-failed-6.18-84c6089a365f@kernel.org>
+In-Reply-To: <20261107051857-failed-6.12-84c6089a365f@kernel.org>
+References: <20261107051857-failed-6.12-84c6089a365f@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA001.ant.amazon.com (10.13.139.88) To
+X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_143034_835376_11979FA0 
-X-CRM114-Status: GOOD (  27.18  )
+X-CRM114-CacheID: sfid-20261229_143036_708625_CB1E2C45 
+X-CRM114-Status: GOOD (  27.29  )
 X-Spam-Score: -11.9 (-----------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -152,7 +152,7 @@ Tested-by: Nicolin Chen <nicolinc@nvidia.com>
 Tested-by: Pranjal Shrivastava <praan@google.com>
 Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
 Signed-off-by: Will Deacon <will@kernel.org>
-[ 6.18: This tree does not have the arm_smmu_invs based invalidation
+[ 6.12: This tree does not have the arm_smmu_invs based invalidation
   (arm_smmu_domain_inv_range(), added in v7.1). SVA invalidation still
   goes through arm_smmu_tlb_inv_range_asid(), which has no other caller,
   so issue the single range command from there, with the same scale and
@@ -169,10 +169,10 @@ Signed-off-by: Jay Wang <wanjay@amazon.com>
  4 files changed, 66 insertions(+)
 
 diff --git a/Documentation/arch/arm64/silicon-errata.rst b/Documentation/arch/arm64/silicon-errata.rst
-index fb9bc2a710a6..1c42d8e0706b 100644
+index d0007e8b96aa..b8ed316ea007 100644
 --- a/Documentation/arch/arm64/silicon-errata.rst
 +++ b/Documentation/arch/arm64/silicon-errata.rst
-@@ -272,6 +272,9 @@ stable kernels.
+@@ -263,6 +263,9 @@ stable kernels.
  | ARM            | MMU-600         | #1076982,1209401| N/A                         |
  +----------------+-----------------+-----------------+-----------------------------+
  | ARM            | MMU-700         | #2268618,2812531| N/A                         |
@@ -183,12 +183,12 @@ index fb9bc2a710a6..1c42d8e0706b 100644
  +----------------+-----------------+-----------------+-----------------------------+
  | ARM            | GIC-700         | #2941627        | ARM64_ERRATUM_2941627       |
 diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-sva.c b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-sva.c
-index 80b56d1501b1..426c39783e37 100644
+index 6cb2fbf43037..14d3b8c12191 100644
 --- a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-sva.c
 +++ b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-sva.c
-@@ -237,6 +237,13 @@ bool arm_smmu_sva_supported(struct arm_smmu_device *smmu)
- 	if (system_supports_haft())
- 		feat_mask |= ARM_SMMU_FEAT_HAFT;
+@@ -209,6 +209,13 @@ bool arm_smmu_sva_supported(struct arm_smmu_device *smmu)
+ 	if (vabits_actual == 52)
+ 		feat_mask |= ARM_SMMU_FEAT_VAX;
  
 +	/*
 +	 * The workaround for ARM_SMMU_OPT_FULL_CONT_RANGE_INV requires range
@@ -201,10 +201,10 @@ index 80b56d1501b1..426c39783e37 100644
  		return false;
  
 diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-index 8a678910a18c..2a2f8ea9bf63 100644
+index 5e19fce65e2b..3eef7fcb4074 100644
 --- a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
 +++ b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-@@ -2447,6 +2447,38 @@ static void arm_smmu_tlb_inv_range_domain(unsigned long iova, size_t size,
+@@ -2263,6 +2263,38 @@ static void arm_smmu_tlb_inv_range_domain(unsigned long iova, size_t size,
  	arm_smmu_atc_inv_domain(smmu_domain, iova, size);
  }
  
@@ -243,7 +243,7 @@ index 8a678910a18c..2a2f8ea9bf63 100644
  void arm_smmu_tlb_inv_range_asid(unsigned long iova, size_t size, int asid,
  				 size_t granule, bool leaf,
  				 struct arm_smmu_domain *smmu_domain)
-@@ -2459,6 +2491,16 @@ void arm_smmu_tlb_inv_range_asid(unsigned long iova, size_t size, int asid,
+@@ -2275,6 +2307,16 @@ void arm_smmu_tlb_inv_range_asid(unsigned long iova, size_t size, int asid,
  			.leaf	= leaf,
  		},
  	};
@@ -260,7 +260,7 @@ index 8a678910a18c..2a2f8ea9bf63 100644
  
  	__arm_smmu_tlb_inv_range(&cmd, iova, size, granule, smmu_domain);
  }
-@@ -4366,6 +4408,7 @@ static int arm_smmu_device_reset(struct arm_smmu_device *smmu)
+@@ -4137,6 +4179,7 @@ static int arm_smmu_device_reset(struct arm_smmu_device *smmu)
  #define IIDR_IMPLEMENTER_ARM		0x43b
  #define IIDR_PRODUCTID_ARM_MMU_600	0x483
  #define IIDR_PRODUCTID_ARM_MMU_700	0x487
@@ -268,7 +268,7 @@ index 8a678910a18c..2a2f8ea9bf63 100644
  
  static void arm_smmu_device_iidr_probe(struct arm_smmu_device *smmu)
  {
-@@ -4395,6 +4438,14 @@ static void arm_smmu_device_iidr_probe(struct arm_smmu_device *smmu)
+@@ -4166,6 +4209,14 @@ static void arm_smmu_device_iidr_probe(struct arm_smmu_device *smmu)
  			smmu->options |= ARM_SMMU_OPT_CMDQ_FORCE_SYNC;
  			/* Arm errata 2268618, 2812531 */
  			smmu->features &= ~ARM_SMMU_FEAT_NESTING;
@@ -284,10 +284,10 @@ index 8a678910a18c..2a2f8ea9bf63 100644
  		}
  		break;
 diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h
-index d65bbda8aac3..9afa24ffd155 100644
+index 1e9952ca989f..fa64de1d6fdd 100644
 --- a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h
 +++ b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h
-@@ -779,6 +779,11 @@ struct arm_smmu_device {
+@@ -733,6 +733,11 @@ struct arm_smmu_device {
  #define ARM_SMMU_OPT_MSIPOLL		(1 << 2)
  #define ARM_SMMU_OPT_CMDQ_FORCE_SYNC	(1 << 3)
  #define ARM_SMMU_OPT_TEGRA241_CMDQV	(1 << 4)
@@ -300,7 +300,7 @@ index d65bbda8aac3..9afa24ffd155 100644
  
  	struct arm_smmu_cmdq		cmdq;
 
-base-commit: 68322516d3972657bbf338e17fd1dcad276aa2ad
+base-commit: 013075f5de70b3c9e3d12bd3fd15e18faad91552
 -- 
 2.47.3
 
