@@ -2,99 +2,99 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9F56606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 06:00:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2442606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 06:18:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DHuqFrac;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zQnhRgBN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0Kz28HYi;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XOwTIWZh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=5khtT5cxt0bqrDvdOfzTZtxZmwszVECwAfVH9gk03Ts=; b=DHuqFracElFWN2
-	rrK2BRkDtc8jVIF5Lu8FYTw6ANEBOzTgPmaYKHNt43IhHuBdXALJ3/zAbEeMiumYyXNJTKijgMrS/
-	UqwaYYojFLOPkHySXyJG+iuFlz6VVEGrMJ565n3TdpS26KhWQDYIcdqmjq7i6ftTYcNuPNBv1ASr5
-	ltD9VL1dvO+khe/XFgIm2xAWNcZshHkrDts7hYwTrB05X5QdS6trRbenzYKZgtrOJi/Ow2Fu+p7Gq
-	/TEkE2CfBOAWCEQCCNcPkJTzCoBek2hDMw8f/D9lLCvQyYEq1xZoCGVhL1/Tkd2U6habyxsbmYVcS
-	v8Ii3IISROXvcqNs5N+w==;
+	List-Owner; bh=UFfEi5MvGcUu5wWysafjM7zPZxUxHUbcsXOIjwaj4C4=; b=0Kz28HYidYuzj9
+	Xl6fpcHNAt47Bsh5l8miYbkxitU60P2N+ALiqXk9/yuI58vP/NDTkI3sP+vV2hzbDVIv5SeBmSWg+
+	ObEtCSTFBKeXqRfsi0zbM5GswRUEbABuVhJRd8SAoWJ+Izc4/DcEnjtlVPSmZ7FbMHuCI0L5bcYrs
+	k12g6Z+SHtH5yAFCyeG7Bm9m4zaPLq5iFn37y742mt0MoBJRKrCIYcZmRXl/V5LnFb2fsTVIxaQI0
+	zHMJD/T5k8W7jiVJTmkrQ5NxA/q0DI4lpTHqdc7hKJ6m0SuilCcjj7giU4nSDUtXJO78UUJuq8wQe
+	TE8iVoOrx90KCQaURZLg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiQG9-00000003S3V-2Z5t;
-	Tue, 29 Dec 2026 06:00:33 +0000
-Received: from mail-ot1-x332.google.com ([2607:f8b0:4864:20::332])
+	id 1xiQXl-00000003Ssi-1W6l;
+	Tue, 29 Dec 2026 06:18:45 +0000
+Received: from mail-dy1-x132a.google.com ([2607:f8b0:4864:20::132a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiQG2-00000003S22-2hkD
+	id 1xiQXi-00000003Ss2-20sq
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 29 Dec 2026 06:00:27 +0000
-Received: by mail-ot1-x332.google.com with SMTP id 46e09a7af769-86662cef137so3049674a34.0
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 22:00:26 -0800 (PST)
+	Tue, 29 Dec 2026 06:18:43 +0000
+Received: by mail-dy1-x132a.google.com with SMTP id 5a478bee46e88-38a3a7cb097so11218033eec.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 22:18:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798524025; x=1799128825; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798525121; x=1799129921; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5khtT5cxt0bqrDvdOfzTZtxZmwszVECwAfVH9gk03Ts=;
-        b=zQnhRgBNd1O7DuhGpaPBYXFmb/uwUFBldFMOvo5tC2ork+QphwYZz2TQt42V3wwKpN
-         LMtpDNPiyAsYpMiy0+NurGBvyG9AIQdHVjlwM/9NbmMa3SGydMzV/19dkQOzPAEMATTE
-         88mJ4E1WBiZaUeJswUqnMzRs+IYJ3ltR/LxlVej9Trfk2L9fpQm6BPAAcZqQ+SJRIiJp
-         HB7fSMsZS/BX46x2rb98UCeW8ASzkxQqxv+Qcs/nOGN5g449axnVGoPyRG/D7oxHdzf0
-         NIULqMOXc6GoE4UjaP+JBNCbKRvbatIJhzJA6/jLZEAz66GNKE4az4+KokOZCqmKWpcx
-         fuiw==
+        bh=UFfEi5MvGcUu5wWysafjM7zPZxUxHUbcsXOIjwaj4C4=;
+        b=XOwTIWZhuR3ic53vFBVrx2N9rMXUKAAJho4jTzefjvyLi8BBV/emyGyh9CAtt3TpYu
+         yynp52DGw6qZvU77jIZM97k3HdbNUIEH5QlMnnoafTxb1GQx9XjuohZrJpoHBrzRa7nv
+         e8yWyIjtdUNL3GMuwUw7+p0gYyYaihZt9MDXd2zlG1HLWyPWES/xyCF2DJKUa08UUG6S
+         1AnJFuvRoMz53x0nxYjURdrflw/dQIm/xVI5BH2QYPdsucvdwq64MoRebWL9iaF8Ij07
+         TDjbWeqzW32J8tF0zDR8JCf9q6WB2VestNQ3DVE2QziZJjmbKjk9yVWglOj3JdtucQF9
+         mErA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798524025; x=1799128825;
+        d=1e100.net; s=20260707; t=1798525121; x=1799129921;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5khtT5cxt0bqrDvdOfzTZtxZmwszVECwAfVH9gk03Ts=;
-        b=fvr5Soksk+i0PfYnHELVWlBTBlAJK2waSDeeJoT/Vobiwe5pLCU0iOcuSMx16LMvDf
-         AeKC8ytOLNxttIT0omS/i0Dy4AkoyClBNYNK78nnfzyuhIkhpujVw9G97mx5kivU1z0e
-         6ACcepqkLdcOUkx2ss/MjO+N7s7QYejGcn0MNZCkI0dHGlnI2adHDmL5dtCMwE1p1fzk
-         PATKjsVmUUFPHHo+tJZlhZwfapoVWYLsqNEh+C52PSdG+3Y4Fg1qLp6LhR7Ab+b7TdLi
-         Zp+WLFKQ1fVjEJ9Qchmb7mjYLtZh8/f2XEjKeeSkOY18/EkFLtMVxfiIT5H87LWZAlRt
-         XCsQ==
-X-Forwarded-Encrypted: i=1; AL+hErFvz66WbAJKUvQukeOXRbV0TL3Bjv+oZ8yelqxmBTcXpfQyklQjZxFDENyk9U3dSFEMyvHMn7icjhNgL8gIUjDf@lists.infradead.org
-X-Gm-Message-State: AB4q+uFZaWLAE/mutTMAJFBH+mD45IxLfCa056mgCk/wGA9zVcGrPckU
-	p+ZaeW20njav+SAUU8E+vH9iq2r0CxlhYKNxMZxYN25P3oEBxbPPOQGwQ/GETg==
-X-Gm-Gg: AZFdTZfW+y2VAyxr3QdWtipvSReHcF3t9B00IgAde9CxtOkCPVacYITJ5iBaGkWYPL7
-	WBevJ1+3SY6FBN1zd2CH83cZRWMthC7I0diHO69h2I0+4eAbEz6EkBkfMW5k9NFIe3Vwyn7ihC/
-	g51Au6POWu7n1Xvi2scT3N5trp6A0LxMEKNQMLmifSbJYPkqvG6qO30X0Il0a11Tk/Zznxl4khx
-	6O9WJk4KxCjDtp7ywP6e7/5aVre97/fc3um6J7KE4wEegQEH7DlqEEQyGcQ5lppkFMDL6ktRYoZ
-	61jR8vyEf91SjQA4MgucJNT9TtfQ9hXroThNrJ+fHgaSgHIOqbix6d1Dzgc5y5pODoPnPSA5aY1
-	eKsaRf64J47eHVMuyS7IBY3mpB7o+MZedvP3QoTKsFZ7Ow6f6lg/z/2BZzk6R1CyQDa1iIIs0Kv
-	BMlThQpit4KhcPzGQKYET1XgPWagrngCVwPhbmhoy/YZA1cdDw/4+4ADdg3uM+SkdrTn3LDEB26
-	5p9TvcO5gCQh2hqgATxopw9yu3aXvfl4gzz37OQjkQ+uj3vDAQHLlcNuU9DnVODVJuRQS9cogwH
-	WwOCIohveoosKsw0dn1MheJseHzQODnU7iViUJd14HurA8M7SI4wYFSKz7prtPVaESLq53yJemA
-	T16Fx/hloYFAQg4EFcDWBvxDLtcr4KsXCkN8JfLQvSsZ9XcO/DcoOG9LmiyJ3SGpiZO9oQD+cFt
-	lh/xdytZHNG2q4
-X-Received: by 2002:a05:6820:1c8b:b0:741:fc07:b729 with SMTP id 006d021491bc7-741fc07bab9mr12359355eaf.40.1798524025275;
-        Mon, 28 Dec 2026 22:00:25 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e60e175bbsm22719018eaf.2.2026.12.28.22.00.24
+        bh=UFfEi5MvGcUu5wWysafjM7zPZxUxHUbcsXOIjwaj4C4=;
+        b=1Rwb7UwAOZimlZ686c2bQf4ff8PgknAoA/z9O2Xp3icf/EBbwpkdZwAUbFUzjfo6bi
+         6nrOB4WsPcTbT1nUz13EZr3pYdi+tpj8fzTZUkWYQWrdjjpALdSILxoMen3USFXUSIdn
+         oxdBlBL1X7HUCHyF45kynELLBo9e3ie2jAp6yIirHyZAYBXYsUS2Pzb3Em9l7Q3BPfIg
+         yCBVvNBRh1HZrKlqoRrdnlrlyJHRj37Vx8queShbvEQODTIBD0xrUnBF7bwanGN/+gSb
+         cFsmqeMsJnpQLfp1/holsuq4RfXlGKTATOIIJu2dd+a6IS7l9HJnLellDCGLDZaqkxz/
+         msDQ==
+X-Forwarded-Encrypted: i=1; AL+hErFplwyJSEAG0qG1crvPwLreoroB09sR2tCSlRMNR17MyFs39u7IdnjmOnjUDaAvyQUD/UPQ9FXH3NIMFCZhYMNo@lists.infradead.org
+X-Gm-Message-State: AB4q+uFR9ypVwBEVXg3/9fCYzo3YYBT+VMm7I2TYo8rtRq7zZ9jDhA2H
+	zteIPLqCgDH9GvGiaBtqMobd9Ysxam9dZv4A3a5cXHNjFth4/8dNM8zP
+X-Gm-Gg: AZFdTZdIt/eDH08kAcS+NALW1XHbCtu8f6dt0NYEtAvAFNmaDKLD/HsQMHqn22KBN69
+	fa+n6Z1Z18LXybVLOO1GEYX+P0YfM1EZwB9CbbKXcV5ZBAJkaWC4FScFHBRben+kU+STGq6j7/C
+	1WeOIoWqFs3sJRBT8j7WD92vJzf9y22NtE9SyowzA5wjgR89JQc9iIs6YaNmLy2YEKF4C0IikYV
+	5Uf0LHQr02FFb09i2oesz5jdUF7w3GrfjvUDg5WySvdl6S7xl4+KWk2NFnBT+/TNnHkgAA217VU
+	0goG/Mm9YL6J6CyedIy5mcwVj7c3Llwy6fedWfRX0vgzd7SOhWI6yIj317omjYgCU6Q7FVKc1UX
+	i9IQaqohspTZJCtuwPJ5Q/AOCwBCwq/FowiEjrm3qQgRM8oYfrmr/f9uhNXffHGl/dEykWHdzvT
+	38T8wLqyRmFsEfK/hCk6FrD/mciTQVE1KqOagcz/TcOvqY8uLo9lRpf+I+F3u6f5uX9+DBMj5+N
+	+sTC4+S7AbuXORvWaneaSaIeG4qmU2+4yPchzOBbMijUpFhbvH3B48u8w4LU15icDXMOleM9k3a
+	NJmWRprJTDP7QkqsA7WszzCrEkSP8mEDg9QXVs+zcSQm3kDd+GBSzm7FwGRuOFSiFAw=
+X-Received: by 2002:a05:7300:7313:b0:38d:19f9:e110 with SMTP id 5a478bee46e88-38d19f9e322mr23062696eec.23.1798525121017;
+        Mon, 28 Dec 2026 22:18:41 -0800 (PST)
+Received: from aaron-m75q ([188.253.120.162])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1f6b7ad0sm59535806eec.12.2026.12.28.22.18.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 22:00:24 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: Lee Jones <lee@kernel.org>,
-	=?UTF-8?q?Jonathan=20Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Andreas Kemnade <andreas@kemnade.info>,
+        Mon, 28 Dec 2026 22:18:40 -0800 (PST)
+From: Yaozhong Li <yaozhonguwl@gmail.com>
+To: Kevin Hilman <khilman@baylibre.com>
+Cc: Heiko Stuebner <heiko@sntech.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Kever Yang <kever.yang@rock-chips.com>,
+	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	mfd@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH 3/4] mfd: ntxec: Register the restart handler after the subdevices
-Date: Tue, 29 Dec 2026 05:56:23 +0000
-Message-ID: <20261229060013.3907266-9-oss.patchbox@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261229060013.3907266-6-oss.patchbox@gmail.com>
-References: <20261229060013.3907266-6-oss.patchbox@gmail.com>
+	linux-rockchip@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: rockchip: fix vdd_cpu_b suspend voltage selector on rk3399-firefly
+Date: Tue, 29 Dec 2026 14:18:25 +0800
+Message-ID: <20261229061827.354-1-yaozhonguwl@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.3
+In-Reply-To: <20261211-rk3399-firefly-vdd-cpu-b-v1-1-1e2a3b277fa3@baylibre.com>
+References: <20261211-rk3399-firefly-vdd-cpu-b-v1-1-1e2a3b277fa3@baylibre.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_220026_690222_67067932 
-X-CRM114-Status: GOOD (  14.80  )
+X-CRM114-CacheID: sfid-20261228_221842_521347_60AD9537 
+X-CRM114-Status: GOOD (  13.06  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -106,72 +106,43 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ntxec_probe() installs the power-off and restart handlers and then adds
-the subdevices. When adding them fails, the probe returns an error with
-the handlers still installed. They use the I2C client, and with a module
-also its code, which may both be gone when the system restarts.
+Hi Kevin,
 
-Add the subdevices first. Nothing can fail after the handlers then.
+Could you clarify how you checked GPIO1_C2 and whether it was already
+low before Linux probed regulator@40?
 
-Fixes: eceae5839306 ("mfd: Add base driver for Netronix embedded controller")
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
----
-Tested with a test-only kprobe that makes adding the cells fail, and a
-second probe. Before, it finds the handlers of the first one:
+I ask because Heiko dropped the same selector change in 2018 after a
+KernelCI Firefly stopped booting [1]. He later reported a pull-up
+on CPU_B_SLEEP_H and proposed explicitly selecting the pull-down [2].
 
-  notifier callback ntxec_restart already registered
-  ntxec 0-0043: Failed to register restart handler: -17
+I checked the live DT on my working Firefly with Armbian 6.18.45.
+The SYR827 at 0x40 has selector 1, and its default pinctrl state
+selects GPIO1_C2 as GPIO with bias-pull-down. The fan53555 driver is
+bound. With your patch applied to ec4bfec84a86, the compiled DTB has
+selector 1 but no pinctrl-0 on that regulator. The vsel1_pin group is
+defined but unused there. The U-Boot v2026.10 DTB I built with
+firefly-rk3399_defconfig has no pinctrl-0 on it either.
 
-With the patch neither message appears.
+I haven't measured the pin or booted the selector-only change on my
+board. Could the fix depend on the state left by earlier firmware?
+Heiko mentioned SPL and rkloader as a possible difference [3]. It
+would be useful to know if the board revision or first-stage loader
+matters before this goes to stable.
 
- drivers/mfd/ntxec.c | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+[1] https://lore.kernel.org/all/10782218.jfpm9omiT7@phil/
+[2] https://lore.kernel.org/all/20181204124653.3872-1-heiko@sntech.de/
+[3] https://lore.kernel.org/all/5740207.Zs2D9gmsc0@phil/
 
-diff --git a/drivers/mfd/ntxec.c b/drivers/mfd/ntxec.c
-index 4521f38ec256..32cc6c1cf26b 100644
---- a/drivers/mfd/ntxec.c
-+++ b/drivers/mfd/ntxec.c
-@@ -199,6 +199,15 @@ static int ntxec_probe(struct i2c_client *client)
- 	dev_info(ec->dev,
- 		 "Netronix embedded controller version %04x detected.\n", version);
- 
-+	i2c_set_clientdata(client, ec);
-+
-+	res = devm_mfd_add_devices(ec->dev, PLATFORM_DEVID_NONE,
-+				   subdevs, n_subdevs, NULL, 0, NULL);
-+	if (res) {
-+		dev_err(ec->dev, "Failed to add subdevices: %d\n", res);
-+		return res;
-+	}
-+
- 	if (of_device_is_system_power_controller(ec->dev->of_node)) {
- 		/*
- 		 * Set the 'powerkeep' bit. This is necessary on some boards
-@@ -230,14 +239,7 @@ static int ntxec_probe(struct i2c_client *client)
- 				"Failed to register restart handler: %d\n", res);
- 	}
- 
--	i2c_set_clientdata(client, ec);
--
--	res = devm_mfd_add_devices(ec->dev, PLATFORM_DEVID_NONE,
--				   subdevs, n_subdevs, NULL, 0, NULL);
--	if (res)
--		dev_err(ec->dev, "Failed to add subdevices: %d\n", res);
--
--	return res;
-+	return 0;
- }
- 
- static void ntxec_remove(struct i2c_client *client)
--- 
-2.56.1
+OpenAI Codex assisted with the archive search, DT checks and drafting.
 
+Thanks,
+Yaozhong
 
