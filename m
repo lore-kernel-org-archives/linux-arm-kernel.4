@@ -2,63 +2,118 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DED8606A335
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 03:11:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7995606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 03:47:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=N8H8klee;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VqZ2qOXX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YHOezrv/;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vPY1aolq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:References:In-Reply-To:MIME-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=mMjjUnKQI0ps23C/9t1lGOhRHt9em8YS0sq0UfpgyCA=; b=N8H8kleeHyaKan8d6VX7iVQgbc
-	G+TGO39dBBwpuLcvStrmsUhxDBmyftp5rRi9u043CVIvRCg1Irg9f++Zqnnm0llD8ynGRoqn11unK
-	1NH3W5+RZ/lfSpeWxRslG1wchy7pqz/J5qpUAZvQoo8eqgT5dDTwaQs0JFYlnmDB3v+4hhkhtTbCS
-	PkIctX49jy7gLf/PVZKPXoBJutjQVuTa3WYxRNM4t4JhN40MD557Uz2wp8kXqGM4MLRRJO0fH5IF5
-	/kQHTCYVg9ZecIo5QfYOVLpltejqjJRtPTXtHgfTDCAoZkTZreIt3rn2M6PrgkX+V4gVCWFbgcrXy
-	+vyKeeAw==;
+	bh=S7Se+4PrdBEdGn/KIH+pLfcFZkv5kAHZl25Tv9Cik2g=; b=YHOezrv/7pCfqGPzYAgvYPZ7ls
+	NbEoc9xNxGMtBlQ4IuP49Iz8xaC3x9j3Jy50NSFhXTLM0Q+/SjaROdQf0ZTLRLc2mKN1hvFRdkHx1
+	za9aTDP9Nw9bqCerzHOpBeg1gD/7F6EIO+J/X4GBTfl8aQm1lUglGeYTk+lB0roeZdjcnlj7+bjMW
+	FkyTgBTpY5GiZk5th5nRD2QQH+R71y/a2l96iHkaf7uB2FEdak/4sP7Wt+8RBRXmfXFRt0CoCEcxc
+	OyDhKhWURl8heEP6gmXJLX0ETVYSgswruw8ZU3Xx63tqVtizPZKYIOF5nxMw2ltt2YhvTC/XP1N9h
+	fK5vBrcA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiNcl-00000003LNt-0sgN;
-	Tue, 29 Dec 2026 03:11:43 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xiOAo-00000003Mjo-1dw1;
+	Tue, 29 Dec 2026 03:46:54 +0000
+Received: from mail-oo2-x05.google.com ([2607:f8b0:4864:31::5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiNcj-00000003LNj-08oI;
-	Tue, 29 Dec 2026 03:11:41 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1BA80600B1;
-	Tue, 29 Dec 2026 03:11:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37C5B1F000D9;
-	Tue, 29 Dec 2026 03:11:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798513899;
-	bh=mMjjUnKQI0ps23C/9t1lGOhRHt9em8YS0sq0UfpgyCA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VqZ2qOXXU0u5HOSjbK6wiD6LKfRsobIZQqCkN5ncrYjdrBNh9SiSlhsOBBBpooLTL
-	 kbBYIGO7xur7HwwaJGOD0yGmEFBdrK015JBPU2KQnZHIeRhuhdf5ipD/vXEMI4VpVd
-	 afpnpzeZGziQlpl1Adu3rKHGHct/F5B2iKHb65MDeq0JOjYUTsavXdWSzFjvvct5A0
-	 VxauBF7umsXIyEwGdMHVAFOfykfbesj5mSsMNjILqnsPxNavd3WB/EwLt13XEYTv51
-	 Z+qLSwAS0JFXeILe2jQv4zQqEmed1dVkfabEvhCmGDpQe2et4IZzeZsbhIvClm32xN
-	 BUILuOzMCbCpQ==
-Subject: Re: [PATCH net] net: airoha: ppe: track PPE flow slot ownership
-From: netdev-bot+sashiko@kernel.org
-To: yyh94306@gmail.com
-Cc: lorenzo@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org
-Date: Tue, 29 Dec 2026 03:11:38 +0000
-Message-ID: <179851389875.2435140.12674135006298494347@kernel.org>
-In-Reply-To: <20261225025725.103374-1-yyh94306@gmail.com>
-References: <20261225025725.103374-1-yyh94306@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	id 1xiOAl-00000003MjT-3pbY
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 29 Dec 2026 03:46:53 +0000
+Received: by mail-oo2-x05.google.com with SMTP id 006d021491bc7-71e107c5b58so1903485eaf.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 19:46:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798516010; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EvcaEPWK7VZbn+jAgjdJ7LTZwy4X6fG1G2olyDfdqPxPRXL33Rt36wwBT+qYte+V1w
+         34+c+tAiS3Lbu1/R5w/CGBH6GdkryzSb3xyPlMHl2gy0OeXs23XEfMymqqAAbKq2ERgW
+         vgq3FDQH6flYyg1epZgSvW5mj0x1EuS7wdsZLSRWTklvRQV27YZ79EAnBDQDRDk/CHrn
+         dL95ojtcoYaE3aJtvPxgA+OJnHRp4LT7eLzSLK36dVs5xI9/1NbTCwCB08gTQXvzaWDM
+         TP47Gi4JDJq9OHJcN/SbqsIXIKXgQXgi4Ut3243yfQMM8DJiWjqNX1Zm6rTojaFU1waI
+         0uWg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=S7Se+4PrdBEdGn/KIH+pLfcFZkv5kAHZl25Tv9Cik2g=;
+        fh=FUJSnNb2E+sARemxYB8XAPaal5ZRBfyggHoCcz/+8Aw=;
+        b=du9G15E7Im/tEEtbTzQnYCMmiJM7i69X1DNUD6aL308HIMK1J5do1JRmIgXDOngIac
+         Rw9gnM/XsgcMDBDC3M7OkH2zkYG3+Ku5q13Xox0BmCbj8RR/aZBZkChbfn3JL0BOB60G
+         UZ5qReirKQqbOvHJQROpdLVGs6mJ3WlyNJO6YNZ3EvXPpyCO564yadqGPH2Qht/RjW1y
+         XvnALlb1d4YczzjHmIlFCNerChJvw9H2Legs86QNOXcxzfDWLsl0aoUc6yQBeJCxcWv1
+         vy7uWfj1De9ZqWwco9IU7DnLVObWeKSblynlPdm2G6koFxfN+h+lgeidK2Z6bT3azCeF
+         pOoQ==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798516010; x=1799120810; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=S7Se+4PrdBEdGn/KIH+pLfcFZkv5kAHZl25Tv9Cik2g=;
+        b=vPY1aolqBI9pfpnHFRUrvMwhobhzm12fVdgVM5NU8hhpKRllTuk8rRtJUCcaHXG6M+
+         5ZzMPbGsxTagGCUNxHncIr15CDQrxyck6THFLNhGQWcXz0tgM0vn0D/xZprOiXBcj7oV
+         cMWO+BSMTcpwjBpu3Ym7QhZ3ZdKUHfUi1NmMRpYP39OxnQWdJYCOYt81U0rjqEfpOt5V
+         6r44dT2pUiekdLfo4EejqrhgSIxrP88IVZOA7dVlOXBAjbTFVqz2H8xhMkMx4oHSjKK7
+         LFkijWKJqR6ifxvikAL+bK2nISB5GGPLxtVp/69qdIbZxgsnPAscIu0bLEID7II/aLvu
+         tXkQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798516010; x=1799120810;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=S7Se+4PrdBEdGn/KIH+pLfcFZkv5kAHZl25Tv9Cik2g=;
+        b=rs3hq2ZrSj+7jqgsmloFcTpwVap0NAe2yTvv863y7Rgb8ousnMUOYxp5uX+v0Ata02
+         fYhCohGhKmtMyYOzlLSqeGrvuWxyRrY5u1fBnmQ9IUc7sRe1d4M31fbDoHeUJ7TNhPS0
+         fFb9a97bDt/tIBMDmvBeVohOAgIb9nlzfyfAFvt+vK+qtVfBkz1HaKNh5rh0MkvFApJp
+         LyO4BEB5Z15dTmmQlMbNwG7cb3ay1LFJlVm7uu30+n/xNxoeXUCPoORT3CTFWHY8a/Wk
+         nJlCVoUbzyoYYwqNUyFiAEh5BsI+XhacrAnSeFMa86vtjTAtf4TjhXCUEM/QJtfQc6YQ
+         66Cw==
+X-Forwarded-Encrypted: i=1; AL+hErGppFJ1D7XherNf8uoOk9ODJZbU1bS22FAFOPLjGBnqelct9SdZmMuCZELXnFFp2Rqq0vylGH6MLDAbCXZIKqqW@lists.infradead.org
+X-Gm-Message-State: AB4q+uFULyc9DjfT+kbxHHtm0flc+q8RrG7U42ehiZ1Fkt4wJiMcd9WW
+	S2sKhEshtLFquup4AkPjJIdgZtxK5FvwmoGl1adB0vUzb6V5B+xujDyPhm2IkKO1IY2IwxA5MGO
+	tQD/y6Ne1KuqScOze+Bsuvn71Q71/cHo=
+X-Gm-Gg: AZFdTZcBi62z4JD0hY1kLuMRbHkSTxChz3Iss6KwqIBjgsMm6n7JRglYgVzUz5OsO5V
+	1+RlXCggKypR24FvNp08KoZ28ofkoYW2hPfw2WZAb0qwg73DP+YH57ofZzYtdW7Y0MZM6hIcsOu
+	rBRmN/lsdEJmatCk83OZjAsLonhRa6NOOZke1UzMoliNrcWSXJMfTFxD70n1N4PBJBb4UiX0ino
+	Nw9aXcVbo2cOKlXfBkSCS7qWir7Hll8qTGfaxrJAPrF1mGUpddNpueDBdKZspDyesqAaU/1nd28
+	C7V7vZClVuUpqcRYGBZ1dMIltsipdV8/1K0AiKp2LfL0vRm9HfWC/BN4d9BXFosclTFS9NuC5N2
+	Gh87zEFPseqAGORKK9Ihyi9jAc0HNF51kCzSnoCp7yBuedsxIbIHU1Qgl
+X-Received: by 2002:a05:6820:5711:10b0:715:21d1:b81 with SMTP id
+ 006d021491bc7-73ac85476c4mr11736938eaf.80.1798516010464; Mon, 28 Dec 2026
+ 19:46:50 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 28 Dec 2026 22:46:47 -0500
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+In-Reply-To: <31d99bd2-4d22-4de4-b799-d218025a77c2@kernel.org>
+References: <20261226-mfd-exynos-lpass-exynos7420-v2-0-88eb74fe39b1@gmail.com>
+ <20261226-mfd-exynos-lpass-exynos7420-v2-1-88eb74fe39b1@gmail.com>
+ <20261228-deft-neon-cuscus-84ef8c@quoll> <31d99bd2-4d22-4de4-b799-d218025a77c2@kernel.org>
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Date: Mon, 28 Dec 2026 22:46:47 -0500
+X-Gm-Features: Aa3M54pyi9Q_50Gf2upS_IHq7WU9EAKoXHWSIvWXOl_AtxVaxSvtcyvee9YrL6Y
+Message-ID: <CANiBRxc_UueC=EJP=eQG9c34b_+93MeO8+PVKJJoAhVvjZDvfA@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] dt-bindings: mfd: samsung,exynos5433-lpass:
+ Describe Exynos7420
+To: krzk@kernel.org
+Cc: peter.griffin@linaro.org, s.nawrocki@samsung.com, conor+dt@kernel.org, 
+	robh@kernel.org, lee@kernel.org, krzk+dt@kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	alim.akhtar@samsung.com, linux-samsung-soc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, mfd@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261228_194651_988278_B365F2AF 
+X-CRM114-Status: GOOD (  23.79  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -69,504 +124,78 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 5 (1) · Low: 1 (2)
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The stale-subflow retirement that this patch extends in
-  airoha_ppe_foe_insert_entry() is dead code.
-- [Medium] Unreported L4 counter deltas are discarded on every path that
-  rebinds, moves or displaces an entry.
-- [Medium] airoha_ppe_foe_remove_flow() still discards the return value
-  of airoha_ppe_foe_commit_entry() when it writes INVALID, although the…
-- [Medium] airoha_ppe_foe_insert_entry() can select an L4 target of a
-  different packet type, and the new migration path then invalidates…
-- [Medium] net: airoha: order-7 devm_kcalloc() for foe_owner in
-  airoha_ppe_init()
-- [Low] The patch changes user-visible L2 flow accounting without stating
-  it.
-
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but
-  airoha_ppe_foe_entry_get_stats() builds each 64-bit counter from a…
-- [Low] This problem wasn't introduced by this patch, but
-  airoha_ppe_entry_idle_time() reads e->data.ib1 after…
-- [Low] This problem wasn't introduced by this patch, but
-  airoha_ppe_foe_get_entry() returns a pointer into the shared PPE table…
-
---
-
-net: airoha: ppe: track PPE flow slot ownership
-
-This commit adds a ppe->foe_owner[] array that records which software flow
-entry owns each hardware PPE slot, and checks it under ppe_lock before
-invalidating, updating or reading a slot. It also moves L4 counter collection
-under ppe_lock, invalidates the old slot when an L4 entry moves to a new hash,
-and checks eth->npu before modifying the hardware entry.
-
-> diff --git a/drivers/net/ethernet/airoha/airoha_ppe.c b/drivers/net/ethernet/airoha/airoha_ppe.c
-> index e1f7a90ec5607..ee1550a2342e8 100644
-> --- a/drivers/net/ethernet/airoha/airoha_ppe.c
-> +++ b/drivers/net/ethernet/airoha/airoha_ppe.c
-
-[ ... ]
-
-> @@ -804,6 +813,61 @@ static int airoha_ppe_foe_commit_entry(struct airoha_ppe *ppe,
->  	return err;
->  }
->  
-> +static int airoha_ppe_foe_invalidate_old_slot(struct airoha_ppe *ppe,
-> +					      struct airoha_flow_table_entry *e,
-> +					      u32 new_hash)
-> +{
-
-[ ... ]
-
-> +	ppe->foe_owner[e->hash] = NULL;
-> +	e->hash = 0xffff;
-> +
-> +	return 0;
-> +}
-> +
-> +static void airoha_ppe_foe_set_owner(struct airoha_ppe *ppe,
-> +				     struct airoha_flow_table_entry *e,
-> +				     u32 hash, bool stats_reset)
-> +{
-> +	struct airoha_flow_table_entry *prev;
-> +
-> +	lockdep_assert_held(&ppe_lock);
-> +
-> +	prev = ppe->foe_owner[hash];
-> +	if (prev && prev != e)
-> +		prev->hash = 0xffff;
-> +
-> +	ppe->foe_owner[hash] = e;
-> +	e->hash = hash;
-> +	memset(&e->stats, 0, sizeof(e->stats));
-> +	if (e->type == FLOW_TYPE_L4 && !stats_reset)
-> +		airoha_ppe_foe_entry_get_stats(ppe, hash, &e->stats);
-> +}
-
-[Severity: Medium]
-Can this lose L4 counter deltas that have not been reported yet?
-
-In airoha_ppe.c, only airoha_ppe_foe_flow_entry_update() collects the
-difference between the current counters and e->stats. If an L4 flow ages out
-of BIND before the next FLOW_CLS_STATS and the same tuple is then bound again
-in the same slot, the sequence looks like this:
-
-airoha_ppe_foe_insert_entry()
-  airoha_ppe_foe_invalidate_old_slot()
-    returns 0 early, e->hash == new_hash
-  airoha_ppe_foe_commit_entry()
-    airoha_ppe_foe_flow_stats_update()
-      resets npu->stats[index] and ppe->foe_stats[index]
-  airoha_ppe_foe_set_owner()
-    clears e->stats
-
-The packets and bytes counted since the last poll appear to be dropped here.
-
-The other rebind paths look similar:
-
-- When the entry moves to a new hash, airoha_ppe_foe_invalidate_old_slot()
-  releases a slot that may still be in BIND and counting, without reading its
-  counters.
-
-- A displaced L4 prev gets hash = 0xffff, so airoha_ppe_foe_flow_entry_update()
-  later takes the early exit and never reports the remainder.
-
-- In airoha_ppe_foe_flow_entry_update(), the exits for an SRAM read timeout
-  (hwe_p is NULL) and for a tuple mismatch skip collection too. The previous
-  code still read the counters after an SRAM read timeout.
-
-Could the outstanding delta be saved in the software entry before the slot is
-reset or released?
-
-> +
->  static void airoha_ppe_foe_remove_flow(struct airoha_ppe *ppe,
->  				       struct airoha_flow_table_entry *e)
->  {
-> @@ -811,10 +875,15 @@ static void airoha_ppe_foe_remove_flow(struct airoha_ppe *ppe,
->  
->  	hlist_del_init(&e->list);
->  	if (e->hash != 0xffff) {
-> -		e->data.ib1 &= ~AIROHA_FOE_IB1_BIND_STATE;
-> -		e->data.ib1 |= FIELD_PREP(AIROHA_FOE_IB1_BIND_STATE,
-> -					  AIROHA_FOE_STATE_INVALID);
-> -		airoha_ppe_foe_commit_entry(ppe, &e->data, e->hash, false);
-> +		if (ppe->foe_owner[e->hash] == e) {
-> +			e->data.ib1 &= ~AIROHA_FOE_IB1_BIND_STATE;
-> +			e->data.ib1 |= FIELD_PREP(AIROHA_FOE_IB1_BIND_STATE,
-> +						  AIROHA_FOE_STATE_INVALID);
-> +			airoha_ppe_foe_commit_entry(ppe, &e->data, e->hash,
-> +						    false, NULL);
-> +			/* Always detach owner before the caller frees e. */
-> +			ppe->foe_owner[e->hash] = NULL;
-> +		}
-
-[Severity: Medium]
-What happens in airoha_ppe_foe_remove_flow() if the write of the INVALID state
-times out?
-
-The commit message lists "its callers ignore commit errors" as something being
-addressed, but the return value is still discarded here. For SRAM slots,
-airoha_ppe_foe_commit_sram_entry() returns -ETIMEDOUT when no ACK arrives:
-
-airoha_ppe_flow_offload_destroy()
-  airoha_ppe_foe_flow_remove_entry()
-    airoha_ppe_foe_remove_flow()
-      airoha_ppe_foe_commit_entry()
-        airoha_ppe_foe_commit_sram_entry()
-
-foe_owner[] is then cleared and the entry is freed. If the write did not take
-effect, would the slot stay in BIND with no software owner, so that hardware
-keeps forwarding the flow after teardown?
-
-airoha_ppe_foe_insert_entry() skips slots in BIND, so the driver would not
-reclaim it while traffic keeps it alive. airoha_ppe_foe_invalidate_old_slot()
-keeps ownership on the same failure, so the two paths are inconsistent.
-
-There also seems to be a related path after a BIND commit times out. If
-airoha_ppe_foe_flow_entry_update() reads the slot before the write lands, it
-sees a non-BIND state and drops ownership without writing INVALID:
-
-	if (FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, hwe.ib1) !=
-	    AIROHA_FOE_STATE_BIND) {
-		ppe->foe_owner[e->hash] = NULL;
-		e->hash = 0xffff;
-		goto unlock;
-	}
-
-If the BIND write then completes late, as the commit message says it may, does
-anything still invalidate that slot at teardown?
-
-Whether hardware behaves this way after a missed ACK is not something the
-source documents.
-
->  		e->hash = 0xffff;
->  	}
->  	if (e->type == FLOW_TYPE_L2_SUBFLOW) {
-
-[ ... ]
-
-> @@ -923,8 +998,21 @@ static void airoha_ppe_foe_insert_entry(struct airoha_ppe *ppe,
->  	index = airoha_ppe_foe_get_entry_hash(ppe, hwe);
->  	hlist_for_each_entry_safe(e, n, &ppe->foe_flow[index], list) {
->  		if (e->type == FLOW_TYPE_L2_SUBFLOW) {
-> -			state = FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, hwe->ib1);
-> +			struct airoha_foe_entry *sub_hwe;
-> +
-> +			if (e->hash == 0xffff ||
-> +			    ppe->foe_owner[e->hash] != e) {
-> +				airoha_ppe_foe_remove_flow(ppe, e);
-> +				continue;
-> +			}
-
-[Severity: Medium]
-Is this FLOW_TYPE_L2_SUBFLOW branch in airoha_ppe_foe_insert_entry() ever
-reached?
-
-The loop walks ppe->foe_flow[index], but the only insertion into foe_flow[] in
-airoha_ppe.c is in airoha_ppe_foe_flow_commit_entry(), for L4 entries:
-
-	e->type = FLOW_TYPE_L4;
-	e->hash = 0xffff;
-
-	spin_lock_bh(&ppe_lock);
-	hlist_add_head(&e->list, &ppe->foe_flow[hash]);
-
-Subflows are linked only on the parent list, in
-airoha_ppe_foe_commit_subflow_entry():
-
-	hlist_add_head(&f->l2_subflow_node, &e->l2_flows);
-
-The commit message describes this retirement as functional:
-
-"In airoha_ppe_foe_insert_entry(), check slot ownership and the subflow's own
-hardware slot state before retiring a stale subflow"
-
-When a subflow's slot ages out of BIND and is bound again,
-airoha_ppe_foe_set_owner() only sets prev->hash = 0xffff on the displaced
-subflow. It is neither unlinked from l2_flows nor freed.
-
-Do these airoha_flow_table_entry objects then accumulate on the L2 parent, one
-per age-out and rebind cycle, until the parent gets a FLOW_CLS_STATS request
-or is destroyed? For tc flower, stats are fetched only on filter dumps, so
-that can be a long time.
-
-Could airoha_ppe_foe_set_owner() unlink and free a displaced subflow, since it
-is known there under ppe_lock?
-
-> +			sub_hwe = airoha_ppe_foe_get_entry_locked(ppe, e->hash);
-> +			if (!sub_hwe)
-> +				continue;
-
-[ ... ]
-
-> @@ -934,13 +1022,19 @@ static void airoha_ppe_foe_insert_entry(struct airoha_ppe *ppe,
->  		if (!airoha_ppe_foe_compare_entry(e, hwe))
->  			continue;
->  
-> -		airoha_ppe_foe_commit_entry(ppe, &e->data, hash, rx_wlan);
-> -		commit_done = true;
-> -		e->hash = hash;
-> +		target = e;
-
-[Severity: Medium]
-Can target end up being an entry of a different packet type than hwe?
-
-airoha_ppe_foe_compare_entry() in airoha_ppe.c checks the UDP bit but not
-AIROHA_FOE_IB1_BIND_PACKET_TYPE, and the compare length comes only from the
-software entry. For an IPv4 entry it covers just the 12 bytes of orig_tuple,
-which overlay src_ip[0..2] of an IPv6 hardware entry.
-
-IPv4 and IPv6 rules also share the same foe_flow[] buckets, because
-airoha_ppe_foe_get_entry_hash() does not mix in the packet type.
-
-If an IPv6 packet has its first three source address words equal to the source,
-destination and ports of an offloaded IPv4 flow, and it hashes to the same
-bucket, the IPv4 entry would match. The new code then does:
-
-airoha_ppe_foe_insert_entry()
-  airoha_ppe_foe_invalidate_old_slot()
-    writes INVALID to the active slot of the IPv4 flow
-  airoha_ppe_foe_commit_entry()
-    writes the IPv4 entry into the IPv6 slot
-
-This needs a deliberately constructed address rather than a chance collision,
-and it has not been confirmed end to end that hardware learns such an entry.
-
-The missing type check is older than this patch, but previously a false match
-left the original slot in BIND. Should airoha_ppe_foe_compare_entry() compare
-the packet type as well, now that a match can invalidate a live binding?
-
->  	}
->  
-> -	if (commit_done)
-> +	if (target) {
-> +		bool stats_reset;
-> +
-> +		if (!airoha_ppe_foe_invalidate_old_slot(ppe, target, hash) &&
-> +		    airoha_ppe_foe_commit_entry(ppe, &target->data, hash,
-> +						rx_wlan, &stats_reset) != -ENODEV)
-> +			airoha_ppe_foe_set_owner(ppe, target, hash,
-> +						 stats_reset);
->  		goto unlock;
-> +	}
-
-[Severity: Low]
-This is a pre-existing issue, but can a rebind here race with a debugfs reader
-and produce a mixed record?
-
-airoha_ppe_foe_get_entry() in airoha_ppe.c returns a pointer into the shared
-PPE table after dropping ppe_lock:
-
-	spin_lock_bh(&ppe_lock);
-	hwe = airoha_ppe_foe_get_entry_locked(ppe, hash);
-	spin_unlock_bh(&ppe_lock);
-
-	return hwe;
-
-airoha_ppe_debugfs_foe_show() in airoha_ppe_debugfs.c then dereferences hwe
-repeatedly without the lock, and samples the counters separately through
-airoha_ppe_foe_entry_get_stats().
-
-If the slot is rebound from RX softirq in between, one output line can combine
-the tuple of one flow with the state or counters of another. The table is
-device-managed memory, so this only affects the diagnostic output.
-
-Would copying the entry and its counters under ppe_lock be an option?
-
->  
->  	airoha_ppe_foe_set_bridge_addrs(&br, eth_hdr(skb));
->  	e = rhashtable_lookup_fast(&ppe->l2_flows, &br,
-
-[ ... ]
-
-> @@ -1062,12 +1165,30 @@ static void airoha_ppe_foe_flow_entry_update(struct airoha_ppe *ppe,
-
-[ ... ]
-
-> +	airoha_ppe_foe_entry_get_stats(ppe, e->hash, &stats);
-> +	f->stats.pkts += (stats.packets - e->stats.packets);
-> +	f->stats.bytes += (stats.bytes - e->stats.bytes);
-> +	e->stats = stats;
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but can the 64-bit values returned
-by airoha_ppe_foe_entry_get_stats() be torn when the low word wraps?
-
-That function in airoha_ppe.c takes the high word from DMA memory and the low
-word from NPU MMIO, with no check that the high word stayed the same:
-
-	u64 packets = ppe->foe_stats[index].packets;
-	u64 bytes = ppe->foe_stats[index].bytes;
-	...
-	memcpy_fromio(&npu_stats, &npu->stats[index],
-		      sizeof(*npu->stats));
-	stats->packets = packets << 32 | npu_stats.packets;
-	stats->bytes = bytes << 32 | npu_stats.bytes;
-
-If the 32-bit low word rolls over between the two reads, the result is about
-2^32 too small. The unsigned subtraction in airoha_ppe_foe_flow_entry_update()
-would then underflow and report a very large delta for that poll, with the
-following poll compensating.
-
-The new baseline snapshot in airoha_ppe_foe_set_owner() uses the same read.
-
-Could the high word be re-read after the low word, retrying if it changed?
-
-> +
-> +	if (FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, hwe.ib1) !=
-> +	    AIROHA_FOE_STATE_BIND) {
-> +		ppe->foe_owner[e->hash] = NULL;
->  		e->hash = 0xffff;
->  		goto unlock;
->  	}
-> @@ -1078,9 +1199,10 @@ static void airoha_ppe_foe_flow_entry_update(struct airoha_ppe *ppe,
->  }
->  
->  static int airoha_ppe_entry_idle_time(struct airoha_ppe *ppe,
-> -				      struct airoha_flow_table_entry *e)
-> +				      struct airoha_flow_table_entry *e,
-> +				      struct flow_cls_offload *f)
->  {
-> -	airoha_ppe_foe_flow_entry_update(ppe, e);
-> +	airoha_ppe_foe_flow_entry_update(ppe, e, f);
->  
->  	return airoha_ppe_get_entry_idle_time(ppe, e->data.ib1);
-
-[Severity: Low]
-This is a pre-existing issue, but should e->data.ib1 be read under ppe_lock in
-airoha_ppe_entry_idle_time()?
-
-airoha_ppe_foe_flow_entry_update() has already released the lock at this
-point. RX softirq can concurrently rebind the same L4 entry through
-airoha_ppe_foe_insert_entry()->airoha_ppe_foe_commit_entry() in airoha_ppe.c,
-which updates the timestamp in two steps:
-
-	e->ib1 &= ~AIROHA_FOE_IB1_BIND_TIMESTAMP;
-	e->ib1 |= FIELD_PREP(AIROHA_FOE_IB1_BIND_TIMESTAMP, ts);
-
-A reader that sees the cleared timestamp would compute a wrong idle time,
-giving one wrong f->stats.lastused value until the next poll.
-
-Could the idle time be computed inside the existing critical section?
-
->  }
-> @@ -1289,17 +1411,9 @@ static void airoha_ppe_flow_update_stats(struct airoha_eth *eth,
->  					 struct flow_cls_offload *f,
->  					 struct airoha_flow_table_entry *e)
->  {
-> -	u32 idle = airoha_ppe_entry_idle_time(eth->ppe, e);
-> +	u32 idle = airoha_ppe_entry_idle_time(eth->ppe, e, f);
->  
->  	f->stats.lastused = jiffies - idle * HZ;
-> -	if (e->hash != 0xffff) {
-> -		struct airoha_foe_stats64 stats = {};
-> -
-> -		airoha_ppe_foe_entry_get_stats(eth->ppe, e->hash, &stats);
-> -		f->stats.pkts += (stats.packets - e->stats.packets);
-> -		f->stats.bytes += (stats.bytes - e->stats.bytes);
-> -		e->stats = stats;
-> -	}
-
-[Severity: Low]
-Could the commit message mention that this changes the counters reported for L2
-flows?
-
-Before this patch, airoha_ppe_flow_update_stats() in airoha_ppe.c reported the
-counters of PPE slot 0 for every FLOW_TYPE_L2 parent.
-airoha_ppe_foe_l2_flow_commit_entry() never sets e->hash to 0xffff, so it
-stayed 0 from allocation and passed the check removed here.
-
-With the collection moved into airoha_ppe_foe_flow_entry_update(), L2 flows
-leave before reaching it:
-
-	if (e->type == FLOW_TYPE_L2) {
-		airoha_ppe_foe_flow_l2_entry_update(ppe, e);
-		goto unlock;
-	}
-
-L2 rules therefore always report zero packets and bytes, and the subflow
-counters are not aggregated into the parent.
-
-Dropping the slot 0 values is an improvement, but the commit message describes
-the problem only as a race:
-
-"e->hash is read without ppe_lock and without verifying ownership (or
-FLOW_TYPE_L4), so concurrent slot reassignment can attribute a replacement
-flow's counters or read an invalidated sentinel."
-
-The slot 0 case happens on any FLOW_CLS_STATS request for an L2 rule, with no
-race needed. Is it intended that L2 flows have no hardware counters after this
-change?
-
->  }
-
-[ ... ]
-
-> @@ -1625,6 +1739,11 @@ int airoha_ppe_init(struct airoha_eth *eth)
->  	if (!ppe->foe)
->  		return -ENOMEM;
->  
-> +	ppe->foe_owner = devm_kcalloc(eth->dev, ppe_num_entries,
-> +				      sizeof(*ppe->foe_owner), GFP_KERNEL);
-> +	if (!ppe->foe_owner)
-> +		return -ENOMEM;
-> +
->  	ppe->foe_flow = devm_kzalloc(eth->dev,
->  				     ppe_num_entries * sizeof(*ppe->foe_flow),
->  				     GFP_KERNEL);
-
-[Severity: Medium]
-Does foe_owner need to be physically contiguous?
-
-On EN7581, num_ppe is 2, so ppe_num_entries is 32768 and the array is
-exactly 256 KiB with 8-byte pointers. devm_kcalloc() does not allocate
-that size, though. check_dr_size() in drivers/base/devres.c first adds
-the devres header and then rounds up:
-
-	if (unlikely(check_add_overflow(sizeof(struct devres),
-					size, tot_size)))
-		return false;
-
-	/* Actually allocate the full kmalloc bucket size. */
-	*tot_size = kmalloc_size_roundup(*tot_size);
-
-The header pushes the request just past a power of two, so with 4 KiB
-pages kmalloc_size_roundup() turns it into 512 KiB, an order-7
-allocation. Nearly half of that is never used, on every boot.
-
-This is also well above PAGE_ALLOC_COSTLY_ORDER. At early boot it will
-normally succeed, but on a deferred probe or a module reload with
-fragmented memory it can stall in reclaim and compaction, or fail and
-make airoha_ppe_init() return -ENOMEM.
-
-foe_owner[] is only accessed by the CPU and is never handed to the
-hardware, so it does not look like it needs contiguous pages. Would
-kvcalloc() work here, with kvfree() called through
-devm_add_action_or_reset() or from the existing teardown path?
-
-The existing foe_flow allocation just below has the same size and the
-same rounding, so this patch adds a second allocation of this kind.
-Converting that one could be a separate cleanup.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261225025725.103374-1-yyh94306%40gmail.com
+Hi Krzysztof,
+
+Sorry about the confusing wording in my previous replies. I didn't
+review some of the AI-assisted text carefully enough before sending
+it.
+
+I've gone back to the stock G9209 kernel and DTBs. You're right that
+the missing gate in the downstream clock driver doesn't tell us
+whether SFR0 has its own clock.
+
+I could identify the DMAC and SRAMC gates, but not the SFR0 clock. I
+also found that the downstream driver enables DMAC before all three
+resets (MEM, I2S and DMA), not just the DMA reset as described in v2.
+
+Does anyone have an Exynos7420 TRM or a CMU_AUD/LPASS clock diagram
+they can share? In particular, I'd like to find out which clock feeds
+SFR0 and whether the LPASS reset logic itself needs the DMAC clock or
+only the PL330 does.
+
+I'll hold off on v3 until I can clarify these points.
+
+Thanks,
+Jiang Tianyou
+
+On Mon, 28 Dec 2026 08:40:35 +0100, Krzysztof Kozlowski <krzk@kernel.org> wrote:
+> On 28/12/2026 08:36, Krzysztof Kozlowski wrote:
+> > On Sat, Dec 26, 2026 at 11:49:52AM +0000, Jiang Tianyou wrote:
+> >> Add samsung,exynos7420-lpass alongside samsung,exynos5433-lpass.
+> >> Exynos7420 (hardware VERSION register 0x00370100 observed on silicon;
+> >> Samsung's universal7420 driver maps the compatible to LPASS_VER_370210
+> >> without reading a version register) retains both the LPASS TOP
+> >> (0x11400000) and LPASS-s (0x11500000) register ranges, matching
+> >> exynos7420.dtsi and sound/soc/samsung/lpass.c.
+> >>
+> >> Keep the existing Exynos5433 sfr0_ctrl clock and example untouched.
+> >
+> > I do not see how you kept sfr0_ctrl untouched. Or what is this even
+> > about. Your new device does not have sfr0_ctrl, so are you speaking
+> > about existing device? But how could you even touch existing binding?
+> >
+> > Sorry, this does not go to the right direction and LLM gives you all the
+> > time wrong hints.
+> >
+> >> Unlike Exynos5433's CLK_PCLK_SFR0_CTRL, Exynos7420 CMU_AUD does not
+> >> register a pclk_sfr0 gate (drivers/clk/samsung/clk-exynos7420.c:80,
+> >> 3320-3332 declares the enum entry without a gate). For Exynos7420,
+> >
+> > Drivers are irrelevant. You describe here hardware.
+> >
+> >> describe the sramc clock and the reset-only dmac clock (briefly
+> >> enabled around the DMA software reset pulse so ADMA can clock-gate
+> >> independently afterward) and provide a full example with power-domains
+> >> and child nodes. The example uses literal clock IDs corresponding to
+> >> ACLK_ADMA (5), ACLK_SRAMC (8), PCLK_I2S (3), SCLK_I2S (1),
+> >> PCLK_UART (6) and SCLK_UART (7) from the Exynos7 clock series so it
+> >> validates standalone.
+> >
+> > I understand nothing from entire commit msg.
+>
+> And to be clear: whatever you claim here that Exynos7420 does not have
+> SFR0 is not true. It has. Its address space is almost the same as
+> Exynos5433, so SFR exists and it has the same or almost the same
+> register layout as Exynos5433. Exynos7420 comes additionally with two
+> watchdogs, sysreg and VIC.
+>
+> Best regards,
+> Krzysztof
 
