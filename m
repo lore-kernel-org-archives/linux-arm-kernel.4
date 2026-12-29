@@ -2,104 +2,93 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 609E6606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 07:01:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85168606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 07:10:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qZs11cnM;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=beAirGnV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=be2uA5Vf;
+	dkim=pass (1024-bit key) header.d=airkyi.com header.i=@airkyi.com header.a=rsa-sha256 header.s=altu2504 header.b=u2BXZ7Tl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=cdFutoTF2WYZyT7rj5X5GAG+6x+H9fI6CyIcmwawlLo=; b=qZs11cnMeQiXBb
-	4Ogt6zLaQkgsMsafc6+ITSaHjbQvTFxy+cWeV25nmw2N3Q3mZj2pd+FdqBL0msN1un8imxobfpvIR
-	8P2mApLzOP5Yn3bngW0HzrP5pzq2ATrFbCbfZlXbFvSdt3Sn1Kd9s06S1936adBBoSZP4E0KZjSb3
-	2qXg2jpq7hcTeyW9CdwkZkK/yCFcsinupWWYKwiaXa5YJV6H0gsae1eoNPDtA98hLoskqXQl/HKKx
-	FyBomaV9ayQkap8d8xh+5LeE6ZnyBh55RyQthEV4oftKTr3gQEDUphEPkieIXU/oGeg49QG741bsS
-	PEe2UFB679pIlrvOPI6g==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=w+m27l6FM8zdpJDjW5PakCUGdOCqzDT9i+dGqI//ZSU=; b=be2uA5Vfx1owUvO62Jy6TCYGow
+	KW/O4/tRuBqEIYxvmUYS2JVaJrIwPZ4boUSMDWztwqChI3RCS3iIsnmAEljV8XCtLvTWI2CLcHRJU
+	H6Az1v1db9NvvLXK4OKq8xmaHraBk2zqAixNsn4BT9GY4m02LYVBu+MBFiMXOVnS5slu9AcSY7H78
+	z0/D9IwU+M/ntMaqf5mbPsxrtdYZ2+tRwZYZke1sjfSAJCaLV20gdP8k6jCTGN2oxr5n8Gmr8/0lQ
+	IrGBOx1QcBXgnAQo2JsV+dkgQI97/7H2QVb2H7w4asaBPhdwsYnpijbVkfl0W4dTvLEFee+zNcXD2
+	9y9gANUA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiRCv-00000003VGR-3pPO;
-	Tue, 29 Dec 2026 07:01:17 +0000
-Received: from mail-dy1-x132f.google.com ([2607:f8b0:4864:20::132f])
+	id 1xiRM8-00000003Vrb-1Ign;
+	Tue, 29 Dec 2026 07:10:48 +0000
+Received: from smtpbgau1.qq.com ([54.206.16.166])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiRCn-00000003V92-1pBH
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 29 Dec 2026 07:01:10 +0000
-Received: by mail-dy1-x132f.google.com with SMTP id 5a478bee46e88-38af265f23cso13208659eec.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 23:01:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798527669; x=1799132469; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cdFutoTF2WYZyT7rj5X5GAG+6x+H9fI6CyIcmwawlLo=;
-        b=beAirGnVAwQbJAoQq5EagjCIlNuKepjIY3dmVVh/Kse0Qt3z1FzJNBVKfXhNlh5qD9
-         LCGaiwgy2nhL1oUg5zgs++PNJe6Ot/r/aDb+H0IR4Ejd0XHxbr02CyWQbfdWnF46ABcl
-         4cmCC5eCbQR5SoMyioYu1uCpWLNvSabBd/HjumaWeIvBsZtyFfdlR29pDtwXnOpw18tP
-         rfmcl/nxHg/PvIyNc8shf3GzTgJcDyLqnKv8s/DxE8rKc2v+8v6AzYoUDAk6bh+fj8eF
-         IRAoVJM7Tv4T3ERjIwhyBxcl3xeBL+MB8ekCAkPRWRdSDLVleJbj1IJlkYovcraVNJNC
-         uefw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798527669; x=1799132469;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cdFutoTF2WYZyT7rj5X5GAG+6x+H9fI6CyIcmwawlLo=;
-        b=qPKbP++6//Ivpdknd/8WbCRt3/RP3aQiBdkG35cn8/Q8bUydHXLYSyofsiOps+Vy/2
-         fnf7bxtkqxP0K9WS0yIL5S5GB3bB5Vn5NIIDZ9/l+hplb6C+VfnNbNAifC3fXdn+6OnC
-         8B7eFk3hZkQCTyJeDxRKzq87vG8tGap+OePh339+CrU+CKztrxT1gM5mxUd/Veh8xzuB
-         GCAo0qnvIF0OS6TViU/rzEM6hrztmuJSLBtHdW0UhUPcyUVLa/4Tz8Lrbjj8yOWF4Wl6
-         8xj0YBhbFK1qEdsUEqN/7HoStSTk8cSqlj3/x4F6MnmWoo5RbjZs9guGFiMy0LNqks3D
-         fIUQ==
-X-Forwarded-Encrypted: i=1; AL+hErERDtegbK3Mit9sxnjviTMGAEgpXQ/UnhrCknlp/K4YO8Ro5sXLgyc2Y70qCj5dOyXw+d5WVbl6V02Dv3mRlpmX@lists.infradead.org
-X-Gm-Message-State: AB4q+uEIN/cGDVmmNDLKb1zT1O8WwG15ItHK0VRXEnqoc97SbCXZ17cN
-	B7Y9YU4NofKHsicHgYHaWLhiZrjQmZ2Z47GL5eAy+gKXTpUwdy8VnBMW
-X-Gm-Gg: AZFdTZdR9K9IyV0qRBtoBKeFfxpUjk6VMwIEIGBf2AQK/e+WGvdJktixC2EwMpD6/NJ
-	P3UxIrEFhaBRRbFF+YnOgIfCgtUUw65n1SWk4jAHtqdseK+MnCWEbw5aBgx4T61tWgNaCuYwJOX
-	q9hBYHwqQb9Ot9jpBs9sZdGaVnQWn/iE3rGuTSzEk9+Vclqp45PfDzC3aHIrXxX25VFslCc2lcu
-	A7SApi+arDIGCqC0RbiLbBIHl/jouOW4Ymv/zbTrMh3pW2CB+o0lLsoFEcIU4hWAxvhNzwiqfJr
-	agrtiwQpAA2heEypFi1yK/wezpbFt8PSHnMa7w+jumZPbe10GbG+1mw6pNFIGI4QyHWM6hkfn+j
-	VxvuBly2WGG6PFw5vuOPMBou15icoBSQ/eSBqrrHpiYNdjSdMq3QQ7Ke7vWtZqEurm4MBxdXiTi
-	iwPBpCVXhb/yH+yAQBEOs54+Mwjz/FhHZR4lajPYoL/xZEDORSaHeWzHCDp+m6U+k7UIaApUKRX
-	OK3/hvVsRKL3wiZA/pUHzbRtfWJ1PEs5TzIcKb83HxBsDpDQEex6laygJO9egrr5VFwK8jGHPQZ
-	XYjvkOd32+2c25djwdxop/N+Rw4ptmjemAwE6nW7Z9Dx3GX6lsFvQakTnvpsAM0A7aE=
-X-Received: by 2002:a05:7301:e26:b0:38a:468a:3b4e with SMTP id 5a478bee46e88-38b182ceeb8mr35182230eec.9.1798527668332;
-        Mon, 28 Dec 2026 23:01:08 -0800 (PST)
-Received: from aaron-m75q ([188.253.120.162])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c886csm95240158c88.10.2026.12.28.23.01.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 23:01:08 -0800 (PST)
-From: Yaozhong Li <yaozhonguwl@gmail.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Joseph Chen <chenjh@rock-chips.com>,
-	Chris Zhong <zyw@rock-chips.com>,
-	Zhang Qing <zhangqing@rock-chips.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	mfd@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Kever Yang <kever.yang@rock-chips.com>
-Subject: [PATCH v8 3/3] arm64: dts: rockchip: fix power-off on Firefly-RK3399
-Date: Tue, 29 Dec 2026 15:00:25 +0800
-Message-ID: <20261229070025.647-4-yaozhonguwl@gmail.com>
-X-Mailer: git-send-email 2.55.0.windows.3
-In-Reply-To: <20261229070025.647-1-yaozhonguwl@gmail.com>
-References: <20261229070025.647-1-yaozhonguwl@gmail.com>
+	id 1xiRM3-00000003VqL-3gqb;
+	Tue, 29 Dec 2026 07:10:47 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=airkyi.com;
+	s=altu2504; t=1798528182;
+	bh=w+m27l6FM8zdpJDjW5PakCUGdOCqzDT9i+dGqI//ZSU=;
+	h=From:Subject:Date:Message-Id:MIME-Version:To;
+	b=u2BXZ7TlPV35gk0jzo/Pr0u/6SrPP/h3uDZOFK39it0ayYmKnwBZn6adTvOIPKoh9
+	 EBQ60ve/Zj65I4JSQUxjKftEdYWFtOe3XSN9LzX5lvxl6aMfA5tb4EY6g3I04QY/m4
+	 tx3tsW2bNIlNkMIgqjpAveBcK++CocUDQky0AvJU=
+X-QQ-mid: esmtpsz18t1798528181t8125ae5b
+X-QQ-Originating-IP: ILgAObJ+gYu0QuRruDa0UTnOK1mWcz2o+5zuXXEIXKg=
+Received: from [127.0.1.1] ( [58.22.7.114])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Tue, 29 Dec 2026 15:09:38 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 4138060889691833174
+From: Chaoyi Chen <kernel@airkyi.com>
+Subject: [PATCH 0/2] drm/rockchip: Add support for Rockchip Framebuffer
+ Compression (RFBC) format
+Date: Tue, 29 Dec 2026 15:09:32 +0800
+Message-Id: <20261229-vop-rfbc-v1-0-ac9acbfbecc5@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4avIrDXR0QiuIhbUYCzapkUk0rsrl
+ l/yv3dDIM8UoM1u8HRyYGsSZJ6BXgezkOApGbDASiLW4rRO+HnUQmFTlkqqQRYaUu48zXx9V13
+ /OxzjRnp/9xDjA3JMETFsAAAA
+X-Change-ID: 20261228-vop-rfbc-42933414a10c
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Heiko Stuebner <heiko@sntech.de>, Sandy Huang <hjc@rock-chips.com>, 
+ Damon Ding <damon.ding@rock-chips.com>, Andy Yan <andyshrk@163.com>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>
+X-Mailer: b4 0.16.0
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:airkyi.com:qybglogicsvrgz:qybglogicsvrgz6b-0
+X-QQ-XMAILINFO: MCVPexZRBk/1PCx5nHxr8HM5gTTA0HCklpACqDxcL31LTGM10sGoYT/O
+	Wyv1CvfxIaxlYOsdK7LpJML1byM0Kv1Nd8VFWfkIos0rieiYponELTUfWsw7FsFOvUT7q3q
+	Ju6/LOYybzevzD0LsYOm4vqqpTDQI4gydn8p+dzt4Hs+v6De29BVY07G9Y2NLupls+v/HSd
+	mLrFt+qeRT+LrGyYdd/bXdfRSW/VoYyyv5Vh357/Emcn3VyuVe4uTi7fEuhXm6K5UZ7+50C
+	TvNJ3bnwXjMzX6+r/98kLKWJvvQuBAc2iwILZ9xEYRnYWZPasUVKM26CQb7A3LKF57zD0Hv
+	S5PPYWRX3Cyr1DIRVY6tLEuFJxiRXWp6YLTfKJkMiX5nNXEPfGOOjvs0uAhTXnOl6hOnWC7
+	YDvQtPnZUSQWuAVadxV32GVbN1hQEieGoXv0swI1mCl11L9doh3l2kKUs6b/a2FbLrsuqp+
+	NMEH0l08CAUzkE3EwA8cIy6hfkK0+1OWxx4lqhjQ+0Y1+sbNO+3h5GrcBWdV6OTLBdmh2yx
+	MM+N135E29xDj9JUQmPU2Kq2JOrkI29/v7HbXPZfX84GBFZtuWfAsVe2IwXnDmSq2fdzIQ2
+	QlJDAnYhBf6rSNOr/0gcWqye2GSKqVJz72AXZ9ARoXkcjSiJyHTRXICT12PhgtN9VFqAFjn
+	euymY+HRP71oBgmWW5HLRWM+O7y4uuNRFhhpqpA8pAw4/jgT06LWxDNBT35acZtmEHYasdi
+	7wVIC5E7ugoAJ7UbVXtUMq46MjldF2G+/KbMikyJ3r7l2ayyp5g/EfJ6BoZADB1IuAmW9Wk
+	Cgo7A8gmaCZ16mj6wqkjfuCJRykcUYxlG6ofN7r6yzIoMQR+no/R8HIotIRdI0d1VY2cQqi
+	N1O0US8HiJMnSXdjLRutlRTyvPD+ancYSij9gESF/1fn2ghhNKV6pTgs/nyQstRopieLeSk
+	0qb5zKnfYw/d2sERc8ZdxPxCQPfGbl7VuuRI32CoLMydEA/Z5TwyS90Za0rxWzE8H53D+sW
+	F04/7Du7sUuTa7wFg1
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+X-QQ-RECHKSPAM: 0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_230109_509204_A0D46B90 
-X-CRM114-Status: GOOD (  13.88  )
+X-CRM114-CacheID: sfid-20261228_231044_375552_91F3E673 
+X-CRM114-Status: UNSURE (   7.47  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -111,58 +100,51 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-25.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The board can restart immediately after a power-off request. The
-Firefly-RK3399 rev. 1.0 schematic shows GPIO1_B5 (PWR_HOLD) feeding
-the RK808 VDC input through R78 and D3. GPIO1_D0 (CPU_DET) goes to
-the board MCU. The MCU also controls VDC through PWR_EN_SYS.
+This series adds support for the Rockchip Framebuffer Compression (RFBC)
+format.
 
-The current device tree assigns GPIO1_B5 to the backlight. This
-makes shutdown depend on the backlight driver deasserting the line.
-If the driver never binds, firmware can leave the line asserted.
+Rockchip uses a this compression format for hardware video decoders and
+display controllers.
 
-Use GPIO1_A1 (BL_EN) for the backlight and list GPIO1_D0 followed
-by GPIO1_B5 in the PMIC node. This follows the vendor kernel's
-release order and 200 ms delay before requesting power-off.
+It supports 8-bit or 10-bit YCbCr 4:4:4, 4:2:2 and 4:2:0 formats, all stored
+in a single plane.
 
-Sashiko flagged the unbound backlight case. Claude Code and OpenAI
-Codex assisted with the investigation and patch.
+For anyone interested, I tested this using ovltest[0] and its bundled
+sample files[1]. An example command is as follows:
 
-Fixes: 171582e00db1 ("arm64: dts: rockchip: add support for firefly-rk3399 board")
-Link: https://github.com/armbian/armbian.github.io/blob/main/board-schematics/firefly-rk3399.pdf
-Signed-off-by: Yaozhong Li <yaozhonguwl@gmail.com>
+/home/user/ovltest -M rockchip \
+   -s 74@72:1920x1080 \
+   -P 41@72:4096x2160:1920x1080+0+0@VU30@rfbc64x4 \
+   -F /home/user/yuv444_10b_4096_2160_VU30_rfbc_64x4.bin \
+   -a
+
+[0]: https://github.com/windowsair/libdrm/tree/rockchip_rfbc
+[1]: https://github.com/windowsair/drm_format_samples
+
+Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
 ---
- arch/arm64/boot/dts/rockchip/rk3399-firefly.dts | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Chaoyi Chen (2):
+      drm/fourcc: Add Rockchip RFBC format modifier
+      drm/rockchip: vop2: Add support for RFBC on RK3576
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts b/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts
-index 3d22ae64..7932b7c7 100644
---- a/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts
-@@ -27,7 +27,7 @@ chosen {
- 
- 	backlight: backlight {
- 		compatible = "pwm-backlight";
--		enable-gpios = <&gpio1 RK_PB5 GPIO_ACTIVE_HIGH>;
-+		enable-gpios = <&gpio1 RK_PA1 GPIO_ACTIVE_HIGH>;
- 		pwms = <&pwm0 0 25000 0>;
- 		brightness-levels = <
- 			  0   1   2   3   4   5   6   7
-@@ -343,6 +343,9 @@ rk808: pmic@1b {
- 		pinctrl-names = "default";
- 		pinctrl-0 = <&pmic_int_l>;
- 		system-power-controller;
-+		power-hold-gpios = <&gpio1 RK_PD0 GPIO_ACTIVE_HIGH>,
-+				   <&gpio1 RK_PB5 GPIO_ACTIVE_HIGH>;
-+		power-hold-delay-ms = <200>;
- 		wakeup-source;
- 
- 		vcc1-supply = <&vcc_sys>;
+ drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 96 ++++++++++++++++++++++++----
+ drivers/gpu/drm/rockchip/rockchip_vop2_reg.c |  9 ++-
+ include/uapi/drm/drm_fourcc.h                | 24 +++++++
+ 3 files changed, 117 insertions(+), 12 deletions(-)
+---
+base-commit: 5eb3613c6c87bfb44d8c5758d021aee28320622b
+change-id: 20261228-vop-rfbc-42933414a10c
+
+Best regards,
+--  
+Chaoyi Chen <chaoyi.chen@rock-chips.com>
+
 
