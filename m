@@ -2,66 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3044606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 07:19:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49911606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 07:20:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=28Nr4XP0;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZtclzsW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qjpDMBWl;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfU+TL/K
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=uWqio6STPMSlisho5T+rTLOaniH7xmX8F0OuALa3YQQ=; b=28Nr4XP0A/q9Vi
-	HfJ1afc+rougntbVjhwcxiB7UAqelE4LSB+WtjJfTTx8hiFHf1Iy/cCiwHJzChxwVlpD7MOtKwIHS
-	J/385GoZyVzBJnqQ8T7nuKJ8agAPHABLbefl161Q8PeqfmzZhvB/yqOnquR4TxfvA5q7yGDO76Iyp
-	JhsHyhb/xSn8JB3Us4ficnvV9NyvKq7rQCfVrsHXcvRAzZ0+oFus9uTNNYItbfli/Dif0zjJW5vSZ
-	CYOfjj0cThSeR14wUc+bgFx038t/TJhbnDAMsh1Tq0TaM6c6Gk4OcnOqvi9xpJtCHLiLRgU6M089j
-	tovJfjPcIIeyodSBKc2A==;
+	List-Owner; bh=UlP8NCpK+hsIrijJoSYWwfLUaoQwb+kJlT3rWvIPYhI=; b=qjpDMBWlvm+e1m
+	7KUeQXIEr3gNAPUk6wJATk2k/VIURuAh5L+xH0zctWikLOwD0zObh9TwJhy4aCURTKvsCdcs74oLc
+	6YrS1bPM3XyRe8/U3HoTTpiLF6S/ET71uEATxgA0/7yMS9NTVZ8FDCrsBvMQY1vV381Ql7WxICLLt
+	bVs2Ycz8Y9K0ZqR1JIuE+ZSlwmRBNVBUNBB59EgArcsMyXwwPhaJNr2x4o2y2gnpmUb8L2SWIBpXI
+	9AZNZNqvuHhCSn5dCbNQfxMD8rGu18zOTGS+CFePpvW6yUzcDz+AnrQYNDRmPeVp2WDZdwX45QJ1O
+	GGnRJhZTraCzUd1eA4YA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiRU3-00000003WWS-3M5o;
-	Tue, 29 Dec 2026 07:18:59 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xiRUy-00000003Wgr-0Ynn;
+	Tue, 29 Dec 2026 07:19:56 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiRU2-00000003WWD-4ANc
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 29 Dec 2026 07:18:59 +0000
+	id 1xiRUw-00000003WgL-2ekU;
+	Tue, 29 Dec 2026 07:19:54 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 759FD4326F;
-	Tue, 29 Dec 2026 07:18:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99FC21F000DA;
-	Tue, 29 Dec 2026 07:18:50 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D9513600FE;
+	Tue, 29 Dec 2026 07:19:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11EA41F000D9;
+	Tue, 29 Dec 2026 07:19:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798528738;
-	bh=uWqio6STPMSlisho5T+rTLOaniH7xmX8F0OuALa3YQQ=;
+	s=k20260515; t=1798528793;
+	bh=UlP8NCpK+hsIrijJoSYWwfLUaoQwb+kJlT3rWvIPYhI=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=CZtclzsW8HoUXmAT8SpzAZLINynhe3hRf1wem4i/fbseMr8k2QJh+6dN/fAK/BdYO
-	 FGgao/9PPzwb3k67eYedklRomxSRS1zZl3B+ai4XAW18Hbgk4GOtU3xW6lNA3Pu8ok
-	 AnsXIKOx39XNAd4KfiGMNjlOXHhVAA6hwCwWeKRtnnvz1N3A0j6CaROpdYlCwxQJGo
-	 LIMrlec0uy7QVJJMzAYDH/xBi/hN6JHeh7HwDv6ewkluH3j+PExBbuLLzZayYWChQS
-	 8fnTxjRx5foxPb6yjK6On/Ib1u9o5Ut2PETIA4K2nVfBdmkCcMoho75ojAp4tuFgrz
-	 sM8yVY8GHRzhQ==
-Message-ID: <a3f94f07-63cb-44f7-a760-db73fe269282@kernel.org>
-Date: Tue, 29 Dec 2026 08:18:46 +0100
+	b=kfU+TL/KSUeyMEqnhEo/S8y3Osd02cDzVZDYCU93dPgZpXabQWConEelFcg4cWcDx
+	 IDyaWdUwnk5fx4szaMJNagxPY08ZIPUlblPURKmcj/FzYH1dSssE7gjFbVF8cxtSkN
+	 UM6MAJ3Q+FZjJEOW7bvyBNicXa/NAAKhhkEyEVt+zKgds4DzLT1ATeMCGdODZT2Sr1
+	 +Win9pz8qkc2T6U9t9uNTx7OeK0a98JkZIhOqXlQ8zk8CIpZ2fKB3dC5Y5r5nm7Dbe
+	 FyfN7PZHDZstbeK1zJXxrvePop9HFYpEI2GggiQQ3DbU+dI2VOdghhBNNwbYMkDVG5
+	 G+2D5hJpLnSpw==
+Message-ID: <db1215c4-88a1-424d-aef4-988236977503@kernel.org>
+Date: Tue, 29 Dec 2026 08:19:40 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] dt-bindings: clock: ast2600: Fix PCIe reset definitions
-To: "William A. Kennington III" <william@wkennington.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>,
- Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
- Billy Tsai <billy_tsai@aspeedtech.com>,
- Jacky Chou <jacky_chou@aspeedtech.com>, linux-clk@vger.kernel.org,
- devicetree@vger.kernel.org, linux-aspeed@lists.ozlabs.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261222205600.1-1-william@wkennington.com>
- <20261224-memorable-numbat-of-drama-f90683@quoll>
- <20261229035521.2429642-1-william@wkennington.com>
+Subject: Re: [PATCH v2 1/6] dt-bindings: phy: Add bindings for the Amlogic
+ Meson CVBS DAC
+To: Cheng Li <cheng.li@amlogic.com>
+Cc: vkoul@kernel.org, neil.armstrong@linaro.org, mani@kernel.org,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ khilman@baylibre.com, jbrunet@baylibre.com,
+ martin.blumenstingl@googlemail.com, maarten.lankhorst@linux.intel.com,
+ mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch,
+ linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org
+References: <20261228-cvbs-community-v2-0-aae2a041b48b@amlogic.com>
+ <20261228-cvbs-community-v2-1-aae2a041b48b@amlogic.com>
+ <179846259035.103090.4654263661909754400.b4-reply@b4>
+ <20261229023921.3722146-1-cheng.li@amlogic.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -107,7 +107,7 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261229035521.2429642-1-william@wkennington.com>
+In-Reply-To: <20261229023921.3722146-1-cheng.li@amlogic.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -120,47 +120,32 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 29/12/2026 04:55, William A. Kennington III wrote:
-> On Thu, Dec 24, 2026 at 10:42:36AM +0000, Krzysztof Kozlowski wrote:
->>> Fix the bit numbers for ASPEED_RESET_PCIE_DEV_O (20) and
->>
->> These are not bit numbers but ABI. You need to fix your drivers.
+On 29/12/2026 03:39, Cheng Li wrote:
+> Hello Krzysztof,
 > 
-> To be clear, because we used the same bits for the DT ABI as we did with
-> hardware, we now need to do the remapping in the driver because we got
-> them wrong initially?
+> Thanks for the review. I have addressed all of the comments in v3:
+> 
+> - dropped the $nodename property from the CVBS DAC binding
+> - removed the parent syscon compatible snippets from the description
+> - removed the generic fallback compatible; only SoC-specific compatibles
+>   are used now (DTS files updated accordingly)
+> - reduced the binding examples to one
+> - added the video-dac child node to the amlogic,meson-gx-hhi-sysctrl example
+> 
+> I also ran dt_binding_check and CHECK_DTBS=y on the affected DTBs this time;
+> sorry for not having done that before sending v2.
+> 
 
-If these are hardware values, just drop them, because these are not
-really bindings. No need for any remapping, just remove.
-
-> 
-> Sending this remapping in the clk driver in v2.
-> 
-> This will unfortunately be confusing as the Aspeed SDK kernel [1] uses
-> the remapped IDs already for these device tree bits.
-> 
-> [1] https://github.com/AspeedTech-BMC/linux/commit/77459a9770ffa45af9106b257bb1938700d6e7f4
-> 
->>> +#define ASPEED_RESET_PCIE_DEV_OE	21
->>
->> And where do you update any users of this? If there are no users, that's
->> not even a binding.
-> 
-> I believe all of the users are from non-upstreamed SDK code. I know we
-> use many of those drivers in our downstream tree which is why it's an
-> issue for me.
-
-I was speaking about this as a binding - if there are no users of it,
-then again proof this is not a binding.
-
+Heh? You cut entire context. What is this about? Also are you just
+confirming here with output of LLM? What's with such practice...
 
 Best regards,
 Krzysztof
