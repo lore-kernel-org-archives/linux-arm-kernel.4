@@ -2,110 +2,155 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7199606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 12:59:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F580606A682
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 13:01:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tZ3sYGuI;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CEq6T9Kp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zGuv7jvY;
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=uc+/RPZ7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=CjctHkoU024FX2pieOCM5I9jO2Obhv7GvJQq0hswOJ4=; b=tZ3sYGuI9C5c55
-	xdQlFNnapI76tlfUCG5I0OPbrvR4GQ3PPcOrDEuIrxc3BOJq62FGkDDkvWvqEouZP2V7feGKgT//Q
-	GiPB0pG8dteSTIeAFovrrO85LC5XjXNn7YjWZm1BkvPO9JtahTRiSFedoEOLHJ22IiSyPHgk4YZKQ
-	MabL6HnCUOPpG/MP2TUFM+E63fdsbeGJa7OCYO0xV4zkHQ+/jRii/zRPoZ3rWDvYEzFL7C1M+qZVw
-	4RnvgU8gTESUoQN3wVPotqmdG0R2D4Mp+z8mu/LnwRFmIz25eR7uzD/cAefK6TADRXnMbeCCQsItb
-	SYJi8cRhYEnWA/aA9k9g==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	References:To:From:Subject:Cc:Message-Id:Date:Content-Type:
+	Content-Transfer-Encoding:Reply-To:Content-ID:Content-Description:Resent-Date
+	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=cWZb5o+XONigzOSRULkgC40+KC/edjO742P77b10NQA=; b=zGuv7jvYDLzI2ZvnnQNsP7v3X3
+	tWJ3XB9FKKGKtQDSrPcJOTFcfRfcQMxCi2gnzXNcKtrr133amvKSyc/VB+G3haHK/LR1mOjIcIGTu
+	SxgM+7oYrQ6k8TQBofaP+lUkG+lhTd9AJeyyjY1y2qQjYUmS4U1Z/tvdn69nZjnSQDCld0LisY3xh
+	vWtEkx2E0if5QGt8K+C4+5CmkDLalcpypkGl7F8m3aW18GeHqCNpAbMZwb2c80Yq2VNbSZrs+FqVL
+	LUAPVQncBzECTvJIGNgxbYB3tI7tT+Yym0hklgnWnj6liiryv69FthhdTLL0rO4Ue18l1cXhtebfU
+	oRY3c6dw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiWnd-00000003yba-2Vtp;
-	Tue, 29 Dec 2026 12:59:33 +0000
-Received: from mail-ej1-x635.google.com ([2a00:1450:4864:20::635])
+	id 1xiWp3-00000003ylD-3fDI;
+	Tue, 29 Dec 2026 13:01:01 +0000
+Received: from mail-uksouthazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c205::1] helo=LO3P265CU004.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiWnb-00000003yas-0PbA
+	id 1xiWp0-00000003ykR-3nKV
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 29 Dec 2026 12:59:32 +0000
-Received: by mail-ej1-x635.google.com with SMTP id a640c23a62f3a-c526cd606f0so795283366b.3
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 29 Dec 2026 04:59:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798549169; x=1799153969; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CjctHkoU024FX2pieOCM5I9jO2Obhv7GvJQq0hswOJ4=;
-        b=CEq6T9KpXwnXar0kKf6dawIo51VKMMj0CIvWL8FdX66XZRxnroRULwkjOe44lQR/uY
-         hhREKQM7/npietqp7qzIXvQyWlIZz5JtVCLyfdwZ0Ms5SrGMl4/Kt7XO+MxDAnHwoRyC
-         ByApTRyVpy/895yvcVx9s0SPdheShkUEUB3Z1Vscl9V6kT7csv11/mOKmfnxDzUQD7jf
-         4mlY3kb+ASLLLMMQjmae3jHvpniUuomnvvySicuKjSJAWjVPXxX0E75C8kWpm7/kLEw+
-         8/R2bYuhdmr2xJ/hD8CtG1Xks1ZcOEdP/PVC4cZ1lGvuiuAA8EsaX5lUVqib0hSlq+3I
-         lUwA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798549169; x=1799153969;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CjctHkoU024FX2pieOCM5I9jO2Obhv7GvJQq0hswOJ4=;
-        b=vfuR1lnjBjWHjZgUr0Bvu/W+dwzz4ym0R9LK6AjXDuJAtU6J5FT+rV7UCOVlc21Zxb
-         jJpwTaWP/s9L/qlxBFEPr+XURUJxYCpPEr8sASHDeHtZBd4pwy6fnA9fxGkqpvuT0wcc
-         BTkGn+LEicTGATgtpp+3WWvTN+B2bwyUwO8tHDAZAFts7LG5al60CbHbjozdBdfG24RS
-         B2wDDKMKzkua3DUdfQKdYVpOhaa9j/qy3YXG9sBbwJlWXoIgcbg3vlPoWPBUV7J6rPsr
-         waZaVA5SGYR39BtbPxCoNYrsJ05CeIkHnu6zQI12OG9h4MhJ0lrp1HaYvJJpPF+ZWtCz
-         ZQ4A==
-X-Gm-Message-State: AB4q+uGFpBI3EiFlWrisyxqgb9UtR0AE0q3NOp3M/Gn3+uWCr8oKUBVq
-	UTSmA5MOTVlHPWD8fNtM5Yl6Vkdk4LUrrc2UERKvyO7FhF4TrXn78mvc
-X-Gm-Gg: AZFdTZfOnHb0nazN9io/ReLIWAfJ3I2x5lw+O6R9g79refGi+ZfyazBOmmFjCPSa5AU
-	KhnvVWGjBv6cQyP0wyNRNtKtwJA5ubFUtq3V5P+lI+grlEFfXp4+DBTK1LzxSDrC1h2oq/cWcu8
-	lFal4AKp18SvXtoiqkO3BiKhFtnYlKaNcTdISkwly3X7P1mpqeT31Jc/py/HNcR26MNyJExJSbi
-	p+EP+Mb5kRTVv3/ZtciqhrQMsqJrad7eRmB2NSHsSvljJLRLaEfAI/aCA+5x805h8SsSM9LSeb5
-	jkv0J/71qv/69WEZnwR2BINtiQXnbhU4rzYiumiFJUFr3D4TO6iLIqVGsx/aAbY8uwUtZIeT/bj
-	dDYpovPQ3cgmqoKgtUnN006Ya5LrSqFMd3hhWvwsa7ivAV5J7xyB2+TP9L87Umh+mGZbaaW1bEB
-	JrK2v5zZC44LwYQEasDtphmPSU3zS92Wy+JT5yhZneVxnYgK9rbn2f+xKbjQqhlGMBUTMwm85PY
-	WUQKIOmbA+myllzUWdTuMnNDKU/sXmITJ+v646OHG55R9MnglOZvYMSN83bpC9wvQdQgp5dkTkg
-	Djlwy/CnIfdh9XCKAvfgglriFLZ8/mV+K6+TPDNVc10aqgrZJrTlJNh9PNfWenKbR/kT1Ezno8D
-	GYUdLrm5xXnxfxdmQZXUV/IrTHll5rkNo2+jlKuL24KR4lJBzhKM/Qe3zxLw8D/7I86B8apZ7Ua
-	DupREsFCV5NM673xCrbPGhDvr1h5TC0rkt7WzGOoEszFaA6gqbRfXGrKtY10go1w==
-X-Received: by 2002:a17:907:3e84:b0:c51:3b09:f7f8 with SMTP id a640c23a62f3a-c59ea808329mr1321846066b.25.1798549168719;
-        Tue, 29 Dec 2026 04:59:28 -0800 (PST)
-Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f3312sm881888466b.42.2026.12.29.04.59.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 04:59:28 -0800 (PST)
-From: Utku Erol <utkuerol71@gmail.com>
-To: bpf@vger.kernel.org
-Cc: linux-arm-kernel@lists.infradead.org,
-	netdev@vger.kernel.org,
-	linux@armlinux.org.uk,
-	puranjay@kernel.org,
-	illusionist.neo@gmail.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	Utku Erol <utkuerol71@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH bpf v2] bpf, arm32: Mask the shift count for register shifts
-Date: Tue, 29 Dec 2026 15:59:22 +0300
-Message-Id: <20261229125922.860042-1-utkuerol71@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261229120758.854973-1-utkuerol71@gmail.com>
-References: <20261229120758.854973-1-utkuerol71@gmail.com>
+	Tue, 29 Dec 2026 13:01:00 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=D1qx84wqcm1h4Eok6iaTPZVKYJ5j3eQa84jvuBjS8bVcKPu9C+NDw/wAkkZq5Bw63OM4eB/BpUV1chA4nJRFprraz7rBCKjGRBEGHqCGhoWisIab5DBjc7yTA9bGX+Q0KZX1R1F1ov/BD8hUWWW3b/TXeFR7Nnd2/oNPShaTZH9icfVD1HH1F7xSVYmNgTp2qsVFDOvzhqzoMh84npcxFO7uR3+m1tSCeSLflC03rFJk8bZe62kE3jP/MN+4iUrxMIV9xqwrUK7ep8t72W7rx12lg555RgWBLNZxJtXWclNE2yHTuTjhbLbfzkpoIhu/Yz0f/I2DZzp4Qp+VroWlAw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cWZb5o+XONigzOSRULkgC40+KC/edjO742P77b10NQA=;
+ b=QF1G2ato6BxZBkZF0mYb8nUqPcAz1vVxNLDcLyiKSZZ4UYCeulsk1rUdh/4Uecwvc6bg+8AyN0+dMckcs1vaHoBtf9MXfKGdj1lJo+aGdIpobJdvSvhNyP2Zr1kJKCnHFrVErq/pYNWlSGOij/D9jBz/OHwVPmRrYYQXFCzKWCitK7JJwBLI7YRr+0zAgg4jvpeMjdjV8OSWsF7Jr2sWkPwE0KmbER/4T9BrIg3tcmf+XwuB4jQGVfE3yprvasW3nTbgKffmotyg1t/MzYg9bRIyyGXjveLHj3WgEeDUaKURQBPNclM+YTIAV+EuEXl50/8509gK9FUy0rVJ+5ElKg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=cWZb5o+XONigzOSRULkgC40+KC/edjO742P77b10NQA=;
+ b=uc+/RPZ7jLhtt4xMEhBYjyCQwatY8AvDkZ3NGoy5Lnk17UPM4VsQvBTvOPdcZDk/7cyF16DW1ZXQA5x+gVTX+SeP3Dc+T82HUKcMHDR6EbjbaRVozVUQW69Q9WOYj37FHjmS4bv642/medRiB2BsMgvpNyvqgnw2eT8YfnpZ4ew=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:1dd::12)
+ by LODP265MB829243.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:4d1::24) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.7; Tue, 29 Dec
+ 2026 13:00:52 +0000
+Received: from LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::2c75:3e95:64e4:65fa]) by LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::2c75:3e95:64e4:65fa%4]) with mapi id 15.21.0779.004; Tue, 29 Dec 2026
+ 13:00:52 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 29 Dec 2026 13:00:51 +0000
+Message-Id: <DNX8HZY2K4LA.1ZJXEISAFX92Y@garyguo.net>
+Cc: <rcu@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "Alan Stern"
+ <stern@rowland.harvard.edu>, "Andrea Parri" <parri.andrea@gmail.com>, "Will
+ Deacon" <will@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>, "Boqun
+ Feng" <boqun@kernel.org>, "Nicholas Piggin" <npiggin@gmail.com>, "David
+ Howells" <dhowells@redhat.com>, "Jade Alglave" <j.alglave@ucl.ac.uk>, "Luc
+ Maranget" <luc.maranget@inria.fr>, <lkmm@lists.linux.dev>, "Catalin
+ Marinas" <catalin.marinas@arm.com>, "Mark Rutland" <mark.rutland@arm.com>,
+ <linux-arm-kernel@lists.infradead.org>, "James E.J. Bottomley"
+ <James.Bottomley@HansenPartnership.com>, "Helge Deller" <deller@gmx.de>,
+ <linux-parisc@vger.kernel.org>, "Arnd Bergmann" <arnd@arndb.de>,
+ <linux-arch@vger.kernel.org>, <linux-doc@vger.kernel.org>, "Akira Yokosawa"
+ <akiyks@gmail.com>, "Daniel Lustig" <dlustig@nvidia.com>, "Joel Fernandes"
+ <joelagnelf@nvidia.com>
+Subject: Re: [RFC PATCH 1/4] locking/barriers: Introduce
+ smp_wmb__before_release()
+From: "Gary Guo" <gary@garyguo.net>
+To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>, "Paul E. McKenney"
+ <paulmck@kernel.org>
+X-Mailer: aerc 0.22.0
+References: <cover.1798403086.git.mathieu.desnoyers@efficios.com>
+ <09e0c91e1698a864e9bd9dea5aef5439d0677077.1798403086.git.mathieu.desnoyers@efficios.com>
+In-Reply-To: <09e0c91e1698a864e9bd9dea5aef5439d0677077.1798403086.git.mathieu.desnoyers@efficios.com>
+X-ClientProxiedBy: LO4P123CA0265.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:194::18) To LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:1dd::12)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LO0P265MB4041:EE_|LODP265MB829243:EE_
+X-MS-Office365-Filtering-Correlation-Id: c0926342-b610-402d-af42-08df65abc4cd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|376014|7416014|10070799003|1800799024|261223233116899003|4143699003|56012099006|6133799003|3023799007|22082099003|18002099003|261022075727099003|261026121527099003|261026140227099003|261022105027099003|261102123227099003|261009223027099003|261009221227099003|261021121427099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: UpkXAiEAXb1NLkAU10MsjziS879fC4xWMUEzVWUHLygzqqPj9lR1Ic+/WXvF/+wEtvwNSWWxlxXnW/Xy6P35bI9QCpg/NXNFNA2qsQBzPzxcjxgPhN0HeK2X+Qi6JbsQHCxA0F7/gsq1fCd/AimoNxLCe0mpFcyH683J544Bt8K1Je3jMw0funXpiVvur7cMgyS88O5gBpIqwmtACtalZ4sdhC8B2BsWPI9OWs9UHJAWt4EzgTqW917LeECWSFag8ifNfF+sSTzcyhWgBECDEsan0jW7TUkkJY3AC8guCx0COCu2VP7UT19/4wAeTnozMM2mVSIZQJpvxp15I9F5LDzc8iAyW/M8o/RqZ6oPeZCGstbphUUWnDn0Jy+n9Dlkj/UY+7NfD6eEJ4sXxg2ZSjl+9bux6+/LW9fdpRF2mVEDCvO7K91ud7ASPlTlGqYjqQKn6ycgJvGI0nbvCV3dwWuvO4c72wWZdGzWQax/RRLATP4xF50xVWMxiDb/c4W3ekH1hbDYdR7TVGrIY0tA1AQn8Kctf5TcwJYGeEylpy0guHxtRRnkKdeeqBx6pQZqToDpVbVK9TqX5l99TGubcmPuC0TM0iXyd7yint9nQCg=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(10070799003)(1800799024)(261223233116899003)(4143699003)(56012099006)(6133799003)(3023799007)(22082099003)(18002099003)(261022075727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261102123227099003)(261009223027099003)(261009221227099003)(261021121427099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?aGF6N05udnFoT1NEalEwN3FkbXhwT1dzL0dvSWtqcHk5VXg4NGxtZGkydE1O?=
+ =?utf-8?B?dW0yUkhFQUppWS9aZEh5cUxPOTJGZ3RFTWRjTVIxd0V3dEFDQ1UwN1NTbzFT?=
+ =?utf-8?B?RHZJMmN5SnpiVi9NckFmMm1SSC9BUXZiait5djI5SnpmSkMwblhKMElOL3Mx?=
+ =?utf-8?B?My9vY25wcTJ3dVVZeEQvMWtxcnVRRXpkTlIzTk95YVZqVW1ZSVdrV01BemlG?=
+ =?utf-8?B?TkgzMmtxYjR5SldyU3pqQWpzOXdxa0ZyS0wrRmhaclVGdVZJTDZycXFqaEY3?=
+ =?utf-8?B?ZldiWmNlRFJhdTBxMjlicXI5SEErU0IyN1piR1dqN2tEYjRuaTZxTG9YQkNG?=
+ =?utf-8?B?NmJIcVhZWS9KaDMvMVV4WUlmTThwL1ZuUFp4Si9QNFk5amlwUWUvZ0h3N2di?=
+ =?utf-8?B?dE9iZ3BwVUZFMjl3dGY4eVBkbFFOQm5PWnRSOEJhN0dVTVQ1aWY0bUhQZlh5?=
+ =?utf-8?B?SllJK3ZsSUVNQ2d2bHpYQi9KdmcyZzlla00yNnpkOWd1ZGJVUFZUSURielVV?=
+ =?utf-8?B?Rm9wZlFoZTVZUDJJNjJwVU9kYW1YbDNUdDVidWFFSnBPbTlDUzdZUjk3Wks4?=
+ =?utf-8?B?aWhRdjBVbWxsbHcrKzArWGpFbXhPc2ZnaExtUW9zRUk3bW1ERzk1WGQ4ekVl?=
+ =?utf-8?B?bDBIaUhoZ20xT3p3elNNVTB6dWZ2S09yZWZOSmw4TWlKcnJwU2h3ZWwxMzUy?=
+ =?utf-8?B?ZmJlNTQxaGdWQ2lNY09uL2dYdmZBMmRIcDE4eTlmN0FUZ1JoU0w5eDVIZHJm?=
+ =?utf-8?B?Z1F6SklESzFYc01SSUd2N0RVL0ZEQ2tCTlVGL3Bta1BBL2liY0FsZXhtTkF0?=
+ =?utf-8?B?TktMUmVYVlpCLzZQK1dSTFJtSWtoV1Izc2dRbU9tSlMwM1JwakpKdWtDYkxq?=
+ =?utf-8?B?c3h3ak0rS1JEQ1dOaTZoWlQxelJHTHlWbjh0V2ljVUp3M3BMVC95bWxGMFpw?=
+ =?utf-8?B?bnlNRzNtaEw0R2M2WCsrYTYxaXdqZGxZaEk2bEZLUHJua0VnZHUyS1pEQjM2?=
+ =?utf-8?B?UEtpcXM2aGZGMko4VFg2aDhoSnhmdmU5UkM3M0Vhai9oVjRySVZya28yT0Ri?=
+ =?utf-8?B?QjlqbXg1UDRLazQzMVNnMVVkaExDdi82TDVNOFE4OWZsOHlESHg3K21HY3N1?=
+ =?utf-8?B?MDZxVmJDUmpyUEhLOXFIazBFMTlaVlJuNlh5d1hrME1zQlJHREpEUE5hQnBM?=
+ =?utf-8?B?R0pHdDRxbDZxVTRkWHFYZnVqcVVzS282STFaSlBtNHFGQ1RBQytjLzN6dVVy?=
+ =?utf-8?B?OGdaM2xTRlNqUS9UU0YrdXdZSjVDSzUyQ3RGRlVpVE5sMys4NEMrSldvWHpU?=
+ =?utf-8?B?RHdmeWNoRlArYTdiTWgrcUhyakk3dTE2dnR6S0ltNTBBb1V5Z05naGNRZEZi?=
+ =?utf-8?B?UkhVdWI5RllQeTIzTzdjYithOGJ4NkFTVXNxUHBzWnZEbk0wWUhmVjZjSk92?=
+ =?utf-8?B?dlBoQXhTTnZKbG9IakdjckpxV25XZDlkcEpoaWtLSnNMNEVLNE1WeGQzblFl?=
+ =?utf-8?B?TTZ0UHg2MzlxNitFcnl0VDdlcGZtazlxOHhDUkxESFBXZXRYZW5Jb1ZCSVVq?=
+ =?utf-8?B?KzVoOENnUlRDUzd4eVFlNUxkTGpSdk9VN2RZNDVEd2F4RlYyV1BacEZSY3dl?=
+ =?utf-8?B?dnFGN0VKQjF3K1R6YVFlNVZldUpRWjlvNXV0WTg3YUl2cFFVQ3JoWUdlSFJD?=
+ =?utf-8?B?eGpvM0IvMlhnZDF2clVEdmQ3d3Rlb3Y4dEp0c1RFRVVEdVNGaWpNMSs3MnFm?=
+ =?utf-8?B?ZC9JWldyYlRPejhyR1UzYXdlaHRCZ3NNSXllamxLMW9ZTzdvQTNRZkRGbXVo?=
+ =?utf-8?B?YUdvb2daSmVySkdRZ3VyVEh0ekRtdE9QWDlVYWpScjJGQ1RRVEtKQTVGUlpE?=
+ =?utf-8?B?blplM0lMSzVSMU5mWXBjK080TXdBR1dEa3JlRGpiQ1VpTUVWL1dUZ1dyWGhm?=
+ =?utf-8?B?R1RjSkkwNDhpVnJnemoxS0krYVpUNldOUFRqZG9BQ29uN1JTdStqRll3VW5n?=
+ =?utf-8?B?TFlYbUJsdlExZ3RoZjFaeHVidHVGS0U5NWRLNi9sQXM5N1BSMUlCRTZzQy9E?=
+ =?utf-8?B?bHJpbUFTMHgrNW1DM3kzU3l2VzdOTjl1U1psUEFXaGd3TmZvbmd6eGNMdFJ1?=
+ =?utf-8?B?VUdXYTJ0M1FFanloRGRJcWdXcy9NWDR1dWo0VHRKV3hPbmRXMy85VC85dFc5?=
+ =?utf-8?B?cUhLQmErd1JXWFYrU2xCVlhvU2hFSndkaElzUUtWVTByR05EdjdoL09pTE9H?=
+ =?utf-8?B?UTR3NHBvY1Bzb21pYUtpVWllRWg3VTQxNDJkbFNHYnVSRmVLVHAxK0Joa3J6?=
+ =?utf-8?B?VHVGWGJvUVpTSDRtS083bE9YZW5kRTlUSHdtbWlLbVhELy85V0VVaCtXNDNa?=
+ =?utf-8?Q?RVpEF1D5Clcj3Dyag2xLyKSD1rwWRyq7S3D+M715J/orZ?=
+X-MS-Exchange-AntiSpam-MessageData-1: 54VIEx93D4Ez/g==
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: c0926342-b610-402d-af42-08df65abc4cd
+X-MS-Exchange-CrossTenant-AuthSource: LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 13:00:52.7076
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: FOxVGuu92ts75BAH1b5N1gStCxTVZOqr8XQNov3ThRMfjhvjESr6T09Kz82pYViPfsxEnWWyXuxfGJ+mWok3dg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LODP265MB829243
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_045931_162519_B06695D2 
-X-CRM114-Status: GOOD (  15.97  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261229_050058_977045_1F8A4191 
+X-CRM114-Status: GOOD (  28.10  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -116,129 +161,128 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The ARM shift instructions take the count from Rs[7:0], so a count of 32
-shifts everything out and a count of 64 shifts by 64, while BPF requires
-the count to be masked with 31 for 32-bit and with 63 for 64-bit
-operations. The JIT passes the count through unmasked, so the result
-differs from the interpreter.
+On Sun Dec 27, 2026 at 8:32 PM GMT, Mathieu Desnoyers wrote:
+> A store-release orders the earlier accesses before itself. It does not
+> order them before the stores which come later. This matters when an objec=
+t
+> is published with a store-release, and a later store of the same CPU
+> publishes it again through another pointer:
+>
+>   obj->value =3D 42;
+>   smp_store_release(&a->next, obj);
+>   WRITE_ONCE(b->next, obj);
+>
+> A CPU which finds the object through b->next may not see its value. The
+> updaters of the RCU lists and of the rbtree can do this.
+>
+> An smp_wmb() before the store-release gives this order. But it would be a
+> second barrier on most architectures with weakly ordered stores, such as
+> powerpc and riscv. Their store-release already has a barrier before its
+> store, which also orders the later stores. x86, s390 and sparc keep store=
+s
+> in order.
+>
+> Only arm64 and parisc need more. Their store-release is a single store
+> instruction, which does not order the later stores.
 
-For example, with the classic socket filter
+I previously noted that all architectures except arm64 and parisc can actua=
+lly
+be considered as implementing their store-release as a release barrier +
+WRITE_ONCE (despite that we have no formal definition of release barriers i=
+n
+LKMM). See https://lore.kernel.org/lkmm/DHJ2YICMLZBL.1GJR8TQHG4A8C@garyguo.=
+net/.
 
-    ldi #1
-    ldx #32
-    lsh x
-    ret a
+It looks like what you're trying to achieve here is to actually want the re=
+lease
+barrier + WRITE_ONCE semantics? (I did want to raise it formally instead of=
+ just
+a discussion in patch series, but didn't have time to do it yet)
 
-the interpreter returns 1 and the JIT returns 0. The filter was attached
-as uid 65534, so attaching it needs no privileges. ARSH leaks the sign
-bit instead: 0x80000000 arsh 32 gives 0x80000000 in the interpreter and
-0xffffffff on the JIT.
+>
+> Add smp_wmb__before_release() for this. It is a write barrier on arm64 an=
+d
+> parisc, and is empty on the other architectures.
+>
+> On parisc, the store-release is an ordered store. A plain store is weakly
+> ordered, because the kernel does not set PSW[O]. The PA-RISC 2.0 manual
+> (appendix G) gives no order between an ordered store and a later weakly
+> ordered store.
+>
+> Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+> Cc: stable@vger.kernel.org # v3.15+
+> ---
+>  Documentation/memory-barriers.txt | 24 ++++++++++++++++++++++
+>  arch/arm64/include/asm/barrier.h  |  3 +++
+>  arch/parisc/include/asm/barrier.h |  6 ++++++
+>  include/asm-generic/barrier.h     | 33 +++++++++++++++++++++++++++++++
+>  scripts/checkpatch.pl             |  1 +
+>  5 files changed, 67 insertions(+)
+>
+> diff --git a/Documentation/memory-barriers.txt b/Documentation/memory-bar=
+riers.txt
+> index 61b7317bcf2eb..b87dd7793e1d6 100644
+> --- a/Documentation/memory-barriers.txt
+> +++ b/Documentation/memory-barriers.txt
+> @@ -1884,6 +1884,30 @@ There are some more advanced barrier functions:
+>       compiler barrier in a UP compilation.
+> =20
+> =20
+> + (*) smp_wmb__before_release();
+> +
+> +     This is for use just before a store-release, such as smp_store_rele=
+ase().
+> +     A store-release orders the earlier accesses before itself, but it d=
+oes not
+> +     order them before the stores which come later.  With this barrier, =
+the
+> +     earlier stores are also ordered before all the stores which come af=
+ter the
+> +     store-release.
+> +
+> +     As an example, consider a piece of code that publishes an object, t=
+hen
+> +     publishes it again through another pointer:
+> +
+> +	obj->value =3D 42;
+> +	smp_wmb__before_release();
+> +	smp_store_release(&a->next, obj);
+> +	WRITE_ONCE(b->next, obj);
 
-The upper half of a 32-bit result is already correct, bpf_jit_needs_zext()
-is true and the verifier inserts the zero extension, so this is a wrong
-value and not an out-of-bounds access.
+For example, this code can be written as
 
-Mask the count with 31 in the 32-bit path and with 63 in the 64-bit
-helpers. The 64-bit helpers build the shift from two 32-bit shifts with
-a split at a count of 32, so an unmasked count of 64 or more would take
-the wrong branch; masking with 63 keeps the split correct.
+    obj->value =3D 42;
+    smp_release_mb();
+    WRITE_ONCE(a->next, obj);
+    WRITE_ONCE(b->next, obj);
 
-The 32-bit register shifts reach emit_alu_r() through
-emit_a32_alu_r64(); the 64-bit shifts have their own helpers. The mask
-is applied in these callers rather than in emit_alu_r(), which has no
-scratch register and would have to clobber the source, possibly a live
-BPF register, to mask it there.
+and it's very clear that you want to order against both with the release ba=
+rrier.
 
-The same bug exists on powerpc64 and powerpc32; fixes for both are on the
-list:
+Best,
+Gary
 
-https://lore.kernel.org/bpf/20261228182723.664809-1-utkuerol71@gmail.com/
-https://lore.kernel.org/bpf/20261229001500.742424-1-utkuerol71@gmail.com/
-
-This was found by differential testing of the JIT against the interpreter
-after the same problem was found on powerpc32 and powerpc64, and fixed
-with the assistance of an AI coding tool (Claude Code). Tested under
-qemu-system-arm with BPF_JIT=y and BPF_JIT_ALWAYS_ON=n, over three boots
-each. On a battery of 1152 32-bit ALU programs, 31 differed before and
-none after. On 6075 programs with 64-bit shifts by register, 954 differed
-before and none after.
-
-Fixes: 39c13c204bb1 ("arm: eBPF JIT compiler")
-Cc: stable@vger.kernel.org
-Signed-off-by: Utku Erol <utkuerol71@gmail.com>
----
-Changes in v2:
- - Drop the redundant ARM_MOV_R in the three 64-bit shift helpers.
-   ARM_AND_I() takes a separate source register, so the move is not
-   needed. Noted by the CI review.
- - Correct the commit message: emit_alu_r()'s shift cases are reached
-   only for 32-bit shifts; the reason to mask in the callers is the lack
-   of a scratch register in emit_alu_r(). Noted by the CI review.
- arch/arm/net/bpf_jit_32.c | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
-
-diff --git a/arch/arm/net/bpf_jit_32.c b/arch/arm/net/bpf_jit_32.c
-index 16ae9c435c61..c0d81ff2224f 100644
---- a/arch/arm/net/bpf_jit_32.c
-+++ b/arch/arm/net/bpf_jit_32.c
-@@ -829,6 +829,13 @@ static inline void emit_a32_alu_r64(const bool is64, const s8 dst[],
- 
- 		rs = arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
- 
-+		/* Rs[7:0] is the shift count, BPF requires count & 31 */
-+		if (BPF_OP(op) == BPF_LSH || BPF_OP(op) == BPF_RSH ||
-+		    BPF_OP(op) == BPF_ARSH) {
-+			emit(ARM_AND_I(tmp2[0], rs, 0x1f), ctx);
-+			rs = tmp2[0];
-+		}
-+
- 		/* ALU operation */
- 		emit_alu_r(rd[1], rs, true, false, op, ctx);
- 		if (!ctx->prog->aux->verifier_zext)
-@@ -984,6 +991,10 @@ static inline void emit_a32_lsh_r64(const s8 dst[], const s8 src[],
- 	rt = arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
- 	rd = arm_bpf_get_reg64(dst, tmp, ctx);
- 
-+	/* Rs[7:0] is the shift count, BPF requires count & 63 */
-+	emit(ARM_AND_I(tmp2[1], rt, 0x3f), ctx);
-+	rt = tmp2[1];
-+
- 	/* Do LSH operation */
- 	emit(ARM_SUB_I(ARM_IP, rt, 32), ctx);
- 	emit(ARM_RSB_I(tmp2[0], rt, 32), ctx);
-@@ -1008,6 +1019,10 @@ static inline void emit_a32_arsh_r64(const s8 dst[], const s8 src[],
- 	rt = arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
- 	rd = arm_bpf_get_reg64(dst, tmp, ctx);
- 
-+	/* Rs[7:0] is the shift count, BPF requires count & 63 */
-+	emit(ARM_AND_I(tmp2[1], rt, 0x3f), ctx);
-+	rt = tmp2[1];
-+
- 	/* Do the ARSH operation */
- 	emit(ARM_RSB_I(ARM_IP, rt, 32), ctx);
- 	emit(ARM_SUBS_I(tmp2[0], rt, 32), ctx);
-@@ -1033,6 +1048,10 @@ static inline void emit_a32_rsh_r64(const s8 dst[], const s8 src[],
- 	rt = arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
- 	rd = arm_bpf_get_reg64(dst, tmp, ctx);
- 
-+	/* Rs[7:0] is the shift count, BPF requires count & 63 */
-+	emit(ARM_AND_I(tmp2[1], rt, 0x3f), ctx);
-+	rt = tmp2[1];
-+
- 	/* Do RSH operation */
- 	emit(ARM_RSB_I(ARM_IP, rt, 32), ctx);
- 	emit(ARM_SUBS_I(tmp2[0], rt, 32), ctx);
-
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
--- 
-2.34.1
+> +
+> +     A CPU which finds the object through b->next, and follows this poin=
+ter,
+> +     sees obj->value =3D=3D 42.  Without the barrier, it may not.
+> +
+> +     This is an empty macro on the architectures whose store-release alr=
+eady
+> +     gives this order.  Always use it with a store-release: no order is
+> +     guaranteed without one.
+> +
+> +
+>   (*) smp_mb__before_atomic();
+>   (*) smp_mb__after_atomic();
+> =20
 
 
