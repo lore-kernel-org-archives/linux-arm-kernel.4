@@ -2,96 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C1A5606A6AD
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 17:26:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B401D606A697
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 17:27:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=psIkhhMr;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=SSwzSQtk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yCsidDiw;
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=daUejzRQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=K8nl/2CGmbbddfFrchJuw9TE5kvkIl6l+LLejJMzKAQ=; b=psIkhhMrhN0hB2
-	SE6HoMY0+8b4QA6idAtIuPkQnzKQVUEhZ23N1EaV2e+uLfgGa6P17/GrjrXWJdOh1tXeG2ravPWVq
-	024V6OQTnodnYB0tQmk8Wlhns1CcyzUlfXNL3t3SvUtNK4wT3RjFqMMnI5KLah59W5BO7szGdaEiK
-	BUpDeUh6koXOKNTZndCO+u9wEqV4aW+GpTXvRxUDZZeheGOZI0pQ0kAMI0bEQbXDB6GrMRoVcSl38
-	Pqs/BwE6mvHbIgrzPi/D6a2Va6en41j7KuHndTMo7z3f0/rUm0nSYRhxGKrLT0aLzt4B+3rksWRpM
-	J2KQGRy+YH0rSL8XRuTA==;
+	List-Owner; bh=V/AIaXVMQ2nu6Kg/Ad63SVdCA6Wmfp+giXallkokvqA=; b=yCsidDiw2zFLKY
+	++eTsKNB0o0rc4Ti0MYLUkl9dcjTvlLtPrZeO5xl69zGzDlNEeOvxeTT2BBLCAg2DAQbJd1pDErWX
+	l5THDLsVuLJSQR9z4rtxbJsqrgzA262DWPT9f/myS+aiWkO4lLJ9uZ+/4d3xUnElB7R56Ae6EHYvH
+	T2Z9myGaemh8YxONYOIlV6is2LA7g4KbWdrGrbbki8WsnLD7/TwB2eI4yOfOdYukblOVZFszOmS2s
+	W/iIBugUPq1AJXhKHNKCbcF5OZhkf9DIxPQd/CdvLV6zpwcs85nhP5lBC/5pzlOOS2WIEh+SOiWfY
+	pFkI1WSBhlo6TxnYxBLg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiayB-00000004Lni-1RiW;
-	Tue, 29 Dec 2026 17:26:43 +0000
-Received: from mail-pl1-x664.google.com ([2607:f8b0:4864:20::664])
+	id 1xiaya-00000004LvO-2NNY;
+	Tue, 29 Dec 2026 17:27:08 +0000
+Received: from mail-yx1-xb164.google.com ([2607:f8b0:4864:20::b164])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiay8-00000004Ln0-149N
+	id 1xiayW-00000004LtI-08qJ
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 29 Dec 2026 17:26:42 +0000
-Received: by mail-pl1-x664.google.com with SMTP id d9443c01a7336-2f74b3a1c2bso44122655ad.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 29 Dec 2026 09:26:39 -0800 (PST)
+	Tue, 29 Dec 2026 17:27:06 +0000
+Received: by mail-yx1-xb164.google.com with SMTP id 956f58d0204a3-680956596cbso4246641d50.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 29 Dec 2026 09:27:03 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798565199; x=1799169999;
+        d=1e100.net; s=20260707; t=1798565222; x=1799170022;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=K8nl/2CGmbbddfFrchJuw9TE5kvkIl6l+LLejJMzKAQ=;
-        b=vxb3CGHx6JKWvOWyYB/n0ByDwSH4LFNKSCAarIvlTT0ttmi1aFfPwosF1Cnc2zGePH
-         t9oeTKA1XM/vm7UDxw0l5q48JlM5sRpIukmvb4Wz6j3OLHfCJ/8/BoayQGJjz2CQgFSZ
-         OQMe9RNegrdwBDTqqZV7TjrKKNUfNelNplbh6SrI0YIilTdOjPyKR2LHOlMJ4ugxl0HL
-         V6s5NlmT3Ta0l8JY3I9bF15VjWEzixVSY04C6ju8xhzXFu0Q+FxT8dAxFWOLsoqzO/UE
-         rzMwspc3ZfsptbyZ5H0IWTw5tOUJhN9OCstNc40xyYwS7RrKU6QBalz/KP0FxaLSFqHW
-         rxMg==
-X-Forwarded-Encrypted: i=1; AL+hErHX5qrLMIV5vtFL5m8todxhxSWmCZ3zwVTkvPkR11Ixx2w+ROId/1oLUf1tr7foQOJxpojt0JJFnL5Pv/CpH5Uk@lists.infradead.org
-X-Gm-Message-State: AB4q+uHmAFk7ToXTgTM+muGCWRv1rpUdOu28XdNDGh6b/C4WZFYVKTlk
-	bcPDR+UkUa7yEm2JxaCjRHE/7tgqn09q2N20ST+QblgNn/y8Q7ho0w5ivGSZJ9eimJwd7oBfGfP
-	uMx26bXrKWQ1w0Pbl29fsNVSb4WmWhNtbURAmfloPBkeru2Mp6EzCYCzPqirvLKJi48hcZAI4qN
-	nZFYE7kCMg/R90ZPp6F3mhDe9aLg19sBnEheRluanFr3FZWj1pq+ETcm+DVq8FTix1T/iYjbjoQ
-	d83DKiyiMHzoQ5AAY3cbc9qoV823BR48/8=
-X-Gm-Gg: AZFdTZdqjand3eWEs2G3kxu7PEn/RcyfxyCTpsfe42CYUoR3bvrLXyOFqzZDfrdbjOC
-	i4SX8I9o5MmZOvJZCtoJU5ncRgvjACI3o0xRDSoODpg/hWgjMo9oUCvo01fL6MQmFzkJF6K+LRe
-	l9Dza2iVb708c8xL88ZhY5D8WIuJ6lfdTvWSZUkaX8dJYldwLSzkPGDWtM8DWT4J46Z4G3B9lxp
-	qz3wTYUwStubsn9ILPFk9yDDNPtp+vpUDWb3X6+f/ICdUdhg/Q8S2sBmqewb+SNRRqETaeh6uKC
-	/VhM93vfKpzfRZv4Rq/G6ygd+JCud/opS5IhZ8DHiAvfg13MQeNrOu20p669sjfmLLd/fH7ZV+5
-	AWkCVHhVUUZ8ySZseD1MQboZDuzckgT0bBztmdw9aGqHAjah7lvdL6m80C+14wuFV1livNt4uvJ
-	awXytXEmD7ci6xgVD66k2Y8ZGMLcB9dd5pAo0ae0kl1dpte4so
-X-Received: by 2002:a17:90b:1c8c:b0:3ac:b867:81df with SMTP id 98e67ed59e1d1-3bbbb7d1855mr17578632a91.39.1798565199257;
-        Tue, 29 Dec 2026 09:26:39 -0800 (PST)
+        bh=V/AIaXVMQ2nu6Kg/Ad63SVdCA6Wmfp+giXallkokvqA=;
+        b=IvtIMMNdOAE1d1fAi1Kluuxf8knxsqJ4MYCMlJp9KzjABdNDEB6ZYZn4EDD1VNlzD/
+         gIDAsEkRUmsMrQtP6vRDA5eQn4mlu2ETTJFs0X1pFysvVrGa3EcRqRmmTskpreWeeN1P
+         d24NZ11NdHZ/hWh6fV6QQurxTIKVu0i1uq/iyED0V1dOOp/LagsU08OL504p7B9t1iFF
+         T7xH4JEB7cd97sJiqyjc3od4Wox23vh1Dvr9hzAis41qCDTc3cIyCrvuH7uYuPJ1/pNS
+         W91057gArxBloSpcqoaw+af3p+zirHW925M5ksH6YKnevMeozL8r5u+FmaUyEwv3SJ8S
+         n/Dw==
+X-Forwarded-Encrypted: i=1; AL+hErFlHNnE42zwIANKoe3MVywkFNJpLV2Qn5I8wQTMPnv004m0srDHzjNER1AIMQvvSCevre505EQM7s7TnItwEsy2@lists.infradead.org
+X-Gm-Message-State: AB4q+uFBZ+hk046IcKmCUiqYb37n9gVGXQS7/bRucmkLg1Az8Fmebuu5
+	yqQDOpCvgrS0ypOzA07pJxPGDWBqq/B7FMqwbN1lVMhhriscoSQZ4fVNbZWoqxwh05i4GunELXk
+	EpEBEevIV43fdHeEGtw/mnZQMgwaB5l4ALmKpk2BIgG30wIG1pI4j4Ymbvzen8mM66rWSRiqd3a
+	mSRaDPz/AX5YEJvm6DEgeX9XpuLBfk+FdyaWaPa8zFn2QMXKqZI74teRIIuGBPgeIiSSoux/12B
+	7h0hdOD7y6BNIEAAw7G2JopJisvZMGKaIw=
+X-Gm-Gg: AZFdTZdmFmRIwfEXqs7A4Ml7yrfOj0VrepnmJ/MGE0IF7jFfnDWgO3Zzp5FacdNOXHV
+	yS+wedQScUx3kxWNLCOfcPSMUaKfetB84Jq8OJ0QQn4QE6DpGKIjlz6zAVPwnaHeIj5qKeQV3NI
+	ax4jiQvxKZS9UpYqd8mgGsYvWdL4o4VxqVoGonYrem9NEAAGCB7moB4f/SQE2eSJo5lh9atfZAw
+	JOQ4MMH5JRNbXTLpAYhV6jK3jtjIHv0n3PhVxjBbttDWyk033Vym4A8RP7ctcM5ztXotJ+jXUew
+	PQFEsC/9cS23/ajMno/gzgmTZd2+yB1BEHIkVCE+W118oE1jMtgn7Uk/6VotwaJYgDIGUN/k3zM
+	hAgM7dARlJ2dTCytsjuYkWmi9gVKmuIYKiaLRRwmYlpBucjunQvERNTjWZvmIX5pNLcrAqwGNTJ
+	6/H57SNaHbACa8RcZbVNk36UrRdPW1IBzeCSHmk+nEacMLQCPg
+X-Received: by 2002:a05:690e:1687:b0:67d:c700:5481 with SMTP id 956f58d0204a3-6820eb7c1bbmr8369833d50.77.1798565222439;
+        Tue, 29 Dec 2026 09:27:02 -0800 (PST)
 Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-0.dlp.protect.broadcom.com. [144.49.247.0])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3bcd0e982ccsm573501a91.3.2026.12.29.09.26.38
+        by smtp-relay.gmail.com with ESMTPS id 956f58d0204a3-681d940ef6dsm833782d50.5.2026.12.29.09.27.02
         for <linux-arm-kernel@lists.infradead.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 29 Dec 2026 09:26:39 -0800 (PST)
+        Tue, 29 Dec 2026 09:27:02 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38d15a426ccso5791769eec.0
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 29 Dec 2026 09:26:38 -0800 (PST)
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-33713e5e6daso9329666eec.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 29 Dec 2026 09:27:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1798565197; x=1799169997; darn=lists.infradead.org;
+        d=broadcom.com; s=google; t=1798565221; x=1799170021; darn=lists.infradead.org;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=K8nl/2CGmbbddfFrchJuw9TE5kvkIl6l+LLejJMzKAQ=;
-        b=SSwzSQtk7r/KI1+vZKKOYxmIAe+0DXh+Q8Y6fZxm19lN5jFXGF8gBWPj9QD+79t8nw
-         l1+ZXl+ZzSVsBTt85FXEtY9+ICtnN4LK/NdzxORZND7P1sOFNpaBCvZFxXc1Ec/avqFl
-         K30xPYXu8bSNcUce+PQxfaOcmrU0rpSw6yESM=
-X-Forwarded-Encrypted: i=1; AL+hErH+XxuPR58mfri4mMXQZp2o8q142Gk3R/vRe/e3BojrneMACK4BQZXkqWiY8/44sbobnTHKcpcrMto/3HAeUu2q@lists.infradead.org
-X-Received: by 2002:a05:693c:8848:b0:38d:1d8d:7c81 with SMTP id 5a478bee46e88-38d1d8d9352mr16378774eec.0.1798565197301;
-        Tue, 29 Dec 2026 09:26:37 -0800 (PST)
-X-Received: by 2002:a05:693c:8848:b0:38d:1d8d:7c81 with SMTP id 5a478bee46e88-38d1d8d9352mr16378731eec.0.1798565196511;
-        Tue, 29 Dec 2026 09:26:36 -0800 (PST)
+        bh=V/AIaXVMQ2nu6Kg/Ad63SVdCA6Wmfp+giXallkokvqA=;
+        b=daUejzRQgEfUXxE22lpE6EmMZocCdNEoZIFEDGcmmLQGbaX8JbMtXJG3NubQJI/XwV
+         7LrZpsbaD8C0FKY3cgvDaMax+qY7C/oua4DfFHUnZ3L8fae5cpZHrFbEkP0sRnmAd6MM
+         8Qx45YGiyXZ62mfYMRl82Tq1wmp6QQnNv1K7g=
+X-Forwarded-Encrypted: i=1; AL+hErHnpn/OUCwDeHALIVsq9y22A9qUdonNVfxXjfTycIU0oD4vISi8UwN55mjeN+ORiGfhkrpAdx6S1uPyQcp5xl7V@lists.infradead.org
+X-Received: by 2002:a05:7300:f692:b0:38a:cbdb:3695 with SMTP id 5a478bee46e88-38b27896b1dmr37965902eec.8.1798565221198;
+        Tue, 29 Dec 2026 09:27:01 -0800 (PST)
+X-Received: by 2002:a05:7300:f692:b0:38a:cbdb:3695 with SMTP id 5a478bee46e88-38b27896b1dmr37965856eec.8.1798565220553;
+        Tue, 29 Dec 2026 09:27:00 -0800 (PST)
 Received: from [192.168.10.3] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm58952470eec.8.2026.12.29.09.26.34
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18c351sm89665563c88.3.2026.12.29.09.26.58
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 09:26:35 -0800 (PST)
-Message-ID: <26bfa7db-c7f1-4f26-8209-c7c2f2c02d69@broadcom.com>
-Date: Tue, 29 Dec 2026 09:26:30 -0800
+        Tue, 29 Dec 2026 09:26:59 -0800 (PST)
+Message-ID: <6a398b0d-58ba-40af-ac43-e1a46348ccac@broadcom.com>
+Date: Tue, 29 Dec 2026 09:26:55 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/7] reset: bcmbca-pmb: Add BCM47622 support
+Subject: Re: [PATCH 5/7] clk: bcm: bcmbca-pmb: Add BCM47622 support
 To: Ho Jie Feng <hjf3108@gmail.com>, Lee Jones <lee@kernel.org>,
  Linus Walleij <linusw@kernel.org>
 Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -112,7 +112,7 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  linux-doc@vger.kernel.org, linux-clk@vger.kernel.org,
  linux-pm@vger.kernel.org
 References: <20261224073316.285601-1-hjf3108@gmail.com>
- <20261224073316.285601-5-hjf3108@gmail.com>
+ <20261224073316.285601-6-hjf3108@gmail.com>
 Content-Language: en-US
 From: Florian Fainelli <florian.fainelli@broadcom.com>
 Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
@@ -147,13 +147,13 @@ Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
  MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
  7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
  95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
-In-Reply-To: <20261224073316.285601-5-hjf3108@gmail.com>
+In-Reply-To: <20261224073316.285601-6-hjf3108@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_092640_312249_CE176450 
-X-CRM114-Status: UNSURE (   8.20  )
+X-CRM114-CacheID: sfid-20261229_092704_119085_10C3B78C 
+X-CRM114-Status: UNSURE (   8.13  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -3.0 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -177,7 +177,7 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 On 12/23/2026 11:32 PM, Ho Jie Feng wrote:
-> Add the PVTMON acquisition reset of the BCM47622.
+> Move the clock table to match data and add BCM47622 specific data.
 > 
 > Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
 
