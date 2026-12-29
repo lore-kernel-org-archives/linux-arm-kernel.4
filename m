@@ -2,113 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49911606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 07:20:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28AFD606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 07:25:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qjpDMBWl;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfU+TL/K
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yXYtlKpo;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CiB88Bn+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=UlP8NCpK+hsIrijJoSYWwfLUaoQwb+kJlT3rWvIPYhI=; b=qjpDMBWlvm+e1m
-	7KUeQXIEr3gNAPUk6wJATk2k/VIURuAh5L+xH0zctWikLOwD0zObh9TwJhy4aCURTKvsCdcs74oLc
-	6YrS1bPM3XyRe8/U3HoTTpiLF6S/ET71uEATxgA0/7yMS9NTVZ8FDCrsBvMQY1vV381Ql7WxICLLt
-	bVs2Ycz8Y9K0ZqR1JIuE+ZSlwmRBNVBUNBB59EgArcsMyXwwPhaJNr2x4o2y2gnpmUb8L2SWIBpXI
-	9AZNZNqvuHhCSn5dCbNQfxMD8rGu18zOTGS+CFePpvW6yUzcDz+AnrQYNDRmPeVp2WDZdwX45QJ1O
-	GGnRJhZTraCzUd1eA4YA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=+8VlI/PZ7ouTo7aHkPEz/j+2BAseAJT16l+Z/ihqWwk=; b=yXYtlKpourWdyh8D8jnmKEjNMf
+	J1hGpae7lGQ44hnmQdgyRY2XE9z/OKdMnWaPmORaSpyEqxQQX7FgbA9Bx/P4F0qKekljjKByQKLHv
+	EMXvKiIPyalrq7A5kJR8AyJGgOR3JGz9k2XVzbd1qp4eGQku1y7naxZJue8SSRQ6kjZG4g9zldfKn
+	5vi/7QzaRVd7zBLCK+fQXIbPbwhOkXvUi1nay8HNmPVAUcjKxzfI7Fb8ilAOG1KEEoSfZ+kXGbxdL
+	auMl0pSdKLH9q65rc+lvMIE9Q8W/y9+HaecIk6g8k/BS9wusT/GCc97Mq8wTWjwhClsZTa1azfKjG
+	gupkof2Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiRUy-00000003Wgr-0Ynn;
-	Tue, 29 Dec 2026 07:19:56 +0000
+	id 1xiRac-00000003X1d-3i1E;
+	Tue, 29 Dec 2026 07:25:46 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiRUw-00000003WgL-2ekU;
-	Tue, 29 Dec 2026 07:19:54 +0000
+	id 1xiRab-00000003X1I-0p1Q
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 29 Dec 2026 07:25:45 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D9513600FE;
-	Tue, 29 Dec 2026 07:19:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11EA41F000D9;
-	Tue, 29 Dec 2026 07:19:43 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 5184C613F6;
+	Tue, 29 Dec 2026 07:25:44 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798529144;
+	b=D87HM+gUsrvF4p680I0eAkRa1/HN7Ric44T6zkG6x9iL1KQAlW8oW8f5Rs0A0NKFUv0y
+	 xanhot02W9VoZHIs0+TtyK7hxZw3iD7eGOr1eOOuqa7P2aFfNXz3dBY8J2cqHk1globci
+	 llRl2vC1iqx/pmiU1XwVlJcLY5BVVYJ8oVT2Z2lrTFk0Hy11ja8FVcbW77F/Fw4mcsSX1
+	 I+0hUAX7kVthAjd3eb32IYci1dvqS3JUmOs0UFTvBcu46/aDny+MBfXnequRrDTRVIDAS
+	 6nraFot2X9tv3sTvcbvsE6TDJMOEHDY0wiQL66V774rvpcs6OuWZLjLmDHEOcl1tHVA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798529144;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+8VlI/PZ7ouTo7aHkPEz/j+2BAseAJT16l+Z/ihqWwk=;
+	b=bS2i0cjKN+hWe630jqh7VQh5aZcZW1xIzSK92r6KjlnBUAQ300MBdUWmRNTWXIqCjr5R
+	 bq4sc06HnwaOG2QarxcYU/De+XoM4KQhj0i7rhNHwMT9soNcJHD9xX7ZLFgp+hDcYfBkH
+	 9vOcpo8A8u08okdRDES/duzRg3HCodFvoZk5q/ALR5jZaUBD0tTkfJ/h+/G2wPkb7sSj2
+	 oS+R+u3ZuSObDKYogQSYg/WjRXhVkfVu1/JTMIUF1Jx1N/OVwn+/HcrSq8XtjJW5naTNQ
+	 SQvM3mo8O5HXvznEddb2UncY44c+L1e2wiX75m9tv0cR+Bf0Dt+zD14ntBA43/33V2g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 81CAD1F000DC;
+	Tue, 29 Dec 2026 07:25:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798528793;
-	bh=UlP8NCpK+hsIrijJoSYWwfLUaoQwb+kJlT3rWvIPYhI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=kfU+TL/KSUeyMEqnhEo/S8y3Osd02cDzVZDYCU93dPgZpXabQWConEelFcg4cWcDx
-	 IDyaWdUwnk5fx4szaMJNagxPY08ZIPUlblPURKmcj/FzYH1dSssE7gjFbVF8cxtSkN
-	 UM6MAJ3Q+FZjJEOW7bvyBNicXa/NAAKhhkEyEVt+zKgds4DzLT1ATeMCGdODZT2Sr1
-	 +Win9pz8qkc2T6U9t9uNTx7OeK0a98JkZIhOqXlQ8zk8CIpZ2fKB3dC5Y5r5nm7Dbe
-	 FyfN7PZHDZstbeK1zJXxrvePop9HFYpEI2GggiQQ3DbU+dI2VOdghhBNNwbYMkDVG5
-	 G+2D5hJpLnSpw==
-Message-ID: <db1215c4-88a1-424d-aef4-988236977503@kernel.org>
-Date: Tue, 29 Dec 2026 08:19:40 +0100
+	s=k20260515; t=1798529144;
+	bh=+8VlI/PZ7ouTo7aHkPEz/j+2BAseAJT16l+Z/ihqWwk=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=CiB88Bn+CCM1QaohRNM2f6luAhL7/qG1RdxARenhASYHC4mSq9n3fpnJ8DqxwWBDW
+	 oV8BfAqOVATbvyb7uWwlZQfrERnmPmQ+EpSc6Svd0dcQWRXwswx94/xAfvFtr8jJJs
+	 W4M7fyueXiasNC/pDunf+NyO2K73pVovmE7yC1W+qbLQqOMY7SLhwa/oa+5r2Z49+X
+	 wWQ/ob9354voUoxe2XRDimaBlwc7EX0ciARfim/8U6qRfbCIiOvw0HHoG8e6ZJYhh+
+	 G4GVWed376ep0dg1O57a7WG9GVdUssfhcdQBjpVFV6gKQFCKhvSL9HvJz0twRvwuxT
+	 0619xgWnpkAoA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D9ED05859E;
+	Tue, 29 Dec 2026 07:25:42 +0000 (UTC)
+From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
+Date: Tue, 29 Dec 2026 15:25:42 +0800
+Subject: [PATCH] Input: stmpe-keypad - ignore key data outside the keymap
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/6] dt-bindings: phy: Add bindings for the Amlogic
- Meson CVBS DAC
-To: Cheng Li <cheng.li@amlogic.com>
-Cc: vkoul@kernel.org, neil.armstrong@linaro.org, mani@kernel.org,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- khilman@baylibre.com, jbrunet@baylibre.com,
- martin.blumenstingl@googlemail.com, maarten.lankhorst@linux.intel.com,
- mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch,
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org
-References: <20261228-cvbs-community-v2-0-aae2a041b48b@amlogic.com>
- <20261228-cvbs-community-v2-1-aae2a041b48b@amlogic.com>
- <179846259035.103090.4654263661909754400.b4-reply@b4>
- <20261229023921.3722146-1-cheng.li@amlogic.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261229023921.3722146-1-cheng.li@amlogic.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-stmpe-keypad-keymap-v1-1-7dc35b62b826@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAHVgM2sC/22MSw7CMAxEr1J5TaTUfApcpWLhpIYa1BDFBbWqe
+ ncS2LIavdHMW0A5CSucqwUSv0XlGTLUmwp8T+HGRrrMgBYPNeLJ6DhENg+eI3UlBooGjw3b/c5
+ uG/SQnzHxVaavtb38WF/uzn4sqrJwpGxcouD7Uv2Tlgms6wc6l775ogAAAA==
+X-Change-ID: 20261229-stmpe-keypad-keymap-287e0540372c
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Maoyi Xie <maoyixie.tju@gmail.com>, linux-input@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ linux-stm32@st-md-mailman.stormreply.com
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798529141; l=1504;
+ i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
+ bh=8bezBvFkivUNHkqmIS06TuI1ZeVcvCuw06824vaGqh4=;
+ b=YcJA0PlkezF1PUXfNDsR1/fjzXXg2spZU02i+6ZC6Vj1LqzSMtzV3wNo20fQzepJDyGIhNyKL
+ EVgRK4CPgHuB3vRJBVlYglBOQ/VgM3RGHTI+782T/O9aOOW1fXco2iI
+X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
+ pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
+X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
+ auth_id=1755
+X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
 Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -119,34 +111,61 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: maoyixie.tju@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 29/12/2026 03:39, Cheng Li wrote:
-> Hello Krzysztof,
-> 
-> Thanks for the review. I have addressed all of the comments in v3:
-> 
-> - dropped the $nodename property from the CVBS DAC binding
-> - removed the parent syscon compatible snippets from the description
-> - removed the generic fallback compatible; only SoC-specific compatibles
->   are used now (DTS files updated accordingly)
-> - reduced the binding examples to one
-> - added the video-dac child node to the amlogic,meson-gx-hhi-sysctrl example
-> 
-> I also ran dt_binding_check and CHECK_DTBS=y on the affected DTBs this time;
-> sorry for not having done that before sending v2.
-> 
+From: Maoyi Xie <maoyixie.tju@gmail.com>
 
-Heh? You cut entire context. What is this about? Also are you just
-confirming here with output of LLM? What's with such practice...
+If the keypad controller reports a key in row 8 or higher, the
+interrupt handler reads past the end of keypad->keymap[]. The value
+read there can show up as a key event that did not happen. A faulty
+chip or a corrupted bus read can give such a row.
+
+The handler skips only row 15 (no key). Rows 8 to 14 give scan codes
+64 to 119, and the keymap has 64 entries.
+
+Skip key data whose scan code is outside the keymap.
+
+Found with a CodeQL-based static analysis tool that we are developing.
+Reproduced in a userspace harness under AddressSanitizer. Not tested
+on hardware.
+
+Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
+---
+I used an LLM to help write the harness and this patch.
+---
+ drivers/input/keyboard/stmpe-keypad.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/input/keyboard/stmpe-keypad.c b/drivers/input/keyboard/stmpe-keypad.c
+index c295caeecfe0..353aed923a6d 100644
+--- a/drivers/input/keyboard/stmpe-keypad.c
++++ b/drivers/input/keyboard/stmpe-keypad.c
+@@ -184,6 +184,9 @@ static irqreturn_t stmpe_keypad_irq(int irq, void *dev)
+ 			== STMPE_KPC_DATA_NOKEY_MASK)
+ 			continue;
+ 
++		if (code >= STMPE_KEYPAD_KEYMAP_MAX_SIZE)
++			continue;
++
+ 		input_event(input, EV_MSC, MSC_SCAN, code);
+ 		input_report_key(input, keypad->keymap[code], !up);
+ 		input_sync(input);
+
+---
+base-commit: 295899b6fd1b6aac9399e15c3b5d8265c9282389
+change-id: 20261229-stmpe-keypad-keymap-287e0540372c
 
 Best regards,
-Krzysztof
+-- 
+Maoyi Xie <maoyixie.tju@gmail.com>
+
+
 
