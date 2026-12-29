@@ -2,150 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBBA4606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 00:32:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24068606A68E
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 00:35:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y2vhx3WZ;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=r6RicRcr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KES6bxNB;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dudJ7btt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
-	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=NFqMO79F44mUmF5BvKcC5XVDCO9SggSS6kXmAOn074M=; b=Y2vhx3WZ4HEqwxxEqFAQL5bPSz
-	4kF01AmZU9VIb1bgaKzrL6e3GCpQ/GgSXYYhwZYZmXl1Z9aeBWKBWI49TCFP6JGHbhoBjVETSWAj0
-	NvXTgbekHEJJvbKLxKwtnPZ5OIZnXAuDl6ZZu4O4foJlLHANd8/IZvCQGLPF1SAKepTWiQPrBf57q
-	uqDZu223y+GhPoLnFbYPOP+ba/7gP/e2TiYwodybVoUSh+WWTUMLqL7E5wtvXGc1nx0bLGoZCPLgf
-	wHFPkhZQv4Yc7UD/JXNBGY54HzvpKxpxCHSfsA/SjiB5yMYkRGZzHe/sLZhj7f6yQXDUE37m0OSXi
-	uVDaI+Xw==;
+	bh=9srTApaii9fxdS7JZq+/UFGRTmFbhlLFqIR+QTZojfM=; b=KES6bxNBPPUpwem+YFQqT2Vdnd
+	HGbr0dcUa9z7i3Ryx4tjxhx92E/Oij0pBjSpfmFl4+Jgri49EbSV+r0rXspcxU0klbAGTa8P0KQRD
+	Td5xpyBC610Mpxwpo5GZZtsSTDGaPLMd4pW029lzfQd6Y9O1QExTIgSua95Z0tQpB5TynI6tl0H2J
+	wYA88DMMMnvHtsLu3fToz7iD0Ti373BCKyoh6tzOiCs2ghb7NihQQZQN97P9gtdG0INTcjQh6zKjk
+	im4G4dgsF040ZBtldH3d31Qdpmr7LwmPnDwuLPhtcopGJQzMTxYCMBoz5/uLshYV0RgAzneuwTVNQ
+	2CnCDprg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiL8E-00000003CZa-0lCd;
-	Tue, 29 Dec 2026 00:32:02 +0000
-Received: from mail-eastus2azlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c110::3] helo=BN8PR05CU002.outbound.protection.outlook.com)
+	id 1xiLB7-00000003CjE-2arL;
+	Tue, 29 Dec 2026 00:35:01 +0000
+Received: from smtpout-04.galae.net ([185.171.202.116])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiL8C-00000003CZH-03PB
+	id 1xiLB4-00000003CiM-3xP3
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 29 Dec 2026 00:32:01 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=rwaDwEVyDFBYtK0GHlomXO5FAMj3tloebhwk9WIQJk1z1FFOEiwU8rCl7nJozYMQOa9/SUXjgDW+XhbQ11E528uReRe1AGk7WSzomtMvJVpwWSosDg4Nkwo+vNK2ir9QsqPnzOF95jHkJTC1jLm05evOhbLuXkbVLnGY4ibZa60VBqN89hS4aprAy4g33o50k6dl5OgyoRJ0v7K2NhAL4fKV1s+GgfyNesLhqa6AxHfLnpA1GLCjv7CWQ4kjVU53mfuF20EbzDdwBwS9KdK4nHm7Q9Yc47Buvw+J0dlJKMTpKOHu9aym108QeidofbbaBLzIGEU6F1uanUcFKYexRQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=NFqMO79F44mUmF5BvKcC5XVDCO9SggSS6kXmAOn074M=;
- b=wlGa9gFEWskKufVwZ4zl5q5VkFa9rrl62NIhg+NKM7E1Emv+fYSoCjoCUd0/k3+0qAAoX8jYl7nsM/CSE/cK4VnHWK2r4oTDxeQTuhFw+Az02Ndzv3dFGGAzN0zJAXCipc6zdfll1tS6X9n2cj87XPSRkBFV51F+S6osY6T0ephXglgL9vuKxv1pn+wMA5oN0YN0MZ7S7pAbKcg6RiBZ7AkKHTgnQIo4L0eYRHa+Mbu/r+2iK3uuw9kYc2bueX8beOayuIjIuE1jQqUjpM2snrX6x7Ppa/7oKKPC/UT8MmF5JBAO0A9lIXQwDySV3V6LVHn4UmXxAMJZj7FwAEGMSw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=NFqMO79F44mUmF5BvKcC5XVDCO9SggSS6kXmAOn074M=;
- b=r6RicRcrJowQQSlTP6BPikK+Is0D/19AODym5mprgjO35YLrDhhyha8RSfYLewyJ506F/sUOxOMDGH0+lifQT/RHQgLBJbpDrRUXU4v4NqyrQ9aO1SRamKkcUF0FRhUbrFGONQVoGLhBO45h7mveGZF3CmSA/EEQtVNpGY2QJ/D+xkqkyy/Q5Hhq1HDMFHKdXm0tdRnY84/cZmhTnQQSzhPkty3gTxjr6F/D1FhLLZFYAFBbHnGUj0wYOZddLUgTtLEbHnhWGY1p6v6bX4JEMhTUZrWVKtIUpvu6VjvlsOewC+wUBj1yJHsDQ4kDEwdDOc4Qn3HJavq2aGT9IduOjA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LY0PR12MB727857.namprd12.prod.outlook.com
- (2603:10b6:408:3ba::5) by PH8PR12MB7183.namprd12.prod.outlook.com
- (2603:10b6:510:228::20) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Tue, 29 Dec
- 2026 00:31:50 +0000
-Received: from LY0PR12MB727857.namprd12.prod.outlook.com
- ([fe80::843e:82cd:41ca:f522]) by LY0PR12MB727857.namprd12.prod.outlook.com
- ([fe80::843e:82cd:41ca:f522%7]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
- 00:31:50 +0000
-Message-ID: <39a13417-8800-40fe-aa87-0d6bc0cf4b65@nvidia.com>
-Date: Mon, 28 Dec 2026 16:31:47 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 2/2] cache: add SMCCC-backed cache invalidate provider
-To: Will Deacon <will@kernel.org>
-Cc: Conor Dooley <conor@kernel.org>, mark.rutland@arm.com,
- lpieralisi@kernel.org, sudeep.holla@kernel.org, jic23@kernel.org,
- catalin.marinas@arm.com, andre.przywara@arm.com, aneesh.kumar@kernel.org,
- Souvik.Chakravarty@arm.com, treding@nvidia.com, jonathanh@nvidia.com,
- bence.csokas@arm.com, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-tegra@vger.kernel.org,
- Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-References: <20261021224557.1827361-1-smadhavan@nvidia.com>
- <20261021224557.1827361-3-smadhavan@nvidia.com>
- <20261029-feline-monastery-07bf67308136@spud>
- <3f6f1b81-a696-465d-9a6a-9531aca16a2c@nvidia.com>
- <ayAylhX3Y6nUOp_b@willie-the-truck>
-Content-Language: en-US
-From: Srirangan Madhavan <smadhavan@nvidia.com>
-In-Reply-To: <ayAylhX3Y6nUOp_b@willie-the-truck>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: BY3PR10CA0005.namprd10.prod.outlook.com
- (2603:10b6:a03:255::10) To LY0PR12MB727857.namprd12.prod.outlook.com
- (2603:10b6:408:3ba::5)
+	Tue, 29 Dec 2026 00:35:00 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 2D30DC12D6B;
+	Tue, 29 Dec 2026 00:34:53 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id A320E608A6;
+	Tue, 29 Dec 2026 00:34:53 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id BDEB011550051;
+	Tue, 29 Dec 2026 01:34:50 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798504493; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=9srTApaii9fxdS7JZq+/UFGRTmFbhlLFqIR+QTZojfM=;
+	b=dudJ7btteKcZDxSZsL8iiHhYW41Up0erQyQUSjZFpqoEdkm3yNaC0Y8uuSf7pXPnnznhsq
+	SZcn/yHztOHn/y8X3SESnMvvYu6iKrE3JMttYcePpQ5hryLE/0fwPyV9z3uLh2EXQc8QE6
+	ZjdI1dr7e8GxkO5uTFdc6h+xg3bULDyHZdhxor9D+dI4JgWUXpKGdgUKLSE3TpEAe0jRaF
+	Vbm91jRrSvmQaNlEx/4yAIZo4FA3vPwbXsPyYPN79nm0EAxgYAUO/TKMPhapyF8h05506/
+	cdAbNKpoIdKFUOpkMmtwqtwUby+Hic/satTZxXApCdashzgi0qLWKKlhrJVTtA==
+Date: Tue, 29 Dec 2026 01:34:50 +0100
+From: Alexandre Belloni <alexandre.belloni@bootlin.com>
+To: Jacky Huang <ychuang3@nuvoton.com>, Cong Nguyen <congnt264@gmail.com>
+Cc: Shan-Chun Hung <schung@nuvoton.com>,
+	linux-arm-kernel@lists.infradead.org, linux-rtc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] rtc: ma35d1: fix permanent clock reference/enable-count
+ leak in probe
+Message-ID: <179850444188.2685085.8444413253925143468.b4-ty@b4>
+References: <20260914131850.2331670-1-congnt264@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LY0PR12MB727857:EE_|PH8PR12MB7183:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6eafc9bd-d447-443d-00f2-08df6543210d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|376014|7416014|261223233116899003|1800799024|11063799006|56012099006|4143699003|18002099003|22082099003|261102123227099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info: FPejtlimxcWiJR2yZd8R3GFV515vfug7uXSwk/B2Vcv/XNmUV6eeEUBHDWTbNU4ZdeeXNBCRY+EeR/eMCbLXcbvk5O/q71i7ZQnKyktbgrD5L2BieGNHe3DoL1vRC3tesuYwM3tWKKI0COnOKiX2zGQ73HwJf38UpibD1vi2MfhhBoAYx05Weh2adGnvfi/MkaXaAPYj5/iikpEG1FByGayrsedNuoT35ot8kwCDs22Qxd2gd2IGgXg3CHeor5FVuS1dSesnj1XMz7wb2+EtBpig+877NvKbt6HMWmLoNBvo+kPo55N9GPfn/LsFAEIr3hKNRmN0UbzrJpLrO8C16c6Os5Zy0CrzsRjAtaFvPiKSbQP0Pq7E06UUrEs05LzsQqJsy0c8Jb3K+38TF5fsvVDYDLX38Uwe/vAWzL4m2Ska/kNXc+CjY3rqnm5tOJVT+aHoi2C1LDJm/TKUBpxRGMLnOm8feTYRffH7WmGHnxdHEBddM2dff+mSoTzP1DudcsTTNLS/ViXbWxPFaOSjRLudbA/suoLGAsY6wAhwayykLkNv1yuaYRXLIDvvHSMbojJIc6vr3J8kiOmaV7Hcoks7e57NiXdAIljXyXafOSCak4cZDqjkHpNrEvERmnC4uF8gazSiB04miMqDzoyzLqdSrxt0LDq6kDC3YFdVojo=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LY0PR12MB727857.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(261223233116899003)(1800799024)(11063799006)(56012099006)(4143699003)(18002099003)(22082099003)(261102123227099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bnNJQ05EYlZyYzRSNHRVNStINllNeVlWdG54Q0Z6RVRXZFQ4ampWTlRKdktq?=
- =?utf-8?B?bTlnOTVWRWdiY0hrbnVJcWVqdm9iTktGOGh4bzROZ09FejZvVUlKWTRCMkhS?=
- =?utf-8?B?RXl3SFJuanhYTksvSDNsM3VmM3dUdCt5V3VvcDZnRDRXejUzR2x3by9MVUNh?=
- =?utf-8?B?WVF2ZVUvc282dkZaWE1XVWxwL1ovRkQ0RTRuVWdzVmZ2UjVDaGZvQTJzNkpP?=
- =?utf-8?B?VUE2dU5iL1VMZFFtUVRqTFQxZkVsVklLdTF3SEUyUVRKMEgySGIwSjg2REs2?=
- =?utf-8?B?Mi9iTWhKVHdYYUN3ZmREVVI2ZHNBWHRlNXFDTXlZWDVPMVRwYWJsZWxKUmYv?=
- =?utf-8?B?aVcxZjdxeWNLK1o5V3l5UGF6RnU5ZStyYmhRbnZxVWZoUDNBL2xMM2d0OU16?=
- =?utf-8?B?dzJGa1lmUDkyZ3crNEFKRUR1UVg1TXdCRk5LTmUxMG5Ha0NpcTRWZ3Y0akpR?=
- =?utf-8?B?d0QxV2lndzExNjJ4WEhpZXR4eHo0YVEvNUhtNjE5TEE5NTVqTE5Tb3dLQ1Yr?=
- =?utf-8?B?OEVrRXJtSWJrWlNoOCtqejhHeGlvZzdUZW5rWmYrcmNYaC9lRDk3N2dzUm1I?=
- =?utf-8?B?RS9BemhhVXJEU1ZUOXpCL3hEakdmZDZORkRVZDBuaUdzVEl2WmlVYWY4aXM2?=
- =?utf-8?B?bjNLVzZVK09nTkVGTUlOaDRvNVlhLyt2ZGJFeEk1a2ZldVp3T3RSVWJZcHNp?=
- =?utf-8?B?Y2FBZ1dIUTBnWGVpdVQ5RGpWL29sMjN3Y0U4aVRya3ZwR2Ntb1lsRjdldVV6?=
- =?utf-8?B?VTRaNjlSSlNmNU9Ud3E1NjF2UkMwamNTQnpjRzNlUnRsUlhGUGVVU0tyR0Rt?=
- =?utf-8?B?L0toVEJVQjVIdmFYY000aXhXV0d6SjhpWGdVeEhQMHFYdDlCQThIQzMrMUJi?=
- =?utf-8?B?bjFuTWM5K3MyQnFhOE9yV0NrN3l6dWkxeGo2MHV3YnVqam1Pb3BjMFNtK1pT?=
- =?utf-8?B?NG5ieVdwbEU3WVg5SU9oZUNlSmdyY0ZmVGVzZ1p2SGZ1RE01dEdCWWFmdER6?=
- =?utf-8?B?MGI2TFd1K0ZST1ZVQnorNiswTFgwUFlzQytlbHlBdTBYRjkzTjdyRUNzcDNH?=
- =?utf-8?B?bDlzSlpGZEtMREVCWG5XNS82ekF0M3ExTVVMRUtJMHRRNER3QjE3ZzJiczVr?=
- =?utf-8?B?TDBlM01FQnNMOTJ6WFN6YjRNOXNtT3BLZytDYWhmOTdnc01Da3l0VXZLQ2hH?=
- =?utf-8?B?YWY2SzRZZTV6NU9rQlZoSG9yWnNmc2dzMFNkSDlhYXVJNWg5SEFtcU5yZGRI?=
- =?utf-8?B?cVU3a2FOcytrQWJtTTZoQ1NaQm4yZHNXeW9oNDE2d1hVQlIrOERONk16MHRC?=
- =?utf-8?B?bGRqaUdUSUdQYzhnRWpGdHVlTHR4UGNPQXVrYzdRdzZNUHNZeXdCK0lxbDBY?=
- =?utf-8?B?RC9QMUJFai96ZVBnRG43cnFja01GVjUwRkJ5YVJzYVJrdCtOWG1WRG5HL29V?=
- =?utf-8?B?RlptN1ljQlFWSG9Kd3VWUXBZR0h3OUdKWnhBVnFPUHZOWDdnRndJejJFSzB5?=
- =?utf-8?B?dk1xMkp4VmF3L09FaVBld3AyQ2dFcnpCeWJBNDhyS21BaDAzblhJRTkraml2?=
- =?utf-8?B?QlFsWGJQRVl2SXYyNTZIUjl5dDVCVXN0V050enRTb29mT1VpallkUWg1UnZw?=
- =?utf-8?B?d0NrT2Rxa0wrSEJBdnRDYzNIL0VqNjRMak5oYVc5aXpMMFl3QmZhS1pwdE1x?=
- =?utf-8?B?Z0k0UEtqK2ZibFZCeEdhY2JFTTU5UHJZTzhOUDA2SkVMaGw1MlM2SGIxSVl3?=
- =?utf-8?B?SG80aVFRbmdKZXdyRkVBeHQ2MGZrd3NPYlhnRGFkOEZqUmppdlMzZ1dCc1lK?=
- =?utf-8?B?THZPaUNUV3ZtZjJ3TklQV29oUHlmR3lIbGEyOW1YVU5tR0U3bDVMUUdvVUJr?=
- =?utf-8?B?ZVphZWRWblNtZkg3MkZoVS9XRFVJNWNHYUNYRk5XdVJtd3MxbzQxOTJsTUc2?=
- =?utf-8?B?dHBsQXFZNzVXMXhBZkhhUTJza0lWRE1lc01JWmxRa0JQenBNeU9XSm52djNi?=
- =?utf-8?B?QmNGOE91elZqbUQ0VDViT0UvSnRQL3c2ZGJhaGdhVWVhTktFeWpsSjBWQ3RM?=
- =?utf-8?B?TDJjSHJ0NzdsanBFZnVqMEsrUGlNZEUvdlkrN1J3UG1NU2VRUHFzLzVEcXBO?=
- =?utf-8?B?Y09oeHRscU5ob21QSVVZMDRUOUlxNElwcWdZZzRBeUsycjY5NHZidmdCNXJS?=
- =?utf-8?B?Wkg2N1ZwRTNoS2E1TURYQnY0TG1xZTJ0YmlrUlV5OERrMVdMUGd6UFVuZVFr?=
- =?utf-8?B?ZExQR2wrdjAvd1Npc0pBQkluTnFycS9aRWEyYXdNdnV2bm9VelBoTzRXem5i?=
- =?utf-8?B?ckNxRk1IQzcxTFk4SDg5TjA3ek0wMUt3Z3BlbnZyRzI1blpGd2htdz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6eafc9bd-d447-443d-00f2-08df6543210d
-X-MS-Exchange-CrossTenant-AuthSource: LY0PR12MB727857.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 00:31:50.2903
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: CgGKDy7nnX4Yvd97aGm856JAoP4lqCCvEypMclPQ9b6VMGYoRQOGyOjHkUiiE11bdrmBpXKwF0BVoE7Jlla/HQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB7183
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20260914131850.2331670-1-congnt264@gmail.com>
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_163200_093223_9D5FBF8D 
-X-CRM114-Status: UNSURE (   9.31  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -3.4 (---)
+X-CRM114-CacheID: sfid-20261228_163459_148524_75AAA126 
+X-CRM114-Status: GOOD (  10.23  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -156,36 +75,33 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/14/26 10:16 AM, Will Deacon wrote:
-> I'm not taking this without an ack from the Arm side. I hate that this
-> spec exists, but if Arm want it implemented then they need to review the
-> code.
+On Mon, 14 Sep 2026 20:18:50 +0700, Cong Nguyen wrote:
+> ma35d1_rtc_probe() gets the RTC clock via of_clk_get() and enables it
+> via clk_prepare_enable(), but the struct clk * is a local variable --
+> never stored anywhere, and the driver has no .remove. So on every
+> probe, success or failure, there's no way to ever call
+> clk_disable_unprepare()/clk_put() on it -- a permanent leak, and since
+> CONFIG_RTC_DRV_MA35D1 is tristate, each module load/unload leaks
+> another one.
 > 
-> Will
+> [...]
 
-I understand.
+Applied, thanks!
 
-Patch 1 already carries Reviewed-by tags from Andre and Bence. Patch 2 only has 
-Jonathan's Reviewed-by and Conor's Acked-by so far, so it still needs an Arm review.
+[1/1] rtc: ma35d1: fix permanent clock reference/enable-count leak in probe
+      https://git.kernel.org/abelloni/c/76604790c6f9
 
-Andre, Bence, Souvik, Sudeep, Mark: could one or more of you review patch 2 
-(cache: add SMCCC-backed cache invalidate provider)? Andre, v5 drops the latency 
-handling and uses the explicit attributes function ID, as you suggested on v4.
-
-I'm happy to resend on whichever base tree works best for arm64.
-
-Thank you.
-
+Best regards,
 
 -- 
-Regards,
-Srirangan
+Alexandre Belloni, co-owner and COO, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
