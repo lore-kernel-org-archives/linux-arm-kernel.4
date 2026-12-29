@@ -2,76 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ED27606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91C9D606A31F
 	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 15:35:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qD2Tk46N;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LE7XurKr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yICDhEkW;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PYtfMURD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Or9nEmv4U8qCc/67spTLjqTrKROBbVjRx8worMhDRSM=; b=qD2Tk46N58Koiq
-	jpKJGSy+1OGH/dSx9sFKQWVszNLHw/8M9+QwwKJizi2UDH7YelCa/MMWeVC6GH0D4mKEgDwhYdcn7
-	rsZh7JVZMdkc1gncdL6akY9ebR/T0HKbA5L8jl2xoXeBzYQGD6MsZXw2isln6J9oFZSeJnh12eAGn
-	PfMp8Cp45KgBkQ5j3U8fuKnjMf68xB/iwGI/5qjw6o4yOn2HTsWK0TEjLAcV8r3yazMpKoQfo9QG/
-	mowjL5PF7w+y6eXE+fredVxDJZTw3c6t8751MtkeR9IjKZ1hV++d0E1brfoglB/IVTebUgqWLirpr
-	WWVH+0jWPrajFiE8p8/Q==;
+	List-Owner; bh=xJrnOIseVpJmMUJvs4erCZLDL6uPmkfrdEv3OpAGMpw=; b=yICDhEkWiyj3Ml
+	9irw7CK6QBRwZOLDQQIt97jnAAb2nTBVa9M8a71eFK5vKbKZ7VelCHEfdk2vSGe28wqEzawLPnDxE
+	EeSj50F9+U/jS4D9jk8+usF8/SHY6FYLX4zLqYDYzAU9Ymm2UrGnMq1c3LkLjYLvo79Ka3r7AWBkK
+	JduV3MVRmINBUjHHfhedDnSoZfUUc51gRt0bLgWcUDsxujO35egLHCpEBohdATv3HmkPJPu/be8z0
+	sb6z0xyMac9Xm7UGKRpa4NGlJaQfheMR7O8VH41p/3qJVPpSGjxQIFx3fpPg0Fu49zkhcK7HmUI/q
+	XxAjVj1+CqSFvkGXbVYw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiYmT-000000047FF-3oQy;
+	id 1xiYmT-000000047FP-49m0;
 	Tue, 29 Dec 2026 15:06:29 +0000
-Received: from mail-pj1-x102f.google.com ([2607:f8b0:4864:20::102f])
+Received: from mail-pj1-x102b.google.com ([2607:f8b0:4864:20::102b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiYmK-000000047Cu-2Qnb
+	id 1xiYmN-000000047Dm-1TJt
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 29 Dec 2026 15:06:25 +0000
-Received: by mail-pj1-x102f.google.com with SMTP id 98e67ed59e1d1-3b9c2ca9474so2842682a91.0
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 29 Dec 2026 07:06:20 -0800 (PST)
+	Tue, 29 Dec 2026 15:06:28 +0000
+Received: by mail-pj1-x102b.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so3794323a91.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 29 Dec 2026 07:06:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798556780; x=1799161580; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798556782; x=1799161582; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Or9nEmv4U8qCc/67spTLjqTrKROBbVjRx8worMhDRSM=;
-        b=LE7XurKri53hslcNjAokdF7eEpopHVfN+ACDePi3wiR9lqNnuKVoqbtWWMkSmgXIdM
-         gJeuPzT73Q8F7gIJBUQluhGC8udBC1qQ2Y9/k0qCh5SSa4GJpA4KPGuKZ481uqVWM2Pq
-         ECPRTP7cG+2nUNLLeZPIrxFKGZJ2IpYSbHFT9X57mPhWS4YwUD6B69y+zae2eH9VmVnS
-         0CWDb4oFGsw7Yu3pK/nc5N7stLdl//3S+jJGynWi2kcPVTFNxiQlOWHPv9hYB1FVnVwC
-         /Y3gnf0+X5QghOkaeYNI10DMIBoqXO7gqoFNdPAwGvi/EqnqhGQcRbtPRqMh9ilDeoB/
-         WauQ==
+        bh=xJrnOIseVpJmMUJvs4erCZLDL6uPmkfrdEv3OpAGMpw=;
+        b=PYtfMURDlmrmkC6VnEEGsQZMZpDzsSd9KBfJhxF6CFQP9ER7EqF+LvfSlny0qkVw3E
+         91fUkNeZhlC7r9fMa1VX6RBR2EMl4IxGYg0cOUbNegZaX+h+MeiqKkdaex/RcAVpHP1/
+         dcl4+aT/Nemd6xFG47siFPqPdzBEMuCSarlnEGiAQS6Lq3uJfQEp0VCr7sB06otPR016
+         35BnExVtV+Tw4Kphkfa3RVY4mKozpAOugNQAJs/JvI1bAnlAohB9IoE/VuUc6jkxCrQf
+         DbhMaMNPr/AI+bQLujhkSLSFLRt6MWYANGi/pJ45jYvn5nw+m1hsJZnVrAVxDA7qW2Jx
+         TqfQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798556780; x=1799161580;
+        d=1e100.net; s=20260707; t=1798556782; x=1799161582;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Or9nEmv4U8qCc/67spTLjqTrKROBbVjRx8worMhDRSM=;
-        b=Ce8rxEHwZ4BRHqr/2inxiIlds86CHaNUv8yoSZ4Prk9QZ2b+9A4Gc8IgZloi6GR+gm
-         bnzH0GbTU3872s2kqup/z6vb/KCx4obUHV9c+pugFye0eqsdDFUHEMaToTt09Ek27lpT
-         LesVMvHlBtAE31T9bsDvYd9eRUVBVNn62iKnt2dRGmyLNwkeNBUyrlmdunMbK6okad+2
-         DhwSWWkZ3H4kXwamxWH4ZqGC7x1vMokPyPFvJ0bJZPelHKQ2nE0x6vsauMSWCMEImTdO
-         tN9R1JrNhuwS2BKrUxxXSboGryekhc/xIfx5vf3cQ3zBEhc0ohmrKXpg/P1mf3HumKrg
-         esvA==
-X-Forwarded-Encrypted: i=1; AL+hErFQfnX2Q4xRvu7B1IrlsZVPcysGkqhtVbjxc2vdIkBXgiH0V+viuw51BKYBKO9Y/KdTN1Gb5CA3W0VVwxOVG9Fc@lists.infradead.org
-X-Gm-Message-State: AB4q+uHtT17GpDxQ8KnFKEJT7PiIFvlK3fvF7T+GjdUfo7GNuegczinD
-	e3L40Tn2W/g1RUBL6ywq482y1sokDq15LQbLFxoIpyF5FuFGJlv05A/nHSEp/A==
-X-Gm-Gg: AZFdTZfFGafsDsnK8u7UXv1NiOIlZugxPUeBzmZW2stKl9KIPV6hpMs5iBsIR8dHrc1
-	Z2pidZ18qVogbB73QF6KqKbGhisxsE/g7OfqRVcbsguK5MUop39J4WkKiXVrDUbXE1HYjbP6AYW
-	hDW/ettF4JzDR4DQ6US6Bfe7XXM64FTQOJG6379x2Dtj6njb8yJ04UfdRZQcvbqW2b5Q9j8/p0F
-	4fZsVuBHIp0FXGjCtunfVOsQ/LSBGfETDoRUgxuuJcX9+F1DSkAkjpIc5LCZveZ211U6SZQmTYc
-	9qw3WmeRRMuGezFdnp4ghU3gyobtP61E4sVDBqNkZsODYD8Cj0rrDc/KXciifXZZAOBsU+Z/znh
-	vRSr9A/AkbdE9TZSSv9Mlo2kOzYAlTAZZLfGZ4j3vVmvwiKrgMI4ne3P+OKkcW6qLVWwZLj8wK6
-	Owj8+5QSHR0XRqeQaz/FLk3vTe+icsC+ShY9mbZCKh7VQlpRqSc+4ADmuSk9ngY8LDBIWY3yyyx
-	YSpk5XK4MVHne090F6Qn2o3whheQPfurGR3P2eTaCvAiUkyKWHpLV1CEvaOxudIItU3nF1XJdeZ
-	D6Xri5I5T/jEmnRJ9Rmp3J5dTU4Xbfr89byZ7mMoJNXwGeQF2qBJxTGSzFEWAnZ4NiRK8Qwh
-X-Received: by 2002:a17:90b:3d92:b0:3b9:58d1:660 with SMTP id 98e67ed59e1d1-3bbbb7c3b3dmr16844858a91.37.1798556779741;
-        Tue, 29 Dec 2026 07:06:19 -0800 (PST)
+        bh=xJrnOIseVpJmMUJvs4erCZLDL6uPmkfrdEv3OpAGMpw=;
+        b=bjRy2o/Ffp3ELCj/rtK6cmqw4xAewzRhAdXeZE9OwGrGVgpSKED5Vx8C/ec8fxhuQh
+         t9TNhRRstiTLpax8YayR9lwlOXjvPeLSZYYumhyA+fIZgRHqOilg0uwkop7HAyRvVTUj
+         jwrdBptZsRiuLclR8hIdmJzV0WEprDa82Pwbs7t6fffhSkRSpR+TvN9mrFJwXBDYrVQa
+         ZDgZZsgQX6IqJOrvcD323Jh5xoML+DZJriNowoINM5nEZTpAF/ahKGHRX0y4icxbPX39
+         SJUX6XjeRq8CeIROUoMi7E64s+cXcG1CKaUeoDpG1pZbGaE6IdW96vIAU0LkegT8QGQk
+         mfbA==
+X-Forwarded-Encrypted: i=1; AL+hErGSl5XX0JILugxikBpaQr67hvU0wKLxFd6qfxHwuoa/iozJMNDV4ZMymobsFihjyrlQf4CxykGifmEjuzxgjna8@lists.infradead.org
+X-Gm-Message-State: AB4q+uFDBsrR+CGh7F/+OlFioc3TFxOLYjbtSX9fKowemE4mS9Wu6uWq
+	rneHUJ94DYn4Jbw+/ekpmLt+nt90fKznXFvLzal+1Q2tlnXA8vyX7BVb
+X-Gm-Gg: AZFdTZdolNbSgVFSYKX0OCHQdhtYiXRDr4FXKpzA7HyWcfOkvYul8eVjOmzDqzXyRHg
+	S8x6Fd3QYb7U6DpmVJA2+l3xTmC9zQt3kjLZCANrVH9dcerFVfSUHeMGUB76h7KrxK4UzTStrae
+	T8cQ9TvjGNCwRbjSTXtgfZEMxaR2lT/tLChQPh6XsY3XcM7n2MrAdshBVGPE6XUnhrEKxh8fbh7
+	wGajMkfDdZZNvXEquZaxHYxd7dNquEPYuNkzJAeb3CFN70HAey7jRFDEOzKKr+ORP2x+5ebv+59
+	Z5t0yVUKngmZ8UdKSkiyfxngLK19IzgM2afqkRAnfi98XOfTrCL5958vgmKx6L8hJ000IJKkpwT
+	1xor0UpsQ0C0oUSbotDfvlUqC6mNDavAnS+noo/WpsmplD7dr/eAfrgIvsmX1YU4b4H4B9DhJao
+	4Fkb/nq2CSPFm2xeE9wpQBM4G+usSb2uqz2EXxUwlgKAvvR3+WXm40sx9mI7EM2UTNrf1wGeEq6
+	08JN1nc3i/d8UIrp9fAFOb3U4EvIafTpGggN+qS4Z/wU7+MGx7ciw4XInsZ+oetaZT1cOFjCY4V
+	g2/tanLKEj3/d4C+J2rj8eAC0zCVgELeOVwo8k7APELX4cSVTHk=
+X-Received: by 2002:a17:90a:16cf:b0:3bb:d76b:6795 with SMTP id 98e67ed59e1d1-3bbd76b693bmr13390749a91.10.1798556782288;
+        Tue, 29 Dec 2026 07:06:22 -0800 (PST)
 Received: from cryptic.lan ([2001:569:5a81:cc00:d75:7e8c:4d66:f804])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb9190443dsm46017319a91.3.2026.12.29.07.06.19
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb9190443dsm46017319a91.3.2026.12.29.07.06.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 07:06:19 -0800 (PST)
+        Tue, 29 Dec 2026 07:06:22 -0800 (PST)
 From: Allen Pais <allen.lkml@gmail.com>
 To: Vinod Koul <vkoul@kernel.org>
 Cc: Allen Pais <allen.lkml@gmail.com>,
@@ -79,14 +79,13 @@ Cc: Allen Pais <allen.lkml@gmail.com>,
 	Arnd Bergmann <arnd@arndb.de>,
 	dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Suraj Gupta <suraj.gupta2@amd.com>,
-	Srinivas Neeli <srinivas.neeli@amd.com>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
 	Frank Li <Frank.Li@kernel.org>,
 	Michal Simek <michal.simek@amd.com>,
 	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v6 20/29] dmaengine: xilinx-dma: use dmaengine BH instead of tasklets
-Date: Tue, 29 Dec 2026 07:03:52 -0800
-Message-ID: <cd1fe4ede79495a14a5612d68db150ed09ebec8d.1798555165.git.allen.lkml@gmail.com>
+Subject: [PATCH v6 21/29] dmaengine: xilinx-dpdma: kill vchan BH on remove
+Date: Tue, 29 Dec 2026 07:03:53 -0800
+Message-ID: <ed0f4b7bb12ef7bada8b72f27177563b8e415810.1798555165.git.allen.lkml@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1798555165.git.allen.lkml@gmail.com>
 References: <cover.1798555165.git.allen.lkml@gmail.com>
@@ -94,8 +93,9 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_070620_628551_B42B29B1 
-X-CRM114-Status: GOOD (  15.91  )
+X-CRM114-CacheID: sfid-20261229_070623_473878_591D2D0F 
+X-CRM114-Status: UNSURE (   9.14  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -115,107 +115,28 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replace the per-channel tasklet with the shared dmaengine BH helper.
-The handler continues to run in softirq context while dmaengine owns
-the common scheduling and teardown mechanism.
-
-The MCDMA interrupt handler scheduled the tasklet with
-tasklet_hi_schedule() since commit c77d4c5081aa ("dmaengine: xilinx_dma:
-Use tasklet_hi_schedule for timing critical usecase"). Set up the
-channel BHs of MCDMA devices with dmaengine_init_bh_hi() to keep that
-priority; the MCDMA handler is the only one that schedules them.
+virt-dma now dispatches completion callbacks through per-channel BH
+work. Cancel that work when removing a channel, while retaining the
+driver's separate error-handling tasklet.
 
 Signed-off-by: Allen Pais <allen.lkml@gmail.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 ---
- drivers/dma/xilinx/xilinx_dma.c | 24 +++++++++++++-----------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+ drivers/dma/xilinx/xilinx_dpdma.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/dma/xilinx/xilinx_dma.c b/drivers/dma/xilinx/xilinx_dma.c
-index 69f61ba1652bd..5cc15b9d06b0b 100644
---- a/drivers/dma/xilinx/xilinx_dma.c
-+++ b/drivers/dma/xilinx/xilinx_dma.c
-@@ -417,7 +417,6 @@ struct xilinx_dma_tx_descriptor {
-  * @err: Channel has errors
-  * @idle: Check for channel idle
-  * @terminating: Check for channel being synchronized by user
-- * @tasklet: Cleanup work after irq
-  * @config: Device configuration info
-  * @flush_on_fsync: Flush on Frame sync
-  * @desc_pendingcount: Descriptor pending count
-@@ -458,7 +457,6 @@ struct xilinx_dma_chan {
- 	bool err;
- 	bool idle;
- 	bool terminating;
--	struct tasklet_struct tasklet;
- 	struct xilinx_vdma_config config;
- 	bool flush_on_fsync;
- 	u32 desc_pendingcount;
-@@ -1230,11 +1228,12 @@ static void xilinx_dma_chan_desc_cleanup(struct xilinx_dma_chan *chan)
+diff --git a/drivers/dma/xilinx/xilinx_dpdma.c b/drivers/dma/xilinx/xilinx_dpdma.c
+index d9a3542c4531c..7e147ea11368d 100644
+--- a/drivers/dma/xilinx/xilinx_dpdma.c
++++ b/drivers/dma/xilinx/xilinx_dpdma.c
+@@ -1685,6 +1685,7 @@ static void xilinx_dpdma_chan_remove(struct xilinx_dpdma_chan *chan)
+ 		return;
  
- /**
-  * xilinx_dma_do_tasklet - Schedule completion tasklet
-- * @t: Pointer to the Xilinx DMA channel structure
-+ * @c: Pointer to the Xilinx DMA channel structure
-  */
--static void xilinx_dma_do_tasklet(struct tasklet_struct *t)
-+static void xilinx_dma_do_tasklet(struct dma_chan *c)
- {
--	struct xilinx_dma_chan *chan = from_tasklet(chan, t, tasklet);
-+	struct xilinx_dma_chan *chan = container_of(c,
-+			struct xilinx_dma_chan, common);
- 
- 	xilinx_dma_chan_desc_cleanup(chan);
- }
-@@ -2128,7 +2127,7 @@ static irqreturn_t xilinx_mcdma_irq_handler(int irq, void *data)
- 		spin_unlock(&chan->lock);
- 	}
- 
--	tasklet_hi_schedule(&chan->tasklet);
-+	dmaengine_schedule_bh(&chan->common);
- 	return IRQ_HANDLED;
+ 	tasklet_kill(&chan->err_task);
++	dmaengine_kill_bh(&chan->vchan.chan);
+ 	list_del(&chan->vchan.chan.device_node);
  }
  
-@@ -2187,7 +2186,7 @@ static irqreturn_t xilinx_dma_irq_handler(int irq, void *data)
- 		spin_unlock(&chan->lock);
- 	}
- 
--	tasklet_schedule(&chan->tasklet);
-+	dmaengine_schedule_bh(&chan->common);
- 	return IRQ_HANDLED;
- }
- 
-@@ -2919,7 +2918,7 @@ static void xilinx_dma_synchronize(struct dma_chan *dchan)
- {
- 	struct xilinx_dma_chan *chan = to_xilinx_chan(dchan);
- 
--	tasklet_kill(&chan->tasklet);
-+	dmaengine_kill_bh(&chan->common);
- }
- 
- /**
-@@ -3010,7 +3009,7 @@ static void xilinx_dma_chan_remove(struct xilinx_dma_chan *chan)
- 	if (chan->irq > 0)
- 		free_irq(chan->irq, chan);
- 
--	tasklet_kill(&chan->tasklet);
-+	dmaengine_kill_bh(&chan->common);
- 
- 	list_del(&chan->common.device_node);
- }
-@@ -3340,8 +3339,11 @@ static int xilinx_dma_chan_probe(struct xilinx_dma_device *xdev,
- 			str_enabled_disabled(chan->has_sg));
- 	}
- 
--	/* Initialize the tasklet */
--	tasklet_setup(&chan->tasklet, xilinx_dma_do_tasklet);
-+	/* MCDMA completions are timing critical, keep them in HI_SOFTIRQ */
-+	if (xdev->dma_config->dmatype == XDMA_TYPE_AXIMCDMA)
-+		dmaengine_init_bh_hi(&chan->common, xilinx_dma_do_tasklet);
-+	else
-+		dmaengine_init_bh(&chan->common, xilinx_dma_do_tasklet);
- 
- 	/*
- 	 * Initialize the DMA channel and add it to the DMA engine channels
 -- 
 2.43.0
 
