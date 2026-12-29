@@ -2,141 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7111C606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 06:50:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA138606A68E
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 07:01:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=n+p54VNg;
-	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=GxPQoSH9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sQwliqdv;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GgJFOSLi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ZQWczLLQp3jwI/VcbG7KtMmR6hbUV8LaIgvQUg80y50=; b=n+p54VNgvVSA/tMG1xWIjzfCmA
-	6I3JmZ9BdFLLuRdEGJH4ljBrWi4h136c86JZ+Q3S9/drvMXeqcld4Em4kf0Uyk9oxjwBGQ3ywev3j
-	2XcU0xBtP67OTR0P37ZCmRfNk/AQ5FchT+b7/+E6MuYk/kzioKqmgZV6VM6op6+Ix6496NN/EpICU
-	pgHJqAwRBarAY+2Y+xIP1smmHm1XS9P1Wfh3kTfacav7j5M3K3Vl0MGuNwurByorMVGLUCPkto8nW
-	0b4eM1AEUXjYr9xF85fXj5SJsG4b9B+5nf730eGWnGc2yDibPe5xgNFPm0ieGQtoDPUX/b00UhBYg
-	YwStb3Cg==;
+	bh=G/d9RSyk2IPiz6PlCrW16ZMr3cbaaPnSpg8XtJ0AhV0=; b=sQwliqdvQHsHf4MSFBroL9fx8k
+	pfb9cnNyji49gmZrLKw3+mhRiqyBNYi7Paj1b0f8cvPse+AKncHjS6AI2OPBVL5PuXbWLu/htS1GD
+	+Uhp59iTmBwgq6MlCpiFF2cQoluK3NmQYZnTidvgKz7xfcBG7EPUQdQLYhzTPZfC2F43SmMN0A7rE
+	UbQfVFisyaRcNpfkJPrh/a2+D0JtiTR7+lZAZLMyYs9cZ+ZjoM2vctmjWoileeoaHVkU++OX2A94s
+	VzAJFpY6d9VnebyuCfVXSg01oXkbbSXDSE2hsEHTBrQnM9pd9S9eSgoWpP+gvM0/4Mz+8m/9bdRbr
+	lToI08vQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiR2P-00000003Uot-0qhF;
-	Tue, 29 Dec 2026 06:50:25 +0000
-Received: from mail-japanwestazlp170120003.outbound.protection.outlook.com ([2a01:111:f403:c406::3] helo=OS8PR02CU002.outbound.protection.outlook.com)
+	id 1xiRCc-00000003V3u-0tLq;
+	Tue, 29 Dec 2026 07:00:58 +0000
+Received: from mail-dl1-x1233.google.com ([2607:f8b0:4864:20::1233])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiR2K-00000003UoR-3Oxt
+	id 1xiRCZ-00000003V37-0y0W
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 29 Dec 2026 06:50:23 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NQ+1gpXUM2/h4sKbK/Nm5vlYmu/axQa4ZQ6Fk6BVfH2r2Gsq+QAWgllYw1MkD46L3EcUoiLr7Tjmg3nRQSeVGAaD4SZNOmV8qeZerD7CYXzX4ylwRZrfa8B/B5xFOGgQIjTmtEJjg2lTVo5QXOAlMxmT9KVQOiaMRFIBMSehE3LlCA4ZvgDxTaL1HWc05TID+fG6dADW7+skLb3KdtoC3VrN2X5uS+gXafTSX2B04FBq1sthmfyebZQMMu5+tztUjYaDKjhkpWD4Ku64tJASK4JUZzW2UJWWs9ZhwWvgRxcZFaUPnto14Xz5+EnSfoNvqFY8DiNXyN+UIPXvuaR+GQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ZQWczLLQp3jwI/VcbG7KtMmR6hbUV8LaIgvQUg80y50=;
- b=HHfPeYYOntOGcTovZTi0GscKrulqAvaav5cZet3UslQLM/68e3WqSk9FC7w0vzzF5vT/HmD8izksNTI49YB30/N44PzZZK5fanTAXzTwP3/JYMWimOM4iM3+E/A3fubsHKW6VaymDGRSxJoAg0qBlha/oJxwCpEqAJ+kGGwqwXiQcX2zDnjTIkGsXmwLu+HrZsC9JOdKuwcBTIISGT3/zeNWM05JQEQ98dE2xtFKDrZVyuNufJ6orp6awXwbUdEmsNar23SZk4P9lKAi5Vtt7sMvsSDNvv7UTfsiAqMr3j1YuxXA35bac1sm140x8zn6Nb87XLFmQkDOEivNIgVo/A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=aspeedtech.com; dmarc=pass action=none
- header.from=aspeedtech.com; dkim=pass header.d=aspeedtech.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aspeedtech.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ZQWczLLQp3jwI/VcbG7KtMmR6hbUV8LaIgvQUg80y50=;
- b=GxPQoSH9PwXGI2QXQY9PSNvcd3ZLXWOtEuCtd8gnXZfQgoAafIlhVpRxSiA1/r77UKc4ao8wAJ9GyF4VO82++KOkZVf3U8244fet2HB0Pk9tPDz9uH+kp6VQVa7SoVGuObdIB3x9jbjbEd3u2Tg6Mjj0nxslVErQ4vPzmE3G6XH1l56NTbB9w7jOjlw0XXuI1OX50816Hu3elbDVkDKjBC3CQKzxGbqF29Dg7rwjMCZqQSxxgm1aSbEKV+RrstEddiIkAillp5sZL4NN0dc5M+HLhfYGfHKrau5HmC/WKXKMs8x+prypj25VbIflW31P572WBjlhYgAjblJ84bAelA==
-Received: from SEZPR06MB709648.apcprd06.prod.outlook.com (2603:1096:101:27::7)
- by TYZPR06MB7316.apcprd06.prod.outlook.com with HTTP via P2P; Tue, 29 Dec
- 2026 06:50:09 +0000
-Received: from SEZPR06MB709648.apcprd06.prod.outlook.com
- ([fe80::f66c:3cf9:99f4:57f8]) by SEZPR06MB709648.apcprd06.prod.outlook.com
- ([fe80::f66c:3cf9:99f4:57f8%5]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
- 06:50:09 +0000
-From: Ryan Chen <ryan_chen@aspeedtech.com>
-To: "William A. Kennington III" <william@wkennington.com>, Stephen Boyd
-	<sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet
-	<jbrunet+clk@baylibre.com>
-CC: Joel Stanley <joel@jms.id.au>, Andrew Jeffery
-	<andrew@codeconstruct.com.au>, Billy Tsai <billy_tsai@aspeedtech.com>, Tan
- Siewert <tan.siewert@9elements.com>, Jacky Chou <jacky_chou@aspeedtech.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, "linux-clk@vger.kernel.org"
-	<linux-clk@vger.kernel.org>, "linux-aspeed@lists.ozlabs.org"
-	<linux-aspeed@lists.ozlabs.org>, "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH v2] clk: aspeed: ast2600: Fix swapped PCIe reset bit
- mapping
-Thread-Topic: [PATCH v2] clk: aspeed: ast2600: Fix swapped PCIe reset bit
- mapping
-Thread-Index: AQHdl0hwcwQDhTeHjEW+u3U+mreoZrdzksNQ
-Date: Tue, 29 Dec 2026 06:50:09 +0000
-Message-ID: <SEZPR06MB709648478AAEF5F20DECB982E0F221A@SEZPR06MB709648.apcprd06.prod.outlook.com>
-References: <20261229035523.2429806-1-william@wkennington.com>
-In-Reply-To: <20261229035523.2429806-1-william@wkennington.com>
-Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=aspeedtech.com;
-x-ms-traffictypediagnostic: SEZPR06MB709648:EE_|TYZPR06MB7316:EE_
-x-ms-publictraffictype: Email
-client-request-id: 4258db72-0cd8-4bf9-8047-75af147894c1
-request-id: d5f1aa68-e93d-4615-3d97-08df6577fac9
-x-ms-office365-filtering-correlation-id: d5f1aa68-e93d-4615-3d97-08df6577fac9
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|376014|7416014|261223233116899003|366016|1800799024|23010399003|56012099006|3023799007|38070700021|22082099003|18002099003|261022075727099003|261021123027099003|261028144727099003|261026121527099003|261022105027099003|261009223027099003|261102123227099003|261021121427099003|261009221227099003|261021135927099003|261026140227099003|10067099003;
-x-microsoft-antispam-message-info: n//e42SoDQBy54gpW7JmdUQSBkgz78Gpma6xDjlVFLCF6umkNMyH5od8GIMMmMJV8HdP/1ai2VH+rF7O/66Nbm6BsYYbuCaOwmCKSVjh+q/dnhKUc6RaRD6F0c17yt86rhxoBupL0u6tuWPoAfsgDJ7nahkwS0PCRvOvK9zx6ys0bMI+yqhB9P31wG/cx34c22VCkPgdLJD8tlPxMbuQxcrv6sFA/YXnnSkZV8Yo7mWKQiSqgvKVs7Lr5gJsMYnyo3AFHM2xoG69eyF/f3qLk9tpOggrb5VNUcqKSTNs1NsP7EY4U7Dvx9Qbp+Yg7RUv+FEerh0oCldTFf4XlAJ34Kk1LrMpMzdER78ksITbLvGE2lvaLjRX9szEt3pBWkFuLgaN2bRQeUKDBjMF4O/APxRxYuRIq1SLtp9AJOwfTD2fFXK4pV/f6gNzPwazvALQkOZrY9ZlmMFMCpNVu5mSZUp1u478xpq+6tIBWgw3euhdQnBVLCiQFlg9pALk2rPHrice6ed1ZSBlrThLlmx/ZVkIPojpeFVpWiS9aCkQqMXFTdwsHvGLgA6bWFQ4jaVCl9Rnt9oXgyphgGO2pWMh461K6D9sXzLx74nUz53AdzHvv7DcZSPw6bIWEJmnh7mhJ//MWuRqs271m+rzgSU5Nl+ZQh0Sx98AdkTCUSeI3VM=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(261223233116899003)(366016)(1800799024)(23010399003)(56012099006)(3023799007)(38070700021)(22082099003)(18002099003)(261022075727099003)(261021123027099003)(261028144727099003)(261026121527099003)(261022105027099003)(261009223027099003)(261102123227099003)(261021121427099003)(261009221227099003)(261021135927099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?7cFaIhapq59H7iIg+9pIRSMDqeuOJso0Hf8DJCvd2smbzcTvfaH5kEuxzbMH?=
- =?us-ascii?Q?RrV4bEP0Hw9b6l1/d7PhETW6wukQYhMOk0U7EuIF6e2tPTYHpQXK0EKbT0Et?=
- =?us-ascii?Q?3JzA473SSU1s2tMO8cS9vNU6rPOe/XC6qvZ+xGvT7uqMpqbcjczB6icHcWS2?=
- =?us-ascii?Q?d/Ik0bHf11Jm/gemBmSWRdAqkMFfx5Rxe3QHfOG8wjEBneJsomTlcbj7Ey+U?=
- =?us-ascii?Q?3L9o5hqtimTxuL0ESM5YBETNRzGxrsSm/obixxRgk8VcW8rf4tqoaNA9CCG7?=
- =?us-ascii?Q?pbGjggGoO8TxNCT6IydW6mRCOFkm1Vmytb/Q3mvl4sBEYad+QzYT0ABCarzK?=
- =?us-ascii?Q?rnwbafeytF2VTL/des9YRbPqq3uSBxsgDUksbtemUp2B5mPJLDdkxWiy6G2V?=
- =?us-ascii?Q?fKvkoKuTP90TT306KoBpt/B2fc8F9CHjcRllkmW8D8U5X1QVV30IljpVsrpl?=
- =?us-ascii?Q?1OXwEqrdd1FwsIX/8MdT283LLD8jtY33p3u9MNSNdwnPjo3XJLtBnp9wgy/x?=
- =?us-ascii?Q?MnV6Nc//i4/X8JmraxgOtN8ZpN03NKKAbbBvefKIDiPQ8k4X3U+ujn7LkSS5?=
- =?us-ascii?Q?rKmhpOYY7Ct4gfAzORJD8EsXvbUYmnoXktE2etr/E+xaQZ+xKRs3ZtdRc+Ps?=
- =?us-ascii?Q?5lgnVlw3zXAWIb/5H4uzKoWNlw0u0ipEOMbYiEMs9k1dNIGa2h4r2ASBEP6H?=
- =?us-ascii?Q?mTsOyruFMrpoKtMGIwcDzI3ayMX6sIQsTWaV2eQxDeIovCpKhl4Ama2Wbzxm?=
- =?us-ascii?Q?ey3bFDbejmXk6FLxquvyBmKsBR+USsDxFUyh/LGATPhDkJsbJFiN1P8gdbNJ?=
- =?us-ascii?Q?XqhscSjs+zt58JLmdELVGhlXFFiWH9EkHRUjnad3mrn8Th0rzMOrLFvsfwhe?=
- =?us-ascii?Q?56t6p3orskP3w4rjrRMYeHdlhdbBpB3WE2O0ACdxIvPnVHGg6Na7ddTI0tNI?=
- =?us-ascii?Q?2QagbmO77HKWLFLc/Bf5QvF+F5cWDbfVyLMPDkPFchcIxIDJA3GrCfgbRRNF?=
- =?us-ascii?Q?pqbtX/0n3Z8ZzI+3NDU1CWvBjG3yQ9sUbyoBzUTXZORHlvQj6vXlFnFhKRCE?=
- =?us-ascii?Q?s6L5N8J1Myi3IQEjnLfombcoHWOKgYWsDFP8HH1QVjUuhB8HQFZ2kP3h/Zi+?=
- =?us-ascii?Q?oCbIIHjFHTCna52Pl+jL6BJU6yALR7idfO/DNOwSTJE+imnA//stuLt2iRRN?=
- =?us-ascii?Q?m3j3OktRD6wiUVB8Qv4ZOTuYVV8enBwo3qXIzscQFrmSvzMlhbs3pN1Ze6SW?=
- =?us-ascii?Q?S5kobL/HyQnsmi+v2x2JWzm1wwfj1hMxzG/zZ1w3YRButGvmQFtOHuBrZMTU?=
- =?us-ascii?Q?b/R3N1ISPvUwm1Ny1n45OcDoatfvbI1+HOvn0okUWpJ5edMFUJp1IXH4ABAy?=
- =?us-ascii?Q?hIMBYM82T1fLi2GavKUOm6cYxZYAu1Hps8hDo4DV4srMPMQFuNfWNLSU95EM?=
- =?us-ascii?Q?VWnexlaV7qqx4eB2MVkRnFHmIz2eLRpS63IK+UDs9l5uNNbWArcG8zzytlB5?=
- =?us-ascii?Q?3sgi2Ze6cEOs/Ck+7xJshbgycnnZKa0iq4kIr1ciAuUHFmJB7nTDN6z3gPQg?=
- =?us-ascii?Q?r/5YpHetP4q+iljjWJ9bf7Mow65xZ/146Gg4Dba0vK2Hr0SYJ9c5vaN5uYIs?=
- =?us-ascii?Q?5aJVvGKIBlxv0xZLNB0+twElL+B+FpXg+CCgLxLYjK6M2HRq4k7J1dls5UhK?=
- =?us-ascii?Q?jspoXdnXh8TeSa9vue0CC3MeYHjJp8N+A+lAbzJiPKmq/MKg/7NdCYaoibET?=
- =?us-ascii?Q?FsXQAu4yew=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	Tue, 29 Dec 2026 07:00:56 +0000
+Received: by mail-dl1-x1233.google.com with SMTP id a92af1059eb24-1b546061d58so7411547c88.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 23:00:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798527654; x=1799132454; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=G/d9RSyk2IPiz6PlCrW16ZMr3cbaaPnSpg8XtJ0AhV0=;
+        b=GgJFOSLiEu2mnm2/lBirPuHbaRV2RO7dRUcwariqcTrpgL8EfVbInxqsEeKOt/n45P
+         E6H+4X61T7JTWKCMFHzaIldO6u/oAXEWyBhV6Bi1uNqQ6a4WUgqZlRv9vVjvnOAX68DK
+         IUp3zaEryr+ap3FwZvmownt76ZYoMW1R+AT9lfyEsgCRdvKS32ygqJ1DVVDqH0oL0/xe
+         +zTOauMdyPcjq2mZzlRqlVT4IWh4CyJM6U5LcL8EmzGiKEDyqbXppAGnDnrPzDNhjTo6
+         2PLxV60XOtgIt5qjg+odzC/zysO+D07D0S4K13MISCYZCsMBmbzrbinQSw+thY68rTHe
+         gD2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798527654; x=1799132454;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=G/d9RSyk2IPiz6PlCrW16ZMr3cbaaPnSpg8XtJ0AhV0=;
+        b=Lwb/+Ij/FvXKYbaJ2QqQukVAdbqObfMYV9fs9xwtNWNIryhhs3ORA2yIAelrAc02B4
+         D21oYAAjQv1ce6d+Oga8X9Ot3NUR8sSbrCmxSXnBiIbC+rdJVHoPl+Qxkl3MSEjBMMkq
+         93nvMyqYBPmi1HILXvh6KGvFwFrb/ta3hLf/hGbZm0ti5xJKMDmx3AaYM8120hsX+hT4
+         zJiBbpUjtzfKFsbT3eRAKui2uahEnjcJF17CgQ8bBwKP1YnX/OxgKbrvNuUArFX0Civh
+         qEqQrkDFXQcr6cMYclDa6mZYhRmoma1xXKVkP94DzLoX8U/pydT911losp3w/DwiRwCb
+         zWJA==
+X-Forwarded-Encrypted: i=1; AL+hErFq7bgWehPzt4jw53Ko+4VvqQxe7ek9jZIBLhgiBmiJtBgZ7jog4b4UQkCTovmK/jg584V0NsB96jDd1waCzNHf@lists.infradead.org
+X-Gm-Message-State: AB4q+uGG9yWOYVMtUCsWDDq4023ojVSRWHNk6mUqwjRzrG7uXi1Ds8VZ
+	OSxe54bM6THSqdtV0G7Tj3vp/2HyYceNpH2vgGRKQQRl4KdCh2WTfhpA
+X-Gm-Gg: AZFdTZeDQ8KzzMXRWuynC6KxBROkXHuNvhkK4LbBQfMlK2q2qUAMmu9oAdoVZTY5Pkd
+	4UEuXYa+BNBUP7eWJAZk5lJmSzCA2yDKZBay94nFT73UwkwTVHY4K2MVrHrEa71PCvJq19Ymj8T
+	31qfTMPsFG4/SQn2Y4WDR7tJy6pvNko1ON8Fpf6w2sUjfSq3uI44wO41SaaxhgCV4Npd0TLgBjq
+	BYIFMIxf3XfFlIxLzH/M3hQtVkpdJC51HJONuJe4i4bScCb3AVV8tcuxjYENvtuflXtb0cEazKs
+	5Oymek6yNkCZrZP2WQosQWw7ZDU6eNfYBvhFQSCv50hzBn6soJUrskyq+VJkNWLQw2vm1XEPQKB
+	WyjhVrhqZlVSCaGbR5EMNsKXdpqR8Jhb8NX6sHsPszkyRKJ5+IpYpYfNMhu6StDkWf3vj/XRy1s
+	GuKHi8Y/79zFgCWJF3q1YAcs5f1YKTCPQ4bUn+uNwEYCQ3v5WqRh3Lt8d2dcslVlLGZ54Pn38rR
+	DlHR8AEYX9TORQZ0N0Ha/5nBtTnBpgJCwFs4RQSSzfA5dyu90kBAxCiZLx91i2wXl9lAcs0Gm50
+	BX+4ncGYENzpAGiMCs3SMrBkTdIMd2/rAPpBI28u99Nu/IO7dFFSRcywnZL/aD7SGeYH
+X-Received: by 2002:a05:7023:c9c8:20b0:1c6:3104:b9df with SMTP id a92af1059eb24-1c9b94db263mr22009562c88.27.1798527653847;
+        Mon, 28 Dec 2026 23:00:53 -0800 (PST)
+Received: from aaron-m75q ([188.253.120.162])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c886csm95240158c88.10.2026.12.28.23.00.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 23:00:53 -0800 (PST)
+From: Yaozhong Li <yaozhonguwl@gmail.com>
+To: Lee Jones <lee@kernel.org>
+Cc: Heiko Stuebner <heiko@sntech.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Joseph Chen <chenjh@rock-chips.com>,
+	Chris Zhong <zyw@rock-chips.com>,
+	Zhang Qing <zhangqing@rock-chips.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	mfd@lists.linux.dev,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Kever Yang <kever.yang@rock-chips.com>
+Subject: [PATCH v8 0/3] Fix poweroff restarting the board on Firefly-RK3399
+Date: Tue, 29 Dec 2026 15:00:22 +0800
+Message-ID: <20261229070025.647-1-yaozhonguwl@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: aspeedtech.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: SEZPR06MB709648.apcprd06.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d5f1aa68-e93d-4615-3d97-08df6577fac9
-X-MS-Exchange-CrossTenant-originalarrivaltime: 29 Dec 2026 06:50:09.2643
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 43d4aa98-e35b-4575-8939-080e90d5a249
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: y6/CZZZyxOe839E+GNvAbdRBAQvuXM7YQn7MMyff6RT5CUGLMmMoUuiGNJcSBaOkFG8DyOl3f/YZIgb4bDVAoQ09JKToR/VbnctW98stVqw=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYZPR06MB7316
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_225021_200993_A82F31E6 
-X-CRM114-Status: GOOD (  26.48  )
+X-CRM114-CacheID: sfid-20261228_230055_274207_BE2F2EF5 
+X-CRM114-Status: GOOD (  13.53  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -148,151 +109,84 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Subject: [PATCH v2] clk: aspeed: ast2600: Fix swapped PCIe reset bit mapp=
-ing
->=20
-> In the AST2600 SCU040 Reset Control Set Register #1, the PCIe reset outpu=
-t
-> and output-enable bits are:
->   - bit 21: PCIe device PERST# output enable (active-high)
->   - bit 20: PCIe device PERST# output control
->   - bit 19: PCIe RC SSPRST# output enable (active-high)
->   - bit 18: PCIe RC SSPRST# output control
->=20
-> Commit d3d04f6c330a ("clk: Add support for AST2600 SoC") swapped the
-> output-control (*_O) and output-enable (*_OEN) IDs in
-> include/dt-bindings/clock/ast2600-clock.h (21/20 and 19/18) while
-> clk-ast2600.c mapped reset IDs directly 1:1 to SCU040 bits. As a result, =
-a DT
-> referencing ASPEED_RESET_PCIE_RC_O (19) as documented in
-> Documentation/devicetree/bindings/pci/aspeed,ast2600-pcie.yaml toggles bi=
-t
-> 19, which drivers/pinctrl/aspeed/pinctrl-aspeed-g6.c already uses as the
-> PCIERC1 output-enable bit, instead of the reset output bit 18.
->=20
-> Translate the four swapped PCIe reset IDs in clk-ast2600.c so the existin=
-g
-> ast2600-clock.h values remain intact as DT binding ABI, matching clk-aspe=
-ed.c
-> and reset-aspeed.c where reset IDs are mapped to hardware bits in the dri=
-ver.
-> Keep the existing *_OEN macro names unchanged for ABI compatibility even
-> though SCU040 bits 19 and 21 are active-high output-enable bits, and tran=
-slate
-> both pairs so no two IDs alias the same register bit.
->=20
-> Tooling disclosure: Analysis, patch drafting, and changelog text were ass=
-isted
-> by Gemini and reviewed by the submitter.
->=20
-> Fixes: d3d04f6c330a ("clk: Add support for AST2600 SoC")
-> Signed-off-by: William A. Kennington III <william@wkennington.com>
-> ---
-> Changes in v2:
-> - Leave include/dt-bindings/clock/ast2600-clock.h untouched (preserving
->   DT binding ABI and dropping the *_OEN -> *_OE rename) and remap the
->   four PCIe reset IDs in drivers/clk/aspeed/clk-ast2600.c instead, per
->   Krzysztof Kozlowski.
-> - Dropped Ryan Chen's Reviewed-by from v1 since the fix moved from the
->   binding header to the driver.
-> - Added tooling disclosure per Documentation/process/generated-content.rs=
-t.
-> - Note for downstream trees (and stable backports): Aspeed's SDK tree
->   carries a downstream header swap (commit 77459a9770ff); trees with that
->   change must drop it and rebuild DTBs against mainline ast2600-clock.h
->   to avoid double-swapping.
-> - Note on merge context: this shares one adjacent context line in
->   aspeed_g6_reset_deassert() with the pending patch "[PATCH v2] clk:
->   aspeed: Add dummy read after reset deassert and clock ungate" (merges
->   cleanly with git am -3).
->=20
-> v1: https://lore.kernel.org/r/20261222205600.1-1-william@wkennington.com
->=20
-> Testing:
-> - Compiled drivers/clk/aspeed/clk-ast2600.o with W=3D1 KCFLAGS=3D-Werror =
-on
->   ARCH=3Dx86_64 and ARCH=3Di386 (GCC 15.2.0) and ARCH=3Darm and
-> ARCH=3Darm64
->   (GCC 15.1.0), 0 warnings.
-> - The SCU040 bit 18/20 mapping itself was verified on AST2600 hardware
->   with v1 (PCIe RC link up, downstream NIC traffic with 0 errors); this
->   v2 driver-side remap has been build-tested only so far.
->=20
->  drivers/clk/aspeed/clk-ast2600.c | 26 +++++++++++++++++++++++---
->  1 file changed, 23 insertions(+), 3 deletions(-)
->=20
-> diff --git a/drivers/clk/aspeed/clk-ast2600.c b/drivers/clk/aspeed/clk-as=
-t2600.c
-> index 5ae7b775812f5..218343291c738 100644
-> --- a/drivers/clk/aspeed/clk-ast2600.c
-> +++ b/drivers/clk/aspeed/clk-ast2600.c
-> @@ -377,11 +377,31 @@ static const struct clk_ops aspeed_g6_clk_gate_ops
-> =3D {
->  	.is_enabled =3D aspeed_g6_clk_is_enabled,  };
->=20
-> +/*
-> + * ast2600-clock.h swapped the PCIe reset output and output-enable IDs
-> +relative
-> + * to SCU040 bits 18..21; translate them here to preserve the DT binding=
- ABI.
-> + */
-> +static u32 aspeed_g6_reset_bit(unsigned long id) {
-> +	switch (id) {
-> +	case ASPEED_RESET_PCIE_DEV_O:
-> +		return BIT(20);
-> +	case ASPEED_RESET_PCIE_DEV_OEN:
-> +		return BIT(21);
-> +	case ASPEED_RESET_PCIE_RC_O:
-> +		return BIT(18);
-> +	case ASPEED_RESET_PCIE_RC_OEN:
-> +		return BIT(19);
-> +	default:
-> +		return get_bit(id);
-> +	}
-> +}
-> +
-I suggest a mapping table array for all reset id.
-That may good for all reset ID.
+On Firefly-RK3399, power-off can bring the board straight back up.
+Release the board's power-hold lines in a sleepable power-off
+prepare handler before the final RK808 shutdown write.
 
->  static int aspeed_g6_reset_deassert(struct reset_controller_dev *rcdev,
->  				    unsigned long id)
->  {
->  	struct aspeed_reset *ar =3D to_aspeed_reset(rcdev);
-> -	u32 rst =3D get_bit(id);
-> +	u32 rst =3D aspeed_g6_reset_bit(id);
->  	u32 reg =3D id >=3D 32 ? ASPEED_G6_RESET_CTRL2 :
-> ASPEED_G6_RESET_CTRL;
->=20
->  	/* Use set to clear register */
-> @@ -392,7 +412,7 @@ static int aspeed_g6_reset_assert(struct
-> reset_controller_dev *rcdev,
->  				  unsigned long id)
->  {
->  	struct aspeed_reset *ar =3D to_aspeed_reset(rcdev);
-> -	u32 rst =3D get_bit(id);
-> +	u32 rst =3D aspeed_g6_reset_bit(id);
->  	u32 reg =3D id >=3D 32 ? ASPEED_G6_RESET_CTRL2 :
-> ASPEED_G6_RESET_CTRL;
->=20
->  	return regmap_write(ar->map, reg, rst); @@ -404,7 +424,7 @@ static int
-> aspeed_g6_reset_status(struct reset_controller_dev *rcdev,
->  	struct aspeed_reset *ar =3D to_aspeed_reset(rcdev);
->  	int ret;
->  	u32 val;
-> -	u32 rst =3D get_bit(id);
-> +	u32 rst =3D aspeed_g6_reset_bit(id);
->  	u32 reg =3D id >=3D 32 ? ASPEED_G6_RESET_CTRL2 :
-> ASPEED_G6_RESET_CTRL;
->=20
->  	ret =3D regmap_read(ar->map, reg, &val);
->=20
-> base-commit: b8fd42bc9aa0277d658e13ec485df7eabf04772e
+Changes since v7
+----------------
+
+Sashiko pointed out that v7 could leave GPIO1_B5 asserted when
+pwm-backlight never binds. The Firefly-RK3399 rev. 1.0 schematic [1]
+labels B5 as PWR_HOLD, A1 as BL_EN and D0 as CPU_DET. B5 feeds the
+power-enable circuit. D0 goes to the board MCU.
+
+Patch 3 moves the backlight enable to A1. The PMIC owns D0 and B5
+and releases them in that order, followed by one 200 ms delay.
+This follows the BSP sequence. The minimum delay has not been
+measured. Patch 2 is unchanged from v7.
+
+Patch 1 now limits power-hold-delay-ms to a single value for the
+whole sequence. The driver reads only one value. The v7 schema
+also accepted arrays such as <200 50>.
+
+Testing
+-------
+
+On the board I used a 7.4-rc3 kernel with the same RK8xx changes and
+the installed Armbian DTB with only two properties changed. I moved
+backlight enable to A1 and added B5 after D0 in power-hold-gpios.
+
+I booted twice with DC connected and USB Type-C unplugged. With
+pwm_backlight_driver_init blacklisted, pwm-backlight did not register.
+In the other run it bound and owned A1, which read low. No panel was
+attached. In both runs RK808 was bound and D0 and B5 were high outputs
+owned by power-hold at 2, 10 and 20 seconds after init started.
+
+Both runs logged the power-off request at 20 seconds. The work LED
+stayed off and no spontaneous restart was observed before manually
+cycling DC. The LED driver can turn the LED off before the PMIC
+callbacks. I did not measure the rails or capture the final shutdown
+over UART.
+
+A separate run with the candidate DTB produced no usable samples.
+The installed tree differs in its CPU regulator settings [2] and
+SD supplies. I have not isolated the cause.
+
+On arm64 QEMU virt, I tested the RK8xx and pwm-backlight drivers
+with simulated GPIO, PWM and I2C providers. I used the GPIO and
+delay properties from the compiled Firefly DTBs, with B5 initially
+high. With pwm-backlight disabled or its probe deferred, v7 left B5
+high at the simulated RK808 shutdown write.
+
+With v8, D0 went low before B5 with the backlight driver disabled,
+deferred or bound. Both GPIO writes ran with IRQs enabled. In nine
+runs the interval from the B5 write to a lower priority prepare
+handler was 203-216 ms in guest time. The final transfer used the
+I2C adapter's atomic path with IRQs disabled.
+
+On ec4bfec84a86 I built an arm64 Image with CONFIG_DEBUG_ATOMIC_SLEEP
+enabled and the Firefly DTB. I also compiled the RK8xx core, I2C,
+SPI and PWM backlight objects with W=1. The binding examples and
+targeted checks on the Firefly DTB passed. For all seven bindings,
+the new constraint rejects two delay values and accepts a single
+value. A full check of the Firefly DTB reported the same USB2 PHY
+diagnostics as the unmodified tree.
+
+Claude Code and OpenAI Codex assisted with the schematic review,
+patches, commit messages and test tooling.
+
+[1] https://github.com/armbian/armbian.github.io/blob/main/board-schematics/firefly-rk3399.pdf
+[2] https://lore.kernel.org/all/20261211-rk3399-firefly-vdd-cpu-b-v1-1-1e2a3b277fa3@baylibre.com/
+v7 discussion at https://lore.kernel.org/all/20261217041427.926-1-yaozhonguwl@gmail.com/
+
+base-commit: 65e4fd942f72a9dba0e4e257290c4fa1aa756854
 
