@@ -2,104 +2,117 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45DEB606A682
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 01:02:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB54E606A683
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 29 Dec 2026 01:32:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Mvr0g5QB;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fUrWa5gm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G6588L7z;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BENzhCsJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=YURPeo2G/jv6S3bOB4vCGyLfiEEtqd47JZ5WFKidfEI=; b=Mvr0g5QBfoKsIe
-	DqGkWa4OTgmx3xS6cHhuYR9ysy5/MlPX/WVpFu2uA3U2I1dy+lcuUrxZTLYFs8GG+S7Q61S7vbrTN
-	h1tHwFtWM40ERAAD617r3tFgZzc2jph0IKhgZyZonLHKcLYS0kBOu7xUwRU5rPqtY+V/zywMB8nJt
-	OeQ39rxBVaXbEN+F2E7ySLd14D2pGJZfTxYF2usHd3aURG1wdSSyTQQfndwJo4uMFzQq62cWMG0Q9
-	nFXwg+RE0f+JCCdw3tQjTwTscu8z5DvuDXSFUasGxx3Rbg9EJWVqEKWnMM+lQuemdHKq0aarwle+n
-	HEO6Vx6rZqKz8NgFaY+Q==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=YMrw2qQ2Vy7KM7d7/OtD478xTlZ04LhFeKuIO+B+qHM=; b=G6588L7zTAdq1Q2gPzI1sUzWjs
+	lRM9wdYsCx5NzjxmMzaSnj6ho/LMtTF0vMNRILIskA7K2ZmAn4yUqYZnn9n2fLi7fYvn9bllQFonP
+	TuJpYVaWcZyJXgxbgdWbZ3m+yfvqaSCtTBTgQcA0LqjqYh2qTIqlxoFk9+7IeAR/K/sS62kLS57X2
+	X8ZpUE3iLkNKQb5QX1T93koXkVMlMr2ySJLqjrSrdeh44GlwTCiwR6Wi/rfT9vJ566D9FHqEpsyHd
+	aQwOUp+FLNZPACQqz0UFD5iNTJamJmXlAQR+WSwgmk6lTgKov3sIVbQ5NAoQc0TUEuYXuD20wm6HW
+	ctr1gWAQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiLbU-00000003EDS-3Drf;
-	Tue, 29 Dec 2026 01:02:16 +0000
-Received: from mail-oo1-xc2f.google.com ([2607:f8b0:4864:20::c2f])
+	id 1xiM4L-00000003GnJ-3B3a;
+	Tue, 29 Dec 2026 01:32:05 +0000
+Received: from mail-pf1-x42d.google.com ([2607:f8b0:4864:20::42d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiLb6-00000003DuN-3m6O
+	id 1xiM4I-00000003Gly-2K3C
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 29 Dec 2026 01:01:54 +0000
-Received: by mail-oo1-xc2f.google.com with SMTP id 006d021491bc7-7321702c4f9so3211059eaf.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 17:01:52 -0800 (PST)
+	Tue, 29 Dec 2026 01:32:04 +0000
+Received: by mail-pf1-x42d.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so6078655b3a.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 17:32:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798506112; x=1799110912; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YURPeo2G/jv6S3bOB4vCGyLfiEEtqd47JZ5WFKidfEI=;
-        b=fUrWa5gm3wc+zMwvqRqyvOIGnWoyHbwCykD4+afbp8tNzvvDT1O1pj+1381mU9RfAJ
-         1QirmmbznzAlIkqB+A8bp0CbC9/yt+RSV7fdZvuMGP/qT4BEmwsxBmFlCYtHa2rON/5v
-         GLaiZC7WubTsylYVHiWeFgv4j7C8KSLgTKBTxgztadXrMO98DxGc+lj7rDDkQQGRnXIR
-         vSU9zbjU4kbrPboX1PJXJ4p0oY+7/9gFYiRb5k0lD+bzf9PUKq0XVI7N801xwBWYnOK0
-         t8ehWPkcn9XB8Op2BqF3cW3iSzeEWtYL2EAmSG4hcmt4AitDiHx4RXCxGLO8fGSoAZxj
-         UrzA==
+        d=gmail.com; s=20260707; t=1798507921; x=1799112721; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=YMrw2qQ2Vy7KM7d7/OtD478xTlZ04LhFeKuIO+B+qHM=;
+        b=BENzhCsJtMkh2zRw5JMX5xJZXpOveiAuOa9bUpQ04ko1RccRrlUWq1lWR9ozwhlfMJ
+         t3UakJpUd6CG/tLR3pBNIsGBuVi70crCJ98UJ2TLzOCGtCCk69eLQIhNdbgFTTXYHS90
+         2/b9QaX2sWP9UUFBmzpQN8vzpbFYIoMnjMJH4v8o/m6jopU1L5O4wwWsntPrKfFep8Sq
+         JxYbG4+G/SMFhZ2yR6kLzxM9wNam3XPtVyIXQKcPr1FQ0lxokPD9mZ8z60QDL3FHO0P5
+         0Te03DuNyHS6OfhIduNP9h6JUGuwMhBdnDoRNKGy/JjdMsoMVZrydinXF2uuTGkv+SvV
+         SNSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798506112; x=1799110912;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YURPeo2G/jv6S3bOB4vCGyLfiEEtqd47JZ5WFKidfEI=;
-        b=bRnSip2PvQi6lcc1m6lGB5AXkR3ArNG/6fuz2CcTMhw+ukkv+S7QRzzbyQuUa1b8jC
-         YUwMEr/AhzYOc3FPGLrn42hLXyPMxpGYljac2uVqxApM9nafynq9qM+gWLVuWaqH9g2N
-         pSMSKZziBk/8j0kCLnBtG5HGHbe6yaazK69aruS9X5Ro29SFOJr/lcssU51I3HXJnLrQ
-         Jptbh+PCOjQg4uqmpLCmgMv0BaHOo7JDdAGe9XsPlakwrhfEQcEExijVC6HEtfgZ4uYJ
-         1qQ+OHkwcNq6Y7+aaBuGOHM3Qo0fKsbE5OkiqfvsU4imfNsr0TzKynKEGBFkbdcZE64Q
-         rmvQ==
-X-Forwarded-Encrypted: i=1; AL+hErE3dmvSuVjk2Em9T67FSJWgV5xLxLRVnaL4sJu0l7RZzdU8FYD/3E+E1mUwDC4GgK0oJu4oaWI4wISFLBDPWMWV@lists.infradead.org
-X-Gm-Message-State: AB4q+uGyMNXGf+llL6A3+dwPcCMixlHnvnr7jQMHh9VYYDZac1BoRnly
-	a8mQkCyCrjWQC5THUrGu8VI1WvrR7ClG/tfy5F9zXUOMLWb50c6ZcAEWDL4nnA==
-X-Gm-Gg: AZFdTZfdwvOb98lylEZ0YvigYkIEy/pdaZi2KehsEknHM3ut5sUA/Y6/ecrpP/gnF5z
-	lwaDCdN9OBHPoUYfdRB0TDb3Ghz71QuwUK2kaovKQrTak4ltlsl7IGH7XyJ3OhbDoj2DI8fP5rM
-	tcRJm3CDY3J2jmzuBkfsahoyz7z/Zf6NnyiBMHA311a4f1exoGVxoMLyEdquzU2Ma/6QYDt4jHj
-	Hq/NI387CldBdOUDpQN78TwjanIFFDkBYfs4MWMmgtBTzFMJePd7kSx9PYN0pW40WpMJvT69CE9
-	xW1sAwrtUZJEcRxEOMQzztZXIrAn8xL6SbtMWaLlzPdIxfcZJRiLgZxLJjubUlgZ1+zv3cDNDIJ
-	d3BWDWKEj72zWRpabJV8crk4oBGZ+xuGLgWYkRFng3tK6tWQX97wdF+4wXwCDfn6hCHIUxH05Wx
-	Nz337ucp/KZibHjUF4R9ykPKQqIu2yukSNEAGOBiuzun0eVMEsKCK8pl7dNTEedzetzApUCp3BQ
-	QHJqRTrla8ZQlYJ8p4yNkQVBuLHYjsHnypnqoiptyXy9UQN4t1bcFoqc7Noyxv2JdV1CyxPAXJ3
-	a7Iw5KprfRjpa4dcFsn4s2wPoBsf1lv0rkYobl/vykCIrmQr6nVpN64aWcCXVtt/LEu8ey9kf03
-	z2F9CU5o+fIt1R8kOZ7ApGp6cbhzLhYgzbzjjO6G1YPFd2uuQeIJ5LBzgwNL7446LtJ/KM4hqHQ
-	dBMsVa/pWwvfvG70dJJQJ5NqlKaIlumbzg/ZiD/7m0UWO3OT2+FDzJuWGi+H9YlkASb+hD/3rIB
-	OG1vZdtJ/OV7M4SCEtFqxE9T0Q=
-X-Received: by 2002:a05:6820:f012:b0:71e:6d0d:f9a3 with SMTP id 006d021491bc7-73ac319589dmr12554297eaf.12.1798506112117;
-        Mon, 28 Dec 2026 17:01:52 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-730571f86bfsm22743691eaf.4.2026.12.28.17.01.51
+        d=1e100.net; s=20260707; t=1798507921; x=1799112721;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=YMrw2qQ2Vy7KM7d7/OtD478xTlZ04LhFeKuIO+B+qHM=;
+        b=FuwfUooe4N2XUHlA7c+c41Qjut7CRAoaDOmVv3323VN1Ko9kE40/oNtBkt/oqfEO58
+         9cke5aupxWglkw5TjpaoUwXvGaZ1Xrren0AtH1wEc6wxZavpTHmQQTIFLQftyE3tQ74d
+         ZPDGkZhUjbePgLXCio5/CBC8/QxDSe2g1AqNKG3R8sE7VzaXtBwkcB/a/XCK0SX1r0OX
+         G8AEKxDexImIwqQ2bxsHfrOPnHnj8pYzu3hWrlqzTFOF2GrfOQs0PLn8KfjA6E7sUZLj
+         RFEwb1sQhgMhpGrRFkWSxom06YMJJEfLC/PbTX68DN5JawmJ1pQgfvfH1BTen4fw453t
+         G+Eg==
+X-Forwarded-Encrypted: i=1; AL+hErEiS6c+CAWkSXMokE6HY2U3WdSY5tyJn0n9qaZW6AgUlsMcQ+Q0zfxItxIDjdHasR1yVwmh2InuGFtSTrn4SikU@lists.infradead.org
+X-Gm-Message-State: AB4q+uEQM8pBVcrTVAe3W3gWZTCgS/f9ruKgEaptwjnOWS3Q9hMhRXCu
+	FPRX1TIUT3pFCgSlStUfHej8PYn+CtRuEFKDMccbfospsFkqKJTi2Ysk
+X-Gm-Gg: AZFdTZeAfBvsUXWdsgKskBFosFPRXN4wfWF71HY0RVBTYnf75NFNrpNDqEkzNRW45QY
+	UdJ7O1w/BMVNJy1B+WdpoRn0c0lJFcf93weqWbjjf3XOu2bmlzytg3xb3ms1XexrfTf7vX6B2fb
+	wDbcwoYthzjdPM79xsQ/L1RL2U4Ye/TcM6NDxXbJWSVUTa1sNOrsBT3/4mJo1XA0RJMQHDXyXfg
+	stk1SE4g3Y/0kEH1B391jTz7ss2Bp6zhnoe3NOc13o8U7as21D+8fpezk/UsDFKX9Ku89o8u2cu
+	gRSuFoq4nO9BfdyWG1ISK+/k9665OBUASglLLQs537ygDl6fif0uJYWw99eu1wyH61MbruBEzIR
+	ise6MrEq8k9VqOeIsYD8WAmtVu4oG+yNuL6ehzYHH9vrQYxtlJ7eENjHLUvvUgUQ8xv87N1/yix
+	aGdcaPwR8gHot98v5OhcCceBotv/lNDIqNrI001OWxhoCZmp8RY/TGDYnUFi5Kls6lsNCIyv1jM
+	D+7SOxue12ZuOs0b7ENGWZrTOR2jDTlQ8KdyKdrl04Fkr2b4z9PpcEWnCsSxWWansEZJh7HeLid
+	PU6EArZsMcoXuDFEpKflyQhpjwnNSst26QguMqfhWNPZERHTzOZ8cEJW4vu61CFxTBd7FQEfubC
+	yDET7Sw90Kbs25HpFWHusiG0qbwU8fWKnr/q+22hw
+X-Received: by 2002:a05:6a00:b52:b0:8f2:3cd9:c2fe with SMTP id d2e1a72fcca58-8f274c0a284mr17299596b3a.4.1798507921222;
+        Mon, 28 Dec 2026 17:32:01 -0800 (PST)
+Received: from localhost (32.16.125.34.bc.googleusercontent.com. [34.125.16.32])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462a0efesm21000174b3a.56.2026.12.28.17.32.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 17:01:51 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Mon, 28 Dec 2026 18:01:22 -0700
-Subject: [PATCH v6 15/25] i2c: rk3x: Restore dividers only for a prepared
- clock increase
+        Mon, 28 Dec 2026 17:32:00 -0800 (PST)
+From: Chia-I Wu <olvaffe@gmail.com>
+Subject: [PATCH v2 0/5] remoteproc: use identity mapping for Q6V5 on x1
+ googlebooks
+Date: Mon, 28 Dec 2026 17:31:38 -0800
+Message-Id: <20261228-mica-adsp-v2-0-4605bb83dce9@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-submit-clk-parent-abort-v1-v6-15-711ca1c55cfa@gmail.com>
-References: <20261228-submit-clk-parent-abort-v1-v6-0-711ca1c55cfa@gmail.com>
-In-Reply-To: <20261228-submit-clk-parent-abort-v1-v6-0-711ca1c55cfa@gmail.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, 
- Andi Shyti <andi.shyti@kernel.org>, Wolfram Sang <wsa@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>, Doug Anderson <dianders@chromium.org>, 
- Max Schwarz <max.schwarz@online.de>, linux-arm-kernel@lists.infradead.org, 
- linux-i2c@vger.kernel.org, linux-rockchip@lists.infradead.org
-X-Mailer: b4 0.17-dev
+X-B4-Tracking: v=1; b=H4sIAHoNM2sC/02NQQ6CMBAAv0L2bE1bCC2e/IfhUMoCayyQFomG9
+ O9S9OBxksnMBgE9YYBLtoHHlQJN4w7ylIEdzNgjo3ZnkFyWQvKCObKGmTbMLNeFLkotS5Vz2P3
+ ZY0evo3WrvxyezR3tkgLJGCgsk38fs1Uk79eV/91VMM5UpVE3qlN5xa+9M/Q428lBHWP8AHgRS
+ cu0AAAA
+X-Change-ID: 20261204-mica-adsp-384846826730
+To: Sumit Garg <sumit.garg@oss.qualcomm.com>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Clark <robin.clark@oss.qualcomm.com>, Will Deacon <will@kernel.org>, 
+ Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+ Srinivas Kandagatla <srini@kernel.org>, 
+ Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, Arnd Bergmann <arnd@arndb.de>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: linux-arm-msm@vger.kernel.org, iommu@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, dri-devel@lists.freedesktop.org, 
+ linux-remoteproc@vger.kernel.org, Chia-I Wu <olvaffe@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2471; i=olvaffe@gmail.com;
+ h=from:subject:message-id; bh=9fLgdlUFRqh3NlUG7Lhg4Q3IB7uuTqJpOPwAgWJFGO4=;
+ b=owGbwMvMwCV2uuv6dHcvAWnG02pJDNnGvL1q/noJLeGyDJkVIkxphzrWXj/753mR5vK+2Vyam
+ YEGS2d1lLIwiHExyIopsuxU+vw1MKPw8h3hxnUwc1iZQIYwcHEKwETCfzEy/Cu3mbWZq+XIibyF
+ DtpbHuu67vgc5MfcZKx03axgEUPubYb/bnEz9k7kFr5wbtvcTKOcB/elPv7w33f1wC2Vw0r/qi8
+ /4QUA
+X-Developer-Key: i=olvaffe@gmail.com; a=openpgp;
+ fpr=8C8F791802BBB330399230F27CB6CD58BE1B6831
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_170152_991096_40B0E061 
-X-CRM114-Status: GOOD (  20.34  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261228_173202_597537_507CAF56 
+X-CRM114-Status: GOOD (  11.92  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,111 +123,72 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a clock rate increase is vetoed before the controller programs
-its dividers, ABORT still enables the peripheral clock and rewrites
-the tuning and divider registers. An earlier notifier may have vetoed
-the change, or this driver may have rejected the proposed timings.
+X1 Googlebooks boot the kernel in EL2 but the FW lacks
+QCOM_SCM_PIL_PAS_GET_RSCTABLE support. We have no choice but to use
+identity mapping for Q6V5.
 
-Reject a zero input rate before calculating timings. Reserve each
-validated change and track the input rate covered by the dividers.
-Only a matching ABORT can undo an increase programmed in PRE.
+This is the main quirk required for X1 Googlebooks to work with upstream
+kernel. A working branch for Dell XPS Googlebook can be found at
+https://gitlab.freedesktop.org/olv/kernel/-/commits/mica.
 
-If another notifier compensates for a faster parent, POST can report
-the original input rate. Recalculate the dividers if the result differs
-from the rate covered by PRE. Keep an enclosing change's dividers in
-place across nested notifications.
-
-Fixes: 249051f49907 ("i2c: rk3x: handle dynamic clock rate changes correctly")
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
-Cc: Andi Shyti <andi.shyti@kernel.org>
-Cc: Wolfram Sang <wsa@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>
-Cc: Doug Anderson <dianders@chromium.org>
-Cc: Max Schwarz <max.schwarz@online.de>
+Changes in v2:
+- make qcom_pas_ops.get_rsc_table optional and check for it in
+  qcom_pas_probe
+- add a fix for commit 5bdab8e3f7651 ("misc: fastrpc: map ADSP remote
+  heap into remoteproc IOMMU domain")
+- Link to v1: https://patch.msgid.link/20261224-mica-adsp-v1-0-798e8b7f7390@gmail.com
+
+To: Sumit Garg <sumit.garg@oss.qualcomm.com>
+To: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>
+To: Rob Clark <robin.clark@oss.qualcomm.com>
+To: Will Deacon <will@kernel.org>
+To: Robin Murphy <robin.murphy@arm.com>
+To: "Joerg Roedel (AMD)" <joro@8bytes.org>
+To: Srinivas Kandagatla <srini@kernel.org>
+To: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+To: Arnd Bergmann <arnd@arndb.de>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: iommu@lists.linux.dev
 Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-i2c@vger.kernel.org
-Cc: linux-rockchip@lists.infradead.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-remoteproc@vger.kernel.org
+
 ---
- drivers/i2c/busses/i2c-rk3x.c | 26 +++++++++++++++++++++-----
- 1 file changed, 21 insertions(+), 5 deletions(-)
+Chia-I Wu (5):
+      firmware: qcom: make PAS get_rsc_table optional
+      iommu/arm-smmu-qcom: use identity mapping for X1E Q6V5 in EL2
+      misc: fastrpc: skip remote heap with iommu passthrough
+      remoteproc: qcom_q6v5_pas: fail early without get_rsc_table
+      remoteproc: qcom_q6v5_pas: get_rsc_table is optional with iommu passthrough
 
-diff --git a/drivers/i2c/busses/i2c-rk3x.c b/drivers/i2c/busses/i2c-rk3x.c
-index 9ec3beced9f9..972378aa4ab1 100644
---- a/drivers/i2c/busses/i2c-rk3x.c
-+++ b/drivers/i2c/busses/i2c-rk3x.c
-@@ -179,6 +179,8 @@ struct rk3x_i2c_soc_data {
-  * @clk: function clk for rk3399 or function & Bus clks for others
-  * @pclk: Bus clk for rk3399
-  * @clk_rate_nb: i2c clk rate change notify
-+ * @clk_guard: clock change that reserved the divider settings
-+ * @divider_rate: input rate covered by the dividers after PRE
-  * @irq: irq number
-  * @t: I2C known timing information
-  * @lock: spinlock for the i2c bus
-@@ -202,6 +204,8 @@ struct rk3x_i2c {
- 	struct clk *clk;
- 	struct clk *pclk;
- 	struct notifier_block clk_rate_nb;
-+	struct clk_notifier_guard clk_guard;
-+	unsigned long divider_rate;
- 	int irq;
- 
- 	/* Settings */
-@@ -932,6 +936,9 @@ static int rk3x_i2c_clk_notifier_cb(struct notifier_block *nb, unsigned long
- 
- 	switch (event) {
- 	case PRE_RATE_CHANGE:
-+		if (!ndata->new_rate || clk_notifier_is_prepared(&i2c->clk_guard, ndata))
-+			return NOTIFY_STOP;
-+
- 		/*
- 		 * Try the calculation (but don't store the result) ahead of
- 		 * time to see if we need to block the clock change.  Timings
-@@ -941,19 +948,28 @@ static int rk3x_i2c_clk_notifier_cb(struct notifier_block *nb, unsigned long
- 						&calc) != 0)
- 			return NOTIFY_STOP;
- 
--		/* scale up */
-+		if (!clk_notifier_prepare(&i2c->clk_guard, ndata))
-+			return NOTIFY_STOP;
-+
-+		i2c->divider_rate = max(ndata->old_rate, ndata->new_rate);
- 		if (ndata->new_rate > ndata->old_rate)
- 			rk3x_i2c_adapt_div(i2c, ndata->new_rate);
- 
- 		return NOTIFY_OK;
- 	case POST_RATE_CHANGE:
--		/* scale down */
--		if (ndata->new_rate < ndata->old_rate)
-+		if (clk_notifier_complete(&i2c->clk_guard, ndata)) {
-+			if (ndata->new_rate == i2c->divider_rate)
-+				return NOTIFY_OK;
-+		} else if (clk_notifier_is_prepared(&i2c->clk_guard, ndata) ||
-+			   ndata->new_rate >= ndata->old_rate) {
-+			return NOTIFY_OK;
-+		}
-+		if (ndata->new_rate)
- 			rk3x_i2c_adapt_div(i2c, ndata->new_rate);
- 		return NOTIFY_OK;
- 	case ABORT_RATE_CHANGE:
--		/* scale up */
--		if (ndata->new_rate > ndata->old_rate)
-+		if (clk_notifier_complete(&i2c->clk_guard, ndata) &&
-+		    ndata->old_rate && i2c->divider_rate > ndata->old_rate)
- 			rk3x_i2c_adapt_div(i2c, ndata->old_rate);
- 		return NOTIFY_OK;
- 	default:
+ drivers/firmware/qcom/qcom_pas.c           | 15 +++++++++++++++
+ drivers/firmware/qcom/qcom_pas.h           |  3 ++-
+ drivers/firmware/qcom/qcom_scm.c           | 17 ++++++++++++++++-
+ drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c | 16 +++++++++++++---
+ drivers/misc/fastrpc.c                     | 10 ++++++++++
+ drivers/remoteproc/qcom_q6v5_pas.c         | 23 +++++++++++++++++++++--
+ include/linux/firmware/qcom/qcom_pas.h     |  1 +
+ include/linux/firmware/qcom/qcom_scm.h     |  1 +
+ 8 files changed, 79 insertions(+), 7 deletions(-)
+---
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+change-id: 20261204-mica-adsp-384846826730
 
--- 
-2.53.0
+Best regards,
+--  
+Chia-I Wu <olvaffe@gmail.com>
 
 
