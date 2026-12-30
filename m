@@ -2,69 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2A2A606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 02:22:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDD1B606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 02:25:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iatkqdyE;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uk5RS74W
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ViNbT3Ar;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hUNNyl7z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
 	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=0UZK34B77v9/4Fyl5W8Vz8TPi7+r1tj4owIqrlUIekI=; b=iatkqdyEDarIHp
-	cWfhnFbiGf/2U48FREjArVBK6h8ChqcsKvWeLs7dIJgbVgy/dXD+FqkQE15prljFIOvB4zoIs8gXc
-	+UTTDdV7UJ60uGWr01urSEreKLTFYJI0ccUVkK4TflpM0aH0S4xhlxDJKAHHUQggmOvrPr9q4a4nI
-	vUnu0/IeJhpG/fQChM/NKiwEgrKVuUOTGi/nCf0v2EayABw7dljWYdNXMlGS9YQvNexTZGS72+GUS
-	lXFFb+jLKApev5nJRwIci/DgQBtzUgAf/2Ezb7Z6Zc10fYd2o84FXakFzjwS/oQueVdm7pNlbZVOh
-	sAJIPiFmwwWk9UornU7w==;
+	List-Owner; bh=1TnMm5m+MC8z5KZDf4QuKV2JUPpGqahnUpo0tJwy+6g=; b=ViNbT3ArY2AZ7G
+	q26nYhZ03s1uLhgDidCEv1NZ+7xfWy3lq+b+uW15FrPruKn6OTeMS+ekUU7R3LysWbbSBZD8i7rCA
+	yAeuTD0DJKDlxYDoZYZEn6SyJ6c8I2n65EiYeQs1CLhMrbK+AmZVptQovEY7uOghMCYXW8oZVb2Bn
+	XGevBHre1V7CRnjQUa5a/oeUy5IXtkjc7KSqyyAipJX9RN5hdkbtLuqPocaDTGX3jIk0D10dIK2JF
+	749q4BK63adYwjOboNH2/LrSDc/GwsXn6mOFOCA5BslT8vAGbW0tjuXWGso7rGzxGEOR6wsDsto7V
+	AD/rnZ+QUx9rRQhgFOkw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xijKs-00000004w6M-3Tdn;
-	Wed, 30 Dec 2026 02:22:42 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xijNL-00000004wOK-0pH4;
+	Wed, 30 Dec 2026 02:25:15 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xijKr-00000004w68-2Fps;
-	Wed, 30 Dec 2026 02:22:41 +0000
+	id 1xijNJ-00000004wOC-36gf
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 30 Dec 2026 02:25:13 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A8B3641231;
-	Wed, 30 Dec 2026 02:22:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C500C1F000DA;
-	Wed, 30 Dec 2026 02:22:39 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id E6CA460E8F;
+	Wed, 30 Dec 2026 02:25:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42FE51F000D9;
+	Wed, 30 Dec 2026 02:25:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798597360;
-	bh=0UZK34B77v9/4Fyl5W8Vz8TPi7+r1tj4owIqrlUIekI=;
+	s=k20260515; t=1798597512;
+	bh=1TnMm5m+MC8z5KZDf4QuKV2JUPpGqahnUpo0tJwy+6g=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Uk5RS74WHrGf807sF2Fa5B+ImiixaQG7VZeY3z02y4bGC4nF4AzKBDnzyBtCDjWQJ
-	 GDLDDHzZHCb/UwxYJR4USVNw8LAm78Sysm0WnXZEvBvn24jeQOkI5wJ3slcAgc7DDX
-	 RtVU7lNLHtkpi7MN/CvFIByficO2io0OJRod03TscQnHt3OGOo+9LDDuftEc7u/NfA
-	 VGqiK2whMzMIGlX148E5P48nEGnueXMU7lnPCVefgGMF/g3HwAxZ/rvykTrRxtTfVW
-	 2t3N1cXek5HydUbc//TiF0VcYzCkJkdBMsFbFcgpP5WIR7enwq8nYknCUIDKD390b8
-	 kLUQEKoUp6wPA==
-Date: Tue, 29 Dec 2026 18:22:39 -0800
+	b=hUNNyl7zPula6vdlMsJuEXrv8XzhVgj9WtPse9kPqvdDnBhejcst/lkxjzqlh32sK
+	 u/79L9jYDjMiOZi4pKvxQ7s24nzkCPtNCyWvi52BplLjp2ZS7mJs+iFmI/1JrGMfSC
+	 L/2V7PJUDH1YkUfd3i7Y147dR1q5auGGQWULGZfdXSRrbY9NXTRKOvqH1c4OOI874I
+	 FlWQyPsgk97zcc/CQ/iUAKLtfbA3d7mXPdJSQxaNKN9ngClPz3FZa2kbihMsAsKe9Y
+	 FLT2V3RQuKnZ+D3Uea2e5q7GEXf/06dU2owwoJw6qvr5YS3Pm0nolyOiwycgOpQZO+
+	 AhHwrfZAobFsA==
+Date: Tue, 29 Dec 2026 18:25:11 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Cc: dormancygrace@gmail.com, Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi
- <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Russell King <linux@armlinux.org.uk>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer
- <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, Stanislav
- Fomichev <sdf@fomichev.me>, Sean Wang <sean.wang@mediatek.com>, Frank
- Wunderlich <frank-w@public-files.de>, =?UTF-8?B?QXLEsW7DpyDDnE5BTA==?=
- <arinc.unal@arinc9.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, John Crispin <john@phrozen.org>,
- Michael Lee <igvtee@gmail.com>, Stefan Roese <sr@denx.de>,
- bpf@vger.kernel.org, Piotr Kubik <piotr@kubik.pl>
-Subject: Re: [PATCH net v3 0/8] net: ethernet: mtk_eth_soc: balance
- resources and teardown
-Message-ID: <20261229182239.5da6caca@kernel.org>
-In-Reply-To: <20261223-mtk-eth-resource-fixes-v3-0-1d01af3e6104@gmail.com>
-References: <20261223-mtk-eth-resource-fixes-v3-0-1d01af3e6104@gmail.com>
+To: Zxyan Zhu <zxyan0222@gmail.com>
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH net-next] net: stmmac: enable hardware VLAN insertion
+ for TSO on newer cores
+Message-ID: <20261229182511.4eb2274a@kernel.org>
+In-Reply-To: <20261223063920.378313-1-zxyan0222@gmail.com>
+References: <20261223063920.378313-1-zxyan0222@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
@@ -86,17 +77,13 @@ X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 23 Dec 2026 00:34:09 +0000 Gleb Pesin via B4 Relay wrote:
-> Fix error recovery and removal with shared DMA rings. Allocate DSA
-> metadata before DMA starts, account for each MAC's ownership, unwind
-> clocks on failure and drain reset work. Close the MACs together and
-> replace XDP programs per MAC without reopening devices.
+On Wed, 23 Dec 2026 14:39:20 +0800 Zxyan Zhu wrote:
+> Since commit 3f6a6eb9ef21 ("net: stmmac: move TSO VLAN tag insertion to
+> core code") the driver always falls back to software VLAN tag insertion
+> for TSO skbs: with the tag left to hardware, segments produced from
+> non-first transmit descriptors lose the tag.
 
-Purely going by volume of Sashiko complaints I'm expecting a v4.
-BTW if patches 3 and 4 are clean and have no dependency on 1 and 2
-(I haven't checked) please consider sending them separately first
-so we can merge them and don't have to keep respinning and growing 
-the series.
+net-next is closed, please resend in a week
 -- 
-pw-bot: cr
+pw-bot: defer
 
