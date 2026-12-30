@@ -2,70 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC139606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 13:28:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAAB5606A69D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 14:04:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OVkyQ1E5;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ly963pKY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XiFz+bqH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=K8OUNNaJSPxgjdjnSKbIE7d2p2cOksSza0164rr2PBI=; b=OVkyQ1E5yaS90qNxPCsE3Hw7m8
-	mKsgEQo37u0JdcFNGdlXTSFZQrR0z6+PyTPHJJQfZoYT7RnTjD7NO9Ax9lJYRy2jRUfX1YWKKRyxE
-	SZ2tRJEopfZcUciuVoFIQQ14HCoq4kuh2vw9z3P1ECPwo31vVuEmi/PW5T0nyZHulT+qBxwmjBGN8
-	LG4ASuwU1y1vRpr96SLSS8Vb0cn/QT8aOGFPYp0CzKPpAgCbIaw2/K9UxfdQr2nEEOVJkKsA6lAO0
-	YtnVdoEWGG2oiYIK3GnijYzcPDqIRk0sCSODO6xkZnkhcKP/L82TuVi7m4B2/k9s8V35zVgGxPKcs
-	i9S7G6gA==;
+	bh=uLnMC9I9je0dNI0MLnaX0SfrRLGqe3vIcfdRw4R/3rU=; b=XiFz+bqH6tnnBuecG7XNVIzBPT
+	jh5YWdOVwOd+iA/26bG7169Cuj/2nnIiGkW5dtc3IZDGVaYsROuDCQ1Dma3+/6XfEEKy4KDVo31x3
+	UzQF+2lkaWYNk3FUR6AhLwzpFJhTdDf06n11VUYZHW0nGTq2IRqBZmg9+4l0v/r/bAwWmcD6V6G93
+	TK3Nyt1IwkSzQ6Dr/3Hf52cY4wBqnyM6oLxJZxpMgP5J6EavGd6pdHbl5JU4QvW+RIa4WRia8MwZh
+	ra1PYlYFHwtgLI/0i2RZqz4GLK93EEW3CX4NBD6dhCRZJ+42VYc6QS8+H0KmcXaKtACVWrHkyDwoM
+	gC4xw7Kg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xitiw-00000005mLN-3wc7;
-	Wed, 30 Dec 2026 13:28:14 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xiuHl-00000005pf6-1RWX;
+	Wed, 30 Dec 2026 14:04:13 +0000
+Received: from [64.106.246.77] (helo=mailsc.amlogic.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xitiv-00000005mLG-1O0Z
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 30 Dec 2026 13:28:13 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id CB21D4178F;
-	Wed, 30 Dec 2026 13:28:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 485331F000D9;
-	Wed, 30 Dec 2026 13:28:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798637292;
-	bh=K8OUNNaJSPxgjdjnSKbIE7d2p2cOksSza0164rr2PBI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ly963pKYUL7ib2xmOR4YJM3syqsKKkdYZ/SkJk62pNDfkHT6U1xHKY1Did/6yVHc/
-	 JTs8xbdYL50t7i6Tkp1Efp+k+hD1ke5IqOUgxXNEyZvhNDHlXol1z/syTx1u3ih5/8
-	 +NU2WijkYDuAiYCVGYDx/W+Hrx4UsRcseC1/f5/4GX+2hvTDNthXILK67GwPmFEK9j
-	 weydYsYVZp+gwRABEMjOwIXvU21d3opwspT6yPWbgivkCtU4WAEgMT9R27rndORRn5
-	 nQ9R/uEuNO9fy/pkofh9AqDjKdUt8X7w9ZdnTM4iAFl1yZ/wGdXA7d5bcCpU/pM7qE
-	 RgPIe7FFT97LA==
-Date: Wed, 30 Dec 2026 07:28:10 -0600
-From: Rob Herring <robh@kernel.org>
-To: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Alexey Klimov <alexey.klimov@linaro.org>,
-	Ulf Hansson <ulfh@kernel.org>, linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v10 0/3] dt-bindings: soc: google: add GS101 DTZPC and
- PMU power-domain bindings
-Message-ID: <20261230132810.GB3105846-robh@kernel.org>
-References: <20261228-b4-gs101-pmu-bindings-v10-0-7147996543f4@linaro.org>
+	id 1xiuHj-00000005peV-0FAw;
+	Wed, 30 Dec 2026 14:04:12 +0000
+Received: from droid17-sz (10.28.11.139) by mailsc.amlogic.com (10.8.11.35)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 30 Dec
+ 2026 06:04:03 -0800
+From: Cheng Li <cheng.li@amlogic.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+CC: <vkoul@kernel.org>, <neil.armstrong@linaro.org>, <mani@kernel.org>,
+	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+	<khilman@baylibre.com>, <jbrunet@baylibre.com>,
+	<martin.blumenstingl@googlemail.com>, <maarten.lankhorst@linux.intel.com>,
+	<mripard@kernel.org>, <tzimmermann@suse.de>, <airlied@gmail.com>,
+	<simona@ffwll.ch>, <linux-phy@lists.infradead.org>,
+	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-amlogic@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<dri-devel@lists.freedesktop.org>
+Subject: Re: [PATCH v3 1/6] dt-bindings: phy: Add bindings for the Amlogic Meson CVBS DAC
+Date: Wed, 30 Dec 2026 14:03:50 +0000
+Message-ID: <20261230140350.1299809-1-cheng.li@amlogic.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261230-imperial-delightful-seal-fef4ff@quoll>
+References: <20261229-cvbs-community-v3-0-04e920cf14ea@amlogic.com> <20261229-cvbs-community-v3-1-04e920cf14ea@amlogic.com> <20261230-imperial-delightful-seal-fef4ff@quoll>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261228-b4-gs101-pmu-bindings-v10-0-7147996543f4@linaro.org>
+Content-Type: text/plain
+X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
+ (10.8.11.35)
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261230_060411_096438_1C60440A 
+X-CRM114-Status: GOOD (  10.81  )
+X-Spam-Score: -1.1 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,47 +68,65 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 28, 2026 at 04:46:25PM +0000, André Draszik wrote:
-> Hi,
-> 
-> This series prepares the Google GS101 SoC DT bindings for power domain
-> support:
-> * add the Distributed TrustZone Protection Control (google,gs101-dtzpc)
->   binding,
-> * split google,gs101-pmu out of samsung/exynos-pmu.yaml into its own
->   binding file, and
-> * allow power-domain@ child nodes under google,gs101-pmu.
-> 
-> Dual-licensing request (patch 2):
-> Patch 2 splits google,gs101-pmu out of GPL-2.0 exynos-pmu.yaml into a
-> new google,gs101-pmu.yaml licensed under (GPL-2.0-only OR BSD-2-Clause)
-> per DT binding guidelines. Krzysztof Kozlowski and Peter Griffin, please
-> provide your Acked-by for dual-licensing the copied and moved lines
-> (reboot-mode, syscon-poweroff, syscon-reboot,
-> google,pmu-intr-gen-syscon, the reboot-mode pattern, and
-> unevaluatedProperties).
-> 
-> Merge plan:
-> These patches were previously part of the v8 pmdomain series [1] and
-> have been split out here for the Samsung SoC tree alongside the
-> companion series "pmdomain: samsung: add support for Google GS101" [2]
-> for the pmdomain tree. Both series can be merged independently in any
-> order without an immutable branch. Applying only this series introduces
-> no build, dt_binding_check, or dtbs_check warnings and leaves existing
-> GS101 behavior unchanged. Only the follow-up GS101 DTS update adding
-> the DTZPC and power-domain nodes depends on both series having landed.
-> 
-> Link: https://lore.kernel.org/r/20260318-gs101-pd-v8-0-241523460b10@linaro.org [1]
-> Link: https://lore.kernel.org/r/20261226-gs101-pd-v9-0-82aed26e3e52@linaro.org [2]
+On Wed, 30 Dec 2026 09:40:49 +0100, Krzysztof Kozlowski wrote:
+> On Tue, Dec 29, 2026 at 08:50:34AM +0000, Cheng Li wrote:
+> >   GXM reuses the GXL programming interface and is therefore described using
+> >   the amlogic,meson-gxl-cvbs-dac compatible.
+>
+> Do not write schema in free form text.
 
-Doesn't this series have warnings without [2] applied?
+Ack, I'll remove that sentence from description in v4 and express it in
+compatible below.
 
-Rob
+> > properties:
+> >   compatible:
+> >     enum:
+> >       - amlogic,meson8-cvbs-dac
+> >       - amlogic,meson8b-cvbs-dac
+> >       - amlogic,meson-gxbb-cvbs-dac
+> >       - amlogic,meson-gxl-cvbs-dac
+> >       - amlogic,meson-g12a-cvbs-dac
+> >       - amlogic,meson-s4-cvbs-dac
+>
+> What happened with the fallback compatible? First you claim ALL of these
+> were compatible. Now you claim NOTHING is compatible.
+
+Sorry, I misread your v2 comment and dropped all fallbacks instead of
+only removing the generic one. The register layouts and programming
+differ between meson8, gxbb, gxl, g12a and s4, while gxm matches gxl
+and meson8b matches meson8 in the driver. In v4 I'll use:
+
+  compatible:
+    oneOf:
+      - enum:
+          - amlogic,meson8-cvbs-dac
+          - amlogic,meson-gxbb-cvbs-dac
+          - amlogic,meson-gxl-cvbs-dac
+          - amlogic,meson-g12a-cvbs-dac
+          - amlogic,meson-s4-cvbs-dac
+      - items:
+          - const: amlogic,meson-gxm-cvbs-dac
+          - const: amlogic,meson-gxl-cvbs-dac
+      - items:
+          - const: amlogic,meson8b-cvbs-dac
+          - const: amlogic,meson8-cvbs-dac
+
+> This is just confusing and with several comments unaddressed I am
+> assuming you just send us slop.
+
+Fair enough. I already dropped $nodename, trimmed the parent syscon
+text, reduced to one example and updated the HHI sysctrl example in v3,
+and ran dt_binding_check/CHECK_DTBS=y, though I missed the free-form
+text and over-corrected the fallback compatible. I'll fix both and
+wait for any other reviews before sending v4 next week.
+
+Best regards,
+Cheng Li
 
