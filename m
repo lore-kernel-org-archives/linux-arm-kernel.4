@@ -2,61 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47893606A695
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 08:46:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C891606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 08:55:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oHJcWC7M
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oOvULVqg;
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=PwruzxdP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=zVdHDjJqQOw6Q469I5NX1aymaJQAUhDhfTUrW+A1cqo=; b=oHJcWC7MdZbVev
-	dJ+3vx5Us9e+J6A1PsYwgN9M9cC8rws5PYjdOl4K54TB3wASeUq4uKs+OJLMfg1uAY03hYPFq/7NN
-	YYu+QM4/5hNCc3bq2PeFk5lM5WP5sVoz3SF8nVb9wuIcAMelTiM5nmdlT20j5yhm9WXq7kExYAK9Q
-	3USEdaU7kZt4VLPNW9ALWMXLHs4soj80Jv7N0uq+rqQyzwPOD97+tr09rsyxlHn6qiHWt8WV3i9G7
-	zzaewSA4Y74FFbHHaBisOUr33EBEpg+axFl9sOtF3OBIdjsR+Nz/s7JyGmkjFtO9XfB4a2C3ieCru
-	ml7ttJeGdUXOj/PuM13Q==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:References:
+	Content-Type:Content-Transfer-Encoding:Date:Message-ID:CC:To:From:Subject:
+	Mime-Version:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+	List-Unsubscribe-Post:List-Owner;
+	bh=qE2cHVWpRhUxOlG/71mdVY0RCY9IH45nh/4wCf8Tptk=; b=oOvULVqgNGNxhDyC0twcbwvu3p
+	/HWDRWeMkc8FOzNR+BxA+Pso+THkIoTTAoXKMhkeongiWxz3Lie+iLn40tAJHthtxHURPIe7NpJos
+	04gX4v+qTE5LBC15Nh1C2xrUtBI31LnZxYDP1rTCQhdk++xbU0yBSemWR55CU2k5hakgUTqdOCV5z
+	NF1YIma8lk+PQNNY7VhuOwacxgoMeuFLYsVx9wjC7UbHu9j73AiFxlP64RzAnxi/h/VbUbiSKV/Bx
+	ASF6dvng0JzxT0B7oHD5huMzycBF3N/tVwJ/4MR/aoJwhow6UzzKuWm3pV8icSov1eDOP3wL0ekit
+	aGNNzUrg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xipKG-00000005Gxi-1UcT;
-	Wed, 30 Dec 2026 08:46:28 +0000
-Received: from mail.erikinkinen.fi ([172.234.120.78])
+	id 1xipTF-00000005HPP-12bE;
+	Wed, 30 Dec 2026 08:55:45 +0000
+Received: from mailout2.samsung.com ([203.254.224.25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xipJz-00000005Gqd-3Wop;
-	Wed, 30 Dec 2026 08:46:13 +0000
-Received: from toolbx (91-152-59-168.elisa-laajakaista.fi [91.152.59.168])
-	by mail.erikinkinen.fi (Postfix) with ESMTPSA id F3D8E20221;
-	Wed, 30 Dec 2026 08:46:09 +0000 (UTC)
-From: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-To: Lee Jones <lee@kernel.org>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	ChiYuan Huang <cy_huang@richtek.com>,
-	Andy Shevchenko <andy.shevchenko@gmail.com>,
-	ChiaEn Wu <chiaen_wu@richtek.com>,
-	mfd@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH 2/2] mfd: mt6370: Register the indicator only when described
-Date: Wed, 30 Dec 2026 10:44:39 +0200
-Message-ID: <ac4f5ac471bff33a6f91b9b4ac86dd1ff454a8a9.1798619643.git.erik.inkinen@erikinkinen.fi>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <cover.1798619643.git.erik.inkinen@erikinkinen.fi>
-References: <cover.1798619643.git.erik.inkinen@erikinkinen.fi>
+	id 1xipTA-00000005HOy-0wTH
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 30 Dec 2026 08:55:43 +0000
+Received: from epcas1p4.samsung.com (unknown [182.195.41.48])
+	by mailout2.samsung.com (KnoxPortal) with ESMTP id 20261230085534epoutp02a5083e8f1ef18f50a88d6bcbd33e2358~1-DXXQrCq2893228932epoutp02U
+	for <linux-arm-kernel@lists.infradead.org>; Wed, 30 Dec 2026 08:55:34 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com 20261230085534epoutp02a5083e8f1ef18f50a88d6bcbd33e2358~1-DXXQrCq2893228932epoutp02U
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1798620934;
+	bh=qE2cHVWpRhUxOlG/71mdVY0RCY9IH45nh/4wCf8Tptk=;
+	h=Subject:Reply-To:From:To:CC:Date:References:From;
+	b=PwruzxdPz/mG274fhJsbRDlVgjIO/Bz0rRTF5oiXUgpVeuIa+X1nRP1s9WHO0BVmn
+	 onIaSEoT/qLtuO0lnCbZFYzbCUT5mtLY4qje2t1/Pi+5n/tEJt6Ea1PG/4EIcOpUep
+	 KUceFWnMxD40kvs/D5dDVIwAPC+0AwTh9zBHIvd4=
+Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
+	epcas1p3.samsung.com (KnoxPortal) with ESMTPS id
+	20261230085533epcas1p385f47b557d4b3535aad871ef965669ad~1-DWz4RGL3145831458epcas1p3_;
+	Wed, 30 Dec 2026 08:55:33 +0000 (GMT)
+Received: from epcas1p1.samsung.com (unknown [182.195.38.207]) by
+	epsnrtp03.localdomain (Postfix) with ESMTP id 4jzkS52Y4rz3hhT9; Wed, 30 Dec
+	2026 08:55:33 +0000 (GMT)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Subject: [PATCH RFC 0/3] KVM: arm64: Speed up the hVHE CPU_ON/CPU_SUSPEND
+ entry path
+From: =?UTF-8?B?7LCo64+Z7ZiE?= <dhyun.cha@samsung.com>
+To: "kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>, "maz@kernel.org"
+	<maz@kernel.org>, "oupton@kernel.org" <oupton@kernel.org>
+CC: "linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "catalin.marinas@arm.com"
+	<catalin.marinas@arm.com>, "will@kernel.org" <will@kernel.org>,
+	"mark.rutland@arm.com" <mark.rutland@arm.com>, "fuad.tabba@linux.dev"
+	<fuad.tabba@linux.dev>, "joey.gouly@arm.com" <joey.gouly@arm.com>,
+	"seiden@linux.ibm.com" <seiden@linux.ibm.com>, "suzuki.poulose@arm.com"
+	<suzuki.poulose@arm.com>, "yuzenghui@huawei.com" <yuzenghui@huawei.com>,
+	"qperret@google.com" <qperret@google.com>, =?UTF-8?B?7LCo64+Z7ZiE?=
+	<dhyun.cha@samsung.com>
+X-Priority: 3
+X-Content-Kind-Code: NORMAL
+X-CPGS-Detection: blocking_info_exchange
+X-Drm-Type: N,general
+X-Msg-Generator: Mail
+X-Msg-Type: PERSONAL
+X-Reply-Demand: N
+Message-ID: <20261230085532epcms1p2dca588f65dfbb082cfc662187a816715@epcms1p2>
+Date: Wed, 30 Dec 2026 17:55:32 +0900
+X-CMS-MailID: 20261230085532epcms1p2dca588f65dfbb082cfc662187a816715
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+X-Sendblock-Type: AUTO_CONFIDENTIAL
+CMS-TYPE: 101P
+cpgsPolicy: CPGSC10-234,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261230085532epcms1p2dca588f65dfbb082cfc662187a816715
+References: <CGME20261230085532epcms1p2dca588f65dfbb082cfc662187a816715@epcms1p2>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_004612_043569_EEF518C4 
-X-CRM114-Status: GOOD (  14.48  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261230_005540_933049_E555C9A6 
+X-CRM114-Status: GOOD (  21.39  )
+X-Spam-Score: -3.7 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -66,83 +94,72 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: dhyun.cha@samsung.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The MFD core still creates a platform device when it cannot find a
-matching child node. On the Volla Phone and Volla Phone X, which have
-no indicator LEDs, this causes the MT6370 RGB driver to probe with
-zero LED outputs and fail with -EINVAL at boot.
+When a CPU enters pKVM through CPU_ON or through a deep CPU_SUSPEND, EL2 starts
+with the MMU and the caches off, as PSCI requires. On a hVHE system the entry
+path then runs __kvm_init_el2_state() twice in that state: once with
+HCR_EL2.E2H clear, and once more as a "replay" in ___kvm_hyp_init() after the
+E2H bit has been written. Each run is a long sequence of system register
+accesses executed one instruction at a time from DRAM.
 
-Register the indicator separately when an available child matches
-"mediatek,mt6370-indicator". Keep the independent flashlight in the
-common cell array so the camera flash remains available on both phones.
+This RFC has three small changes, mainly for the hVHE case:
 
-Fixes: b2adf788e603 ("mfd: mt6370: Add MediaTek MT6370 support")
-Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
----
- drivers/mfd/mt6370.c | 25 +++++++++++++++++++------
- 1 file changed, 19 insertions(+), 6 deletions(-)
+ 1. Use the E2H bit of the init params to tell hVHE from nVHE, set E2H before
+    the first run and skip the replay, so that __kvm_init_el2_state() runs
+    once. nVHE keeps the existing sequence.
+ 2. Turn the MMU and the caches on first and run __kvm_init_el2_state() from
+    the hyp mapping, with VTTBR_EL2 saved and restored around it since
+    init_el2_state resets it.
+ 3. Enable the EL2 I-cache at the start of the entry path, as it does not
+    depend on the MMU.
 
-diff --git a/drivers/mfd/mt6370.c b/drivers/mfd/mt6370.c
-index a7e5808b98ab..1f14d29d6323 100644
---- a/drivers/mfd/mt6370.c
-+++ b/drivers/mfd/mt6370.c
-@@ -12,6 +12,7 @@
- #include <linux/kernel.h>
- #include <linux/mfd/core.h>
- #include <linux/module.h>
-+#include <linux/of.h>
- #include <linux/regmap.h>
- 
- #include "mt6370.h"
-@@ -137,13 +138,14 @@ static const struct mfd_cell mt6370_devices[] = {
- 		    NULL, NULL, 0, 0, "mediatek,mt6370-charger"),
- 	MFD_CELL_OF("mt6370-flashlight",
- 		    NULL, NULL, 0, 0, "mediatek,mt6370-flashlight"),
--	MFD_CELL_OF("mt6370-indicator",
--		    NULL, NULL, 0, 0, "mediatek,mt6370-indicator"),
- 	MFD_CELL_OF("mt6370-tcpc",
- 		    NULL, NULL, 0, 0, "mediatek,mt6370-tcpc"),
- 	MFD_CELL_RES("mt6370-regulator", mt6370_regulator_irqs),
- };
- 
-+static const struct mfd_cell mt6370_indicator =
-+	MFD_CELL_OF("mt6370-indicator", NULL, NULL, 0, 0, "mediatek,mt6370-indicator");
-+
- static const struct mfd_cell mt6370_exclusive_devices[] = {
- 	MFD_CELL_OF("mt6370-backlight",
- 		    NULL, NULL, 0, 0, "mediatek,mt6370-backlight"),
-@@ -286,10 +288,21 @@ static int mt6370_probe(struct i2c_client *i2c)
- 	if (ret)
- 		return dev_err_probe(dev, ret, "Failed to add the exclusive devices\n");
- 
--	return devm_mfd_add_devices(dev, PLATFORM_DEVID_AUTO,
--				    mt6370_devices, ARRAY_SIZE(mt6370_devices),
--				    NULL, 0,
--				    regmap_irq_get_domain(info->irq_data));
-+	ret = devm_mfd_add_devices(dev, PLATFORM_DEVID_AUTO,
-+				   mt6370_devices, ARRAY_SIZE(mt6370_devices),
-+				   NULL, 0, regmap_irq_get_domain(info->irq_data));
-+	if (ret)
-+		return ret;
-+
-+	/* Only boards with an indicator describe its LED outputs. */
-+	for_each_available_child_of_node_scoped(dev->of_node, child) {
-+		if (of_device_is_compatible(child, mt6370_indicator.of_compatible))
-+			return devm_mfd_add_devices(dev, PLATFORM_DEVID_AUTO,
-+						    &mt6370_indicator, 1, NULL, 0,
-+						    regmap_irq_get_domain(info->irq_data));
-+	}
-+
-+	return 0;
- }
- 
- static const struct of_device_id mt6370_match_table[] = {
+Results: on an arm64 SoC running an Android based kernel, fewer instructions
+are executed in the NS-EL2 part of a CPU_SUSPEND wakeup with these changes,
+and that part takes less time.
+
+Open questions:
+ - Is it safe to rely on the I-cache holding no stale lines at this point, or
+   should an IC IALLU precede enabling it?
+ - Is it acceptable to rely on the E2H bit of kvm_nvhe_init_params->hcr_el2
+   to decide hVHE here?
+ - Running init_el2_state with the MMU on changes the order of the entry
+   path. Is there anything in init_el2_state that must run with the MMU off?
+
+Testing: built arm64 defconfig with clang and booted on QEMU (virt,
+virtualization=on, gic-version=3, -cpu max, 4 CPUs) as protected hVHE and as
+protected nVHE. In both modes, 20 rounds of offlining and onlining CPU1-3
+passed, which takes the CPU_ON entry path. QEMU does not model the caches, so
+this says nothing about the cache related safety of patches 2 and 3. The
+power-down CPU_SUSPEND resume path was not exercised on this tree, as QEMU's
+PSCI does not power the CPU down.
+
+Variants of these changes for an Android 7.3 based kernel were also run on real
+arm64 hardware, where the system booted and suspend/resume worked. They differ
+from this series: patch 1 there assumes hVHE instead of checking the init
+params, and patch 2 also preserves Android specific register state.
+The series is based on v7.4-rc5.
+
+Donghyun Cha (3):
+  KVM: arm64: Skip the hVHE replay on CPU_ON and CPU_SUSPEND entry
+  KVM: arm64: Run __kvm_init_el2_state() with the MMU on on hVHE CPU
+    entry
+  KVM: arm64: Enable the EL2 I-cache early on CPU entry
+
+ arch/arm64/include/asm/el2_setup.h |  8 ++++
+ arch/arm64/kvm/hyp/nvhe/hyp-init.S | 75 +++++++++++++++++++++++++++++-
+ 2 files changed, 81 insertions(+), 2 deletions(-)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.34.1
+
 
