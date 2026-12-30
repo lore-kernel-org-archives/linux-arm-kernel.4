@@ -2,102 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 687CE606A335
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 09:56:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D50E2606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 10:37:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iNKP9PgA;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ylQtqYI1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cMpCfMrh;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvBaKEA+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=/YmnY8mWiCN3FaBgA3EIh5siggFHLAb1YpXczXPaSJI=; b=iNKP9PgA81lv/J
-	6Hg8ert6dt7F4bwlnDfZmt91okmqCHdGN0TIqVuZLdOQa7xG1ln5kej+sNaITeIjWEpRALPiYxORE
-	55V8Ynkpn/z+qt5XCfWpPwz8ra+6of4im/w6n0/SV4o7QYsuPQyA+u8kTJeJO8a4cAmHIuFE1fD6I
-	rBnyBPMa07L3m6IczbIZVrRnQ547PA09DiigXDk9PvM0yTQVf5tb1l49F6qzjpSI/oRyyxMnqLYW7
-	I9zL3McZ8NoPRodsMs6a/AzTmk0+I5AtsLXukOdrWzhXmQOjVTnCSoQSR7XUBSQhnx/1aYTdGIxwL
-	q7UpE9a9nrbKtm2w44yg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Q+PmxoZ6vltvo24mfByAl3ay784A6nhO0FHZRz9g0rs=; b=cMpCfMrhBHM3CFGdwyc0qG8jK1
+	MJ7RfYQ2NMt/PPCw+VnEC8ATSGxGJo5Z95vYBjBveyT8NBFrb7doYVN6PXCRyTi59xNq9g5rkPrKN
+	QMoevv18E82Ct09LKwNRRRHLJoxaCcR+Z21GfO9MNVDkkQY5UyqKfdhyLMin+VTlnSYP9tQfbIakd
+	XhA3y5dXKDF+Y4y+UNU5WYPWYakFxLie28nuW3FmZucGA5m7y+s0nYk7W5gjyFwHW3VaBnsf48BTT
+	8D7CDU326cbs1j/WauGMKYOSYn2QTxj8b5hWx+k/BnGhXoyNP8pPPHs/FjGhciG+m9bxnoDK7g/tC
+	k0nK1vCA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiqPV-00000005NUz-0skY;
-	Wed, 30 Dec 2026 09:55:57 +0000
-Received: from mail-pg1-x52b.google.com ([2607:f8b0:4864:20::52b])
+	id 1xir3C-00000005Q6c-3SVO;
+	Wed, 30 Dec 2026 10:36:58 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiqPQ-00000005NSz-2JmX
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 30 Dec 2026 09:55:53 +0000
-Received: by mail-pg1-x52b.google.com with SMTP id 41be03b00d2f7-ce1b6a65227so2862881a12.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 30 Dec 2026 01:55:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798624552; x=1799229352; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/YmnY8mWiCN3FaBgA3EIh5siggFHLAb1YpXczXPaSJI=;
-        b=ylQtqYI185Fx3nuzg03+bhQQKJKeQ9F2BDvzhLDmDe5YbQLmSD8pwiB9utT9NsXmya
-         FnvCIuwKIAvYUnyr88qqZhuPNDdI2+9Q+7ZGUkMwlgJpOdzubdeout96sPeFs6c/M9Vb
-         Px7E0UmZsCuw2gWT8E6Yy0WC3boLbK6CzFixAfgqI3umrO3Jl2siiCh9U88XKVNcX5gs
-         IwQ/YOOvFJqornFoOXK9RpggtIoyUFQEk4QNzqcWgyhHRmA6XwGsWrPF+SIlROExkR30
-         cupPqM4eUkRG4GpUzPHef0hRrh8OMyouu9Utm0D78TmyupudTs7LSG+0lNPApsBFAWPv
-         +/hw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798624552; x=1799229352;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/YmnY8mWiCN3FaBgA3EIh5siggFHLAb1YpXczXPaSJI=;
-        b=WJHmxSwEMs+CGPEl59WQIO3oHH9X9J0WgyEVQldMvfzino+VP+5b56DkVHHlT65J5v
-         79zj8hvAlE+CYFfLQUcHCjJxF8Ler9Q/+W6y3Z3Qocdr9z73v+Pl5WnqseQVItC+uvCP
-         VkO2Mjss7ca+pLI36wNgucINtoi44h3FaxKwqKZbp03BqjhWePQeIl767ULZuDtdWJW4
-         mG5z8P+ieZOqKHXDusRhfVpdNnhkUgfsVLy1+05y4UjWbkWwjDNj0qjQDiLVIJ5lo42I
-         W/U/2sUvFSLhPmdyBTlpdEOw5LWfqIyEp2t2SuvgH5FaK8h96wKATtY/flV9vZF1vW/K
-         4UGQ==
-X-Forwarded-Encrypted: i=1; AL+hErF8ghIT5FkCgXuaYnaE/OXzvINL7+NEaBf5eliZ8QeICaRKJce7PKv6Po7dEAndRSnUmUqmlKTNhXP4bhnmhOAf@lists.infradead.org
-X-Gm-Message-State: AB4q+uFvXh9Jp4VGtzvgfPYWnHHtzyCr3w6//DO64mr4AsmOe+qBz5V4
-	jPBb0LSBedIY2mFdzzSVOr2jSyDxe204HbeJVJU6BpdjlQFuIxqDUhPh
-X-Gm-Gg: AZFdTZftO0qLZv3j6H07HU1J+OudHf+CwJHmBTcvxnL7d8UlBj12Sl/hbwW7t56gZzx
-	BuHwpkJvHzJkCkbUF4Kai5/KDbl3o5AN5sRgOPohiuCQwgL4gEuC2wJKSAnHi9YaT1gTli30kC9
-	ZEJGQ4WzgWmwy6+6JWpVOa6iDWe1oiOGZIZunosh+ujv4U8v9FrvnRWUpCH/qaQSLAduFHg8oYn
-	82fA8POW2MXygQF3xkeqN0Oexc+gzGg29xUhdiUq7FSMrVmHR5rCD7g9348jS8MOeV5EuTUC4z5
-	0Zk+vlgGduF8rL9Q1WBl2jRRGG67EGmNgHB3rcWz7KzMiYjUXxiGJk6nlLRq9FZ1Ogn2l+/BFlC
-	b9+DvfxcLhHZpTTs7qL5eyH2DIPGiPorT+vPAMEEWzbv9OXSWyLDFN1cOKoDA+AhnHJLK6WFckz
-	w4r47J/CldXcuH0IsvOb09Ax5JsrH67wN8WPZBCBKj5eAzW9+kks9LMTG+JdQHY19BDSs/whoPt
-	+p0t3ZKFt3Fe6Pm6VUk2Eew3D//FAe5f653V4JUph3GPBvxIYkA+8pZf1R9pV66AOQ+2RmBY5gL
-	sRyUSdKj1uZoR22jT25N11q1UWlHPnmP44/zX9uR+Cqg4CaHFe3J51avxHlSzVmrYKtlS0lBT6N
-	XZ3s8zajG/3hyxXJpHOZoaDpS3A==
-X-Received: by 2002:a05:6a21:32a8:b0:42e:7dd0:12c8 with SMTP id adf61e73a8af0-430dace74cemr24526861637.3.1798624551771;
-        Wed, 30 Dec 2026 01:55:51 -0800 (PST)
-Received: from fyhsueh.. (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d12a258sm23676408a12.8.2026.12.30.01.55.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 01:55:51 -0800 (PST)
-From: Feng-Yi Hsueh <fyhsueh4linux@gmail.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-input@vger.kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	ychuang3@nuvoton.com,
-	schung@nuvoton.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	u.kleine-koenig@baylibre.com
-Subject: [PATCH v3 2/2] Input: keyboard: Add Nuvoton MA35D1 keypad driver
-Date: Wed, 30 Dec 2026 17:55:37 +0800
-Message-ID: <20261230095537.99535-3-fyhsueh4linux@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261230095537.99535-1-fyhsueh4linux@gmail.com>
-References: <20261230095537.99535-1-fyhsueh4linux@gmail.com>
+	id 1xir3A-00000005Q6H-3yjs;
+	Wed, 30 Dec 2026 10:36:56 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 4CC6243C2F;
+	Wed, 30 Dec 2026 10:36:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03CEE1F000D9;
+	Wed, 30 Dec 2026 10:36:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798627016;
+	bh=Q+PmxoZ6vltvo24mfByAl3ay784A6nhO0FHZRz9g0rs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CvBaKEA+xJN+3a40DL56VWk62nb7s+W4QNldwJ8jROgebpmoFhYffNVgqkPl2Resn
+	 YtUUZ8DzAMCPJMLf3vJHZLciIN5l7SjDxnMaG0fyc8oB6bw4QxzCFSW9cmACU5BDqu
+	 eOfh3v8J1fnD13RpTWcvWmSSjQZRjx0/SQtYzrvJQRrMMmpqtDsegU0iphhOD9Bspk
+	 OvyA9/309voN/FqIVHjeue3d0c/YfDjv+GXanLkSETSNcwNxSuT1KuhClD2uMhcpOt
+	 OfM1ol/QY4Lwc6Jr9kpocdiXTidC5sfPguOeR2tg6AdoIrD6ykZ/hF5RfI+Mk02bAK
+	 wrmzpZxLKbxkQ==
+Date: Wed, 30 Dec 2026 11:36:51 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Carlo Caione <ccaione@baylibre.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>, 
+	Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jiebing Chen <jiebing.chen@amlogic.com>, 
+	linux-sound@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-amlogic@lists.infradead.org
+Subject: Re: [PATCH 2/4] ASoC: meson: axg-toddr: Add S7 support
+Message-ID: <20261230-prodigious-controversial-nightingale-f30c06@quoll>
+References: <20261229-upstream-s7-audio-asoc-v1-0-b92dba53f52e@baylibre.com>
+ <20261229-upstream-s7-audio-asoc-v1-2-b92dba53f52e@baylibre.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_015552_624051_B9BA5C30 
-X-CRM114-Status: GOOD (  28.33  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261229-upstream-s7-audio-asoc-v1-2-b92dba53f52e@baylibre.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,462 +73,29 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add support for the Nuvoton MA35D1 hardware matrix keypad
-controller.
+On Tue, Dec 29, 2026 at 12:46:50PM +0100, Carlo Caione wrote:
+>  static const struct of_device_id axg_toddr_of_match[] = {
+>  	{
+>  		.compatible = "amlogic,axg-toddr",
+> @@ -335,6 +388,9 @@ static const struct of_device_id axg_toddr_of_match[] = {
+>  	}, {
+>  		.compatible = "amlogic,sm1-toddr",
+>  		.data = &sm1_toddr_match_data,
+> +	}, {
+> +		.compatible = "amlogic,s7-toddr",
+> +		.data = &s7_toddr_match_data,
 
-The driver handles key press and release interrupts, reports
-key events through the Linux input subsystem, and manages
-the peripheral clock during device open, close, and system
-suspend and resume.
+Entries look ordered by compatible, so don't just stuff things to the
+end.
 
-Signed-off-by: Feng-Yi Hsueh <fyhsueh4linux@gmail.com>
----
- drivers/input/keyboard/Kconfig         |  11 +
- drivers/input/keyboard/Makefile        |   1 +
- drivers/input/keyboard/ma35d1_keypad.c | 391 +++++++++++++++++++++++++
- 3 files changed, 403 insertions(+)
- create mode 100644 drivers/input/keyboard/ma35d1_keypad.c
-
-diff --git a/drivers/input/keyboard/Kconfig b/drivers/input/keyboard/Kconfig
-index d8c64f333462..9bbcbed3d494 100644
---- a/drivers/input/keyboard/Kconfig
-+++ b/drivers/input/keyboard/Kconfig
-@@ -358,6 +358,17 @@ config KEYBOARD_LPC32XX
- 	  To compile this driver as a module, choose M here: the
- 	  module will be called lpc32xx-keys.
- 
-+config KEYBOARD_MA35D1
-+	tristate "Nuvoton MA35D1 keypad controller"
-+	depends on ARCH_MA35 || COMPILE_TEST
-+	select INPUT_MATRIXKMAP
-+	help
-+	  Say Y here to enable support for the Nuvoton MA35D1
-+	  hardware matrix keypad controller.
-+
-+	  To compile this driver as a module, choose M here.
-+	  The module will be called ma35d1_keypad.
-+
- config KEYBOARD_MAPLE
- 	tristate "Maple bus keyboard"
- 	depends on SH_DREAMCAST && MAPLE
-diff --git a/drivers/input/keyboard/Makefile b/drivers/input/keyboard/Makefile
-index 60bb7baf802f..cfe0505b3fc8 100644
---- a/drivers/input/keyboard/Makefile
-+++ b/drivers/input/keyboard/Makefile
-@@ -39,6 +39,7 @@ obj-$(CONFIG_KEYBOARD_LM8323)		+= lm8323.o
- obj-$(CONFIG_KEYBOARD_LM8333)		+= lm8333.o
- obj-$(CONFIG_KEYBOARD_LOCOMO)		+= locomokbd.o
- obj-$(CONFIG_KEYBOARD_LPC32XX)		+= lpc32xx-keys.o
-+obj-$(CONFIG_KEYBOARD_MA35D1)		+= ma35d1_keypad.o
- obj-$(CONFIG_KEYBOARD_MAPLE)		+= maple_keyb.o
- obj-$(CONFIG_KEYBOARD_MATRIX)		+= matrix_keypad.o
- obj-$(CONFIG_KEYBOARD_MAX7359)		+= max7359_keypad.o
-diff --git a/drivers/input/keyboard/ma35d1_keypad.c b/drivers/input/keyboard/ma35d1_keypad.c
-new file mode 100644
-index 000000000000..f113817e5fce
---- /dev/null
-+++ b/drivers/input/keyboard/ma35d1_keypad.c
-@@ -0,0 +1,391 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Nuvoton MA35D1 hardware matrix keypad controller
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/bitmap.h>
-+#include <linux/bitops.h>
-+#include <linux/clk.h>
-+#include <linux/device.h>
-+#include <linux/err.h>
-+#include <linux/input.h>
-+#include <linux/input/matrix_keypad.h>
-+#include <linux/interrupt.h>
-+#include <linux/io.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm.h>
-+#include <linux/property.h>
-+#include <linux/reset.h>
-+#include <linux/types.h>
-+
-+#define MA35D1_KPI_CONF			0x00
-+#define MA35D1_KPI_3KCONF		0x04
-+#define MA35D1_KPI_STATUS		0x08
-+#define MA35D1_KPI_KEST0		0x10
-+#define MA35D1_KPI_KPE0			0x18
-+#define MA35D1_KPI_KRE0			0x20
-+#define MA35D1_KPI_PRESCALDIV		0x28
-+
-+#define MA35D1_KPI_KROW			GENMASK(30, 28)
-+#define MA35D1_KPI_KCOL			GENMASK(26, 24)
-+#define MA35D1_KPI_DBCLKSEL		GENMASK(19, 16)
-+#define MA35D1_KPI_PRESCALE		GENMASK(15, 8)
-+#define MA35D1_KPI_INTEN		BIT(3)
-+#define MA35D1_KPI_RKINTEN		BIT(2)
-+#define MA35D1_KPI_PKINTEN		BIT(1)
-+#define MA35D1_KPI_ENKP			BIT(0)
-+
-+#define MA35D1_KPI_RST3KEY		BIT(1)
-+#define MA35D1_KPI_PDWAKE		BIT(0)
-+#define MA35D1_KPI_IRQ_MASK		GENMASK(4, 0)
-+
-+#define MA35D1_KPI_MAX_ROWS		8
-+#define MA35D1_KPI_MAX_COLS		8
-+#define MA35D1_KPI_BANKS		2
-+#define MA35D1_KPI_ROWS_PER_BANK	(MA35D1_KPI_MAX_ROWS / MA35D1_KPI_BANKS)
-+
-+/*
-+ * Scan timing, in KPI engine clock cycles.  PRESCALE and PRESCALDIV are
-+ * encoded as the count minus one:
-+ *
-+ *   row scan cycles = (PRESCALE + 1) * (PRESCALDIV + 1) = 2080
-+ *   debounce sample cycles = 2^DBCLKSEL = 1024
-+ *
-+ * With SCANROWD at its reset value (4 cycles) the TRM requires
-+ * row scan time > 4 + 2 * 1024 + 3 = 2055 cycles.  These limits are expressed
-+ * in cycles and therefore hold at different input rates. The actual scan
-+ * and debounce intervals depend on the engine clock rate; boards should
-+ * select a rate suitable for their switches. At 1 MHz, each row scan
-+ * takes 2.08 ms and the debounce sample interval is 1.024 ms.
-+ */
-+#define MA35D1_KPI_PRESCALE_VAL		0x40
-+#define MA35D1_KPI_DIV_VAL		0x1f
-+#define MA35D1_KPI_DEBOUNCE_SEL		10
-+
-+struct ma35d1_keypad {
-+	void __iomem *base;
-+	struct clk *clk;
-+	struct input_dev *input;
-+	unsigned short *keycodes;
-+	unsigned int rows;
-+	unsigned int cols;
-+	unsigned int row_shift;
-+	u32 conf;
-+	int irq;
-+	bool running;	/* protected by input->mutex */
-+};
-+
-+static void ma35d1_keypad_clear_events(struct ma35d1_keypad *keypad)
-+{
-+	unsigned int bank;
-+	u32 press, release;
-+
-+	for (bank = 0; bank < MA35D1_KPI_BANKS; bank++) {
-+		press = readl(keypad->base + MA35D1_KPI_KPE0 + bank * 4);
-+		release = readl(keypad->base + MA35D1_KPI_KRE0 + bank * 4);
-+		/* The event registers are write-one-to-clear. */
-+		if (press)
-+			writel(press, keypad->base + MA35D1_KPI_KPE0 + bank * 4);
-+		if (release)
-+			writel(release, keypad->base + MA35D1_KPI_KRE0 + bank * 4);
-+	}
-+
-+	/* Only these two KPISTATUS flags have W1C semantics. */
-+	writel(MA35D1_KPI_RST3KEY | MA35D1_KPI_PDWAKE,
-+	       keypad->base + MA35D1_KPI_STATUS);
-+}
-+
-+/* Called with input->mutex held (open, PM resume). */
-+static int ma35d1_keypad_enable(struct ma35d1_keypad *keypad)
-+{
-+	int error;
-+
-+	error = clk_prepare_enable(keypad->clk);
-+	if (error)
-+		return error;
-+
-+	/* Keep hardware three-key reset disabled for a normal input device. */
-+	writel(0, keypad->base + MA35D1_KPI_CONF);
-+	writel(0, keypad->base + MA35D1_KPI_3KCONF);
-+	writel(MA35D1_KPI_DIV_VAL, keypad->base + MA35D1_KPI_PRESCALDIV);
-+	ma35d1_keypad_clear_events(keypad);
-+	writel(keypad->conf, keypad->base + MA35D1_KPI_CONF);
-+
-+	keypad->running = true;
-+	enable_irq(keypad->irq);
-+
-+	return 0;
-+}
-+
-+/* Called with input->mutex held (close, PM suspend). */
-+static void ma35d1_keypad_disable(struct ma35d1_keypad *keypad)
-+{
-+	/*
-+	 * If resume failed to enable the clock, a later close or suspend
-+	 * must not touch the registers or disable the IRQ and clock again.
-+	 */
-+	if (!keypad->running)
-+		return;
-+
-+	/* Wait for the IRQ handler while register access is still clocked. */
-+	disable_irq(keypad->irq);
-+	writel(0, keypad->base + MA35D1_KPI_CONF);
-+	ma35d1_keypad_clear_events(keypad);
-+	clk_disable_unprepare(keypad->clk);
-+
-+	keypad->running = false;
-+}
-+
-+static int ma35d1_keypad_open(struct input_dev *input)
-+{
-+	struct ma35d1_keypad *keypad = input_get_drvdata(input);
-+
-+	return ma35d1_keypad_enable(keypad);
-+}
-+
-+static void ma35d1_keypad_close(struct input_dev *input)
-+{
-+	struct ma35d1_keypad *keypad = input_get_drvdata(input);
-+
-+	ma35d1_keypad_disable(keypad);
-+}
-+
-+static void ma35d1_keypad_report(struct ma35d1_keypad *keypad,
-+				 unsigned int scan, unsigned short keycode,
-+				 bool pressed)
-+{
-+	input_event(keypad->input, EV_MSC, MSC_SCAN, scan);
-+	input_report_key(keypad->input, keycode, pressed);
-+}
-+
-+static irqreturn_t ma35d1_keypad_irq(int irq, void *data)
-+{
-+	struct ma35d1_keypad *keypad = data;
-+	struct input_dev *input = keypad->input;
-+	bool reported = false;
-+	u32 status, pressed, released, state;
-+	unsigned long events;
-+	unsigned int bank, bit, row, col, scan;
-+	unsigned short keycode;
-+	bool key_is_up;
-+
-+	status = readl(keypad->base + MA35D1_KPI_STATUS);
-+	if (!(status & MA35D1_KPI_IRQ_MASK))
-+		return IRQ_NONE;
-+
-+	for (bank = 0; bank < MA35D1_KPI_BANKS; bank++) {
-+		pressed = readl(keypad->base + MA35D1_KPI_KPE0 + bank * 4);
-+		released = readl(keypad->base + MA35D1_KPI_KRE0 + bank * 4);
-+
-+		/* Acknowledge the exact snapshots, not KPISTATUS[4:2]. */
-+		if (pressed)
-+			writel(pressed, keypad->base + MA35D1_KPI_KPE0 + bank * 4);
-+		if (released)
-+			writel(released, keypad->base + MA35D1_KPI_KRE0 + bank * 4);
-+
-+		events = pressed | released;
-+		if (!events)
-+			continue;
-+
-+		/* The live state is only needed to order a press/release pair. */
-+		state = 0;
-+		if (pressed & released)
-+			state = readl(keypad->base + MA35D1_KPI_KEST0 + bank * 4);
-+
-+		for_each_set_bit(bit, &events, 32) {
-+			row = bank * MA35D1_KPI_ROWS_PER_BANK +
-+			      bit / MA35D1_KPI_MAX_COLS;
-+			col = bit % MA35D1_KPI_MAX_COLS;
-+
-+			if (row >= keypad->rows || col >= keypad->cols)
-+				continue;
-+
-+			scan = MATRIX_SCAN_CODE(row, col, keypad->row_shift);
-+			keycode = keypad->keycodes[scan];
-+			if (keycode == KEY_RESERVED)
-+				continue;
-+
-+			if ((pressed & released) & BIT(bit)) {
-+				/*
-+				 * Both edges were latched before this interrupt
-+				 * was serviced.  KEST is active-low (1 means
-+				 * released), so use the final state to order
-+				 * them: up -> press then release, down ->
-+				 * release then press.  Sync in between so user
-+				 * space sees two separate frames.
-+				 */
-+				key_is_up = !!(state & BIT(bit));
-+
-+				ma35d1_keypad_report(keypad, scan, keycode,
-+						     key_is_up);
-+				input_sync(input);
-+				ma35d1_keypad_report(keypad, scan, keycode,
-+						     !key_is_up);
-+			} else {
-+				ma35d1_keypad_report(keypad, scan, keycode,
-+						     !!(pressed & BIT(bit)));
-+			}
-+			reported = true;
-+		}
-+	}
-+
-+	if (status & (MA35D1_KPI_RST3KEY | MA35D1_KPI_PDWAKE))
-+		writel(status & (MA35D1_KPI_RST3KEY | MA35D1_KPI_PDWAKE),
-+		       keypad->base + MA35D1_KPI_STATUS);
-+
-+	if (reported)
-+		input_sync(input);
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static int ma35d1_keypad_suspend(struct device *dev)
-+{
-+	struct ma35d1_keypad *keypad = dev_get_drvdata(dev);
-+	struct input_dev *input = keypad->input;
-+
-+	guard(mutex)(&input->mutex);
-+
-+	if (input_device_enabled(input))
-+		ma35d1_keypad_disable(keypad);
-+
-+	return 0;
-+}
-+
-+static int ma35d1_keypad_resume(struct device *dev)
-+{
-+	struct ma35d1_keypad *keypad = dev_get_drvdata(dev);
-+	struct input_dev *input = keypad->input;
-+	int error;
-+
-+	guard(mutex)(&input->mutex);
-+
-+	if (input_device_enabled(input)) {
-+		error = ma35d1_keypad_enable(keypad);
-+		if (error)
-+			return error;
-+	}
-+
-+	return 0;
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(ma35d1_keypad_pm_ops,
-+				ma35d1_keypad_suspend, ma35d1_keypad_resume);
-+
-+static int ma35d1_keypad_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct ma35d1_keypad *keypad;
-+	struct reset_control *rst;
-+	struct input_dev *input;
-+	int error;
-+
-+	keypad = devm_kzalloc_obj(dev, *keypad);
-+	if (!keypad)
-+		return -ENOMEM;
-+
-+	error = matrix_keypad_parse_properties(dev, &keypad->rows, &keypad->cols);
-+	if (error)
-+		return error;
-+
-+	/* The controller supports 2x1 up to 8x8 keys (KROW = 0 is reserved). */
-+	if (keypad->rows < 2 || keypad->rows > MA35D1_KPI_MAX_ROWS ||
-+	    !keypad->cols || keypad->cols > MA35D1_KPI_MAX_COLS)
-+		return dev_err_probe(dev, -EINVAL, "invalid keypad geometry\n");
-+
-+	keypad->base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(keypad->base))
-+		return PTR_ERR(keypad->base);
-+
-+	keypad->clk = devm_clk_get(dev, NULL);
-+	if (IS_ERR(keypad->clk))
-+		return dev_err_probe(dev, PTR_ERR(keypad->clk),
-+				     "failed to get KPI clock\n");
-+
-+	rst = devm_reset_control_get_optional_exclusive_deasserted(dev, NULL);
-+	if (IS_ERR(rst))
-+		return dev_err_probe(dev, PTR_ERR(rst),
-+				     "failed to deassert KPI reset\n");
-+
-+	keypad->irq = platform_get_irq(pdev, 0);
-+	if (keypad->irq < 0)
-+		return keypad->irq;
-+
-+	input = devm_input_allocate_device(dev);
-+	if (!input)
-+		return -ENOMEM;
-+
-+	keypad->input = input;
-+	keypad->row_shift = get_count_order(keypad->cols);
-+	keypad->conf = FIELD_PREP(MA35D1_KPI_KROW, keypad->rows - 1) |
-+		       FIELD_PREP(MA35D1_KPI_KCOL, keypad->cols - 1) |
-+		       FIELD_PREP(MA35D1_KPI_DBCLKSEL, MA35D1_KPI_DEBOUNCE_SEL) |
-+		       FIELD_PREP(MA35D1_KPI_PRESCALE, MA35D1_KPI_PRESCALE_VAL) |
-+		       MA35D1_KPI_INTEN | MA35D1_KPI_RKINTEN |
-+		       MA35D1_KPI_PKINTEN | MA35D1_KPI_ENKP;
-+
-+	input->name = "Nuvoton MA35D1 Keypad";
-+	input->id.bustype = BUS_HOST;
-+	input->open = ma35d1_keypad_open;
-+	input->close = ma35d1_keypad_close;
-+
-+	error = matrix_keypad_build_keymap(NULL, NULL, keypad->rows,
-+					   keypad->cols, NULL, input);
-+	if (error)
-+		return dev_err_probe(dev, error, "failed to build keymap\n");
-+
-+	keypad->keycodes = input->keycode;
-+	input_set_capability(input, EV_MSC, MSC_SCAN);
-+	if (device_property_read_bool(dev, "autorepeat"))
-+		__set_bit(EV_REP, input->evbit);
-+
-+	input_set_drvdata(input, keypad);
-+	platform_set_drvdata(pdev, keypad);
-+
-+	/*
-+	 * Clear whatever the bootloader left behind before the IRQ can be
-+	 * requested.  The clock must run for the registers to be accessible.
-+	 */
-+	error = clk_prepare_enable(keypad->clk);
-+	if (error)
-+		return dev_err_probe(dev, error, "failed to enable KPI clock\n");
-+
-+	writel(0, keypad->base + MA35D1_KPI_CONF);
-+	ma35d1_keypad_clear_events(keypad);
-+
-+	clk_disable_unprepare(keypad->clk);
-+
-+	/* The IRQ stays disabled while the peripheral clock is gated. */
-+	error = devm_request_irq(dev, keypad->irq, ma35d1_keypad_irq,
-+				 IRQF_NO_AUTOEN, dev_name(dev), keypad);
-+	if (error)
-+		return dev_err_probe(dev, error, "failed to request IRQ\n");
-+
-+	error = input_register_device(input);
-+	if (error)
-+		return dev_err_probe(dev, error, "failed to register input device\n");
-+
-+	return 0;
-+}
-+
-+static const struct of_device_id ma35d1_keypad_of_match[] = {
-+	{ .compatible = "nuvoton,ma35d1-keypad" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, ma35d1_keypad_of_match);
-+
-+static struct platform_driver ma35d1_keypad_driver = {
-+	.probe = ma35d1_keypad_probe,
-+	.driver = {
-+		.name = "ma35d1-keypad",
-+		.of_match_table = ma35d1_keypad_of_match,
-+		.pm = pm_sleep_ptr(&ma35d1_keypad_pm_ops),
-+	},
-+};
-+module_platform_driver(ma35d1_keypad_driver);
-+
-+MODULE_DESCRIPTION("Nuvoton MA35D1 hardware matrix keypad controller");
-+MODULE_LICENSE("GPL");
--- 
-2.43.0
+Best regards,
+Krzysztof
 
 
