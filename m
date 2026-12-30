@@ -2,61 +2,94 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC9AA606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 12:41:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 511FD606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 12:47:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ra8n2HD7;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=JybGuFrU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=T6MX6AJ4;
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=UMX+JPrv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
-	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=fv/3IEAWvR6CbGnfGI+eNzOSyf49+NKGVI6yv5G96gw=; b=ra8n2HD7YUOz4x
-	IT6pzb4YLZdpAo/3k1XAVmeHJuilGhKjjJ5Am9VxYNzlhxJmswIhTdeFOCVOLNaWSuOZCdTf2IYUf
-	GP8R33qEMO7VgXE1LSlkgUCzpwX3LiUfpora9SVxoBwybz3K/n6wuistbZCtdcIYRI2H4ItgUNnvH
-	ai4/lKtYRcu1aFnoW/DSzhWHBlXvxL5wlMmvleIUFRSHGeHuwCnndvLcCDUqJRihrFT7hrdIMn/vg
-	ZLKdfDyLIxVGCCQwBVHxC+sz+4U1INLczFDbyG+qmlq6vRl65NaSOBWEFfR2bfZQjT4KvnOZ7C1c8
-	U+c3i7SB3/IxtoH1iEAA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=bbLh5tBbXhBXrSYikUL4Gqe6yX1lXZToh48M1IphmcI=; b=T6MX6AJ4OzUV0CBOMli+D6SaKy
+	8W2Joorw4w7gXU1/D5k52deqYL5/Bkmlmaw1bctkonJcW7GeuehaZIYilr3Q884mV9qu08owqarN6
+	TK2TieFFccey6FYmxNh61mljX1x0AFSXM3Iq86mznQKKKuAXrQeLR6Y698pbIyeXaDquZ9ovl37GY
+	bUIg8GiaRG45zyQKloYANEV6z95B7iz9TlYZDEtMvSfSn7WmK89w4rloZVflcCvu2jeEbYj3BShnT
+	Egk3pwWLvVL2kSnvJqwNrIUMg7LL4JCFhcFzslfdHywlHyc6LMPMyq17YPtadimvJRZ71I0Ju0V/t
+	GFSYxx/Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiszY-00000005dHj-2Kq2;
-	Wed, 30 Dec 2026 12:41:20 +0000
-Received: from mail-24416.protonmail.ch ([109.224.244.16])
+	id 1xit54-00000005deH-0zhj;
+	Wed, 30 Dec 2026 12:47:02 +0000
+Received: from mail-wm1-x334.google.com ([2a00:1450:4864:20::334])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiszV-00000005dHG-21Pa;
-	Wed, 30 Dec 2026 12:41:18 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798634469; x=1798893669;
-	bh=fv/3IEAWvR6CbGnfGI+eNzOSyf49+NKGVI6yv5G96gw=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=JybGuFrUkm6sk2Mer1y7YASczyAxjryWP0ZNaA/bHzxW33OzeaTXoUk5XTsGc8toN
-	 +sthtad7wtmM+N1YRs6gQwyxhtOKJLgDoxfEctudthGZdC94BjSKsUTENSzpu19OTX
-	 o1oUKFxdZNuECAXONog4l2WDJ6bpEiK4kt1vZcge5vVj2v0PbGDLDBBTWU9Dtb2pCn
-	 3OaD47F5j9RNVcx7/r/YNkoyiRhTm8kDUfwJU7mswyp5ey/rccu2g6yE+V7hdMEqjf
-	 PAZCj0ecTO1uELCjaemF5/TuvQq9K74yURVjstjQEUTGW4SRLfub45iBXU3GAI4kpS
-	 mBme2EIhXCXHQ==
-Date: Wed, 30 Dec 2026 12:41:05 +0000
-To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, ChiYuan Huang <cy_huang@richtek.com>, Andy Shevchenko <andy.shevchenko@gmail.com>, ChiaEn Wu <chiaen_wu@richtek.com>, mfd@lists.linux.dev, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH 0/2] mfd: mt6370: Allow boards without indicator LEDs
-Message-ID: <l_QN1-_Peus6Q8ZQVCQeEjqrAfyrKgFEbjDtI29JMvL2OZYnybtf7Y2WX3nySqtw0LVFdCVtAULRI2Z0OCX4eYIthWQ444nz2CCsqzp305o=@protonmail.com>
-In-Reply-To: <cover.1798619643.git.erik.inkinen@erikinkinen.fi>
-References: <cover.1798619643.git.erik.inkinen@erikinkinen.fi>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 0002f3b093bbc1893c08c455608b39f08bc26d8d
+	id 1xit52-00000005ddl-318H
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 30 Dec 2026 12:47:01 +0000
+Received: by mail-wm1-x334.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so51516895e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 30 Dec 2026 04:46:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=pereq.eu; s=google; t=1798634818; x=1799239618; darn=lists.infradead.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bbLh5tBbXhBXrSYikUL4Gqe6yX1lXZToh48M1IphmcI=;
+        b=UMX+JPrveJLrp8xZH75pRz8RihFFD9w35wjPe8uwtvph1Jok6BEtp5NOP10pCpbCC4
+         LW8lzMd2DCpc1IXF37LSF8XeJjtPxmX/6284+OWbAoElZqB/mHkCGl8spdNkCPG9Fe/Z
+         aV0SQxTaGG55pAbg0KNSPMoUcZJFGgyP1UEcv6taoylJt55+VpXH5L2ht8KP/9ioPXsT
+         d96FaLgMJtXCUwuUsYGrYelN0asQVwUI6l7OA4l22EA71YzrrELJ0QtTCMcD8oRz8Qzb
+         MvE4rMraHf2G84i6Dyk2FUj9iksn3jk5FqpgpjGAwm9fMHb+Cf5zCZ2iL32/BuwIqunx
+         kskA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798634818; x=1799239618;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bbLh5tBbXhBXrSYikUL4Gqe6yX1lXZToh48M1IphmcI=;
+        b=pNJ9KFRlFQqZa/JVZzAJt4qHm2sFeBB7HRL0Uu8/OlaNzy1SdfFjCYSKruGu5MgRvH
+         6t4B9IAXIv0xGSOSWYbJk6UNYokoKOZyetfZqHK7gY4gZKx5dpZx2tD3du7AYSJOqrLk
+         7uE/8nDwHcjx5rXogLJXUx2iJUlXPT+NAAOJhLhPimKoJy+4X+gVDNUnA0M7sY4Q1LKr
+         t3K7RfuC4i0E4E9ESqerVb0Z/DBnIwME7c21du+ij66vrzD0Oo9kgEySQgcCFi0mh7xH
+         /OOrZRFEl6OK24kWbpbpY6NwPgqzcrkP28jjQwY5hhjk6NucSSSjg5YKe+EDdp0QGgQz
+         b8EQ==
+X-Forwarded-Encrypted: i=1; AL+hErHzzSEaMFDmOf6baFVKKU5urAbhOMGjLk0mVMh9iH6be2xDBfbk0wNuIf2KKxsQfJJIkdYpxcEycY+myCv9f2P4@lists.infradead.org
+X-Gm-Message-State: AB4q+uF/Fjte9pWkKcGw+SGtBg6niMHDTlRM8J56pai+8p91k5Fuiwjk
+	sESAJSlyWV8ASBdwPfTk0maOfRuv9WVJM8RIrasVVds48FFnw7uRsDkEHIPyPedzRW0=
+X-Gm-Gg: AZFdTZephz/vEeZvCEUT2DH1kBY8GN6sqrn8Mqg5NrVZKozXOlUDckilGV49KtbwO31
+	zFTP1qhNdsUwAoQkn+8rVqkvDEQq3CkT+Y0pbPng/ZWyDuz5wrNgvQL9DWREM4bjkADQemQRzVo
+	qZV2mOKRMVk1QHwG4Lu0RhnaMvTRkRl1xmVq7XAWMGrKZpXk48KUHdneB0DKXzsBE+Vt5AVIBZy
+	4KL34nVn09urf7Q5mNEAXv34j84hi0ldTiI/DmE7SFUoIagcc1Bvz3vB0F3CBWKBPngj64aw5B4
+	9c5jOeJHEqZ648bbuFMY9+XOp/1KjFbI0Bo7CUR/tXxVwdKb1pnq4BBIWPw4ooYxjKq2uh+vgOV
+	dW1TYDWxcV4yLyrK/nPhnz0olUWpm5AMop8kAVKAQOUApDC/MnLFbTaFmRcfMafxmMJp9KaDane
+	OcWEkhcveWcnTop59fIaznytTaYAnPn+uingaZNIWZo1qy4g7oz3bAKC3PAoam2r8S7LI1PzT5n
+	ijNkD11I1A42GYcGMRG0y2HrrB5zxqdiaCAHyPlkSwss+rtqKBDO9yKgoUMqeguPPhmKBRbu3zb
+	p6+dVL+ymTUkzS89cFsAsoCalzx4ewNgYlGXuIgh
+X-Received: by 2002:a05:600c:348c:b0:4bc:1be9:99bc with SMTP id 5b1f17b1804b1-4bdcf8aaeb5mr449330855e9.12.1798634818500;
+        Wed, 30 Dec 2026 04:46:58 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdadf61d5esm875895415e9.0.2026.12.30.04.46.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 04:46:57 -0800 (PST)
+Date: Wed, 30 Dec 2026 15:46:54 +0300
+From: Dan Carpenter <dan@pereq.eu>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Imre Kaloz <kaloz@kernel.org>, Corentin Labbe <clabbe@baylibre.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	linux-arm-kernel@lists.infradead.org, linux-crypto@vger.kernel.org
+Subject: [PATCH] crypto: ixp4xx - fix error code in init_ixp_crypto()
+Message-ID: <azT9PqoZ-CTogt7f@stanley.mountain>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_044117_700577_A742B81B 
-X-CRM114-Status: GOOD (  20.22  )
-X-Spam-Score: -2.5 (--)
+X-CRM114-CacheID: sfid-20261230_044700_771109_B01DD16E 
+X-CRM114-Status: GOOD (  14.77  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -67,68 +100,38 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+On the device tree path, "ret" is set to zero by the successful calls
+to of_parse_phandle_with_fixed_args().  So if npe_request() fails then
+the function returns success.  Return -ENODEV instead.
 
-On Wednesday, December 30th, 2026 at 10:46 AM, Erik Inkinen <erik.inkinen@e=
-rikinkinen.fi> wrote:
+Fixes: 76f24b4f46b8 ("crypto: ixp4xx - Add device tree support")
+Signed-off-by: Dan Carpenter <dan@pereq.eu>
+---
+ drivers/crypto/intel/ixp4xx/ixp4xx_crypto.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> Dear Maintainers,
->=20
-> Please consider this two-patch series for inclusion in the MFD tree
-> following Devicetree review.
+diff --git a/drivers/crypto/intel/ixp4xx/ixp4xx_crypto.c b/drivers/crypto/intel/ixp4xx/ixp4xx_crypto.c
+index 6af50a01c96f2..75587cb174706 100644
+--- a/drivers/crypto/intel/ixp4xx/ixp4xx_crypto.c
++++ b/drivers/crypto/intel/ixp4xx/ixp4xx_crypto.c
+@@ -502,7 +502,7 @@ static int init_ixp_crypto(struct device *dev)
+ 
+ 	npe_c = npe_request(npe_id);
+ 	if (!npe_c)
+-		return ret;
++		return -ENODEV;
+ 
+ 	if (!npe_running(npe_c)) {
+ 		ret = npe_load_firmware(npe_c, npe_name(npe_c), dev);
+-- 
+2.55.0
 
-FWIW the dt-bindings patch doesn't have proper To: recipients.
-
-> The Volla Phone and Volla Phone X use the MT6370 to drive the rear
-> camera flash.
-
-Are you sure the chip is physically present on the board? Some devices
-from this era have mt6370 in the downstream DT, but it's a leftover or
-some kind of reference design.
-
-> Neither board has LEDs connected to the separate
-> indicator outputs. Omitting the indicator node causes both device
-> trees to fail validation. At boot, the MFD core also registers an
-> indicator device without any LED outputs, causing the RGB driver to
-> fail with -EINVAL.
->=20
-> The first patch makes the indicator node optional. The second limits
-> registration to boards with an available, compatible child node.
-> Neither patch changes how the camera flash is registered.
-
-What happens when board A has the charger unwired, board B has the
-flashlight disconnected, and so on? I don't think it's a good idea to
-create separate array for each device.
-
-Perhaps, add mt6370.dtsi like most PMICs do, include it in your board,
-but use status =3D "disabled" for indicator? MFD core should skip these
-properly and not fail probing the driver.
-
-> The MT6370 binding passed dt_binding_check. The missing-indicator
-> diagnostic was resolved on both boards. Three unrelated charger
-> diagnostics on the Volla Phone remained unchanged. The MFD, RGB and
-> flash driver objects built without warnings with W=3D1 in both built-in
-> and modular configurations using Clang on arm64 and GCC on x86-64.
->=20
-> Testing under User-Mode Linux with a simulated I2C adapter reproduced
-> the probe failure before the fix. With the patches applied, the RGB
-> driver bound successfully when the indicator was present. No indicator
-> device was created when the node was absent or disabled. The flash
-> driver bound in all three cases.
->
-> Earlier testing on the Volla Phone confirmed that the rear flash
-> remained available with the same driver change in a downstream kernel.
-> Testing with indicator LEDs was limited to simulation.
-
-So this wasn't tested on a real device with mainline kernel?
-
-Best regards,
-Roman
 
