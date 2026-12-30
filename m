@@ -2,86 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3A9B606A335
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 10:43:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D89B606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 10:43:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qjMyszyK;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=edVx+EsY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QmdCVAON;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=c04DEoQr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=uOmkpscfOMQRSPiECsP4AghLYLncuXtv3dKEhB/Q2Z0=; b=qjMyszyKUHv2Bn
-	lsztgBXCSt6zH63ZAHAD30cwbb5PfykrcqG3wHcElMLGzhom+nZg5ZT8fz/2JsGFUdabyBj4v5/a7
-	EWaWV1JJXzXJKyZmQQCnxnWtFKo29NKQIeUV5ZHAjW2hKyLw6EhW+BPqgtXMaTidjjxOoYZ2KqMy3
-	AYV99iq5HHXXnZHTWeaXCiFf+VE6pM1VzANGDw6/a73ydaH1Iwnk5esKmfkJr97i6Xu0K8s7VaRLX
-	iIlVwPafSw5iPiCNqBsNcRDv6+GdANYzJ63HA7n0YgvoopSm8p5flTUPxjCAsUw1CPhcxghf2Pn9U
-	RarKbr8CD1JQTPHwvz1A==;
+	List-Owner; bh=RvJEbXls/hzaHGPCgEyTjbkUHuret3OBnBy02M2lu6g=; b=QmdCVAONa4gS+I
+	fwAm2tUE6A1IrrMXXtFd+e7/guePzGxN4yXxq70kFRJGrxluHq2rHffbkh9WpGPGS5tD2IabogPpx
+	/KYqOWz/2Y9YJjU4LvQvX8rZ8S1ySE7HqltGevmZ3l/7H49HLwCuJospjZE0HZmMvRs5dEi99g3Yi
+	2AApp1fgx9Ypoz1paW5zz5XY35E0aUzHZHX3Wc+Qz5LRXTJ/nh0fbMlb2K5/0pjQup1OLVInZJajt
+	hA97eCZ2BVzHcoLRyQn1tncZV6bdi6REgCxm6ZQrB78w00mUzqMHvAugdV4Yx+GNbbZrksThwFxDd
+	aQ0K6+1ZQxN3Tln6QMBw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xir9o-00000005R6w-0DRO;
+	id 1xir9o-00000005R7h-3f2k;
 	Wed, 30 Dec 2026 10:43:48 +0000
-Received: from mail-ej1-x633.google.com ([2a00:1450:4864:20::633])
+Received: from mail-ej1-x62e.google.com ([2a00:1450:4864:20::62e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xir9K-00000005Qkf-0AfW
+	id 1xir9L-00000005Qlc-1aer
 	for linux-arm-kernel@lists.infradead.org;
 	Wed, 30 Dec 2026 10:43:21 +0000
-Received: by mail-ej1-x633.google.com with SMTP id a640c23a62f3a-c56bf0629c1so1170975666b.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 30 Dec 2026 02:43:17 -0800 (PST)
+Received: by mail-ej1-x62e.google.com with SMTP id a640c23a62f3a-c55ca0025c1so1102158666b.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 30 Dec 2026 02:43:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798627396; x=1799232196; darn=lists.infradead.org;
+        d=linaro.org; s=google; t=1798627397; x=1799232197; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=uOmkpscfOMQRSPiECsP4AghLYLncuXtv3dKEhB/Q2Z0=;
-        b=edVx+EsYNjKzr3c0xz3apNzxjqSjPE6lWfjP3gNQ9kxBupZPJs5ob7z5Okx7eeU075
-         4BT1b52IjgHK26JfZTBRkK7bYazQmlLvptAi359f1OhdsKrrkT7Temeh8aqeVIkMM/+t
-         hlQp3IzLMI8LFOkPcmXn9UxsZauSGnU6/gsJsKY9OYC70MiHaPKp77NEuTAsgoOroTEy
-         G7qb7cjo0xDEgaZPJaPQ5he5zaQJv6rXQL+ZdSFRbedrwTBuZNRSKh/ed4m/ZkN77EZh
-         M80Mwp9EIOudvcjLQW13Wx2mrZBGEbenPPnAf66mIB65UKflTRiEhvBDzNpQYGVjlokz
-         QzPw==
+        bh=RvJEbXls/hzaHGPCgEyTjbkUHuret3OBnBy02M2lu6g=;
+        b=c04DEoQrXy/B0XLjppJdBMfCmPGQbRRraq6GuBGvLQuo6sypAuG21qopW6B96rWIGW
+         LDrqSRGPtx/P4PCVR8jFrqti19MN4b5PODbPF7acUfh4ovrrVkw0n/l/4J9mKdQPa76V
+         mB0SQorr0VY9UJgCG2S19XwhuQ366gQ//o/N2z9jOMxfl8blQ8TFOpVQPo/PB04M7l8d
+         ZQ2QzAxNkfzCqo81f7QdraFXxIroQwG/19Q4uGV4LnKXBIeaCiAuUtPsKVtB9+3a1CXf
+         PNw/2olREXuQMVVyhPPsdaCRyp51Htp3+yv9aF2pzDoZjQ6KfE5CgY5PSywip353EHPS
+         3meQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798627396; x=1799232196;
+        d=1e100.net; s=20260707; t=1798627397; x=1799232197;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=uOmkpscfOMQRSPiECsP4AghLYLncuXtv3dKEhB/Q2Z0=;
-        b=lSXOM3h6kU4VDW62Di6TgJliv/YhUQA/xWXuNmsYSrCHl/cGUoTmSCUE5/+YygW5xH
-         io87ZiYoW5y0TVVR65jkpHC8A2CoOIOjQbcgo0Jr62/O5PIFt+olzI1L6MoECJiIiKBC
-         i2dJRYg41a9giFO3xQe+Y79D+Nvxnfkdw3BmuXcelqccUAZpPwn5bk5FGkdWLd/T856I
-         QK98ozmqZivO8TpSf9UYaKnD4MD4BnUtCiljpVMNu5azyOJnj6OauFMZ+JWUtgWOXy+m
-         feGbVPqybTKSVIHxKB9rLjbX20TTRrAzWep9eWd0U6QVCRtqDAuUqPiKhF89oWcA+DNw
-         hImQ==
-X-Forwarded-Encrypted: i=1; AL+hErH1+5sD6LVCnYMJ3RHlANqM1DU1IO5Iu784BUBvg8oFzDibpyGIxC1EaIbiZctqSkYrggIakHcvKB5VYCoBUfWH@lists.infradead.org
-X-Gm-Message-State: AB4q+uE1k9DamkC7OjLdgyU/w5wFGx58bPr4kkruawXAXQDDibCpZbaT
-	RDeDs13PHrNwQLd2JUreubOrig4h0cl53rjBNprOoBdvhP9ZabP+SqsvySFQYXPIt2I=
-X-Gm-Gg: AZFdTZdJKTy7I8tiaVZ5tZSW9ORDaERUG5BaUtgNwg5t6cGBMFZW59hUFISrGHPlwD2
-	fQuvpeIezLMfdHHpmiUjEsPJQXgN0E7ocnc5ZMbV1GC44gi2W7lkw9CRnNkjREld38PIT6oXH+S
-	DhpCwPW6PuIchoKOTSYZ9STNxX2Yxm+y0evSyvG8IPnYSIGBG9Q4VPCU0Uk5EzB3UBTLAdTPclD
-	lf4hF3U5KYzRfA1TlvjEOg9KhDaUwCIZ6Tk8pFrAqhKClE9sKHR3tBCztJlV/T88MoNd1UwWlks
-	lhiTMCTSxN7ZPZIBppTZRRJQG34BpXqBCorSWmr7NYDv4rMGZw8MOx5n08mQwc93V5BYB56rzXl
-	vTU69sBVLjjAStwEkLQtc2wmBMf9ckZhIV2Erx7zA7tyu2XD1KHbK4aoRxTDp950IrGO5RZSCES
-	ErpYuM1RuIgi1I+DvzyrMu8FXRIjhNI7FI62gFSDAlHIb/zp9BvKsBgHOHUQSnBgLJMG1YddWws
-	OvrcgNr0yOX8IXhKYrCNFWnKlFrqks8KuPkJnA3ICXMGfPrdiL4O47U6kDrdmTVJOsUWfqNO2JN
-	VNXXeW9S15gu0KsKwVO81nuFynM5iLUV/IdkodUgZkYi8HacmsqtS6nzpblJwWJa4N/AdBvJh3F
-	Mr/qhhv6w7P+v34FW0oj1E8IMvQ+i4j4aDmRtz2M=
-X-Received: by 2002:a17:906:630c:b0:c59:a638:775b with SMTP id a640c23a62f3a-c59e126d839mr1507158866b.8.1798627395973;
-        Wed, 30 Dec 2026 02:43:15 -0800 (PST)
+        bh=RvJEbXls/hzaHGPCgEyTjbkUHuret3OBnBy02M2lu6g=;
+        b=TIIAFzsUjW6gnGPt7d4As6RqmnV7sZ6+kCn5HFfZg4gDyfs+5cXSYj5Mys3uX0ybzg
+         3zRr80OfAW20EOq+mvKBDQlrcdNJzc57UE71kmvJ2aFX0BDz6C6MkbzvssUrqPl6voW1
+         QY1uNvoLBaUjeTyibhvqSA9dsFfwIjc8daawHbWWlZEN8/uz9d1k2pj1hx9OCKXwP/9n
+         M5bDB3NYWgMf+8BI4kEcI77afTZWd0wp0RF/XsOWw7JU1pHmQh7E2fzdp2/AVJnJ7efe
+         jbMPJa+ttIF/zZtbMwaghPZXWgKLoy4yH8jwCuYW6HAz9xQgxYEwVX89BsAD5z8r/fai
+         eTWw==
+X-Forwarded-Encrypted: i=1; AL+hErHfpqr3BNTbcx4ucuhlMorhrvVMZ/rwI0cjY40T/Ok0JAV6ClOUMVo+DCD/ie0611n5Pk+KmjtErTmNJyqh0u1i@lists.infradead.org
+X-Gm-Message-State: AB4q+uHsidtHMp/9J7efSy2dMcNwVLxXapxrcVMWU1D2JKdpvMAPottt
+	v9Mf+4UNht4AftDTkvWxEVqoMx6jSgqwNPbFWupL+Yh1/5Lx7L2APgT+vluIoiPfCp4=
+X-Gm-Gg: AZFdTZf75UF6CNvE34V1JMFLaAnc3TyKlJZ/FyZSRK4mERBmVR1Bv3V1ZeVrkvgm0zL
+	D36FiUm8dR/uz/4K3hrr4RgOR5Lroij6nbSfZ4YyEggMn9eRb8bOH5QyR2xjrnwRBJBW7IN89zX
+	hYDPNLFBUqVqKjrRV7DGKTT0qIagwPNemdnmRG6LWD6zu2wtyYW+Blu92VDspKbfGWMf/5cxtzq
+	LBC9ATisg4zfuxMfEWUKViCOvXlG5R0vF/JCv5+OiZBeGFFvAYxMOWqiJjf7WqG9bTVza/w++Qh
+	PA6qTQHZY3CdNprslgPegai5hsg8l9zoQsqtKztP1L/Wm527JduyQ22mXe7XKvuAChYVF+ob+Gc
+	AwB8K7gKiGlJhgIqGmXkmiDDc/igl9Si1lifwf4A44agLGtkbc8rkdl7/UKMRwWRc67Id5BHuuf
+	B6AyR4c0DXJKZT7oMokWlDwGkdu7d7jmo/gVhQIAKiq1li7o+IjEsNOmgXBac+lyHR0oOeWc6Pf
+	RsvXdBZsxuRh0M5mK0aJADab+RzuIbZS+UGHSVX1nHmJe+C4e1imXlzl7CAa7kpcpP6AFGombSv
+	KFHNdJy0GvnqaMtru6ThpPg77rUCakLIN+6j4mNFs7D+RbXVMkccDRNNHMx5Qk/IkI8j9MLPZex
+	vYUEVKryvrnca7UUE+WNYyxZMNtOqgMGzn8gOGDg=
+X-Received: by 2002:a17:907:a289:b0:c55:8349:bceb with SMTP id a640c23a62f3a-c59ea7d4545mr1478040466b.12.1798627397366;
+        Wed, 30 Dec 2026 02:43:17 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6376ddsm939430466b.55.2026.12.30.02.43.15
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6376ddsm939430466b.55.2026.12.30.02.43.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 02:43:15 -0800 (PST)
+        Wed, 30 Dec 2026 02:43:17 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Wed, 30 Dec 2026 10:43:07 +0000
-Subject: [PATCH v2 02/15] scsi: ufs: dt-bindings: add google,lga-ufs
+Date: Wed, 30 Dec 2026 10:43:10 +0000
+Subject: [PATCH v2 05/15] scsi: ufs: core: allow more host quirks
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261230-blazer-ufs-v2-2-e7a333deffb9@linaro.org>
+Message-Id: <20261230-blazer-ufs-v2-5-e7a333deffb9@linaro.org>
 References: <20261230-blazer-ufs-v2-0-e7a333deffb9@linaro.org>
 In-Reply-To: <20261230-blazer-ufs-v2-0-e7a333deffb9@linaro.org>
 To: Alim Akhtar <alim.akhtar@samsung.com>, 
@@ -97,11 +97,13 @@ To: Alim Akhtar <alim.akhtar@samsung.com>,
 Cc: Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
  google-soc@lists.linux.dev, linux-scsi@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ linux-samsung-soc@vger.kernel.org
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_024318_126381_65FDD420 
-X-CRM114-Status: GOOD (  14.90  )
+X-CRM114-CacheID: sfid-20261230_024319_492638_1C12947A 
+X-CRM114-Status: GOOD (  23.59  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -121,236 +123,297 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the devicetree binding schema for the Google Tensor G5 (Laguna)
-Universal Flash Storage (UFS) host controller, a Synopsys DesignWare
-UFS 4.0 host controller integrated behind a Google wrapper.
+enum ufshcd_quirks currently uses 27 of the 32 bits in
+struct ufs_hba::quirks (reaching bit 28, with only bits 14, 17, and
+29-31 free), so adding three more host quirks reaches bit 31 and leaves
+only two unused bits.
 
-As in the amd,versal2-ufs and starfive,jhb100-ufs bindings for other SoC
-integrations of the DesignWare UFS IP, no generic Synopsys fallback
-compatible is added.
+Convert enum ufshcd_quirks entries from 1 << N to BIT_ULL(N), widen
+struct ufs_hba::quirks along with the quirk masks in ufs-exynos and
+ufs-qcom to u64, and update the dev_err() format string in
+ufshcd_print_host_state() to match.
 
-The controller does not implement MSI-based ESI. Instead, it routes 16
-dedicated interrupt lines directly from MCQ interrupt aggregation groups
-0 through 15 to the GIC in addition to the main UFSHCI interrupt.
-
-The Synopsys DesignWare M-PHY has no register block of its own: its
-control bits live in the wrapper, its firmware SRAM is a separate
-region, and its internal registers are only reachable through the host
-controller's UniPro DME interface. Describe its reset, firmware SRAM,
-and supplies directly in the host controller node rather than in a
-separate PHY node.
+Making this core change now avoids having to widen the bitmask once the
+remaining two bits are used as well.
 
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- .../devicetree/bindings/ufs/google,lga-ufs.yaml    | 187 +++++++++++++++++++++
- MAINTAINERS                                        |   1 +
- 2 files changed, 188 insertions(+)
+Cc: Manivannan Sadhasivam <mani@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-samsung-soc@vger.kernel.org
+---
+ drivers/ufs/core/ufshcd.c     |  2 +-
+ drivers/ufs/host/ufs-exynos.h |  2 +-
+ drivers/ufs/host/ufs-qcom.h   |  2 +-
+ include/ufs/ufshcd.h          | 57 ++++++++++++++++++++++---------------------
+ 4 files changed, 32 insertions(+), 31 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/ufs/google,lga-ufs.yaml b/Documentation/devicetree/bindings/ufs/google,lga-ufs.yaml
-new file mode 100644
-index 000000000000..a406576c398d
---- /dev/null
-+++ b/Documentation/devicetree/bindings/ufs/google,lga-ufs.yaml
-@@ -0,0 +1,187 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/ufs/google,lga-ufs.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Google Tensor G5 (Laguna) Universal Flash Storage (UFS) Controller
-+
-+maintainers:
-+  - André Draszik <andre.draszik@linaro.org>
-+
-+description:
-+  The Google Tensor G5 (Laguna) UFS host controller is a Synopsys DesignWare
-+  UFS 4.0 host controller integrated behind a Google wrapper whose control
-+  registers are in the "top" register region. The integrated Synopsys
-+  DesignWare M-PHY has its control bits in the "top" region, its firmware SRAM
-+  in the "phy-sram" region, and its internal registers accessible only through
-+  the host controller's UniPro DME interface.
-+
-+allOf:
-+  - $ref: ufs-common.yaml
-+
-+properties:
-+  compatible:
-+    const: google,lga-ufs
-+
-+  reg:
-+    items:
-+      - description: UFSHCI registers including MCQ and inline crypto registers.
-+      - description: Top wrapper control registers, including M-PHY control.
-+      - description: M-PHY firmware SRAM.
-+
-+  reg-names:
-+    items:
-+      - const: hci
-+      - const: top
-+      - const: phy-sram
-+
-+  clocks:
-+    items:
-+      - description:
-+          Reference clock output to the external UFS device, distinct from
-+          the internal M-PHY reference clock.
-+      - description: HSIO_S auxiliary clock.
-+
-+  clock-names:
-+    items:
-+      - const: ref
-+      - const: aux
-+
-+  interrupts:
-+    items:
-+      - description: Main UFSHCI interrupt line.
-+      - description: MCQ interrupt aggregation group 0 interrupt.
-+      - description: MCQ interrupt aggregation group 1 interrupt.
-+      - description: MCQ interrupt aggregation group 2 interrupt.
-+      - description: MCQ interrupt aggregation group 3 interrupt.
-+      - description: MCQ interrupt aggregation group 4 interrupt.
-+      - description: MCQ interrupt aggregation group 5 interrupt.
-+      - description: MCQ interrupt aggregation group 6 interrupt.
-+      - description: MCQ interrupt aggregation group 7 interrupt.
-+      - description: MCQ interrupt aggregation group 8 interrupt.
-+      - description: MCQ interrupt aggregation group 9 interrupt.
-+      - description: MCQ interrupt aggregation group 10 interrupt.
-+      - description: MCQ interrupt aggregation group 11 interrupt.
-+      - description: MCQ interrupt aggregation group 12 interrupt.
-+      - description: MCQ interrupt aggregation group 13 interrupt.
-+      - description: MCQ interrupt aggregation group 14 interrupt.
-+      - description: MCQ interrupt aggregation group 15 interrupt.
-+
-+  interrupt-names:
-+    items:
-+      - const: hci
-+      - const: mcq-iag0
-+      - const: mcq-iag1
-+      - const: mcq-iag2
-+      - const: mcq-iag3
-+      - const: mcq-iag4
-+      - const: mcq-iag5
-+      - const: mcq-iag6
-+      - const: mcq-iag7
-+      - const: mcq-iag8
-+      - const: mcq-iag9
-+      - const: mcq-iag10
-+      - const: mcq-iag11
-+      - const: mcq-iag12
-+      - const: mcq-iag13
-+      - const: mcq-iag14
-+      - const: mcq-iag15
-+
-+  limit-gear-rate:
-+    const: rate-b
-+
-+  limit-hs-gear:
-+    maximum: 5
-+
-+  power-domains:
-+    maxItems: 1
-+
-+  reset-gpios:
-+    description: Device reset GPIO (active low).
-+    maxItems: 1
-+
-+  resets:
-+    items:
-+      - description: M-PHY reset.
-+
-+  reset-names:
-+    items:
-+      - const: phy
-+
-+  vdd-mphy-supply:
-+    description: M-PHY 0.75 V supply.
-+
-+  vddh-mphy-supply:
-+    description: M-PHY 1.2 V supply.
-+
-+required:
-+  - compatible
-+  - reg
-+  - reg-names
-+  - clocks
-+  - clock-names
-+  - interrupts
-+  - interrupt-names
-+  - power-domains
-+  - reset-gpios
-+  - resets
-+  - reset-names
-+  - vdd-mphy-supply
-+  - vddh-mphy-supply
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/gpio/gpio.h>
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    #include <dt-bindings/interrupt-controller/irq.h>
-+
-+    soc {
-+        #address-cells = <2>;
-+        #size-cells = <2>;
-+
-+        ufs@3c400000 {
-+            compatible = "google,lga-ufs";
-+            reg = <0x0 0x3c400000 0x0 0x10000>,
-+                  <0x0 0x3c410000 0x0 0x10000>,
-+                  <0x0 0x3c700000 0x0 0xa000>;
-+            reg-names = "hci", "top", "phy-sram";
-+            clocks = <&hsios_ufs_ref_clk>,
-+                     <&hsios_ufs_aux_clk>;
-+            clock-names = "ref", "aux";
-+            interrupts-extended = <&hsios_multicast_aggr_6_intr 17>,
-+                                  <&gic GIC_SPI 542 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 543 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 544 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 545 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 546 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 547 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 548 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 549 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 550 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 551 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 552 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 553 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 554 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 555 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 556 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 557 IRQ_TYPE_LEVEL_HIGH 0>;
-+            interrupt-names = "hci",
-+                              "mcq-iag0", "mcq-iag1", "mcq-iag2",
-+                              "mcq-iag3", "mcq-iag4", "mcq-iag5",
-+                              "mcq-iag6", "mcq-iag7", "mcq-iag8",
-+                              "mcq-iag9", "mcq-iag10", "mcq-iag11",
-+                              "mcq-iag12", "mcq-iag13", "mcq-iag14",
-+                              "mcq-iag15";
-+            pinctrl-0 = <&hsios_stby_ufs_refclk>;
-+            pinctrl-names = "default";
-+            power-domains = <&hsios_ufs_pd>;
-+            reset-gpios = <&hsios_pinctrl 0 GPIO_ACTIVE_LOW>;
-+            resets = <&hsios_ufs_phy_rst>;
-+            reset-names = "phy";
-+            vdd-mphy-supply = <&ldo_1s_reg>;
-+            vddh-mphy-supply = <&ldo_24s_reg>;
-+        };
-+    };
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 89e33ec33fda..9bc4a17418f7 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -11615,6 +11615,7 @@ F:	Documentation/devicetree/bindings/clock/google,gs101-clock.yaml
- F:	Documentation/devicetree/bindings/mailbox/google,lga-mailbox-array.yaml
- F:	Documentation/devicetree/bindings/phy/google,lga-usb-phy.yaml
- F:	Documentation/devicetree/bindings/soc/google/google,gs101-pmu-intr-gen.yaml
-+F:	Documentation/devicetree/bindings/ufs/google,lga-ufs.yaml
- F:	Documentation/devicetree/bindings/usb/google,lga-dwc3.yaml
- F:	arch/arm64/boot/dts/exynos/google/
- F:	arch/arm64/boot/dts/google/
+diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
+index 24a2b8f14ccf..e228fa2f7a03 100644
+--- a/drivers/ufs/core/ufshcd.c
++++ b/drivers/ufs/core/ufshcd.c
+@@ -693,7 +693,7 @@ static void ufshcd_print_host_state(struct ufs_hba *hba)
+ 		hba->eh_flags, hba->req_abort_count);
+ 	dev_err(hba->dev, "hba->ufs_version=0x%x, Host capabilities=0x%x, caps=0x%x\n",
+ 		hba->ufs_version, hba->capabilities, hba->caps);
+-	dev_err(hba->dev, "quirks=0x%x, dev. quirks=0x%x\n", hba->quirks,
++	dev_err(hba->dev, "quirks=0x%llx, dev. quirks=0x%x\n", hba->quirks,
+ 		hba->dev_quirks);
+ 	if (sdev_ufs)
+ 		dev_err(hba->dev, "UFS dev info: %.8s %.16s rev %.4s\n",
+diff --git a/drivers/ufs/host/ufs-exynos.h b/drivers/ufs/host/ufs-exynos.h
+index abe7e472759e..2e2c2b435c52 100644
+--- a/drivers/ufs/host/ufs-exynos.h
++++ b/drivers/ufs/host/ufs-exynos.h
+@@ -179,7 +179,7 @@ struct exynos_ufs_uic_attr {
+ struct exynos_ufs_drv_data {
+ 	const struct ufs_hba_variant_ops *vops;
+ 	struct exynos_ufs_uic_attr *uic_attr;
+-	unsigned int quirks;
++	u64 quirks;
+ 	unsigned int opts;
+ 	u32 iocc_mask;
+ 	/* SoC's specific operations */
+diff --git a/drivers/ufs/host/ufs-qcom.h b/drivers/ufs/host/ufs-qcom.h
+index d2647695abe3..b8e663c2a4cd 100644
+--- a/drivers/ufs/host/ufs-qcom.h
++++ b/drivers/ufs/host/ufs-qcom.h
+@@ -368,7 +368,7 @@ struct ufs_qcom_host {
+ };
+ 
+ struct ufs_qcom_drvdata {
+-	enum ufshcd_quirks quirks;
++	u64 quirks;
+ 	bool no_phy_retention;
+ 	const struct ufs_hba_variant_ops *vops;
+ };
+diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
+index 41431b4c690e..b5327dc1d021 100644
+--- a/include/ufs/ufshcd.h
++++ b/include/ufs/ufshcd.h
+@@ -13,6 +13,7 @@
+ #define _UFSHCD_H
+ 
+ #include <linux/bitfield.h>
++#include <linux/bits.h>
+ #include <linux/blk-crypto-profile.h>
+ #include <linux/blk-mq.h>
+ #include <linux/devfreq.h>
+@@ -653,13 +654,13 @@ enum ufshcd_pmc_policy {
+ 
+ enum ufshcd_quirks {
+ 	/* Interrupt aggregation support is broken */
+-	UFSHCD_QUIRK_BROKEN_INTR_AGGR			= 1 << 0,
++	UFSHCD_QUIRK_BROKEN_INTR_AGGR			= BIT_ULL(0),
+ 
+ 	/*
+ 	 * delay before each dme command is required as the unipro
+ 	 * layer has shown instabilities
+ 	 */
+-	UFSHCD_QUIRK_DELAY_BEFORE_DME_CMDS		= 1 << 1,
++	UFSHCD_QUIRK_DELAY_BEFORE_DME_CMDS		= BIT_ULL(1),
+ 
+ 	/*
+ 	 * If UFS host controller is having issue in processing LCC (Line
+@@ -668,21 +669,21 @@ enum ufshcd_quirks {
+ 	 * the LCC transmission on UFS device (by clearing TX_LCC_ENABLE
+ 	 * attribute of device to 0).
+ 	 */
+-	UFSHCD_QUIRK_BROKEN_LCC				= 1 << 2,
++	UFSHCD_QUIRK_BROKEN_LCC				= BIT_ULL(2),
+ 
+ 	/*
+ 	 * The attribute PA_RXHSUNTERMCAP specifies whether or not the
+ 	 * inbound Link supports unterminated line in HS mode. Setting this
+ 	 * attribute to 1 fixes moving to HS gear.
+ 	 */
+-	UFSHCD_QUIRK_BROKEN_PA_RXHSUNTERMCAP		= 1 << 3,
++	UFSHCD_QUIRK_BROKEN_PA_RXHSUNTERMCAP		= BIT_ULL(3),
+ 
+ 	/*
+ 	 * This quirk needs to be enabled if the host controller only allows
+ 	 * accessing the peer dme attributes in AUTO mode (FAST AUTO or
+ 	 * SLOW AUTO).
+ 	 */
+-	UFSHCD_QUIRK_DME_PEER_ACCESS_AUTO_MODE		= 1 << 4,
++	UFSHCD_QUIRK_DME_PEER_ACCESS_AUTO_MODE		= BIT_ULL(4),
+ 
+ 	/*
+ 	 * This quirk needs to be enabled if the host controller doesn't
+@@ -690,77 +691,77 @@ enum ufshcd_quirks {
+ 	 * is enabled, standard UFS host driver will call the vendor specific
+ 	 * ops (get_ufs_hci_version) to get the correct version.
+ 	 */
+-	UFSHCD_QUIRK_BROKEN_UFS_HCI_VERSION		= 1 << 5,
++	UFSHCD_QUIRK_BROKEN_UFS_HCI_VERSION		= BIT_ULL(5),
+ 
+ 	/*
+ 	 * Clear handling for transfer/task request list is just opposite.
+ 	 */
+-	UFSHCI_QUIRK_BROKEN_REQ_LIST_CLR		= 1 << 6,
++	UFSHCI_QUIRK_BROKEN_REQ_LIST_CLR		= BIT_ULL(6),
+ 
+ 	/*
+ 	 * This quirk needs to be enabled if host controller doesn't allow
+ 	 * that the interrupt aggregation timer and counter are reset by s/w.
+ 	 */
+-	UFSHCI_QUIRK_SKIP_RESET_INTR_AGGR		= 1 << 7,
++	UFSHCI_QUIRK_SKIP_RESET_INTR_AGGR		= BIT_ULL(7),
+ 
+ 	/*
+ 	 * This quirks needs to be enabled if host controller cannot be
+ 	 * enabled via HCE register.
+ 	 */
+-	UFSHCI_QUIRK_BROKEN_HCE				= 1 << 8,
++	UFSHCI_QUIRK_BROKEN_HCE				= BIT_ULL(8),
+ 
+ 	/*
+ 	 * This quirk needs to be enabled if the host controller regards
+ 	 * resolution of the values of PRDTO and PRDTL in UTRD as byte.
+ 	 */
+-	UFSHCD_QUIRK_PRDT_BYTE_GRAN			= 1 << 9,
++	UFSHCD_QUIRK_PRDT_BYTE_GRAN			= BIT_ULL(9),
+ 
+ 	/*
+ 	 * This quirk needs to be enabled if the host controller reports
+ 	 * OCS FATAL ERROR with device error through sense data
+ 	 */
+-	UFSHCD_QUIRK_BROKEN_OCS_FATAL_ERROR		= 1 << 10,
++	UFSHCD_QUIRK_BROKEN_OCS_FATAL_ERROR		= BIT_ULL(10),
+ 
+ 	/*
+ 	 * This quirk needs to be enabled if the host controller has
+ 	 * auto-hibernate capability but it doesn't work.
+ 	 */
+-	UFSHCD_QUIRK_BROKEN_AUTO_HIBERN8		= 1 << 11,
++	UFSHCD_QUIRK_BROKEN_AUTO_HIBERN8		= BIT_ULL(11),
+ 
+ 	/*
+ 	 * This quirk needs to disable manual flush for write booster
+ 	 */
+-	UFSHCI_QUIRK_SKIP_MANUAL_WB_FLUSH_CTRL		= 1 << 12,
++	UFSHCI_QUIRK_SKIP_MANUAL_WB_FLUSH_CTRL		= BIT_ULL(12),
+ 
+ 	/*
+ 	 * This quirk needs to disable unipro timeout values
+ 	 * before power mode change
+ 	 */
+-	UFSHCD_QUIRK_SKIP_DEF_UNIPRO_TIMEOUT_SETTING = 1 << 13,
++	UFSHCD_QUIRK_SKIP_DEF_UNIPRO_TIMEOUT_SETTING	= BIT_ULL(13),
+ 
+ 	/*
+ 	 * This quirk needs to be enabled if the host controller does not
+ 	 * support UIC command
+ 	 */
+-	UFSHCD_QUIRK_BROKEN_UIC_CMD			= 1 << 15,
++	UFSHCD_QUIRK_BROKEN_UIC_CMD			= BIT_ULL(15),
+ 
+ 	/*
+ 	 * This quirk needs to be enabled if the host controller cannot
+ 	 * support physical host configuration.
+ 	 */
+-	UFSHCD_QUIRK_SKIP_PH_CONFIGURATION		= 1 << 16,
++	UFSHCD_QUIRK_SKIP_PH_CONFIGURATION		= BIT_ULL(16),
+ 
+ 	/*
+ 	 * This quirk needs to be enabled if the host controller has
+ 	 * auto-hibernate capability but it's FASTAUTO only.
+ 	 */
+-	UFSHCD_QUIRK_HIBERN_FASTAUTO			= 1 << 18,
++	UFSHCD_QUIRK_HIBERN_FASTAUTO			= BIT_ULL(18),
+ 
+ 	/*
+ 	 * This quirk needs to be enabled if the host controller needs
+ 	 * to reinit the device after switching to maximum gear.
+ 	 */
+-	UFSHCD_QUIRK_REINIT_AFTER_MAX_GEAR_SWITCH       = 1 << 19,
++	UFSHCD_QUIRK_REINIT_AFTER_MAX_GEAR_SWITCH	= BIT_ULL(19),
+ 
+ 	/*
+ 	 * Some host raises interrupt (per queue) in addition to
+@@ -768,13 +769,13 @@ enum ufshcd_quirks {
+ 	 * Enabling this quirk disables CQES and IAGES and uses per-queue
+ 	 * interrupts.
+ 	 */
+-	UFSHCD_QUIRK_MCQ_BROKEN_INTR			= 1 << 20,
++	UFSHCD_QUIRK_MCQ_BROKEN_INTR			= BIT_ULL(20),
+ 
+ 	/*
+ 	 * Some host does not implement SQ Run Time Command (SQRTC) register
+ 	 * thus need this quirk to skip related flow.
+ 	 */
+-	UFSHCD_QUIRK_MCQ_BROKEN_RTC			= 1 << 21,
++	UFSHCD_QUIRK_MCQ_BROKEN_RTC			= BIT_ULL(21),
+ 
+ 	/*
+ 	 * This quirk needs to be enabled if the host controller supports inline
+@@ -783,14 +784,14 @@ enum ufshcd_quirks {
+ 	 * enabled, the standard code won't initialize the blk_crypto_profile;
+ 	 * ufs_hba_variant_ops::init() must do it instead.
+ 	 */
+-	UFSHCD_QUIRK_CUSTOM_CRYPTO_PROFILE		= 1 << 22,
++	UFSHCD_QUIRK_CUSTOM_CRYPTO_PROFILE		= BIT_ULL(22),
+ 
+ 	/*
+ 	 * This quirk needs to be enabled if the host controller supports inline
+ 	 * encryption but does not support the CRYPTO_GENERAL_ENABLE bit, i.e.
+ 	 * host controller initialization fails if that bit is set.
+ 	 */
+-	UFSHCD_QUIRK_BROKEN_CRYPTO_ENABLE		= 1 << 23,
++	UFSHCD_QUIRK_BROKEN_CRYPTO_ENABLE		= BIT_ULL(23),
+ 
+ 	/*
+ 	 * This quirk needs to be enabled if the host controller driver copies
+@@ -798,7 +799,7 @@ enum ufshcd_quirks {
+ 	 * and therefore the PRDT should be zeroized after each request (as per
+ 	 * the standard best practice for managing keys).
+ 	 */
+-	UFSHCD_QUIRK_KEYS_IN_PRDT			= 1 << 24,
++	UFSHCD_QUIRK_KEYS_IN_PRDT			= BIT_ULL(24),
+ 
+ 	/*
+ 	 * This quirk indicates that the controller reports the value 1 (not
+@@ -806,27 +807,27 @@ enum ufshcd_quirks {
+ 	 * Controller Capabilities register although it supports the legacy
+ 	 * single doorbell mode.
+ 	 */
+-	UFSHCD_QUIRK_BROKEN_LSDBS_CAP			= 1 << 25,
++	UFSHCD_QUIRK_BROKEN_LSDBS_CAP			= BIT_ULL(25),
+ 
+ 	/*
+ 	 * This quirk indicates that DME_LINKSTARTUP should not be issued a 2nd
+ 	 * time (refer link_startup_again) after the 1st time was successful,
+ 	 * because it causes link startup to become unreliable.
+ 	 */
+-	UFSHCD_QUIRK_PERFORM_LINK_STARTUP_ONCE		= 1 << 26,
++	UFSHCD_QUIRK_PERFORM_LINK_STARTUP_ONCE		= BIT_ULL(26),
+ 
+ 	/*
+ 	 * On some platforms, the VCC regulator has a slow ramp-up time. Add a
+ 	 * delay after enabling VCC to ensure it's stable.
+ 	 */
+-	UFSHCD_QUIRK_VCC_ON_DELAY			= 1 << 27,
++	UFSHCD_QUIRK_VCC_ON_DELAY			= BIT_ULL(27),
+ 
+ 	/*
+ 	 * This quirk indicates that Host supports TX Equalization Training
+ 	 * (EQTR) using Adapt L0L1L2L3 length which is larger than what is
+ 	 * allowed by M-PHY spec ver 6.0.
+ 	 */
+-	UFSHCD_QUIRK_EXTENDED_TX_EQTR_ADAPT_LENGTH_L0L1L2L3	= 1 << 28,
++	UFSHCD_QUIRK_EXTENDED_TX_EQTR_ADAPT_LENGTH_L0L1L2L3	= BIT_ULL(28),
+ };
+ 
+ enum ufshcd_caps {
+@@ -1171,7 +1172,7 @@ struct ufs_hba {
+ 	bool is_irq_enabled;
+ 	enum ufs_ref_clk_freq dev_ref_clk_freq;
+ 
+-	unsigned int quirks;	/* Deviations from standard UFSHCI spec. */
++	u64 quirks;	/* Deviations from standard UFSHCI spec. */
+ 
+ 	/* Device deviations from standard UFS device spec. */
+ 	unsigned int dev_quirks;
 
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
