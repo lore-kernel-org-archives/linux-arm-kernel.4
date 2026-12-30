@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40D81606A335
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 12:50:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D691606A682
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 12:52:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GUVHEgDh;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=aMmQ40uN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SUHjJON2;
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=TVrSutLu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
@@ -14,89 +14,81 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=238qFgEGI3kQtlPEVTdbDHGjQvxgBQaTlM+FhwHeVGU=; b=GUVHEgDhw90Vj8HkPevn6yZlRB
-	35IStv98/+Suf3OagX1PGyX0bf6xtsu5b9jrTz4pc/sLAoTtIIu5YA9ukgBZT3C4kL51pnU3FFGDC
-	bpiFJaPg4WEw3orz9Ve38PFaYItbJm8X5ESTWGcbDlAuBGJ7B/vq4IgaDXScIIzBZl+6EQjJEylPs
-	7ueFnsGOrFO4C/Uu/iA2udh4SzIW4W9PNCmxUtRL4xMoca1qj23naeSFDVoY4T7KbpkKR7ydF0+MA
-	eMnSXQc10WFrAOKP1iz8JggEfz/yRSE3X0zJqVOx8LRTIY28xOb0Hg6OwHZgZ38bfQHlgnIFre5Xn
-	6kpJ1BxA==;
+	bh=3X+9kGq7K0+0j95iUcdNynNBQtar+jWu8Q6iax9iVRo=; b=SUHjJON2bCepVwrhfxXO+oesQ1
+	mts+Pfo+EmjjHXlykrDV5thGY7krwQqZ7fqkyeh4PcRc2/K8ruPiY2rSWcK18/ZpnJoIL+ExtxK3T
+	UMct0BD02teRIhTKAWOkjrWGIafjw4bJKv+3JQpG6TMCMpaXaOWVE/7ou05Drs/mN6TWqjVB0C/Jk
+	atb4cpM10Y7sCI0HnGbAA7gtgfkHtk3QALGX9Kklx/SkRSjm/OnX+zViXDuhZQFuWkADMj25y0yS6
+	6Gx5jVrOs4+pGCprzWtxyWZH7xZRHai6W9koC52wGqMo3ncyK+cf3L7RZ0SczvoZxmytQlm4b7yf+
+	zlh2kupA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xit8a-00000005e4x-032z;
-	Wed, 30 Dec 2026 12:50:40 +0000
-Received: from mail-wm1-x32e.google.com ([2a00:1450:4864:20::32e])
+	id 1xitA5-00000005eE4-1AzG;
+	Wed, 30 Dec 2026 12:52:13 +0000
+Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xit8X-00000005e4G-37cK
+	id 1xitA2-00000005eD3-1Bqx
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 30 Dec 2026 12:50:38 +0000
-Received: by mail-wm1-x32e.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so65022535e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 30 Dec 2026 04:50:37 -0800 (PST)
+	Wed, 30 Dec 2026 12:52:11 +0000
+Received: by mail-wm1-x332.google.com with SMTP id 5b1f17b1804b1-4bdd1aca7c7so44643625e9.2
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 30 Dec 2026 04:52:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1798635036; x=1799239836; darn=lists.infradead.org;
+        d=pereq.eu; s=google; t=1798635128; x=1799239928; darn=lists.infradead.org;
         h=content-disposition:content-type:mime-version:message-id:subject:cc
          :to:from:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=238qFgEGI3kQtlPEVTdbDHGjQvxgBQaTlM+FhwHeVGU=;
-        b=aMmQ40uNnw3mf24yr64sRKLUmEzJF8LkSVGgIoF16m/wtw1v3sHCqoBpX+gY6ioBFT
-         kVhWg+T5zb/zpyoNVlpvfcoeUICSTDUOWTKVhHvYEXMB6fmuX9eBusZM0C6nIER+Vs07
-         vnBk7NR0Ig1RM7gjOY0kFhz7GmxDiU8hAo9/I6YjhUaBZDYCGU3wjah1IC32hAcE413B
-         q3+lMcoW752vR9IjpeSzoJ2hxOiSIjIrkbRhRwuzQX1AgqELx2J+erQBmuiXGfQFsZRF
-         Sts0+ILmqTdu7JLlJhGkBoyW6nd3BbUGvHqyoSzW1WMG02jGbrnHtcBVdmYtAkR+x8Lw
-         Atow==
+        bh=3X+9kGq7K0+0j95iUcdNynNBQtar+jWu8Q6iax9iVRo=;
+        b=TVrSutLu7t/p7IMzEAEkuzn0KlqmCL4cLgyk2+0JzJiVUGSK2gwZ+5m52yqZ2ZTXRr
+         wXwr7N4CfBHN6DhNncYdCx4UpHeSUjYSt62HHKpN3Vk2kDsJDDPxH3NOA+UjL5F9neAN
+         q31AQVEiUkh47Y8TBi2vtlV+++j6nKcskUHl8UYyeL0I10WNbmz5tylAnaxwbZAfmZI8
+         iTnjGcXRKgcRFFdDSPANK2U97ICZruLdtsj9sUWTUJYXJDcHAW5TN6GbStqnz4bd914m
+         P/nBOdlhtCDeDCMgwiFEphm8tNyLBClDFy9FE1SYf2bnGlyTiPeCn8of+3yUm7ZsrJeo
+         rMDw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798635036; x=1799239836;
+        d=1e100.net; s=20260707; t=1798635128; x=1799239928;
         h=content-disposition:content-type:mime-version:message-id:subject:cc
          :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=238qFgEGI3kQtlPEVTdbDHGjQvxgBQaTlM+FhwHeVGU=;
-        b=MoW6n/E1QxjLqGk0wtYkp3VsmC13n1j/uKGwaC4elTYu+F5GqiwJ4rZtynicM4LKjg
-         WVUuuN2V5+Rg3FXqv8PEm+kkVepvHy5eyI+KnXrN2FLeIylDFV2yYI+GKKOCT6P25hcz
-         S2MoY0UEszCc5n/57ZcUbYc4d2ZkObOOMFU20dTIy4Drq1/9hTL34TjTZp7Ox/TuH5X7
-         vAvMb+QnhbqP4rEOMXxacbBoKIWdnDFfXD93JvkHGjKewQB4rqu55+v0zp1LNzyeFw9T
-         arR1vRpFyvRHbr0u4+IubUwDe5YdkGUCty9uhLSAtsz9UDb/1OQ4sCTkZwP/vXuAplWm
-         tKwg==
-X-Forwarded-Encrypted: i=1; AL+hErHlfcczU+LYk1GSBUouU3QraIpsZq8rD58PcOVq3MdRVNxmh8wbkDxzekRatUTv5qb6XSYl47Zxp27rE2r0mvAU@lists.infradead.org
-X-Gm-Message-State: AB4q+uHMqyhC7qZqFxgTfsqixNh2g1g/KGrcml/F77Ktzy0RVeb9UMUL
-	Mz50XdlkB1/pKjrDzhG7gLH4E07bv3g56zFKcqMN+5tWwAxlj1XVrG9v8g+v0dh9aco=
-X-Gm-Gg: AZFdTZcdTrq9Nle50gn8UL+kzDmEk1aDuvlcMXYUxL7EClCG8kIDiP/86XLAf70/smO
-	iQnvkZ83I6bxT1EW6TBZjs3J3fotaAtRoHITUBap82AxwuVQcHVh29npSWoB9aXCw0BVJx/tfu9
-	Y7TX26a6etcubcnoGJiSjMEpWFq/Av2H2R0Brh5fVPFUPjk+UBqJAU6xVNtOYJW1bJ15dHR5sjG
-	cIfDnxde9AcPNJIFJ9hELL5so5PGWEbotskOY1blK6jb1MFWjZ51xCKSiq8xbB1WpErXGbY6x4u
-	LAriNQNXg1nfJt4zc+/Wj0A0c3vxImafGs1sunbjimNvZ04AZMxf7R+q7aXTdQk4iHbKmQIBmCT
-	8LIgA4yC3tbN0dP8DADJOCDS6laOhR7n821HRkaYKjTcQ5u9PYuEdHNdYUsMtysMJflQtrxQF9x
-	qgHNz/Z4NmWdFEcade/j707ZQHBaJeUpD3i2ddStEfHt5+sQDMQfVEcBppl9CjCAdBmOmuhPMBY
-	SYESdLLGndCxTmwrw44+BKhfyDQn4vlOOigst+OI6uKpgh44VQmQRN4GiCCUIhUhmA6/xL6HRGH
-	2HqQOb6xa6uQCMyQxo9LWlYqLjP7FpSVmZ3HWo4m
-X-Received: by 2002:a05:600c:37c8:b0:4bd:a1d9:f159 with SMTP id 5b1f17b1804b1-4bdcf895613mr423630095e9.6.1798635035724;
-        Wed, 30 Dec 2026 04:50:35 -0800 (PST)
+        bh=3X+9kGq7K0+0j95iUcdNynNBQtar+jWu8Q6iax9iVRo=;
+        b=Fm02I+qcY/j+5txSq40ygMbBh9UWQBmr6E3JgqBIx5EKpr5ayuHNzfNB/GffT1L7wa
+         CRuG8ntYv6Uc8Atj03jVyXI/NgPZJ1efYMmYk4ke3HED8AAWr+9FNM/9yOfMxqgXz30F
+         KFYQ7w+ZB55M197Egwjg1KcV/0gHd+Sn7tMY3qXoAhbOFFiaTvhAS8VsP1nU/i1jhbCT
+         3+SFy9AS9w7f9hvIVjQyKvoIz9vA7coZTKn0OuA5Ntp+y5NYH8duNYnZLfbwurxvKphk
+         jcl8zDP8XUCDQeoE/v0AxbJtSiqYe/d0+qSg9qsCFfY7b1RmWsnzbEoXf6D6qGX4vKOP
+         xQNA==
+X-Forwarded-Encrypted: i=1; AL+hErHobAGYdqSdJC2J20D0aKNRjZQm5TOevRY17ItfwJ0niGVMe0CYptxunTYvvbTc+0a+D6NVRPZxQwp0njSAPISV@lists.infradead.org
+X-Gm-Message-State: AB4q+uFMKGQqm0LUCzTHaDeOjm5DVu+Zfhd3ZnuJQlx/2ZtZXBRBQiAw
+	dy4rlbyk5/wA9EB8rl5TuLVS6OV9DYAJuKnAfTIQfNToIY7AI//db6ogjPdpYfA0z7g=
+X-Gm-Gg: AZFdTZfFnlgOvZOecagCLf0lDLyL8YUdmvWcgZQw7+DAMi9l9j/fRgf291wL4wVoa7t
+	Qz6PIJP5hBGEYOxEeWmi016Hg5II2h+Bsb1pdjfHNIRhVHIw6LClWZm2Rdq0Lp14XDDNTyapzvW
+	fOMb8yWNcCcK3TqPfGF5XI1z9p0PLceMBN6o8MTqSqBJzoOs2ewmzaGvvlSbNup/S3RZEd+Ggho
+	7TITIxYKtuqbp4H8Uk6/BZ3sqo+HkMlHk2wxd2FLOED9vcTFB0zCyf2agNI1Hu2DNVk5dVqT6Qf
+	pBkArputNaG35rRBOLsw6TVjnaEP5RO49OLLLgFwTfufAJYWwzZZlAk2RMhMbk9exm8QzLa93Dm
+	zJpBw5xSrkN85MlPJlMH86+DEZ9Jg8rK3+ImTIRUtXHiTcGV0OKve0rH28kDJHeeHboxb+kPwso
+	OTmpDvv5dFNvl1vPgYT7TjnKDqNU6e4vsiMQNlVbWt3z1+OyzozsC0AoqCQvzFKIu+wuOb2qh1m
+	bKBvB+IxT/Um3Eq4IqC2m1B0O8UV65KLHWBXOdWlpPTgewCVqrRT7V5d+Y8cLWkFg+Um0Bvn/Id
+	DMrIGW3cQbafBiNCUEJM8mbvAkkVA2A7ujr0kxaS
+X-Received: by 2002:a05:600c:1989:b0:4bd:ca2d:63fe with SMTP id 5b1f17b1804b1-4bdcf8b782cmr402258905e9.7.1798635128464;
+        Wed, 30 Dec 2026 04:52:08 -0800 (PST)
 Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdd83888d2sm512387115e9.4.2026.12.30.04.50.33
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a20esm735243605e9.11.2026.12.30.04.52.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 04:50:35 -0800 (PST)
-Date: Wed, 30 Dec 2026 15:50:31 +0300
+        Wed, 30 Dec 2026 04:52:08 -0800 (PST)
+Date: Wed, 30 Dec 2026 15:52:04 +0300
 From: Dan Carpenter <dan@pereq.eu>
-To: Dave Stevenson <dave.stevenson@raspberrypi.com>
-Cc: Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Alexander Winkowski <dereference23@outlook.com>,
-	Juerg Haefliger <juerg.haefliger@canonical.com>,
-	Phil Elwell <phil@raspberrypi.com>,
-	Jai Luthra <jai.luthra@ideasonboard.com>,
-	linux-kernel@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	Kieran Bingham <kieran.bingham@ideasonboard.com>,
-	Dom Cobley <popcornmix@gmail.com>
-Subject: [PATCH] platform/raspberrypi: vc-sm-cma: fix error pointer
- dereferences in error path
-Message-ID: <azT-F0J711lSrwJt@stanley.mountain>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: [PATCH] regulator: mt6373: fix error checking for irq_find_host()
+Message-ID: <azT-dH3nThxVDEsX@stanley.mountain>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_045037_825618_01DA2F1F 
-X-CRM114-Status: GOOD (  10.92  )
+X-CRM114-CacheID: sfid-20261230_045210_333717_1862C9B1 
+X-CRM114-Status: GOOD (  15.08  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -111,40 +103,35 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If dma_buf_attach() or dma_buf_map_sgt_unlocked() fail, then the error
-handling checks "attach" and "sgt" for NULL and passes the error
-pointers to dma_buf_detach() and dma_buf_unmap_sgt_unlocked().  Set
-them to NULL before the goto.
+The irq_find_host() function returns NULL on failure, not an error
+pointer, so the IS_ERR() check never triggers and we dereference a NULL
+domain on the next line.  Check for NULL instead.
 
-Fixes: b67867ec7ed5 ("platform/raspberrypi: Add VideoCore shared memory support")
+Fixes: 688326acd545 ("regulator: Add support for MediaTek MT6373 SPMI PMIC Regulators")
 Signed-off-by: Dan Carpenter <dan@pereq.eu>
 ---
- drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/regulator/mt6373-regulator.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c b/drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c
-index 7ba6e1f2aa6aa..d9535b88f936e 100644
---- a/drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c
-+++ b/drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c
-@@ -431,12 +431,14 @@ vc_sm_cma_import_dmabuf_internal(struct dma_buf *dma_buf,
- 	attach = dma_buf_attach(dma_buf, &sm_state->device->dev);
- 	if (IS_ERR(attach)) {
- 		ret = PTR_ERR(attach);
-+		attach = NULL;
- 		goto error;
- 	}
+diff --git a/drivers/regulator/mt6373-regulator.c b/drivers/regulator/mt6373-regulator.c
+index 780c51f2f4f86..a4ca53ed78581 100644
+--- a/drivers/regulator/mt6373-regulator.c
++++ b/drivers/regulator/mt6373-regulator.c
+@@ -646,8 +646,8 @@ static int mt6373_regulator_probe(struct platform_device *pdev)
  
- 	sgt = dma_buf_map_sgt_unlocked(attach, DMA_BIDIRECTIONAL);
- 	if (IS_ERR(sgt)) {
- 		ret = PTR_ERR(sgt);
-+		sgt = NULL;
- 		goto error;
- 	}
+ 	domain = irq_find_host(interrupt_parent);
+ 	of_node_put(interrupt_parent);
+-	if (IS_ERR(domain))
+-		return PTR_ERR(domain);
++	if (!domain)
++		return -ENODEV;
+ 
+ 	fwspec.fwnode = domain->fwnode;
  
 -- 
 2.55.0
