@@ -2,98 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB6DE606A335
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 11:38:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9AD6606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 11:57:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B9bdNF9X;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KR7hUG1C
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MZT/bvLM;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=INPR9dm+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=vMyVwx5e7XmAY4Qk5+xyox6EJwXghSI2uU1Ck05wMG8=; b=B9bdNF9XFs4UlV
-	greM0on0C4+rTCSz88xG8p/trhOEIkiVP6H9K5Q6IRW9ZG0yuubYqYgAumX/lAtDDom1nnzHAjFbW
-	Ldwp7ZiMowTv63m1UI+N6TTnggD/+WitdWmIvFjLtq6bV7XjEsk0MZ+6lDVKhER8bL2GTv+95BnII
-	h0EOEsHLaUK+YMQgux3iIwuPsIFONX1Q/6M84gkpEny0l4zwmpBJizp0hk3ZfRh5V0WreTG8Ms3+P
-	yAfssJZEoH+SmGzxWzPWBLCBGx3SU9ArcBzNOjV/uAvGo8i5M95Ex2yBqY4KbXFCf2nUuRxcCU7uG
-	NQi9zYINBEdYLFfPsBwg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From
+	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=F7UqbCTjGj/VXJ8Vp4rsFtvCHffvDnDsarLsugUeI6Q=; b=MZT/bvLM+wYglKb2DkskFZ6QZ5
+	LQrzsJvtatAheeO4MKhr+2gwcgCac1Ngknak39vE9BQahe2xmu8jdgoadgzKLlwrP58Yc7gC8ShpK
+	wQIBnrh6TfS5MNSm6UDOeVZatz5mK6YRyrGYUPW85hZ/QaF5zBXRUDWb3pqMHAmRc7mHBZl4vJVks
+	KpaXNwpnTBeqaowv1rIntwSep47K6DiIbTgPPzvsBUUleUeR1bya7CW1+k434FfJMju/wR6XecSdA
+	ZSX56pct2dMj6/Tl+AoAvRyPMYLbfjqo9BlHr6h6Iyd3H9REjoGm5i1WU1rA9zT0Yr+6vLd17qn1D
+	gAAbMEtw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xis0P-00000005Wfs-2mdF;
-	Wed, 30 Dec 2026 11:38:09 +0000
-Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
+	id 1xisIs-00000005Y4O-0FCQ;
+	Wed, 30 Dec 2026 11:57:14 +0000
+Received: from mailgw02.mediatek.com ([216.200.240.185])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xirzX-00000005W4W-3vWn
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 30 Dec 2026 11:37:17 +0000
-Received: by mail-wm1-x333.google.com with SMTP id 5b1f17b1804b1-4bf379eea15so17670185e9.2
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 30 Dec 2026 03:37:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798630634; x=1799235434; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vMyVwx5e7XmAY4Qk5+xyox6EJwXghSI2uU1Ck05wMG8=;
-        b=KR7hUG1Ctcqu1Q78YJ6YEW+vPYtukYpsCiDtkYtCroF/rQ3AaBQuSvcNFmnaja3vVl
-         CpVIbGfcCbR8He490/f6RfDjc3xOBvyMgnfgK8bQdKqjPEQlHLh92BMRJ3mq3+W5tHwk
-         87mC8tIL2KjHXNNmUjHmh1fr8vQILh1zkqOOqVVWILN3oZD8BTf3YzOSNc33iM8qCBrA
-         lRrwxf0+N6yXO9Iei+aeYXdEz7Kfn3BZ/CXGaqspkPKQGzJirP1pSZhwh+46Zwckzllv
-         z8dROmlZbPncidPwlDMHUb5RaIJYzi5BP/u64iu26FtbzUd1CDKyxj6Tw/TIhB4JF+0l
-         xrCQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798630634; x=1799235434;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vMyVwx5e7XmAY4Qk5+xyox6EJwXghSI2uU1Ck05wMG8=;
-        b=BTx1d29e5RvlFaRF3lr946K5lVhsfQTVizCa3g2cFnonSThFNHv4tpKgNHQzS8OjH/
-         QLIsaVciYljRLq3DcMWxSwbcEpFTVQJa29ePI969EV4JU71RS9Sdn4VZdE7OAyDBYFJk
-         5FBCAX+3YPrCBiNc7cqFt4Yp53n8pnzNQbxPEwyc+IiqrfyixaRzAhyWJLBr3lXRIYzt
-         hk/jHfNFLbEr2158Myb9swBatAaCcK9fCL93q6xCmtef0n9aHAwkqVOlbtdbJJb7joWg
-         q5s99aFu+Dv2VTye3rj9/F4KcHROU1dqvkVC/2YCeb5ATNJ+ecoF8ggzce7e/gpoC+w/
-         YR/Q==
-X-Forwarded-Encrypted: i=1; AL+hErENT2J5BoV+I8G10SKT/iF9FDoNqxtDaakSSMfiy5/s48x8raZlCagqw2or5qfEcbguXim1UFC5AIZOHs+qDvQ9@lists.infradead.org
-X-Gm-Message-State: AB4q+uFSAexpf9g7Vv9J7KS+Zl9Mz1aTwTG92BhdyDUJ4v4x1huvygrw
-	jy3TNc8Hc1lEVsiDpYss0BrRhvprIsz2wAjTn5y3uypo5EIU3IR5YFfw
-X-Gm-Gg: AZFdTZey7iRGLeT6X2CLrn25B/G2RVRQydSHgiXn3kEJ62R3uVB4YlSOUvigpGI3/L8
-	Y4G6sAYR6a/8zEy8viFNLqLNLwdPrihg2wpA4GvY+mhRMhwt0tNlXYttbiCYJcKsB24wNyo6YBz
-	LIR5OB+WWguGS0RZEXaWx7Z033xHkynyJkqvfhNknvwkwJeLNN+6YogHKmFLXoCAX0tiCpiOccz
-	eZhzC6EA7jD1LMWx+O8gwq+zaSB9Sql/NjeazGGS/nj6TfTvJ0qFOuSp7YRb9+RtnvnKHSNZvF5
-	bSMHC8+oNXR7z++AAo/6J1tzpBFbIYh2geZ8jW2ZLRj2QS6+ZbF+VE4CcJiurVZEod6qpUkIDj+
-	wyCIkbanrwc8ro5lIo1phmvBLZ/QX+USRI728QwLVE7McXeFaPSFMCfgMSw+46BRhLqRwDDWwgY
-	NoTaQVMJbbewqN0BhqTb2Z60YkhtzHWUTti9qB6uQ3VLyts2xAjlDwJnsTFdAl6UByJU2HOysM1
-	GY/BRGPDu+L7EyXapclA3GA3zGpv/CT/HxEWb84Z1lnpqI2cj9bPmOXAsD0fE4Gew/rndKZ0gOU
-	N6Q1Z5fTIEzkb60/MswX9WqbpvGNDJQy0H+v4ozJ9P5gkwsYNspILjHfZ7sux72tSRJ7KbVkJo7
-	tqNtL1x/gjemBq06SFV4ycsr6Hk1nf47ElaX3zudNZJqMJVi6g8/kuioYGQ3lpUAr7nL8xtdO
-X-Received: by 2002:a05:600c:1989:b0:4bd:b2e4:98a1 with SMTP id 5b1f17b1804b1-4bdcf8aae73mr397728315e9.14.1798630633890;
-        Wed, 30 Dec 2026 03:37:13 -0800 (PST)
-Received: from citron.bnl.ovh ([2001:861:44c1:870::1])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e93f2sm863584605e9.5.2026.12.30.03.37.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 03:37:12 -0800 (PST)
-From: Benoit DE RANCOURT <b2rancourt@gmail.com>
-To: Michael Riesch <michael.riesch@collabora.com>,
-	Mehdi Djait <mehdi.djait@linux.intel.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>
-Cc: linux-media@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] media: rockchip: rkcif: Fix RGB888 format mapping on CSI-2
-Date: Wed, 30 Dec 2026 12:37:09 +0100
-Message-ID: <20261230113709.1817123-3-b2rancourt@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261230113709.1817123-1-b2rancourt@gmail.com>
-References: <20261230113709.1817123-1-b2rancourt@gmail.com>
+	id 1xisIp-00000005Y3j-0Sgi;
+	Wed, 30 Dec 2026 11:57:12 +0000
+X-UUID: 20c22a30044811f2a170bf5142e12a73-20261230
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From:Subject:Message-ID; bh=F7UqbCTjGj/VXJ8Vp4rsFtvCHffvDnDsarLsugUeI6Q=;
+	b=INPR9dm+e7SuEUYK0k+1nUlt4F+M6KjpSc97EcKhQIzt290Wt53DXQSIMIHRCWwpZY0JmNJ85BwJ5ppfrZKuhwxiNTyd7+6KLKzEKUsQ0HvgiXgn8FfiTT/A4VB1BNKUhp16hbA2QqvFMM5mFgLKk64DnlnGy6ZXh/4dJYs4IV8=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:1e3b5b53-a5bf-47a1-b9dd-ee195baaa097,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:ffad41ac-e9fc-4b00-9ecb-cbeb8fae52de,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|160|836|865|888|898,TC:-5,Cont
+	ent:0|15|50|99,EDM:-3,IP:nil,URL:99|1,File:130|132|133,RT:0,Bulk:nil,QS:ni
+	l,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:
+	0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 20c22a30044811f2a170bf5142e12a73-20261230
+Received: from mtkmbs14n1.mediatek.inc [(172.21.101.75)] by mailgw02.mediatek.com
+	(envelope-from <peter.wang@mediatek.com>)
+	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1656429872; Wed, 30 Dec 2026 04:57:03 -0700
+Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
+ MTKMBS09N2.mediatek.inc (172.21.101.94) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 30 Dec 2026 19:57:01 +0800
+Received: from [10.233.130.16] (10.233.130.16) by mtkmbs11n2.mediatek.inc
+ (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Wed, 30 Dec 2026 19:57:00 +0800
+Message-ID: <e0374d88f10d8a26fd2f70dacbb227dd7d1ecf98.camel@mediatek.com>
+Subject: Re: [PATCH] arm64: dts: mediatek: mt8195: Set UFS lane count
+From: Peter Wang <peter.wang@mediatek.com>
+To: Pin-Chien Chuang <1a2b3c4d5e17@gmail.com>, Matthias Brugger
+	<matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>
+CC: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Rice Lee <ot_riceyj.lee@mediatek.com>,
+	Macpaul Lin <macpaul.lin@mediatek.com>, Eric Lin <ht.lin@mediatek.com>,
+	"Martin K. Petersen" <mkp@kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-mediatek@lists.infradead.org>, Geert Uytterhoeven
+	<geert+renesas@glider.be>, Koichiro Den <den@valinux.co.jp>
+Date: Wed, 30 Dec 2026 19:57:00 +0800
+In-Reply-To: <20261225164938.890426-1-1a2b3c4d5e17@gmail.com>
+References: <20261225164938.890426-1-1a2b3c4d5e17@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1.1 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_033716_062772_6B18F08C 
-X-CRM114-Status: GOOD (  17.35  )
+X-CRM114-CacheID: sfid-20261230_035711_158232_941F0DCE 
+X-CRM114-Status: GOOD (  12.68  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -105,93 +93,52 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The MEDIA_BUS_FMT_RGB888_1X24 code describes CSI-2 RGB888, which
-sends the blue component first. The CSI-2 capture path preserves
-the byte order, but the output format table associates that bus
-code with V4L2_PIX_FMT_RGB24, which describes red first in memory.
+On Sat, 2026-12-26 at 00:49 +0800, Pin-Chien Chuang wrote:
+> Since commit e72323f3b09f ("scsi: ufs: core: Configure only active
+> lanes
+> during link"), the UFS host controller fails to probe, so an ADLINK
+> LEC-MTK-I1200 (MT8195) can no longer mount its root file system:
+>=20
+> =C2=A0=C2=A0=C2=A0 ufshcd-mtk 11270000.ufshci: Tx lane mismatch [config,r=
+eported]
+> [2,1]
+> =C2=A0=C2=A0=C2=A0 ufshcd-mtk 11270000.ufshci: link startup failed -67
+> =C2=A0=C2=A0=C2=A0 ufshcd-mtk 11270000.ufshci: error -ENOLINK: Initializa=
+tion failed
+> with error -67
+> =C2=A0=C2=A0=C2=A0 ufshcd-mtk 11270000.ufshci: probe failed -67
+>=20
+> The SoC has one UFS lane per direction. MediaTek's factsheet for the
+> MT8395 (Genio 1200) lists the storage interface as "UFS 2.1, 1-lane"
+> [1].
+> Without lanes-per-direction, the UFS platform driver defaults to two
+> lanes. That had no effect until the core started to compare the
+> configured with the connected lanes.
+>=20
+> Set lanes-per-direction to 1. R-Car S4 had the same problem [2] and
+> got
+> the same fix in commit 8dc2615d5702 ("arm64: dts: renesas: r8a779f0:
+> Set
+> UFS lane count").
+>=20
+> Fixes: a28f98103890 ("scsi: arm64: dts: mediatek: mt8195: Add UFSHCI
+> node")
+> Link: https://www.mediatek.com/hubfs/Factsheet-Genio-1200.pdf=C2=A0 [1]
+> Link:
+> https://lore.kernel.org/20260911073058.253000-1-den@valinux.co.jp=C2=A0
+> [2]
+> Cc: stable@vger.kernel.org=C2=A0# 7.2+
+> Signed-off-by: Pin-Chien Chuang <1a2b3c4d5e17@gmail.com>
+> ---
 
-Use V4L2_PIX_FMT_BGR24 for MEDIA_BUS_FMT_RGB888_1X24 and swap the
-reverse association as well, as done in bcm2835-unicam. Warn once
-on the old combinations while continuing to accept them, since
-applications may already compensate for the component order.
-
-On an RK3566 with a TC358743 bridge at 1280x720p60, enumerating
-formats for MEDIA_BUS_FMT_RGB888_1X24 now returns BGR3. With color
-bars, the sampled components are in B, G, R order and match the
-reference to within one level per component. Selecting the old
-RGB3 combination still streams and produces the warning.
-
-Fixes: 1f2353f5a1af ("media: rockchip: rkcif: add support for rk3568 vicap mipi capture")
-Signed-off-by: Benoit DE RANCOURT <b2rancourt@gmail.com>
----
- .../platform/rockchip/rkcif/rkcif-capture-mipi.c  |  4 ++--
- .../media/platform/rockchip/rkcif/rkcif-stream.c  | 15 +++++++++++++++
- 2 files changed, 17 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c b/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
-index d3e396a..0e0839b 100644
---- a/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
-+++ b/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
-@@ -120,7 +120,7 @@ static const struct rkcif_output_fmt mipi_out_fmts[] = {
- 	},
- 	/* RGB formats */
- 	{
--		.fourcc = V4L2_PIX_FMT_RGB24,
-+		.fourcc = V4L2_PIX_FMT_BGR24,
- 		.mbus_code = MEDIA_BUS_FMT_RGB888_1X24,
- 		.depth = 24,
- 		.cplanes = 1,
-@@ -130,7 +130,7 @@ static const struct rkcif_output_fmt mipi_out_fmts[] = {
- 		},
- 	},
- 	{
--		.fourcc = V4L2_PIX_FMT_BGR24,
-+		.fourcc = V4L2_PIX_FMT_RGB24,
- 		.mbus_code = MEDIA_BUS_FMT_BGR888_1X24,
- 		.depth = 24,
- 		.cplanes = 1,
-diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-stream.c b/drivers/media/platform/rockchip/rkcif/rkcif-stream.c
-index b117ba5..b800cae 100644
---- a/drivers/media/platform/rockchip/rkcif/rkcif-stream.c
-+++ b/drivers/media/platform/rockchip/rkcif/rkcif-stream.c
-@@ -470,6 +470,7 @@ static int rkcif_stream_link_validate(struct media_link *link)
- {
- 	struct video_device *vdev =
- 		media_entity_to_video_device(link->sink->entity);
-+	const struct rkcif_output_fmt *fmt;
- 	struct v4l2_mbus_framefmt *source_fmt;
- 	struct v4l2_subdev *sd;
- 	struct v4l2_subdev_state *state;
-@@ -499,6 +500,20 @@ static int rkcif_stream_link_validate(struct media_link *link)
- 		goto out;
- 	}
- 
-+	/*
-+	 * Accept the old RGB24/BGR24 mappings for applications that already
-+	 * account for the component order themselves.
-+	 */
-+	fmt = rkcif_stream_find_output_fmt(stream, false, stream->pix.pixelformat);
-+	if (stream->interface->type == RKCIF_IF_MIPI && fmt &&
-+	    fmt->mipi.type == RKCIF_MIPI_TYPE_RGB888 &&
-+	    (source_fmt->code == MEDIA_BUS_FMT_RGB888_1X24 ||
-+	     source_fmt->code == MEDIA_BUS_FMT_BGR888_1X24) &&
-+	    fmt->mbus_code != source_fmt->code)
-+		dev_warn_once(stream->rkcif->dev,
-+			      "Incorrect pixel format %p4cc for media bus code 0x%04x\n",
-+			      &fmt->fourcc, source_fmt->code);
-+
- 	ret = 0;
- 
- out:
--- 
-2.56.1
+Reviewed-by: Peter Wang <peter.wang@mediatek.com>
 
 
