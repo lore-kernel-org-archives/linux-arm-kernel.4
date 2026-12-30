@@ -2,46 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBE76606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 14:57:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CE4B606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 14:57:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MBmRvjik;
-	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=gkx+MS2c
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IywxkPkb;
+	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=HLjAVyDm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=yafGho6Qq/iIOoCS7dF3XeImYyZ9P7iVJ0qnZ9iLxD4=; b=MBmRvjikaLwZRgVxUx4SKcTx7I
-	AeiJKi9zut6k/0AIgwYhcagOs/NwTuOTySPOERVpGsKaFPpDs4EcqbkX6eKYCCIDVECnlYdBrqtJw
-	hxhxTPbg4vUpLIjhebMwExSXS/lqWx9+poGvCSJVhIjio9PPZ8EiGsj6fLClAIYBVyPHLPVn4VIOx
-	M6kvJmP1yliVsFHfvzD6LB3k8HEZG4rHgnnUI6QML9/LzGtXvYAKlpaMi7s6NaSN5S6YSkcYFrWZ8
-	PCs0O/hyK2VogsZQ6PpVwBSJQOtmAMD2GQqiFnocyU+6DJKen5m69yhbGYdcWmXPZnr7LyYbUwWGB
-	1uA8oWEA==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=evZDdHzncZTSxIdj7aT/Cq1h+Dv0jwz+QvNhBMbiGsU=; b=IywxkPkbSqE25k
+	7b1Ytw9SDob/IKUbvVMtsDqu/7hXZ4b46Kxtgmx+4zA0uxPw+Z7izDry7iiYkCAjKOFmjxVw6pTTx
+	w23Mi3+egWXASQGkhxUVK9qiQ/WtqzoVTHWZKqGnaaySGjPK6+H3g/RrU/JZ7c6mvh4aujj0R9kuM
+	9gLbCo/Wb8izEhV3HrQmp3ui80kragFdHu8ew4YxU7IdlJyLDXjRDU6lBpvJp4qD8FjfpekeJmsXv
+	D/r+3WYlPZ5N4BMTJ/AanHp07ye+/I6y4k7YANL3y6XqNrptBZz+7j0ySioOzS8k72ohpXrXM/+uo
+	HjD8+P+9/wDTvrQJRJKw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiv7N-00000005vk2-0mZl;
-	Wed, 30 Dec 2026 14:57:33 +0000
-Received: from mx.nabladev.com ([2a00:f820:417:0:178:251:229:89])
+	id 1xiv7e-00000005vns-1nDG;
+	Wed, 30 Dec 2026 14:57:50 +0000
+Received: from mx.nabladev.com ([178.251.229.89])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiv7J-00000005viw-3ZwP
+	id 1xiv7M-00000005vja-2y2c
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 30 Dec 2026 14:57:31 +0000
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E3C311037D9;
-	Wed, 30 Dec 2026 15:57:10 +0100 (CET)
+	Wed, 30 Dec 2026 14:57:34 +0000
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id DC9E210CD5E;
+	Wed, 30 Dec 2026 15:57:25 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1798642636; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=yafGho6Qq/iIOoCS7dF3XeImYyZ9P7iVJ0qnZ9iLxD4=;
-	b=gkx+MS2cLhLUyQbcE1Xyr+Zoj9luXOz1Nu3A0L6HPhHmxf/Xy/+BA4rl470PUAe8hveG72
-	O0XhjUVTtQ9wux1PGt2s7XbK0QFaYZwttiveTrbWVAO5hJcZ5kAoP9yd1bLXssI2qysRJM
-	KgQla/rsteyyb+yu2w2vQSlz9051UlU2BTgZhi2TrQjKDbQwEX1vMdsc2aq8EsYj6ZXKrb
-	BkLEQdk2PaXey3PV+1sW9rvQ6iWmt8x5BmQhkbMod3VlXNXKh88zu41BLlc9yINfkn9/fq
-	nKlq64QNrGg11eP+o4MVlb34AZxtjVusT6pbFQ9ME8Qh9qOoPFrcnmldVzLaYw==
+	s=dkim; t=1798642646; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=evZDdHzncZTSxIdj7aT/Cq1h+Dv0jwz+QvNhBMbiGsU=;
+	b=HLjAVyDmGLE/SvQH32KWCKPpwR6La+EfyjA2QJvIqtoNt3TlIMQ5uw1KLnoMELInplRxsk
+	oJ4F44DMw6OOl0x8ReyIYuYuNcMEHYS1rzu+V20tTAquQT8E1/fOpv9+jUiK8U1aiYpPFG
+	tRm6oPuVDUpokKPr25rqErnXioOBwP5hDib3j76wMtgaf9ZyxN/aZm7ETWAjaVIq2maD6T
+	6c0jMlm6qx8WpE/+UStgLo2BK211/URB2hf63KDzKQxKDa6PURow8KXs5BzuttK8EgbCG+
+	d0xm2gBpUmNqVdHxUwNfs4ZWSeBZR0F/VzmjeCLmpWD48JETXPT6pOsakIM9AQ==
 From: Marek Vasut <marex@nabladev.com>
 To: netdev@vger.kernel.org
 Cc: Marek Vasut <marex@nabladev.com>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
 	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
 	"David S. Miller" <davem@davemloft.net>,
 	Andrew Lunn <andrew@lunn.ch>,
@@ -61,18 +62,19 @@ Cc: Marek Vasut <marex@nabladev.com>,
 	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
 	linuxppc-dev@lists.ozlabs.org
-Subject: [net-next,PATCH v2 1/3] dt-bindings: net: dsa: Document optional MDIO clock
-Date: Wed, 30 Dec 2026 15:56:59 +0100
-Message-ID: <20261230145707.213850-1-marex@nabladev.com>
+Subject: [net-next,PATCH v2 3/3] enetc: Make eMDIO MDC rate configurable from DT
+Date: Wed, 30 Dec 2026 15:57:01 +0100
+Message-ID: <20261230145707.213850-3-marex@nabladev.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261230145707.213850-1-marex@nabladev.com>
+References: <20261230145707.213850-1-marex@nabladev.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_065730_098239_69166D60 
-X-CRM114-Status: UNSURE (   7.77  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261230_065733_065543_061A734B 
+X-CRM114-Status: GOOD (  26.07  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -92,9 +94,23 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Document optional MDIO reference clock and clock-frequency property
-which allows configuring of the MDIO bus MDC clock from DT.
+The current eMDIO MDC rate is hard-coded in the drivers which use the
+eMDIO MDC, this is not flexible for various deployments of SoCs which
+use the eMDIO interface, for example i.MX95 B0 MDC clock is currently
+set to 644 kHz.
 
+Introduce enetc_mdio_priv .mdc_div field which contains the divider
+used for MDC clock and pass it around, including into functions which
+configure the MDC clock. This way, drivers which use the eMDIO can set
+the divider as needed. Introduce enetc_mdio_update_mdc_clk() function
+which calculates the divider from optional upstream fallback clock and
+optional clock-frequency DT property. The upstream clock ought to be
+provided via DT clock phandle, but in case they are not, the code falls
+back to upstream clock rate provided by the driver which instantiated
+the eMDIO. In case the clock-frequency is not specified in DT, then the
+default clock-frequency is 2.5 MHz according to 802.3 specification.
+
+Suggested-by: Vladimir Oltean <vladimir.oltean@nxp.com>
 Signed-off-by: Marek Vasut <marex@nabladev.com>
 ---
 Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
@@ -118,33 +134,254 @@ Cc: linux-arm-kernel@lists.infradead.org
 Cc: linuxppc-dev@lists.ozlabs.org
 Cc: netdev@vger.kernel.org
 ---
-V2: New patch
+V2: - Pass fallback clock frequency around derived from variant of
+      the device that instantiated the MDIO, except for the PCIe
+      option which attempts to read the device revision registers
+    - Handle netc_main.c
 ---
- .../devicetree/bindings/net/dsa/nxp,netc-switch.yaml  | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ drivers/net/dsa/netc/netc_main.c              |  2 +
+ drivers/net/dsa/ocelot/felix_vsc9959.c        |  2 +
+ .../net/ethernet/freescale/enetc/enetc_mdio.c | 47 ++++++++++++++++---
+ .../ethernet/freescale/enetc/enetc_pci_mdio.c | 29 ++++++++++++
+ .../freescale/enetc/enetc_pf_common.c         |  4 ++
+ include/linux/fsl/enetc_mdio.h                |  5 ++
+ 6 files changed, 83 insertions(+), 6 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/net/dsa/nxp,netc-switch.yaml b/Documentation/devicetree/bindings/net/dsa/nxp,netc-switch.yaml
-index 1b35e4cbd0490..8dd39cee9e030 100644
---- a/Documentation/devicetree/bindings/net/dsa/nxp,netc-switch.yaml
-+++ b/Documentation/devicetree/bindings/net/dsa/nxp,netc-switch.yaml
-@@ -30,6 +30,17 @@ properties:
-   reg:
-     maxItems: 1
+diff --git a/drivers/net/dsa/netc/netc_main.c b/drivers/net/dsa/netc/netc_main.c
+index 1bc769ecf9324..5e064ed8b3f67 100644
+--- a/drivers/net/dsa/netc/netc_main.c
++++ b/drivers/net/dsa/netc/netc_main.c
+@@ -214,6 +214,8 @@ static int netc_port_create_emdio_bus(struct netc_port *np, int port,
+ 	snprintf(bus->id, MII_BUS_ID_SIZE, "%s-p%d-emdio",
+ 		 dev_name(dev), port);
  
-+  clocks:
-+    items:
-+      - description: MDIO reference clock.
++	enetc_mdio_update_mdc_clk(bus, 333333333);
 +
-+  clock-names:
-+    items:
-+      - const: ref
+ 	err = of_mdiobus_register(bus, node);
+ 	if (err) {
+ 		dev_err_probe(dev, err, "Cannot register EMDIO bus\n");
+diff --git a/drivers/net/dsa/ocelot/felix_vsc9959.c b/drivers/net/dsa/ocelot/felix_vsc9959.c
+index 21f3c75b2e7b8..11fc646fc7ee6 100644
+--- a/drivers/net/dsa/ocelot/felix_vsc9959.c
++++ b/drivers/net/dsa/ocelot/felix_vsc9959.c
+@@ -1009,6 +1009,8 @@ static int vsc9959_mdio_bus_alloc(struct ocelot *ocelot)
+ 	mdio_priv->mdio_base = 0;
+ 	snprintf(bus->id, MII_BUS_ID_SIZE, "%s-imdio", dev_name(dev));
+ 
++	enetc_mdio_update_mdc_clk(bus, 400000000);
 +
-+  clock-frequency:
-+    description: MDIO MDC output frequency.
+ 	/* Needed in order to initialize the bus mutex lock */
+ 	rc = mdiobus_register(bus);
+ 	if (rc < 0) {
+diff --git a/drivers/net/ethernet/freescale/enetc/enetc_mdio.c b/drivers/net/ethernet/freescale/enetc/enetc_mdio.c
+index 9268e2de1fd1d..939ef3536ec84 100644
+--- a/drivers/net/ethernet/freescale/enetc/enetc_mdio.c
++++ b/drivers/net/ethernet/freescale/enetc/enetc_mdio.c
+@@ -1,6 +1,7 @@
+ // SPDX-License-Identifier: (GPL-2.0+ OR BSD-3-Clause)
+ /* Copyright 2019 NXP */
+ 
++#include <linux/clk.h>
+ #include <linux/fsl/enetc_mdio.h>
+ #include <linux/mdio.h>
+ #include <linux/of_mdio.h>
+@@ -22,15 +23,17 @@
+  /* external MDIO only - driven on neg MDC edge */
+ #define MDIO_CFG_NEG		BIT(23)
+ 
+-#define ENETC_EMDIO_CFG \
++#define ENETC_EMDIO_CFG(mdc_div) \
+ 	(MDIO_CFG_HOLD(2) | \
+-	 MDIO_CFG_CLKDIV(258) | \
++	 MDIO_CFG_CLKDIV(mdc_div) | \
+ 	 MDIO_CFG_NEG)
+ 
+ #define MDIO_CTL_DEV_ADDR(x)	((x) & 0x1f)
+ #define MDIO_CTL_PORT_ADDR(x)	(((x) & 0x1f) << 5)
+ #define MDIO_CTL_READ		BIT(15)
+ 
++#define ENETC_MDIO_DEFAULT_DIVIDER		258
 +
-   dsa,member:
-     description: >
-       The property indicates DSA cluster and switch index. For NETC switch,
+ static inline u32 enetc_mdio_rd(struct enetc_mdio_priv *mdio_priv, int off)
+ {
+ 	return enetc_port_rd_mdio(mdio_priv->hw, mdio_priv->mdio_base + off);
+@@ -63,7 +66,7 @@ int enetc_mdio_write_c22(struct mii_bus *bus, int phy_id, int regnum,
+ 	u16 dev_addr;
+ 	int ret;
+ 
+-	mdio_cfg = ENETC_EMDIO_CFG;
++	mdio_cfg = ENETC_EMDIO_CFG(mdio_priv->mdc_div);
+ 	dev_addr = regnum & 0x1f;
+ 	mdio_cfg &= ~MDIO_CFG_ENC45;
+ 
+@@ -95,7 +98,7 @@ int enetc_mdio_write_c45(struct mii_bus *bus, int phy_id, int dev_addr,
+ 	u32 mdio_ctl, mdio_cfg;
+ 	int ret;
+ 
+-	mdio_cfg = ENETC_EMDIO_CFG;
++	mdio_cfg = ENETC_EMDIO_CFG(mdio_priv->mdc_div);
+ 	mdio_cfg |= MDIO_CFG_ENC45;
+ 
+ 	enetc_mdio_wr(mdio_priv, ENETC_MDIO_CFG, mdio_cfg);
+@@ -133,7 +136,7 @@ int enetc_mdio_read_c22(struct mii_bus *bus, int phy_id, int regnum)
+ 	u16 dev_addr, value;
+ 	int ret;
+ 
+-	mdio_cfg = ENETC_EMDIO_CFG;
++	mdio_cfg = ENETC_EMDIO_CFG(mdio_priv->mdc_div);
+ 	dev_addr = regnum & 0x1f;
+ 	mdio_cfg &= ~MDIO_CFG_ENC45;
+ 
+@@ -176,7 +179,7 @@ int enetc_mdio_read_c45(struct mii_bus *bus, int phy_id, int dev_addr,
+ 	u16 value;
+ 	int ret;
+ 
+-	mdio_cfg = ENETC_EMDIO_CFG;
++	mdio_cfg = ENETC_EMDIO_CFG(mdio_priv->mdc_div);
+ 	mdio_cfg |= MDIO_CFG_ENC45;
+ 
+ 	enetc_mdio_wr(mdio_priv, ENETC_MDIO_CFG, mdio_cfg);
+@@ -231,6 +234,38 @@ struct enetc_hw *enetc_hw_alloc(struct device *dev, void __iomem *port_regs)
+ }
+ EXPORT_SYMBOL_GPL(enetc_hw_alloc);
+ 
++void enetc_mdio_update_mdc_clk(struct mii_bus *bus, unsigned long src_rate)
++{
++	struct enetc_mdio_priv *mdio_priv = bus->priv;
++	struct device *dev = bus->parent;
++	struct clk *enet_clk;
++	unsigned long rate;
++	u32 mdc_freq;
++
++	mdio_priv->mdc_div = ENETC_MDIO_DEFAULT_DIVIDER;
++
++	if (device_property_read_u32(dev, "clock-frequency", &mdc_freq))
++		mdc_freq = 2500000;	/* Default to 2.5 MHz */
++
++	enet_clk = devm_clk_get(dev, NULL);
++	if (IS_ERR(enet_clk)) {
++		dev_dbg(dev, "Input clock not specified, using fallback rate\n");
++		rate = src_rate;
++	} else {
++		rate = clk_get_rate(enet_clk);
++		if (rate == 0) {
++			dev_warn(dev, "Input clock zero, using fallback rate\n");
++			rate = src_rate;
++		}
++	}
++
++	if ((rate / mdc_freq) < 2)
++		dev_warn(dev, "Input clock too slow, using default divider\n");
++	else
++		mdio_priv->mdc_div = ((rate / mdc_freq) - 1) / 2;
++}
++EXPORT_SYMBOL_GPL(enetc_mdio_update_mdc_clk);
++
+ /* Lock for MDIO access errata on LS1028A */
+ DEFINE_RWLOCK(enetc_mdio_lock);
+ EXPORT_SYMBOL_GPL(enetc_mdio_lock);
+diff --git a/drivers/net/ethernet/freescale/enetc/enetc_pci_mdio.c b/drivers/net/ethernet/freescale/enetc/enetc_pci_mdio.c
+index 420f8dd0ace67..0e3061a8c7da0 100644
+--- a/drivers/net/ethernet/freescale/enetc/enetc_pci_mdio.c
++++ b/drivers/net/ethernet/freescale/enetc/enetc_pci_mdio.c
+@@ -13,9 +13,36 @@
+ #define ENETC_MDIO_BUS_NAME	ENETC_MDIO_DEV_NAME " Bus"
+ #define ENETC_MDIO_DRV_NAME	ENETC_MDIO_DEV_NAME " driver"
+ 
++/* The EMDIO PCI function of both NETC v1 (LS1028A) and NETC v4 has
++ * global register block at offset 0x10000 of BAR0, which is always
++ * covered by the BAR0 size (128 kiB).
++ */
++#define EMDIO_GLOBAL_OFFSET		0x10000
++#define EMDIO_GLOBAL_IPBRR0		0xbf8
++#define IPBRR0_IP_REV_MAJOR		GENMASK(15, 8)
++
+ DEFINE_STATIC_KEY_FALSE(enetc_has_err050089);
+ EXPORT_SYMBOL_GPL(enetc_has_err050089);
+ 
++static unsigned long enetc_emdio_get_fallback_src_rate(struct mii_bus *bus)
++{
++	struct enetc_mdio_priv *priv = bus->priv;
++	struct enetc_hw *hw = priv->hw;
++
++	int offset = EMDIO_GLOBAL_OFFSET + EMDIO_GLOBAL_IPBRR0;
++	u32 val = enetc_port_rd_mdio(hw, offset);
++	u32 maj = FIELD_GET(IPBRR0_IP_REV_MAJOR, val);
++
++	if (maj == 1)	/* LS1028A */
++		return 400000000;
++
++	if (maj == 4)	/* i.MX95 */
++		return 333333333;
++
++	dev_warn(bus->parent, "Unknown IP revision (IPBRR0=%x)\n", val);
++	return 400000000;
++}
++
+ static void enetc_emdio_enable_err050089(struct pci_dev *pdev)
+ {
+ 	if (pdev->vendor == PCI_VENDOR_ID_FREESCALE &&
+@@ -106,6 +133,8 @@ static int enetc_pci_mdio_probe(struct pci_dev *pdev,
+ 
+ 	enetc_emdio_enable_err050089(pdev);
+ 
++	enetc_mdio_update_mdc_clk(bus, enetc_emdio_get_fallback_src_rate(bus));
++
+ 	err = of_mdiobus_register(bus, dev->of_node);
+ 	if (err)
+ 		goto err_mdiobus_reg;
+diff --git a/drivers/net/ethernet/freescale/enetc/enetc_pf_common.c b/drivers/net/ethernet/freescale/enetc/enetc_pf_common.c
+index 2a88339d92f5e..6813a1c4c90e4 100644
+--- a/drivers/net/ethernet/freescale/enetc/enetc_pf_common.c
++++ b/drivers/net/ethernet/freescale/enetc/enetc_pf_common.c
+@@ -309,6 +309,8 @@ static int enetc_mdio_probe(struct enetc_pf *pf, struct device_node *np)
+ 
+ 	snprintf(bus->id, MII_BUS_ID_SIZE, "%s", dev_name(dev));
+ 
++	enetc_mdio_update_mdc_clk(bus, is_enetc_rev1(pf->si) ? 400000000 : 333333333);
++
+ 	err = of_mdiobus_register(bus, np);
+ 	if (err)
+ 		return dev_err_probe(dev, err, "cannot register MDIO bus\n");
+@@ -369,6 +371,8 @@ static int enetc_imdio_create(struct enetc_pf *pf)
+ 		}
+ 	}
+ 
++	enetc_mdio_update_mdc_clk(bus, is_enetc_rev1(pf->si) ? 400000000 : 333333333);
++
+ 	err = mdiobus_register(bus);
+ 	if (err) {
+ 		dev_err(dev, "cannot register internal MDIO bus (%d)\n", err);
+diff --git a/include/linux/fsl/enetc_mdio.h b/include/linux/fsl/enetc_mdio.h
+index a6cf2d05bfd67..94d8f879fbdb1 100644
+--- a/include/linux/fsl/enetc_mdio.h
++++ b/include/linux/fsl/enetc_mdio.h
+@@ -33,6 +33,7 @@ struct enetc_hw;
+ struct enetc_mdio_priv {
+ 	struct enetc_hw *hw;
+ 	int mdio_base;
++	int mdc_div;
+ 	struct regulator *regulator;
+ };
+ 
+@@ -45,6 +46,7 @@ int enetc_mdio_read_c45(struct mii_bus *bus, int phy_id, int devad, int regnum);
+ int enetc_mdio_write_c45(struct mii_bus *bus, int phy_id, int devad, int regnum,
+ 			 u16 value);
+ struct enetc_hw *enetc_hw_alloc(struct device *dev, void __iomem *port_regs);
++void enetc_mdio_update_mdc_clk(struct mii_bus *bus, unsigned long fallback_src_rate);
+ 
+ #else
+ 
+@@ -63,6 +65,9 @@ static inline int enetc_mdio_write_c45(struct mii_bus *bus, int phy_id,
+ static inline struct enetc_hw *enetc_hw_alloc(struct device *dev,
+ 					      void __iomem *port_regs)
+ { return ERR_PTR(-EINVAL); }
++static inline void enetc_mdio_update_mdc_clk(struct mii_bus *bus,
++					     unsigned long fallback_src_rate)
++{ }
+ 
+ #endif
+ 
 -- 
 2.53.0
 
