@@ -2,75 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70D1E606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 21:16:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE25A606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 21:23:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nWNvPX11;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=nffUyQ29
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZGWiSiOj;
+	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=IljsY1Kw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3nsJE0iwyYbjzOeDJ578hsVJfQir8ypBQ9S9n9KFVQw=; b=nWNvPX11j3+KcDjTTJnlIHRVRH
-	lmdQQeBlUTmCPSK8pm+lxR3D9zmVEjCipU8SWyUcHzil39UIyV/iOWZjN3BaWH27tjGgDFS2n5Yti
-	NAi6W60VrEpPboO225F09KCLHmi2cXXHlHNJc6RM9tzcDrY7k02cg9lI3Zf2PcXaVE5n7ncMbp15g
-	SyBjuCMZaxbtpDkohNL+iNydYhctRq3FJrCK7/fxS9fSUdAeg2xjSVn7IJnHUzvE4+Rm+PSonR7oz
-	mygZ8tyWzVszV62UA8Z0QF45ftgAJTfWqk9IbWcHILV/ihRpD2vHE5RkzvA5MANdSRGEa0ESPm6XO
-	WBjtyY4g==;
+	bh=FO7wV1Gw37ez7OkKccdPVNVFcsJogWnSSVxbgyBAiIs=; b=ZGWiSiOj3C03EINwkkp+4YVHPh
+	4pBJs+R0NwpTKU2XUp6DAOLPkB1T8O1Ha/lvp1T0COjvJvfih2YslN1DNOmKwOsm7C3IOzyNBF1df
+	kPB/E8rdNtGIF1fjDQuiGmrtpJdr09g+TYtFCBCqPWUOiC+ELaQD6vL2K+BP5moTWX2QxxgcW5sRB
+	QNfZ6cq63xRZuWlaeXeaUDQ9dwx2xGLoWJ+wVswxFzEE9elOSW7UVdvHJsF4cM/2QY54/1gUrREuB
+	bK7wSMG+4lArkykvpW4Er9JEhxLPsV0jiPHMMLi5qGfqR6BhWAdfZ168irj2N2Hn7FFIuEf6DhZJM
+	iHtO5YPQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj12G-00000006PWs-1zB7;
-	Wed, 30 Dec 2026 21:16:40 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj12C-00000006PWU-2Nzd
+	id 1xj18O-00000006Pma-0nu9;
+	Wed, 30 Dec 2026 21:23:00 +0000
+Received: from mx.nabladev.com ([178.251.229.89])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xj18L-00000006Pm9-2Q7Y
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 30 Dec 2026 21:16:39 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CF0C2497;
-	Wed, 30 Dec 2026 13:16:29 -0800 (PST)
-Received: from thinkpad-e142931.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A2FF73F85F;
-	Wed, 30 Dec 2026 13:16:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798665392; bh=O3qVr0yZimVhGVuFEmzj2+d6GdbAXKueltYF6xrB8xU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=nffUyQ29+OUv9zukJPmAQSuwxCE2c8byxQ7D5brWabjJAjbFYFq+AxT097TfrEAO+
-	 P0iGUeThXiQn9+j5w609e1+tZf/GzAdaOfp3lNYHZVNoC2uNw41zGxyhLgXEZjqJb6
-	 IRq5rbD8EW6Q9WaQiXSXFiwQfpwZ/221b6YPbPXM=
-Date: Wed, 30 Dec 2026 21:16:20 +0000
-From: Wei-Lin Chang <weilin.chang@arm.com>
-To: Steven Price <steven.price@arm.com>, kvm@vger.kernel.org, 
-	kvmarm@lists.linux.dev
-Cc: Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, 
-	James Morse <james.morse@arm.com>, Oliver Upton <oliver.upton@linux.dev>, 
-	Zenghui Yu <yuzenghui@huawei.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
-	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
-	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
-	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
-	Vishal Annapurve <vannapurve@google.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	Kohei Enju <enju.kohei@fujitsu.com>, Fuad Tabba <fuad.tabba@linux.dev>, 
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Subject: Re: [PATCH v8 02/12] KVM: arm64: CCA: Introduce Realms
-Message-ID: <bnrgi6qg3r5jpufqmmxhma3g42ochzxbllazu5thn5kqc27gc5@gwr4pqywbb24>
-References: <20261216161749.161009-1-steven.price@arm.com>
- <20261216161749.161009-3-steven.price@arm.com>
+	Wed, 30 Dec 2026 21:22:59 +0000
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0E1C310D189;
+	Wed, 30 Dec 2026 22:22:48 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
+	s=dkim; t=1798665770; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=FO7wV1Gw37ez7OkKccdPVNVFcsJogWnSSVxbgyBAiIs=;
+	b=IljsY1KwE6Yj5Z8K34J7D97O8xG73ss+QebtIUJhwlw6KNPCeikuPjfYRmkeefeSVEocfu
+	y/+/qXZaCVWP59sOlXmHRrwonHgON6+KKF/xNyqPujAITmoI1ua2Ozl5ljXpRMf4hh2VDf
+	UJv+M8Hu7uacJFhxs411rzP3lzvHOplTM6dW0gPK1X8eBJsSKczj9fxUuY1PbYej0kZIjF
+	zVG/6A3SF8yLIMm3OtQYBJe0ukXapRZgrkdqEGrg+zLyo7U/0Kx8K9Ks77Bts/FivoF9G2
+	+ChZWv+852wCxx8EzwAn4AY9G5QsYaIYkAn3veOM9HX4kosCttVGmLFItxjw1Q==
+From: Marek Vasut <marex@nabladev.com>
+To: linux-arm-kernel@lists.infradead.org
+Cc: Marek Vasut <marex@nabladev.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev
+Subject: [PATCH] arm64: dts: imx8mn: Fix LED pinctrl name on ifm VHIP4 EvalBoard
+Date: Wed, 30 Dec 2026 22:22:19 +0100
+Message-ID: <20261230212246.346447-1-marex@nabladev.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216161749.161009-3-steven.price@arm.com>
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_131636_799296_90E811AB 
-X-CRM114-Status: GOOD (  38.56  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261230_132257_837225_9DFA846A 
+X-CRM114-Status: GOOD (  10.66  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,287 +73,49 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 04:17:36PM +0000, Steven Price wrote:
-> From: Suzuki K Poulose <suzuki.poulose@arm.com>
-> 
-> Introduce the Realm VM flavor and per-VM state tracking. Realm and
-> protected pKVM states are mutually exclusive, so share their storage
-> in kvm_arch. Update pKVM callers of the protected VM helpers to
-> check the VM flavor.
-> 
-> Realm VMs cannot be created yet; RMI initialization and the creation
-> UABI follow in later patches.
-> 
-> Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
-> Signed-off-by: Steven Price <steven.price@arm.com>
-> Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
-> Reviewed-by: Kohei Enju <enju.kohei@fujitsu.com>
-> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-> 
-> ---
-> Changes since v6:
-> - Clarify which Realm states are internal to KVM.
-> 
-> Changes since v3:
-> - Keep protected-VM helper semantics specific to pKVM in nVHE,
->   and use VM flavor checks for pKVM power-state handling.
-> 
-> Changes since v1:
-> - Move RMI initialization to the RMI checks patch and Realm vCPU
->   feature restrictions to the follow-on integration series. Keep
->   this patch focused on the Realm VM flavor and per-VM state.
-> - Limit pKVM power state handling to pKVM vCPUs.
-> ---
->  arch/arm64/include/asm/kvm_emulate.h | 16 ++++++++
->  arch/arm64/include/asm/kvm_host.h    | 17 +++++---
->  arch/arm64/include/asm/kvm_rmi.h     | 60 ++++++++++++++++++++++++++++
->  arch/arm64/kvm/arm.c                 |  4 +-
->  arch/arm64/kvm/mmu.c                 |  1 +
->  arch/arm64/kvm/pkvm.c                |  2 +-
->  arch/arm64/kvm/psci.c                |  3 +-
->  7 files changed, 95 insertions(+), 8 deletions(-)
->  create mode 100644 arch/arm64/include/asm/kvm_rmi.h
-> 
-> diff --git a/arch/arm64/include/asm/kvm_emulate.h b/arch/arm64/include/asm/kvm_emulate.h
-> index 334211b8b2ee..32021bdf2610 100644
-> --- a/arch/arm64/include/asm/kvm_emulate.h
-> +++ b/arch/arm64/include/asm/kvm_emulate.h
-> @@ -831,4 +831,20 @@ static inline void kvm_reset_vcpu_psci(struct kvm_vcpu *vcpu,
->  	vcpu_set_reg(vcpu, 0, reset_state->r0);
->  }
->  
-> +static inline enum realm_state kvm_realm_state(struct kvm *kvm)
-> +{
-> +	return READ_ONCE(kvm->arch.realm.state);
-> +}
-> +
-> +static inline void kvm_set_realm_state(struct kvm *kvm,
-> +				       enum realm_state new_state)
-> +{
-> +	WRITE_ONCE(kvm->arch.realm.state, new_state);
-> +}
-> +
-> +static inline bool kvm_realm_is_created(struct kvm *kvm)
-> +{
-> +	return kvm_vm_is_realm(kvm) && kvm_realm_state(kvm) != REALM_STATE_NONE;
-> +}
-> +
+The pinctrl-names of the /led node contain superfluous "extended" entry,
+even though there is only one pinctrl-N property in the node. Drop the
+superfluous "extended" entry from pinctrl-names.
 
-Sorry for bringing this up again, I had a closer look at the kvm headers
-and I think we can move realm-related stuff out of kvm_emulate.h.
+Fixes: 5eb7405db99b ("arm64: dts: imx8mn: Add ifm VHIP4 EvalBoard v1 and v2")
+Signed-off-by: Marek Vasut <marex@nabladev.com>
+---
+Cc: Conor Dooley <conor+dt@kernel.org>
+Cc: Fabio Estevam <festevam@gmail.com>
+Cc: Frank Li <Frank.Li@nxp.com>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>
+Cc: Rob Herring <robh@kernel.org>
+Cc: Sascha Hauer <s.hauer@pengutronix.de>
+Cc: devicetree@vger.kernel.org
+Cc: imx@lists.linux.dev
+Cc: linux-arm-kernel@lists.infradead.org
+---
+ .../arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-common.dtsi | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-We can roughly divide new realm-related header code into 2 categories:
+diff --git a/arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-common.dtsi b/arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-common.dtsi
+index d420ab398b22e..5cb7f0af29c17 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-common.dtsi
++++ b/arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-common.dtsi
+@@ -61,7 +61,7 @@ button-3 {
+ 	ifm_led: led {
+ 		compatible = "gpio-leds";
+ 		pinctrl-0 = <&pinctrl_gpio_led>;
+-		pinctrl-names = "default", "extended";
++		pinctrl-names = "default";
+ 
+ 		led-0 {
+ 			function = LED_FUNCTION_STATUS;
+-- 
+2.53.0
 
-(a) Code that needs to include linux/kvm_host.h (for struct kvm,
-    struct kvm_vcpu, etc.), like kvm_realm_state().
-(b) Types that are embedded in struct kvm, etc., like struct realm,
-    enum realm_state.
-
-kvm_emulate.h is selected for (a), and kvm_rmi.h is where (b) lives.
-
-However if we look at pkvm, it has kvm_pkvm.h for the pkvm version of
-(a), and pkvm's (b) is in asm/kvm_host.h itself (like
-struct kvm_protected_vm). Maybe we can follow that?
-
-That means, add both enum realm_state and struct realm to
-asm/kvm_host.h, everything else in kvm_rmi.h. kvm_rmi.h includes
-linux/kvm_host.h. rmi.c would then include kvm_rmi.h instead of
-kvm_emulate.h.
-
-Creating a new kvm_realm_types.h with only enum realm_state and struct
-realm can also work.
-
-Does this make sense?
-
-Thanks,
-Wei-Lin Chang
-
->  #endif /* __ARM64_KVM_EMULATE_H__ */
-> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-> index 97332ffcb130..8438251e1d1b 100644
-> --- a/arch/arm64/include/asm/kvm_host.h
-> +++ b/arch/arm64/include/asm/kvm_host.h
-> @@ -29,6 +29,7 @@
->  #include <asm/kvm.h>
->  #include <asm/kvm_asm.h>
->  #include <asm/kvm_hcall.h>
-> +#include <asm/kvm_rmi.h>
->  #include <asm/vncr_mapping.h>
->  
->  #define __KVM_HAVE_ARCH_INTC_INITIALIZED
-> @@ -408,6 +409,7 @@ enum kvm_arm_vm_flavor {
->  	VM_PKVM,		/* Normal guests on pKVM */
->  	MARKER(__VM_PROTECTED),
->  	VM_PROTECTED_PKVM,	/* Protected VM */
-> +	VM_REALM,		/* CCA */
->  	VM_FLAVOR_MAX
->  };
->  
-> @@ -501,11 +503,14 @@ struct kvm_arch {
->  	/* Count the number of VNCR_EL2 TLBs */
->  	atomic_t vncr_tlb_count;
->  
-> -	/*
-> -	 * For an untrusted host VM, 'pkvm.handle' is used to lookup
-> -	 * the associated pKVM instance in the hypervisor.
-> -	 */
-> -	struct kvm_protected_vm pkvm;
-> +	union {
-> +		/*
-> +		 * For an untrusted host VM, 'pkvm.handle' is used to lookup
-> +		 * the associated pKVM instance in the hypervisor.
-> +		 */
-> +		struct kvm_protected_vm pkvm;
-> +		struct realm realm;
-> +	};
->  
->  #ifdef CONFIG_PTDUMP_STAGE2_DEBUGFS
->  	/* Nested virtualization info */
-> @@ -1596,6 +1601,8 @@ struct kvm *kvm_arch_alloc_vm(void);
->  
->  #endif	/* __KVM_NVHE_HYPERVISOR__ */
->  
-> +#define kvm_vm_is_realm(kvm)		((kvm)->arch.vm_flavor == VM_REALM)
-> +
->  #define kvm_has_mte(kvm)					\
->  	(system_supports_mte() &&				\
->  	 test_bit(KVM_ARCH_FLAG_MTE_ENABLED, &(kvm)->arch.flags))
-> diff --git a/arch/arm64/include/asm/kvm_rmi.h b/arch/arm64/include/asm/kvm_rmi.h
-> new file mode 100644
-> index 000000000000..0913d9b9f6bb
-> --- /dev/null
-> +++ b/arch/arm64/include/asm/kvm_rmi.h
-> @@ -0,0 +1,60 @@
-> +/* SPDX-License-Identifier: GPL-2.0 */
-> +/*
-> + * Copyright (C) 2023-2026 ARM Ltd.
-> + */
-> +
-> +#ifndef __ASM_KVM_RMI_H
-> +#define __ASM_KVM_RMI_H
-> +
-> +/**
-> + * enum realm_state - State of a Realm
-> + *
-> + * REALM_STATE_NEW and REALM_STATE_ACTIVE mirror the RMM's Realm lifecycle
-> + * states. REALM_STATE_NONE, REALM_STATE_DYING and REALM_STATE_DEAD are
-> + * KVM-internal states. KVM does not track REALM_SYSTEM_OFF or REALM_ZOMBIE
-> + * separately as they naturally lead to teardown.
-> + */
-> +enum realm_state {
-> +	/**
-> +	 * @REALM_STATE_NONE:
-> +	 *      Realm has not yet been created. rmi_realm_create() has not
-> +	 *      yet been called.
-> +	 */
-> +	REALM_STATE_NONE,
-> +	/**
-> +	 * @REALM_STATE_NEW:
-> +	 *      Realm is under construction, Realm Descriptor has been created,
-> +	 *      but it is not yet activated. Memory may be populated.
-> +	 */
-> +	REALM_STATE_NEW,
-> +	/**
-> +	 * @REALM_STATE_ACTIVE:
-> +	 *      Realm has been created and is eligible for execution with
-> +	 *      rmi_rec_enter(). Memory may no longer be populated with known
-> +	 *	contents.
-> +	 */
-> +	REALM_STATE_ACTIVE,
-> +	/**
-> +	 * @REALM_STATE_DYING:
-> +	 *      Realm teardown is in progress or stopped after an RMI error.
-> +	 */
-> +	REALM_STATE_DYING,
-> +	/**
-> +	 * @REALM_STATE_DEAD:
-> +	 *      Realm is unavailable for use. Set during activation so a failure
-> +	 *      cannot be retried, and after root RTT undelegation during teardown.
-> +	 *      It does not guarantee that all delegated pages were reclaimed.
-> +	 */
-> +	REALM_STATE_DEAD,
-> +};
-> +
-> +/**
-> + * struct realm - Additional per VM data for a Realm
-> + *
-> + * @state: The lifetime state machine for the realm
-> + */
-> +struct realm {
-> +	enum realm_state state;
-> +};
-> +
-> +#endif /* __ASM_KVM_RMI_H */
-> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-> index 157bf4b81202..d79e5451923d 100644
-> --- a/arch/arm64/kvm/arm.c
-> +++ b/arch/arm64/kvm/arm.c
-> @@ -877,7 +877,8 @@ static void __kvm_arm_vcpu_power_off(struct kvm_vcpu *vcpu, u32 mp_state)
->  /* The guest's own CPU_OFF: EL2 has already powered the vCPU off. */
->  void kvm_arm_vcpu_power_off(struct kvm_vcpu *vcpu)
->  {
-> -	u32 mp_state = vcpu_is_protected(vcpu) ? KVM_MP_STATE_UNINITIALIZED : KVM_MP_STATE_STOPPED;
-> +	u32 mp_state = vcpu->kvm->arch.vm_flavor == VM_PROTECTED_PKVM ?
-> +		       KVM_MP_STATE_UNINITIALIZED : KVM_MP_STATE_STOPPED;
->  
->  	spin_lock(&vcpu->arch.mp_state_lock);
->  	__kvm_arm_vcpu_power_off(vcpu, mp_state);
-> @@ -2312,6 +2313,7 @@ static const struct kvm_vcpu_ops *arm64_vcpu_ops[] = {
->  	KVM_VCPU_OPS(VM_VHE, vhe_vcpu_ops),
->  	KVM_VCPU_OPS(VM_PKVM, pkvm_vcpu_ops),
->  	KVM_VCPU_OPS(VM_PROTECTED_PKVM, pkvm_vcpu_ops),
-> +	[VM_REALM] = NULL,
->  };
->  
->  static void kvm_init_vcpu_ops(struct kvm_vcpu *vcpu)
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index 0607ee9dc5d2..819f881d6925 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -3170,6 +3170,7 @@ static const struct kvm_vm_s2_ops *arm64_vm_s2_ops[] = {
->  	KVM_VM_S2_OPS(VM_NVHE, kvm_default_vm_s2_ops),
->  	KVM_VM_S2_OPS(VM_PKVM, pkvm_vm_s2_ops),
->  	KVM_VM_S2_OPS(VM_PROTECTED_PKVM, protected_pkvm_vm_s2_ops),
-> +	[VM_REALM] = NULL,
->  };
->  
->  static int kvm_vm_init_vm_s2_ops(struct kvm *kvm)
-> diff --git a/arch/arm64/kvm/pkvm.c b/arch/arm64/kvm/pkvm.c
-> index 016997288fd2..8241a05e25d1 100644
-> --- a/arch/arm64/kvm/pkvm.c
-> +++ b/arch/arm64/kvm/pkvm.c
-> @@ -192,7 +192,7 @@ static int __pkvm_create_hyp_vcpu(struct kvm_vcpu *vcpu)
->  	 * Mirror EL2's seeding of power_state from mp_state. The hyp vCPU is
->  	 * published, so take mp_state_lock against kvm_psci_vcpu_on().
->  	 */
-> -	if (vcpu_is_protected(vcpu)) {
-> +	if (vcpu->kvm->arch.vm_flavor == VM_PROTECTED_PKVM) {
->  		spin_lock(&vcpu->arch.mp_state_lock);
->  		if (kvm_arm_vcpu_stopped(vcpu))
->  			WRITE_ONCE(vcpu->arch.mp_state.mp_state, KVM_MP_STATE_UNINITIALIZED);
-> diff --git a/arch/arm64/kvm/psci.c b/arch/arm64/kvm/psci.c
-> index b01f8d44033f..d14414d66dd5 100644
-> --- a/arch/arm64/kvm/psci.c
-> +++ b/arch/arm64/kvm/psci.c
-> @@ -68,7 +68,8 @@ static unsigned long kvm_psci_vcpu_on(struct kvm_vcpu *source_vcpu)
->  	 * STOPPED before that is the VMM's pause.
->  	 */
->  	if (!kvm_arm_vcpu_stopped(vcpu) ||
-> -	    (vcpu_is_protected(vcpu) && !kvm_pkvm_vcpu_is_powered_off(vcpu))) {
-> +	    (vcpu->kvm->arch.vm_flavor == VM_PROTECTED_PKVM &&
-> +	     !kvm_pkvm_vcpu_is_powered_off(vcpu))) {
->  		if (kvm_psci_version(source_vcpu) != KVM_ARM_PSCI_0_1)
->  			ret = PSCI_RET_ALREADY_ON;
->  		else
-> -- 
-> 2.43.0
-> 
 
