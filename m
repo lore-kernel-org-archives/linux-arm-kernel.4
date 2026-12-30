@@ -2,56 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BD3E606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 02:52:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ABC5606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 03:00:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nspjVhq4;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=RRB9EQam
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=V0WxeNyT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-Type:Subject:From:Cc:To:MIME-Version:Date:Message-ID:Reply-To:
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=dcV8AawklPbMSu3TtC7lOfp6YNYNechBO6iKzaulDIs=; b=nspjVhq4k+sIZQfs33aEp07Tim
-	GXImmbYDGYJDAU6F99581cjzF6RRODpU7ZOTAQpR9olMRJlc7JNz8//1bQtwXExskolXfTNHP/7H8
-	SUUPv2WftHc/OFuFcQjaqRvGNH+7HsdZV60tMkiVmrZYm5YLf/2bvs27sSmRTw2o4i5hdEJjcGlPB
-	LeRY2/MWtWfmWurCxuA5sOXzH2XGhULCLqEM/YZE97odNNlzHJWEiUs5fd8wcuaMrvgRf+UHmXs9a
-	AF3cMo7jP8eIETRXxcSWEo7l26mqsj3Eh3by/maNclBvZEcn4xY911zlKk9yRdElEq+nCa5RN0ln1
-	JLc3geMw==;
+	bh=30D+9OObaI9OP5MaQAGNLQzkMEocyEwYR0j6O9w3QgY=; b=V0WxeNyToZOovFvdqfWuVIKI6F
+	YiHjkWMc7BHqzDZHdwG97WaBDP8O0vm/w4k4VJhoI+QvjMeq7ECGbRYu3dU2VfOcdsqLqiI14mQ8I
+	cL8sTD1LYGv3+mKLHo5DrFNLNNxVMniKIS8QzFbyWyc3FGe44G1Q5NmpF7coSWUrLnrT3zOYO9Zji
+	qo2UYZT0Ye1oaZrNfrQO1oAPy1gtNTTUpYWI+BnjqNY3Fj929UCNlK23H97k+gt1JagoJCyVjojZx
+	T43mV3bmYzdD9rvVA/FrFKbueSRyibQjvwHq12fUDzDXBjrINdCsQVKxqUQQuraaXBw4ASB0qUMup
+	dGfxgfbQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xijnK-00000004yLI-17v0;
-	Wed, 30 Dec 2026 02:52:06 +0000
-Received: from out30-98.freemail.mail.aliyun.com ([115.124.30.98])
+	id 1xijvY-00000004yZN-47hZ;
+	Wed, 30 Dec 2026 03:00:36 +0000
+Received: from out28-170.mail.aliyun.com ([115.124.28.170])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xijnG-00000004yKp-3w9G
+	id 1xijvV-00000004yYw-15HG
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 30 Dec 2026 02:52:04 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798599116; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=dcV8AawklPbMSu3TtC7lOfp6YNYNechBO6iKzaulDIs=;
-	b=RRB9EQamnO39ud8ZWbY3aE3sfIjF2tQWiUI6h5X1E+14R4SPExJ0viRgn4e02p9JGVOyqDz8ioazGAZ5uS5U6pTFOkrntyx9k2JhIM8iro3CGszNkcfHyzku8Vnrr7zzU3nKATz2mXby3urEsaibzUXY0dt+LxQIrIcVoxo7/8M=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R321e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068066194;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=2;SR=0;TI=SMTPD_---0XJ43LGl_1798599104;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XJ43LGl_1798599104 cluster:ay36)
+	Wed, 30 Dec 2026 03:00:35 +0000
+X-Alimail-AntiSpam: AC=CONTINUE;BC=0.4471879|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0236826-0.00250181-0.973816;FP=5292513861895666409|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034254;MF=victor@allwinnertech.com;NM=1;PH=DS;RN=10;RT=10;SR=0;TI=SMTPD_---.kZEV8vD_1798599623;
+Received: from 192.168.220.176(mailfrom:victor@allwinnertech.com fp:SMTPD_---.kZEV8vD_1798599623 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Wed, 30 Dec 2026 10:51:56 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: sudeep.holla@kernel.org
-Cc: linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] firmware: arm_ffa: Set 32bit mode before device registration
-Date: Wed, 30 Dec 2026 10:51:44 +0800
-Message-ID: <20261230025144.140042-1-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
+          Wed, 30 Dec 2026 11:00:25 +0800
+Message-ID: <9ce3a23c-6481-2b4b-afca-8502607ef1ea@allwinnertech.com>
+Date: Wed, 30 Dec 2026 11:00:23 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:91.0) Gecko/20100101
+ Thunderbird/91.9.0
+Content-Language: en-US
+To: Russell King <linux@armlinux.org.uk>
+Cc: Will Deacon <will@kernel.org>, "Aneesh Kumar K.V"
+ <aneesh.kumar@kernel.org>, Andrew Morton <akpm@linux-foundation.org>,
+ Nick Piggin <npiggin@gmail.com>, Peter Zijlstra <peterz@infradead.org>,
+ linux-arch@vger.kernel.org, linux-mm@kvack.org,
+ linux-arm-kernel@lists.infradead.org,
+ allwinner-opensource-support <allwinner-opensource-support@allwinnertech.com>
+From: Victor Hassan <victor@allwinnertech.com>
+Subject: [PATCH] ARM: tlb: make pmd_free_tlb() a no-op for folded PMD
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_185203_636664_FE45FC72 
-X-CRM114-Status: GOOD (  11.98  )
-X-Spam-Score: -17.6 (-----------------)
+X-CRM114-CacheID: sfid-20261229_190033_487075_5BE04EE6 
+X-CRM114-Status: UNSURE (   8.55  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -62,127 +65,74 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-27.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ffa_setup_partitions() registers a device before initializing its
-mode_32bit flag. device_register() may synchronously probe a matching
-client, which can then issue a 64-bit direct request for an AArch32
-partition.
+With CONFIG_ARM_LPAE=n, arch/arm uses the classic 2-level page tables:
+the PMD level is folded into the PGD (pgtable-2level.h defines
+__PAGETABLE_PMD_FOLDED), so there is no PMD page to free.
 
-Pass the execution mode to ffa_device_register() and initialize the flag
-before publishing the device. Compute it from the FF-A version and
-partition execution-state property, pass false for the synthesized host,
-and remove the post-registration assignment. The v1.0 client-requested
-mode setter is unchanged.
+free_pmd_range() still calls pmd_free_tlb() once for every fully
+covered 2 MiB range.  ARM defines its own pmd accessors and so cannot
+include asm-generic/pgtable-nopmd.h, whose pmd_free_tlb() is a no-op;
+instead the call resolves to the generic macro.  That macro marks a
+cleared PUD, sets tlb->freed_tables, and calls __pmd_free_tlb(), which
+is an empty function without LPAE.  As a result,
+tlb_flush_mmu_tlbonly() does not take its early return and tlb_flush()
+calls flush_tlb_range() across a range extended by every covered block,
+although no page table page was freed or cleared.  On ARMv7 this calls
+v7wbi_flush_user_tlb_range(), which issues one TLBIMVA per 4 KiB page.
 
-Fixes: 106b11b1ccd5 ("firmware: arm_ffa: Set up 32bit execution mode flag using partiion property")
-Qoder, an AI coding assistant, helped analyze the registration race and
-prepare and validate the fix.
+This was measured on an ARMv7 system (Cortex-A55 in 32-bit mode) running
+Linux 5.15 with CONFIG_ARM_LPAE=n, using a populate=0 mmap()/munmap()
+microbenchmark: a 16 MiB anonymous mapping takes 79.6 us before the fix
+and 3.5-4.4 us after, while a 32 MiB mapping takes 162 us before and
+5.6 us after.  A 1 MiB mapping, which covers no complete 2 MiB range,
+measures 4.8 us and is not affected.
 
-Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
----
- drivers/firmware/arm/ffa/bus.c    |  4 +++-
- drivers/firmware/arm/ffa/driver.c | 11 +++++------
- include/linux/arm_ffa.h           |  6 ++++--
- 3 files changed, 12 insertions(+), 9 deletions(-)
+The affected code path is unchanged in v7.4-rc7, on which this patch is
+based: free_pmd_range() still calls pmd_free_tlb(), the generic macro
+still sets freed_tables and extends the invalidation range, and ARMv7
+still issues one TLBIMVA per page.
 
-diff --git a/drivers/firmware/arm/ffa/bus.c b/drivers/firmware/arm/ffa/bus.c
-index 4df5c3b3fe43..5ade984d0e7e 100644
---- a/drivers/firmware/arm/ffa/bus.c
-+++ b/drivers/firmware/arm/ffa/bus.c
-@@ -192,7 +192,8 @@ bool ffa_device_is_valid(struct ffa_device *ffa_dev)
+Make pmd_free_tlb() a no-op when !CONFIG_ARM_LPAE, matching
+asm-generic/pgtable-nopmd.h.  The real page table freeing path still
+uses pte_free_tlb(), and the LPAE path is unchanged.
+
+Signed-off-by: Victor Hassan <victor@allwinnertech.com>
+
+diff --git a/arch/arm/include/asm/tlb.h b/arch/arm/include/asm/tlb.h
+index ea4fbe7b17f6..543952c51e5c 100644
+--- a/arch/arm/include/asm/tlb.h
++++ b/arch/arm/include/asm/tlb.h
+@@ -27,6 +27,20 @@
+ #else /* !CONFIG_MMU */
  
- struct ffa_device *
- ffa_device_register(const struct ffa_partition_info *part_info,
--		    const struct ffa_ops *ops, struct device *parent)
-+		    const struct ffa_ops *ops, struct device *parent,
-+		    bool mode_32bit)
- {
- 	int id, ret;
- 	struct device *dev;
-@@ -222,6 +223,7 @@ ffa_device_register(const struct ffa_partition_info *part_info,
- 	ffa_dev->vm_id = part_info->id;
- 	ffa_dev->properties = part_info->properties;
- 	ffa_dev->ops = ops;
-+	ffa_dev->mode_32bit = mode_32bit;
- 	uuid_copy(&ffa_dev->uuid, &part_info->uuid);
+ #include <asm/tlbflush.h>
++
++#ifndef CONFIG_ARM_LPAE
++/*
++ * With the classic 2-level page tables the PMD level is folded into the
++ * PGD (pgtable-2level.h sets __PAGETABLE_PMD_FOLDED).  We cannot include
++ * asm-generic/pgtable-nopmd.h because ARM defines its own pmd accessors,
++ * so provide the folded-level no-op here: free_pmd_range() calls
++ * pmd_free_tlb() for every fully covered range, and the generic macro
++ * would otherwise record freed_tables and widen the TLB invalidation
++ * range for a PMD page that was never allocated.
++ */
++#define pmd_free_tlb(tlb, pmdp, addr)	do { } while (0)
++#endif
++
+ #include <asm-generic/tlb.h>
  
- 	ret = device_register(&ffa_dev->dev);
-diff --git a/drivers/firmware/arm/ffa/driver.c b/drivers/firmware/arm/ffa/driver.c
-index cae45ca2e800..5aa7d7171bdf 100644
---- a/drivers/firmware/arm/ffa/driver.c
-+++ b/drivers/firmware/arm/ffa/driver.c
-@@ -1748,7 +1748,7 @@ static int ffa_setup_host_partition(int vm_id)
- 	int ret;
- 
- 	buf.id = vm_id;
--	ffa_dev = ffa_device_register(&buf, &ffa_drv_ops, &ffa_pdev->dev);
-+	ffa_dev = ffa_device_register(&buf, &ffa_drv_ops, &ffa_pdev->dev, false);
- 	if (!ffa_dev) {
- 		pr_err("%s: failed to register host partition ID 0x%x\n",
- 		       __func__, vm_id);
-@@ -1799,6 +1799,7 @@ static int ffa_setup_partitions(void)
- 	int count, idx, ret;
- 	struct ffa_device *ffa_dev;
- 	struct ffa_partition_info *pbuf, *tpbuf;
-+	bool mode_32bit;
- 
- 	if (!FFA_PART_INFO_HAS_UUID_IN_RESP(drv_info->version)) {
- 		ret = bus_register_notifier(&ffa_bus_type, &ffa_bus_nb);
-@@ -1823,18 +1824,16 @@ static int ffa_setup_partitions(void)
- 		 * provides UUID here for each partition as part of the
- 		 * discovery API and the same is passed.
- 		 */
-+		mode_32bit = FFA_PART_INFO_HAS_EXEC_STATE_IN_RESP(drv_info->version) &&
-+			     !(tpbuf->properties & FFA_PARTITION_AARCH64_EXEC);
- 		ffa_dev = ffa_device_register(tpbuf, &ffa_drv_ops,
--					      &ffa_pdev->dev);
-+					      &ffa_pdev->dev, mode_32bit);
- 		if (!ffa_dev) {
- 			pr_err("%s: failed to register partition ID 0x%x\n",
- 			       __func__, tpbuf->id);
- 			continue;
- 		}
- 
--		if (FFA_PART_INFO_HAS_EXEC_STATE_IN_RESP(drv_info->version) &&
--		    !(tpbuf->properties & FFA_PARTITION_AARCH64_EXEC))
--			ffa_mode_32bit_set(ffa_dev);
--
- 		if (ffa_xa_add_partition_info(ffa_dev)) {
- 			ffa_device_unregister(ffa_dev);
- 			continue;
-diff --git a/include/linux/arm_ffa.h b/include/linux/arm_ffa.h
-index 3831fbe244c1..ca2ce6715f41 100644
---- a/include/linux/arm_ffa.h
-+++ b/include/linux/arm_ffa.h
-@@ -182,7 +182,8 @@ struct ffa_partition_info;
- #if IS_REACHABLE(CONFIG_ARM_FFA_TRANSPORT)
- struct ffa_device *
- ffa_device_register(const struct ffa_partition_info *part_info,
--		    const struct ffa_ops *ops, struct device *parent);
-+		    const struct ffa_ops *ops, struct device *parent,
-+		    bool mode_32bit);
- void ffa_device_unregister(struct ffa_device *ffa_dev);
- int ffa_driver_register(struct ffa_driver *driver, struct module *owner,
- 			const char *mod_name);
-@@ -193,7 +194,8 @@ bool ffa_device_is_valid(struct ffa_device *ffa_dev);
- #else
- static inline struct ffa_device *
- ffa_device_register(const struct ffa_partition_info *part_info,
--		    const struct ffa_ops *ops, struct device *parent)
-+		    const struct ffa_ops *ops, struct device *parent,
-+		    bool mode_32bit)
- {
- 	return NULL;
- }
+ static inline void
 -- 
-2.47.3
+2.50.1
+
 
 
