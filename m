@@ -2,74 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45D1E606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 10:58:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E512B606A682
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 10:58:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tPxO/HPA;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EENiXeZX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FWfoqRCf;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LwORZ3RO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Subject:Cc:To:From:
-	Message-ID:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Yv4MO/GmpmYqvZ5nXg6bSPBifG+sFW+5xmCS41Rdipw=; b=tPxO/HPAZlIYgrM5uuMtClfdjf
-	l7zbfHlf0yVTdbRVq7TjrK/06a8w7RY1uPBatIxj5cD0NM/SOaNK8J23W2cBGc3c8NvJdyYeAfKVJ
-	RzXxWxxllh/kTqCSSWZsUXstODPFuPJL0wyUSqwZookQUrWMliP9Ewa302aV31I7X7129beJ/A4sX
-	lx3eSpkRaCFSHxspJTx3rBatNp3yuXkVb4sXGnJXy2AkkUDGed+dMk6zRKpAJukW0WgRGrLfmZ9cv
-	VVcKBS5YCJcv0rXF94BbmNf/9mKUTEG01f0dffMutnpbKoJWiYjwMRuyPdka99OEYCqDp1lUW9mRN
-	gCrMzN+g==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=cqXS04K6MYZXvj1KMBzs7H4fAoHiAbrX6TBXFYknV0E=; b=FWfoqRCf9GmtIR
+	79NE9mWVVFJ4TOANzU0nb5b9hgP8rm7n9r27MSQtzKsU1+p8+kOQ3cHtAyiSkjIrH+3Cjsn8MnsAb
+	FdCXhYMcuneTJf6aU4I+6k1gfUlPfu1T5tIf/O35z9ds8pQKLf0Y257UN16AWl5Gd0r8vNckvG6uX
+	C96dkx3vcbwih/p5bVSFy3LmozhfgvfesBC1dlBb5bwJygzfMDJfuHxg6fpEJZN3H9UPUeuMj9kEn
+	GxgrJvnTGGQrDgLc0rbgBmyZMWwM9kYBDIW85dmzsHTVk5lGE5Bm8aIj+MUiDYt02JekhGfrXRKgz
+	NETCG7yZjcunS2WSK5Tg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xirNy-00000005UKs-2I2j;
-	Wed, 30 Dec 2026 10:58:26 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xirOC-00000005UTZ-3Kzn;
+	Wed, 30 Dec 2026 10:58:40 +0000
+Received: from mail-wm1-x334.google.com ([2a00:1450:4864:20::334])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xirNx-00000005UJv-082N
+	id 1xirO8-00000005UPq-2l1C
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 30 Dec 2026 10:58:25 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 71C85429EB;
-	Wed, 30 Dec 2026 10:58:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52B921F000DA;
-	Wed, 30 Dec 2026 10:58:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798628304;
-	bh=Yv4MO/GmpmYqvZ5nXg6bSPBifG+sFW+5xmCS41Rdipw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=EENiXeZXxpH5iZ7iS4BBb7ViZsJA0i+7hV79twGsRAEjPXmUL4Of+PeZZqJza9buf
-	 9yJPg7TCNz0KDlB4Pt4qCIqz9NIWwpjdyVP4Z66hz6FGesLSE/Ue3WOKnX8JeOq9/S
-	 fnaVDtDakyLoU5AlU//WM7xq/P2RRyyIVPMNslwcNUdRH+DiuXPNn49P/6vgv21SQE
-	 uEipquINN9R9SpDu2Fihy22CaSJ4rLc48mc92JMPqU1QDtDFVqgs39g1pHhi/aCiN3
-	 TBntFpispGx/hnMuC+VUZ8ziYNfk2fYBW+udqp18g+Ss2rh6GenAqpAxYM9WOfJeRb
-	 MqQ2HZw7og2tA==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xirNt-0000000GRHb-1Ury;
-	Wed, 30 Dec 2026 10:58:21 +0000
-Date: Wed, 30 Dec 2026 11:00:32 +0000
-Message-ID: <87bj63823z.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: dhyun.cha@samsung.com
-Cc: "kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>,	"oupton@kernel.org" <oupton@kernel.org>,	"linux-arm-kernel@lists.infradead.org"	<linux-arm-kernel@lists.infradead.org>,	"catalin.marinas@arm.com"	<catalin.marinas@arm.com>,	"will@kernel.org" <will@kernel.org>,	"mark.rutland@arm.com" <mark.rutland@arm.com>,	"fuad.tabba@linux.dev"	<fuad.tabba@linux.dev>,	"joey.gouly@arm.com" <joey.gouly@arm.com>,	"seiden@linux.ibm.com" <seiden@linux.ibm.com>,	"suzuki.poulose@arm.com"	<suzuki.poulose@arm.com>,	"yuzenghui@huawei.com" <yuzenghui@huawei.com>,	"qperret@google.com" <qperret@google.com>
-Subject: Re: [PATCH RFC 0/3] KVM: arm64: Speed up the hVHE CPU_ON/CPU_SUSPEND entry path
-In-Reply-To: <20261230085532epcms1p2dca588f65dfbb082cfc662187a816715@epcms1p2>
-References: <CGME20261230085532epcms1p2dca588f65dfbb082cfc662187a816715@epcms1p2>
-	<20261230085532epcms1p2dca588f65dfbb082cfc662187a816715@epcms1p2>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	Wed, 30 Dec 2026 10:58:39 +0000
+Received: by mail-wm1-x334.google.com with SMTP id 5b1f17b1804b1-4bdd1aca7c7so43959315e9.2
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 30 Dec 2026 02:58:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798628315; x=1799233115; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cqXS04K6MYZXvj1KMBzs7H4fAoHiAbrX6TBXFYknV0E=;
+        b=LwORZ3RO2i1fbERdlZbiqawYYhIPYAE4Loa+tE2X557ESXPtLQdzwIkf5IUIeQS2az
+         YGwSacazGOaPZcc4rjGb5YtAtlzy0ZuUQT7FnYWJKxpU1f6Yg3lifnvcjn7ZfB7Gw2OM
+         96cOCjwF/ej44DNb/sbxzrSsqhZzeKg9GLzJH7NOTa6uDa7eFd+U7k6Q/s/cbIYfLyo2
+         O2QUQnXEBdVVoN4k3yQE02OgoN3D0mk3xFEWkuPp9KdgZbJ1zErkiusUEWqoH2/P8Hio
+         si2MQmQ3JxgAKfUvhB2PYuQhnEb/4Qh4Bu92GxipqNf94gi6mCIp7n0m8i5d7iB9ng2q
+         vkQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798628315; x=1799233115;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cqXS04K6MYZXvj1KMBzs7H4fAoHiAbrX6TBXFYknV0E=;
+        b=UWpdx7JL0vLMVCOsq7rLRSNNLUnTCmQVdj1+Z8ha7YPo+AIFCxlEcar3ERIiE13CVj
+         tr/maBt49f/2XorSQDrMGAvCEkFXEl5amD1oGBZN4bKB7VXQ9FALh79YyPiYT8enHCzW
+         ZJqmpUoNYJq1GoJg8XTJaDichv/CjW+6zEq5GYSUqgcVpmtKFEJYX+wWeGaW3K0pR2hf
+         hj36ajsRdozZleloxlMmQtgtZFGAvFqG0A/8lv3nUq35bA/gziYpQkCmGpGURzdA2hyn
+         vdnE13QAv6O/iIGAOzcVxm6teLXLyDMMl4SomQ5ZKNS2WpGKCWoktvSMN6T1TmpZN09a
+         wtaQ==
+X-Forwarded-Encrypted: i=1; AL+hErFJtUlcLVXsNk2Z8GrTaE3HmNntla88/Ik8Pd/YQpDvZ8Ai/RKks3B0NRhUyCTL5PPtp5O0eeLRfF4hTvcC2/pA@lists.infradead.org
+X-Gm-Message-State: AB4q+uGE4NJTPNjs4HUQygwK2R1tHHsH6L8jSd43PaXO7+UfCQImdBDH
+	+mV1Lmzti673cGoAtXQ/I6OIUt9mfTt/QjRtIDTGth1LFr8jF45d6BeY
+X-Gm-Gg: AZFdTZcVBYu3/q5gzQRPCuAa3Nvvf8ryt/ergP/ep3KMSN9d3S1tBtXauqI5p8BtpMt
+	zYOIpSzqZqN6kMOTd8jYK6L/hNLOSbUE6yejJ8gWdNCKB1je6s5HdKKiCqUoXqHW5yuLoEnCF6H
+	xcX4l1GErQazbQ4EZXNiFKv3uLi4oZrkCrm9w/lJNyydH732CROEWcbTDNbc8cFDN8Kc19l1Pyy
+	NxqjYb8lXP7LWUqdMjljwhofariVu9A70cE5DJ9GfN4MhnfX3yvAeYkJGY9Ijp4s6tcpoTg+hRH
+	8y/9YN2YJQYqbDRu977HpkCldzA7WC3dMQ6W7+HyMzdwOfaAXey9xN+fIIYEqunG1xM1DzhsVH8
+	lkDBHi/nWvkdS2diEMjexkLX4NrCHRmXx87oKPvKlz5EAaB22m4783JTUhiHalhfxC2wpk0AQiP
+	M6ZVqKSjHaUbiz0X5FZSM3IPhOkwBlL3B5WdJfSLiyPbHD9wxhPsg2apL+cV8B9R411TuGYQylu
+	q0AhorE+cqEsXm2voHa1mdxBRTqvBWe9hA+jaNVINES70BKCePTBC9NFotqu1Ch/xb3sb7bGhja
+	RMegksljPV01/c3oQS1xbT1yszjGw6Uv1OUCCfkcvSeOXWC0qYNA7n8EWCtkPkO3iWk=
+X-Received: by 2002:a05:600c:3e8c:b0:4bd:a0a3:4dac with SMTP id 5b1f17b1804b1-4bdcf8ccb48mr388917185e9.21.1798628314533;
+        Wed, 30 Dec 2026 02:58:34 -0800 (PST)
+Received: from localhost.localdomain ([79.117.198.103])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f71f3sm853258175e9.12.2026.12.30.02.58.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 02:58:33 -0800 (PST)
+From: Jose Nieto <jnieto.alaber@gmail.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-amlogic@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jose Nieto <jnieto.alaber@gmail.com>
+Subject: [PATCH v2] arm64: dts: amlogic: khadas-vim3: mark the Ethernet PHY as a wakeup source
+Date: Wed, 30 Dec 2026 11:58:29 +0100
+Message-ID: <20261230105829.318644-1-jnieto.alaber@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261229194249.270488-1-jnieto.alaber@gmail.com>
+References: <20261229194249.270488-1-jnieto.alaber@gmail.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: dhyun.cha@samsung.com, kvmarm@lists.linux.dev, oupton@kernel.org, linux-arm-kernel@lists.infradead.org, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, qperret@google.com
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261230_025836_728483_A621C9CE 
+X-CRM114-Status: GOOD (  12.28  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,83 +108,50 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 30 Dec 2026 08:55:32 +0000,
-=EC=B0=A8=EB=8F=99=ED=98=84 <dhyun.cha@samsung.com> wrote:
->=20
-> When a CPU enters pKVM through CPU_ON or through a deep CPU_SUSPEND, EL2 =
-starts
-> with the MMU and the caches off, as PSCI requires. On a hVHE system the e=
-ntry
-> path then runs __kvm_init_el2_state() twice in that state: once with
-> HCR_EL2.E2H clear, and once more as a "replay" in ___kvm_hyp_init() after=
- the
-> E2H bit has been written. Each run is a long sequence of system register
-> accesses executed one instruction at a time from DRAM.
->=20
-> This RFC has three small changes, mainly for the hVHE case:
->=20
->  1. Use the E2H bit of the init params to tell hVHE from nVHE, set E2H be=
-fore
->     the first run and skip the replay, so that __kvm_init_el2_state() runs
->     once. nVHE keeps the existing sequence.
->  2. Turn the MMU and the caches on first and run __kvm_init_el2_state() f=
-rom
->     the hyp mapping, with VTTBR_EL2 saved and restored around it since
->     init_el2_state resets it.
->  3. Enable the EL2 I-cache at the start of the entry path, as it does not
->     depend on the MMU.
->
-> Results: on an arm64 SoC running an Android based kernel, fewer instructi=
-ons
-> are executed in the NS-EL2 part of a CPU_SUSPEND wakeup with these change=
-s,
-> and that part takes less time.
->=20
-> Open questions:
->  - Is it safe to rely on the I-cache holding no stale lines at this point=
-, or
->    should an IC IALLU precede enabling it?
->  - Is it acceptable to rely on the E2H bit of kvm_nvhe_init_params->hcr_e=
-l2
->    to decide hVHE here?
->  - Running init_el2_state with the MMU on changes the order of the entry
->    path. Is there anything in init_el2_state that must run with the MMU o=
-ff?
->=20
-> Testing: built arm64 defconfig with clang and booted on QEMU (virt,
-> virtualization=3Don, gic-version=3D3, -cpu max, 4 CPUs) as protected hVHE=
- and as
-> protected nVHE. In both modes, 20 rounds of offlining and onlining CPU1-3
-> passed, which takes the CPU_ON entry path. QEMU does not model the caches=
-, so
-> this says nothing about the cache related safety of patches 2 and 3. The
-> power-down CPU_SUSPEND resume path was not exercised on this tree, as QEM=
-U's
-> PSCI does not power the CPU down.
+The Khadas VIM3 wires the Realtek RTL8211F Ethernet PHY interrupt to
+GPIOZ_14.  Mark the PHY as a wakeup source so the PHY driver registers
+that interrupt as a wake IRQ and the board can wake from suspend-to-idle
+on a Wake-on-LAN magic packet.
 
-Please read:
+Deep suspend (mem) still hangs on resume on this board.  That is a
+separate VIM3 issue, also present with the vendor 6.18.44 kernel, so WoL
+was validated with s2idle (freeze).
 
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Doc=
-umentation/process/maintainer-kvm-arm64.rst#n117
+Tested on a Khadas VIM3 (G12B): with the PHY interrupt registered as a
+wakeup source the board resumes from s2idle on a magic packet (uptime
+continues and SSH comes back); without it the packet does not wake the
+board.
 
-No data (no even a count of the "skipped" instructions), no HW
-results, for something that is supposed to be a performance
-optimisation. How do you expect us to evaluate your work?
+Signed-off-by: Jose Nieto <jnieto.alaber@gmail.com>
+---
+Changes in v2:
+- Drop the inaccurate comparison with other Amlogic boards: they set
+  wakeup-source on their RTC, not on the Ethernet PHY.
 
-Please come back once you have actual numbers that can be reproduced
-on common HW.
+ arch/arm64/boot/dts/amlogic/meson-khadas-vim3.dtsi | 1 +
+ 1 file changed, 1 insertion(+)
 
-Thanks,
+diff --git a/arch/arm64/boot/dts/amlogic/meson-khadas-vim3.dtsi b/arch/arm64/boot/dts/amlogic/meson-khadas-vim3.dtsi
+index 73aa6b5a5de7..86c2a2e88ced 100644
+--- a/arch/arm64/boot/dts/amlogic/meson-khadas-vim3.dtsi
++++ b/arch/arm64/boot/dts/amlogic/meson-khadas-vim3.dtsi
+@@ -298,6 +298,7 @@ external_phy: ethernet-phy@0 {
+ 		interrupt-parent = <&gpio_intc>;
+ 		/* MAC_INTR on GPIOZ_14 */
+ 		interrupts = <26 IRQ_TYPE_LEVEL_LOW>;
++		wakeup-source;
+ 	};
+ };
+ 
+-- 
+2.47.3
 
-	M.
-
---=20
-Jazz isn't dead. It just smells funny.
 
