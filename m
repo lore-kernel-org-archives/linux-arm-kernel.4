@@ -2,108 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A741E606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 00:54:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 465A5606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 01:11:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DMAX/Bu8;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AIVuhvoO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oZJNMmJ2;
+	dkim=pass (2048-bit key) header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=IQagTeiT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=CulksPKCcNNdDRQoMCRnKB5OkUtGIMKi7SFHNPvswLQ=; b=DMAX/Bu8E1ZKTRxj7fVepWoWkF
-	ZoAehasFiprEK3d9p30nlU9JEZyff5DBTv9qg+We2k0PUzb3g19LdlsB9jQZaS2EdlxLy8BuCV5Kk
-	eYj8Ngic+8d9KOOVIP8bcu9kdW6GifTWDlXwVp+mJ3YGXS3j30W8DF7f30LpIfnkTvZ9npv98Tu9k
-	4dipf+e7gtG5Myuigzf7XwuYb26Plx2FJxBRmYaYmT1UtNI00tIAWq/GI1t4BkhXd7nTK5ZfAYe/3
-	3rRhnO8soQhhNjD/j6rNA6a38HK6yoPDEzCnjmZFlx4bS9WzLRbwaCPFWlscy5f20aj8Sal33nQ+8
-	rmuJyBRA==;
+	bh=DDvSbnIyBSGI9NKe4+XJPjat/CB5xAtNoQCai8xeLpM=; b=oZJNMmJ2i/lPzAjOn5aM74w/t7
+	zGUEWZXT/5CeZgdUD2RfPEKDFR9BpwE/5mZ7mnLIsyksKc3aQDr9BUVIW+temCBq+MtRlg+KJySVp
+	nSczu6PXPugmAxRIbAJyquiYkgfft/xPmKTRSiRfH/hPpSJ3wBSgiDS4jJG3kCwuDyZasSzqU0pV7
+	MXJFvCeqgmGMGW4yr4H/ShaG/vLHnmThrOCOFJ45BEZmhTQectpXfnfJT6Uf5rE1I/tQCQdvyuaAr
+	d6tSKESoYk3+zC6che9LiRULTZ0HaCtEx6m+VLja4sf3XZ2vb2Z6tfyeLtQD9b+y6LzM73FsbPoAq
+	G7+ZlQvQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xihwx-00000004qbI-42tu;
-	Wed, 30 Dec 2026 00:53:55 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xiiDZ-00000004rSe-1Uoi;
+	Wed, 30 Dec 2026 01:11:05 +0000
+Received: from mail.lucidmail.xyz ([2a01:4f8:1c1a:5a04::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xihww-00000004qb2-0QKg;
-	Wed, 30 Dec 2026 00:53:54 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 936E943D1B;
-	Wed, 30 Dec 2026 00:53:53 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798592033;
-	b=cCaglwFbKGuIP7jKEiHSL3ZOWhCp5cRdMdonG0srU6IR2ORUac4AWs15/dT6wRJobeEf
-	 Tnnm2/sO59EKtrMhCT+Lm+hIzX/T78gleG2s4zifImPKHq0KhEryTwqBed5aL+SE7jPzs
-	 zvCbqsA+c8r4QwifL+zdGX2Er0sLLkv5BxU03vHQ3u1MB1u/2s2wEG/5+r7aieXk+B4Dq
-	 s20xetHGjtjF/hAH1Adnu7CPwJx4Ib+3w7AVoFa2PmSS1uTrK5DifQjXf96M2BYXveBwN
-	 FdjIzVP09f9QJEdbuHMfquOPedFGgwa1EuS3Wj9cB2OX3yr+iLj3/APDFxtxWPTGUcA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798592033;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CulksPKCcNNdDRQoMCRnKB5OkUtGIMKi7SFHNPvswLQ=;
-	b=fO0mLTKZ6G0opclwz32nHci6xPBt++QVfuCZ7Bt+kIqQnnbybLJg+WE1z6ZE1Q23JJ36
-	 LkCDtMHKRDwca2ajo1ctN0kzwhak7uLcev93k9ICn//iO/TNpGIV8UaCBOZN5IJFND9AA
-	 kiJNMboBN9s+KX3TIQ57S9bzdRuDMTGRPy4aAa5pyoN/r/GF1yqRSXzE/CD6zhFI0G8TC
-	 0ha7WspiXv8gLLzH4sQ83mUv3pEAetmAs/uvucCB221ENbW1fRUvAkNlXkeFBBet0ONog
-	 irHSbQIYoGLHYX9DODaxcLTwBG1QkKuaQlznuRLzrqWGWVrM1gM+umepr3ttxM8JXyQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 04DC91F000D9;
-	Wed, 30 Dec 2026 00:53:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798592033;
-	bh=CulksPKCcNNdDRQoMCRnKB5OkUtGIMKi7SFHNPvswLQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=AIVuhvoOcFGlmE9ucRlPapmnDi4ueqUSLZZiibRyILNnirPYIjsWi+lOMsmsTM3Bq
-	 xn70v6G2ARDHOPVY5AfTwU7uAot7T5aQEri/nqrAcNzHYL9QjGYCGD28e0mmkNk0It
-	 oKhOEee77qOqUkVhVyFwj2ddbtvoX/USyM2lOku1o4+q49EpZeCKv7bBzAfBQIkuy/
-	 ew8xB0jvMPMP5Tf+DLKdsfgd/MXfCXINi1g58Zj6An4CGZgbk+9PYSukyu58dmHUuc
-	 HCaeQcPyPHv8AIQTewy7i6IZhPBEQ9fnlk6Gs9vt2zinhDFd0CfKxNdOJYdWi45Agx
-	 +STpqIdsIKkwQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 584755892E;
-	Wed, 30 Dec 2026 00:53:52 +0000 (UTC)
-From: Lewis Lakerink via B4 Relay <devnull+lewis.retsim.com@kernel.org>
-Date: Wed, 30 Dec 2026 11:53:20 +1100
-Subject: [PATCH] ASoC: mediatek: mt8196-nau8825: drop unused
- Ext_Speaker_Amp switch
+	id 1xiiDW-00000004rS6-0JjS
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 30 Dec 2026 01:11:03 +0000
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 991C2179D4D;
+	Wed, 30 Dec 2026 02:10:45 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lucidmail.xyz;
+	s=dkim; t=1798593049; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=DDvSbnIyBSGI9NKe4+XJPjat/CB5xAtNoQCai8xeLpM=;
+	b=IQagTeiT5VSmWCH13M1EOYVnbLCKqDlZMpG6yz7czfaqru2rSPUl5X7/V3i7PB6FWh/hYd
+	cb+a/dvO75gjky5CkTSIzfpTE3UlzXV8p7TGVO5xc/vaohP+6VkDs92uhKV4aS6we+tugQ
+	Sc1sl9SKrZfzVD6txlWUKfeysVNFJPo+k5NrixO1oxyoNwiMcjLphljQo8N/t6/1cNfTMU
+	kUJkEurymudpk7DdUaD4x+O1w53yfqqmLLUbO/EG7n6IWxCRE3Z5CprXS2/NV9Ky8DwzKS
+	Ly6H3EbsqPZ5y9eqDQ3mccbRCdpwyWHSX+zeFMqXT4c8hS2LfpkrQxl1Bk68Cg==
+From: Leonard Widler <leow149@lucidmail.xyz>
+To: Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>
+Cc: Samuel Holland <samuel@sholland.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/sun4i: dsi: Handle long responses to DCS reads
+Date: Wed, 30 Dec 2026 02:10:43 +0100
+Message-ID: <20261230011043.2073398-1-leow149@lucidmail.xyz>
+X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-upstream-mt8196-nau8825-ext-spk-amp-v1-1-e807617363b8@retsim.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXNQQ7CIBBA0as0s3YSoLGlXsV0gXTU0YCEAdOk6
- d1FXb7N/xsIZSaBU7dBpjcLv2KDPnTg7y7eCHlpBqPMoE2vsCYpmVzAUKyeBoyuWmuOSGtBSU9
- 0IaHtHSk7jhP5BVopZbry+ruc57+lXh7kyzcN+/4BEQe9NIcAAAA=
-X-Change-ID: 20261230-upstream-mt8196-nau8825-ext-spk-amp-83ae08779ecd
-To: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Darren Ye <darren.ye@mediatek.com>, 
- Cyril Chao <Cyril.Chao@mediatek.com>, linux-sound@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, Lewis Lakerink <lewis@retsim.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798592031; l=2753;
- i=lewis@retsim.com; s=default; h=from:subject:message-id;
- bh=snJxED3P9N2FCu98dTSPY+pwniHEaDvIpNcq6gBlEcE=;
- b=pIbJr5/Lz0y6jN5wxW48oTR5/QFPvd987uoilhm9gC0bKluBUrWycr1OdGZGK1Vqg0uLc4rIt
- 4027HDYRmyjDVGdR5pEovf3uYyO+T3Vf0gORBk5wHHDbd0dB6yAtQoC
-X-Developer-Key: i=lewis@retsim.com; a=ed25519;
- pk=CexlkDNYh7/WrDMRbcGAlwteGmxj/CqQNuMsW1iGNOs=
-X-Endpoint-Received: by B4 Relay for lewis@retsim.com/default with
- auth_id=2048
-X-Original-From: Lewis Lakerink <lewis@retsim.com>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261229_171102_296601_B78FAE72 
+X-CRM114-Status: GOOD (  18.69  )
+X-Spam-Score: 0.4 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,85 +73,128 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: lewis@retsim.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	FROM_SUSPICIOUS_NTLD,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	T_PDS_OTHER_BAD_TLD,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Lewis Lakerink <lewis@retsim.com>
+Some panels answer a one-byte DCS read with a long packet. The driver
+always takes the second byte it received as the data, which is the low
+byte of the word count in that case.
 
-The card adds a DAPM pin switch for "Ext_Speaker_Amp", but nothing
-creates a widget with that name, so writing to the switch fails with
--EINVAL. This shows up at boot when alsactl restores the saved mixer
-state:
+Look at the packet type and copy the payload of short and long responses,
+up to the length the caller asked for. Also check the RX flag, so that a
+missing answer is not taken for data.
 
-  mt8196-nau8825 mt8196-sound: ASoC: DAPM unknown pin Ext_Speaker_Amp
-
-Drop the switch, since it can't do anything without the widget.
-
-Fixes: de764b0d1838 ("ASoC: mediatek: mt8196: add machine driver with nau8825")
-Signed-off-by: Lewis Lakerink <lewis@retsim.com>
+Fixes: 133add5b5ad4 ("drm/sun4i: Add Allwinner A31 MIPI-DSI controller support")
+Signed-off-by: Leonard Widler <leow149@lucidmail.xyz>
 ---
-I ran into this on a Lenovo Chromebook Plus 14 (google,navi-sku5,
-MT8196) running v7.4 with the cabochon/linux rauru-7.3 patches. The
-error was logged on each boot, and it went away once I dropped the
-switch as part of a larger local change to this driver. There's no
-MT8196 device tree in mainline yet, so I've only compile-tested this
-exact patch on plain v7.4.
+Tested on the TrimUI Smart Pro (A133) by reading the IDs of its OTM1289A
+and ER68576 panels.
 
-I used an AI coding assistant to find the unused switch, write the patch
-and draft the commit message and these notes (see
-Documentation/process/generated-content.rst). I've reviewed it myself.
----
- sound/soc/mediatek/mt8196/mt8196-nau8825.c | 8 --------
- 1 file changed, 8 deletions(-)
+There was a TODO saying that the RX flag did not work reliably. On the
+A133 it is set for every packet I received, but I can't test other SoCs.
+If someone has an A31 or A64 board with a panel that is read over DCS, a
+test would be very welcome.
 
-diff --git a/sound/soc/mediatek/mt8196/mt8196-nau8825.c b/sound/soc/mediatek/mt8196/mt8196-nau8825.c
-index dae62d684f..0b43c49b3b 100644
---- a/sound/soc/mediatek/mt8196/mt8196-nau8825.c
-+++ b/sound/soc/mediatek/mt8196/mt8196-nau8825.c
-@@ -102,8 +102,6 @@ static const struct snd_kcontrol_new mt8196_nau8825_controls[] = {
- 	SOC_DAPM_PIN_SWITCH("Headset Mic"),
- };
+The patch and its description were written with Claude Opus 5.6, an AI
+coding assistant.
+
+ drivers/gpu/drm/sun4i/sun6i_mipi_dsi.c | 53 ++++++++++++++++++++------
+ 1 file changed, 41 insertions(+), 12 deletions(-)
+
+diff --git a/drivers/gpu/drm/sun4i/sun6i_mipi_dsi.c b/drivers/gpu/drm/sun4i/sun6i_mipi_dsi.c
+index 94c24fffd..77d1eb0cd 100644
+--- a/drivers/gpu/drm/sun4i/sun6i_mipi_dsi.c
++++ b/drivers/gpu/drm/sun4i/sun6i_mipi_dsi.c
+@@ -153,6 +153,8 @@
+ #define SUN6I_DSI_CMD_CTL_TX_FLAG		BIT(9)
  
--#define EXT_SPK_AMP_W_NAME "Ext_Speaker_Amp"
+ #define SUN6I_DSI_CMD_RX_REG(n)		(0x240 + (n) * 0x04)
++/* Long read payload that fits in RX(1)..RX(7) */
++#define SUN6I_DSI_RX_LONG_MAX		28
+ 
+ #define SUN6I_DSI_DEBUG_DATA_REG	0x2f8
+ 
+@@ -927,7 +929,9 @@ static int sun6i_dsi_dcs_write_long(struct sun6i_dsi *dsi,
+ static int sun6i_dsi_dcs_read(struct sun6i_dsi *dsi,
+ 			      const struct mipi_dsi_msg *msg)
+ {
+-	u32 val;
++	u8 *rx = msg->rx_buf;
++	u32 val, ctl;
++	size_t i, j, len;
+ 	int ret;
+ 	u8 byte0;
+ 
+@@ -944,23 +948,48 @@ static int sun6i_dsi_dcs_read(struct sun6i_dsi *dsi,
+ 		return ret;
+ 	}
+ 
+-	/*
+-	 * TODO: There's some bits (reg 0x200, bits 24/25) that
+-	 * apparently can be used to check whether the data have been
+-	 * received, but I couldn't get it to work reliably.
+-	 */
+-	regmap_read(dsi->regs, SUN6I_DSI_CMD_CTL_REG, &val);
+-	if (val & SUN6I_DSI_CMD_CTL_RX_OVERFLOW)
++	regmap_read(dsi->regs, SUN6I_DSI_CMD_CTL_REG, &ctl);
++	if (!(ctl & SUN6I_DSI_CMD_CTL_RX_FLAG) ||
++	    (ctl & SUN6I_DSI_CMD_CTL_RX_OVERFLOW))
+ 		return -EIO;
+ 
+ 	regmap_read(dsi->regs, SUN6I_DSI_CMD_RX_REG(0), &val);
+ 	byte0 = val & 0xff;
+-	if (byte0 == MIPI_DSI_RX_ACKNOWLEDGE_AND_ERROR_REPORT)
++	switch (byte0) {
++	case MIPI_DSI_RX_DCS_SHORT_READ_RESPONSE_1BYTE:
++	case MIPI_DSI_RX_GENERIC_SHORT_READ_RESPONSE_1BYTE:
++		len = min_t(size_t, msg->rx_len, 1);
++		break;
++	case MIPI_DSI_RX_DCS_SHORT_READ_RESPONSE_2BYTE:
++	case MIPI_DSI_RX_GENERIC_SHORT_READ_RESPONSE_2BYTE:
++		len = min_t(size_t, msg->rx_len, 2);
++		break;
++	case MIPI_DSI_RX_DCS_LONG_READ_RESPONSE:
++	case MIPI_DSI_RX_GENERIC_LONG_READ_RESPONSE:
++		/*
++		 * Some panels answer even a one-byte read with a long
++		 * packet: word count in bytes 1-2, payload from RX(1) on.
++		 */
++		len = (val >> 8) & 0xffff;
++		if (!len || len > SUN6I_DSI_RX_LONG_MAX)
++			return -EIO;
++		len = min_t(size_t, msg->rx_len, len);
++		for (i = 0; i < len; i += 4) {
++			regmap_read(dsi->regs, SUN6I_DSI_CMD_RX_REG(1 + i / 4),
++				    &val);
++			for (j = 0; j < 4 && i + j < len; j++)
++				rx[i + j] = val >> (8 * j);
++		}
++		return len;
++	default:
++		/* includes MIPI_DSI_RX_ACKNOWLEDGE_AND_ERROR_REPORT */
+ 		return -EIO;
++	}
+ 
+-	((u8 *)msg->rx_buf)[0] = (val >> 8);
 -
- static const struct snd_soc_dapm_widget mt8196_nau8825_card_widgets[] = {
- 	/* SOF Uplink */
- 	SND_SOC_DAPM_MIXER("SOF_DMA_UL0", SND_SOC_NOPM, 0, 0, NULL, 0),
-@@ -130,10 +128,6 @@ static const struct snd_soc_dapm_route mt8196_nau8825_card_routes[] = {
- 	{"SOF_DMA_UL2", NULL, "UL2_CH2"},
- };
+-	return 1;
++	/* Short response: data in bytes 1-2 of the header. */
++	for (j = 0; j < len; j++)
++		rx[j] = val >> (8 * (j + 1));
++	return len;
+ }
  
--static const struct snd_kcontrol_new mt8196_nau8825_card_controls[] = {
--	SOC_DAPM_PIN_SWITCH(EXT_SPK_AMP_W_NAME),
--};
--
- /*
-  * define mtk_spk_i2s_mck node in dts when need mclk,
-  * BE i2s need assign snd_soc_ops = mt8196_nau8825_i2s_ops
-@@ -805,8 +799,6 @@ static struct snd_soc_card mt8196_nau8825_soc_card = {
- 	.num_dapm_widgets = ARRAY_SIZE(mt8196_nau8825_card_widgets),
- 	.dapm_routes = mt8196_nau8825_card_routes,
- 	.num_dapm_routes = ARRAY_SIZE(mt8196_nau8825_card_routes),
--	.controls = mt8196_nau8825_card_controls,
--	.num_controls = ARRAY_SIZE(mt8196_nau8825_card_controls),
- };
- 
- static const struct mtk_soundcard_pdata mt8196_nau8825_card = {
+ static int sun6i_dsi_attach(struct mipi_dsi_host *host,
 
----
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
-change-id: 20261230-upstream-mt8196-nau8825-ext-spk-amp-83ae08779ecd
-
-Best regards,
---  
-Lewis Lakerink <lewis@retsim.com>
-
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+-- 
+2.98.0
 
 
