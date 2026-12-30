@@ -2,76 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43FB5606A335
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 03:35:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B24D6606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 03:45:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vOCq12Rd;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=LCxA5aOL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WQGqXHu5;
+	dkim=pass (2048-bit key) header.d=chalk.ai header.i=@chalk.ai header.a=rsa-sha256 header.s=google header.b=gtH4l5pn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ujFHUmPtbwQ5T6/3M17DihLb0HDQGqX1mg2BsDWgFXI=; b=vOCq12Rd1oewDX
-	fioBze563qxRYzBIklhv1dvcw+o9FgLf6My6v9Nf7aG7dBwhtya6UQNJY8NsmnO16y9bhxHRZMIEQ
-	/qfC4ZWvqmV+VsU+cjsEV96wHvuafS2iEs1TrjBAwkVAz0Ovq4YsIGAioxumg49ZW5ZkTrAGl+CAI
-	hi0APD4uPL7TXVSz6tN3JluQ+jPDo8khZ7eER8pbsbkmf0ENKGizU9/h9JEltghJKt71rawkpL4pE
-	BUMcCGCeSs3iwubV9q62k7Vl8wIV4MvIz+TT0sTLBMJRXvJrlzoMwcA+J7syDY22na5qyMT/RpbiC
-	4Udo/Biv0pPr9mO0ZVTQ==;
+	List-Owner; bh=dEEAXl/XX+lz3I24jrO1daTUj6/JpQ4U/gRbh85xJcE=; b=WQGqXHu5+D8AHS
+	FaeOnVHkpa/xm3oF3cyYajqqEk3dNSdPA+3CgZP7glIOZct7LSvYvMWFCs4rqyPRmHmERxZnoz9mK
+	sixriA9lZYkw3hOE1s4I57CjmOEnE/IamQbnhd9svbUzULz11cMgHI1NnhwzNaQmh4MioPrTPoSLi
+	vagUC4DJV8SBqpHfapFvbK+1BGdR15PL/xkBWBBRCzMQ2xcMfhpgUc1GZCVI/Dkp+I2zv2t0bprTX
+	FhDPRznyEFhYOdfQFAJjaby65ER48F6LSk9aWot+Mt7l3S/K0DH5x6430kxrN6kc4sBPXs1yvBj9A
+	2D2w1XxdmITJvvJbyTNQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xikT8-000000050Ps-1MDx;
-	Wed, 30 Dec 2026 03:35:18 +0000
-Received: from mail-m8148.xmail.ntesmail.com ([156.224.81.48])
+	id 1xikcl-000000050rR-0uAi;
+	Wed, 30 Dec 2026 03:45:15 +0000
+Received: from mail-qk1-x732.google.com ([2607:f8b0:4864:20::732])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xikT4-000000050P2-2iDs;
-	Wed, 30 Dec 2026 03:35:17 +0000
-Received: from [172.16.12.74] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 72aebd62c;
-	Wed, 30 Dec 2026 11:35:09 +0800 (GMT+08:00)
-Message-ID: <25e71205-00ae-457a-9ea5-6de4672f47c1@rock-chips.com>
-Date: Wed, 30 Dec 2026 11:35:09 +0800
+	id 1xikci-000000050qw-0XQo
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 30 Dec 2026 03:45:13 +0000
+Received: by mail-qk1-x732.google.com with SMTP id af79cd13be357-952e66f8555so836635885a.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 29 Dec 2026 19:45:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chalk.ai; s=google; t=1798602310; x=1799207110; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dEEAXl/XX+lz3I24jrO1daTUj6/JpQ4U/gRbh85xJcE=;
+        b=gtH4l5pnlQaj0Ka6sRQxmlOia3wUF6tZy+7iRjvpvUqDFWgIj8LzjzaUrgEu1JPDfq
+         0wbqTpBhjEXY4UdpE2pyykFFCafiSO+esAHy5kg89U8lvufyeeP0Iw2i8btXAMg93Ym3
+         gRnKpBHynOsck/28uLhC2CcH4ezT/cXGClpGRNHiwUU6yoRuZFEWs7m2CgHCyiSflI7z
+         nbGXBaTh/5k/QBesjsL13Mw0RPmsWJRnXDhZwf7pXsnEG9zHO6i4HUtjN5UjZwowwzAP
+         wgw48aRXWw3OnBX0oxDOAfDu8E8MaANlrU/9Z3UyTt8m92GnmBJC6TGvCfJ5rZ/2syXl
+         s6BA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798602310; x=1799207110;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dEEAXl/XX+lz3I24jrO1daTUj6/JpQ4U/gRbh85xJcE=;
+        b=zosJ4v0mvqWgtetQ1i5PtmGrTWRKcBMql/l/bc1AnoEdZEnT4nBFz6aKwcgzkOgw7w
+         J3zDAYX3qCt9go/FjjSO1inwUVTdXn1pG8VoNx+iEM+XVzUCfBAdLu3c1D6D3ULssZKE
+         CLLzb4MVWzGeuwNHH26Fap76d1bpWH12d+olXEsmMVD8UxGPXv1hk/W8bfsG0uxijSr5
+         h4Daj1ubKJqVyc5Lq3rFdZKI7as3n5ovvI/ufjGYHNPL3RkKyPz+abJWWb3iEmeJ6++O
+         yW561QVTvb8QjF01K6uK9LQxohCzVo3izMaEv6E62HRlBEaWMaDlT043JyObf/DxgFQt
+         ddyA==
+X-Forwarded-Encrypted: i=1; AL+hErHnFrLaDHu/x9/dfhira1Xzw44PnPMsqJRT9YxclZGvP60glAcc8eN+LNEMB7LPzHk8kDqt3LuTItURz3dbnlXu@lists.infradead.org
+X-Gm-Message-State: AB4q+uEkaTpThIo2lbziXi8X45tqVMIULUqJ+J3Vcq2iCjw5jgFfiMpE
+	9WYb3SnuA3UcOxfeq02DSAElEd8NvbEGJK/NgK6NFI5TzuHy0aj6wifq52eal5KVFbQ=
+X-Gm-Gg: AZFdTZcGlGIZF11G+07c8zfnTGGD2aHDejzt1VHllIXTcZ+v0EYN1USXFh2ypoAZ44e
+	5QL4yot+9B4yxy8ZsHhyL3vFy2PwVYMCty3exFXtdQMLdiArro/dpMAnkLtdjs4iZD0kF2bURzm
+	InJ4+suFg2FLpXGJpnH91hfxp6hrdNunjQLRKn55dWv/nN6lVFegyjWLlHUe985/gif6hS1PqNY
+	NtEWbYTdXk/CQp4I8O5p/ejJyqoQuVbtAnP5ph+HZG6eWU81Pec2mTNluvEEoaq1Ot/pfu9vcGh
+	DVx8uPBRtiaxRhA4RqGW0lmaxR6Ggl2+trGdmCKwmvAcyDWSFrCAPccitgRWKQgCbFNPbHr45XD
+	9FOqN0LF+o5sqT+iu5cvgxSSJLhSfjkgNgr3Svz9MFBo+C1ojCCaAdO6cCc10uq6isW/tdyhUvr
+	kJ+1uAdWfAe8KE3U+ydrAJoqxzHUWvJrZ5tEbrJLT6TKIBC//5zhOyElF4+KLoHiYhe2yyiESgH
+	xDoalvar1yICZd+YFQkflIYwZKy1kFOnCwROMgMbveMn3tSHf1xg8BTRS5teDFJGFv41K3zdU2p
+	RMBF6aGfVj9YQ19gN7rEY6bgSKfhzGcY/v/DvNxQejjDbH2AfWmw/9l8JPGZFwa1Tgfo96+Ld89
+	xi9AVvNeLN07010ObXXSvvCnoftVxDLzyGiJTB+q5tO0LstP1h54WgLuK2PQ12O9o7Tw6
+X-Received: by 2002:a05:620a:28d4:b0:953:d461:f2bd with SMTP id af79cd13be357-955a15b8954mr4429252185a.9.1798602310229;
+        Tue, 29 Dec 2026 19:45:10 -0800 (PST)
+Received: from dmitrys-MacBook-Pro-14-inch-M5-Max.tail0de09.ts.net ([2600:4041:423c:2700:ec8a:62cf:618f:c351])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dffe2adasm2473802385a.35.2026.12.29.19.45.09
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 29 Dec 2026 19:45:09 -0800 (PST)
+From: Dmitry Spikhalsky <dmitry@chalk.ai>
+To: Sean Christopherson <seanjc@google.com>
+Cc: Adrian Hunter <adrian.hunter@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Vishal Annapurve <vannapurve@google.com>,
+	Xiaoyao Li <xiaoyao.li@intel.com>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Nikolay Borisov <nik.borisov@suse.com>,
+	Yan Y Zhao <yan.y.zhao@intel.com>,
+	Kai Huang <kai.huang@intel.com>,
+	Binbin Wu <binbin.wu@linux.intel.com>,
+	Chao Gao <chao.gao@intel.com>
+Subject: Re: [PATCH 5/5] KVM: TDX: Add sub-ioctl KVM_TDX_TERMINATE_VM
+Date: Tue, 29 Dec 2026 22:44:11 -0500
+Message-ID: <20261230034411.54529-1-dmitry@chalk.ai>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <aIzu4q_7yBmCIOWK@google.com>
+References: <20250729193341.621487-1-seanjc@google.com> <20250729193341.621487-6-seanjc@google.com> <b27f807e-b04f-487d-be13-74a8b0a61b42@intel.com> <aIzu4q_7yBmCIOWK@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/6] phy: rockchip: samsung-hdptx: Manage the PHY supplies
-To: Alexey Charkov <alchark@flipper.net>
-Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
- <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
- Sandy Huang <hjc@rock-chips.com>, Andy Yan <andyshrk@163.com>,
- Chaoyi Chen <chaoyi.chen@rock-chips.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- dri-devel@lists.freedesktop.org
-References: <20261224-rk3576-hdmi-supplies-v1-0-de2670cf7eb9@flipper.net>
- <20261224-rk3576-hdmi-supplies-v1-2-de2670cf7eb9@flipper.net>
- <7a019787-b853-4906-b12e-d3b2f44de0f4@rock-chips.com>
- <CAKTNdwF75OXU5xPn1cceN67GEMjbSYztPy9tJXTkqAmiS_Q+Bw@mail.gmail.com>
-Content-Language: en-US
-From: Damon Ding <damon.ding@rock-chips.com>
-In-Reply-To: <CAKTNdwF75OXU5xPn1cceN67GEMjbSYztPy9tJXTkqAmiS_Q+Bw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2c504183703a8kunm3aca317c5356f
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTRkZVkNKTUxIGklNGkwfSlYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
-	5KVUpLS1VKQktCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=LCxA5aOLNb9Yvhvk1xP64hsUPUiJxuHxhhmaoVXPQo1UMcD0GyXJIRJyLsi9p8ZzICgwcfg9+vYgiEmg/moixwlKiN7jRL4CW/JsnolEu1dzqaCnPZLwhf1LEkKEv0Ujwg3Q/RYUBJr3ypWxuJVpVFiD33T1FZm1dpy08af67iM=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=ujFHUmPtbwQ5T6/3M17DihLb0HDQGqX1mg2BsDWgFXI=;
-	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_193515_347523_C272D1F5 
-X-CRM114-Status: GOOD (  21.78  )
+X-CRM114-CacheID: sfid-20261229_194512_180662_FCEBD77B 
+X-CRM114-Status: GOOD (  13.82  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -83,104 +116,41 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Alexey,
+On Fri, Aug 01, 2025, Sean Christopherson wrote:
+> So I'm leaning toward keeping "KVM: Reject ioctls only if the VM is bugged, not
+> simply marked dead" (with a different shortlog+changelog), but keeping vm_dead
+> (and not introducing kvm_tdx.vm_terminated).
+>
+> Thoughts?
 
-On 12/29/2026 5:54 PM, Alexey Charkov wrote:
-> Hi Damon,
-> 
-> On Tue, Dec 29, 2026 at 1:36 PM Damon Ding <damon.ding@rock-chips.com> wrote:
->>
->> Hi Alexey,
->>
->> On 12/24/2026 9:06 PM, Alexey Charkov wrote:
->>> The PHY supplies have so far only stayed on because boards mark them as
->>> always-on or boot-on, or because the regulator driver failed to report
->>> them as enabled. Once a supply rail is reported correctly and nothing
->>> holds it, the unused regulator cleanup switches it off, even while the
->>> PHY drives a display. On RK3576 EVB1 this cuts the PHY's 0.75V rail
->>> under an active HDMI link: the display loses its signal for good, and
->>> the system locks up once the display gets switched off.
->>>
->>> Get the supplies at probe, and keep them enabled while the PHY is in
->>> use, i.e. runtime resumed along with its clocks. Besides the PHY core,
->>> the clock framework resumes the PHY around its callbacks, so this also
->>> covers the PLL being used as a clock regardless of the PHY ops,
->>> including rate changes on an unprepared clock.
->>>
->>> Additionally keep the supplies enabled while the PHY is initialized, for
->>> consumers which depend on them even while the PHY sits idle, such as the
->>> HDMI controller, without keeping the PHY clocks running for them.
->>>
->>> Signed-off-by: Alexey Charkov <alchark@flipper.net>
->>> ---
->>>    drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c | 47 ++++++++++++++++++++++-
->>>    1 file changed, 46 insertions(+), 1 deletion(-)
->>>
->>> diff --git a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
->>> index 515646f9cb64..dbfa7e8e53c9 100644
->>> --- a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
->>> +++ b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
+Is this still the plan? Adrian and Chao were both fine with it, and
+patch 1 has since landed as commit 8cd280282d12 ("KVM: Never clear
+KVM_REQ_VM_DEAD from a vCPU's requests"), but I couldn't find a newer
+version of the KVM_TDX_TERMINATE_VM patch.
 
-[skip]
+We're evaluating TDX for GPU-backed confidential VMs, and slow teardown
+is a real problem for us. Two shutdowns with QEMU 10.2.1 on a 7.0-based
+distro kernel:
 
->>> @@ -2557,6 +2597,11 @@ static int rk_hdptx_phy_probe(struct platform_device *pdev)
->>>        if (ret)
->>>                return dev_err_probe(dev, ret, "Failed to get resets\n");
->>>
->>> +     ret = devm_regulator_bulk_get_const(dev, ARRAY_SIZE(rk_hdptx_phy_supplies),
->>> +                                         rk_hdptx_phy_supplies, &hdptx->supplies);
->>> +     if (ret)
->>> +             return dev_err_probe(dev, ret, "Failed to get supplies\n");
->>> +
->>
->> I'd prefer to enable the supplies at probe time, not in runtime ops or
->> phy_init/exit. The HDPTX PHY PLL can be used as a VOP clock source even
->> when HDMI is not enabled.
-> 
-> That's interesting. I presumed the HDMI PHY PLL is tightly coupled to
-> the rest of the HDMI pipeline. Would it also work for driving the VOP
-> pixel clock while outputting via DP, with HDMI either disabled or
-> driving a TMDS display with a system PLL as its dclk source?
-> 
-> None of the existing boards enable this scenario. If it's potentially
-> workable I'd love to give it a try, as that would open up some much
-> needed flexibility for DP (especially once we get to the MST support
-> enablement).
-> 
+  VM memory (cgroup peak)    time to stop
+  613 GiB                    22m06s
+  687 GiB                    24m20s
 
-Yes, it can work as VOP clock source for RK3576 and RK3588.
+The replacement VM needs the same GPUs, so it has to wait until the old
+QEMU process has exited. The use case is simple: the old VM is destroyed
+and the new one gets fresh guest_memfds. The VMM only needs to be able
+to finish its cleanup after terminating the VM.
 
-I have tested DP display on VP1 with my RK3576 board using the new
-patch[0]. The DT config is as below:
+If you have a branch, or plan to respin this, I can test it on the same
+host and report teardown times with and without the ioctl.
 
-&vop {
-	assigned-clocks = <&cru DCLK_VP1>;
-	assigned-clock-parents = <&hdptxphy>;
-	status = "okay";
-};
-
-&hdptxphy {
-	status = "okay";
-};
-
-And the clk tree topology:
-
-xin24m
-   -> clk_phy_ref_src
-     -> clk_hdmiphy_pixel0
-       -> dclk_vp1
-
-Best regards,
-Damon
-
-[0] 
-https://lore.kernel.org/all/20261230032150.316565-1-damon.ding@rock-chips.com/
+Thanks,
+Dmitry
 
