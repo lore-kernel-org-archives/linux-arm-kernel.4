@@ -2,86 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1776606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 10:43:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 943EA606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 10:44:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Cns4fS2x;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jz46N8wm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NmbNXdmG;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=afF21UKY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=nptScW2PC5JNCZ4+LjPxGuTYwfyDYOu7ChxYfZDAjj8=; b=Cns4fS2x/9zkEA
-	zzWegFmy9nJhnVZ0gVNmxLczBktphi01sW+jHJmvqBeE4rGdCUVXYWxGq1af+5lzQvyYmsI916Swa
-	/90ixfef1wjL+qf14+62hcu9WewjLxXdR4A2/1bXhnF0GBvW4tV213QJb6dVzT6qFv6O+V88xZRfh
-	pI1vvaDGbHjbfMjr3cA0uo/09Wanq2eiTkBtvAsIqDrjO69CTmjF/f3O0vg5VS1rXw0ZHP7IBnFWJ
-	leEtmN2kBbmOrEXSdrlU/5taxPuUQQcNfhsz+XhqlaMYJMGHAKWcWv4OF/YDSPcVf4d16FccG/8my
-	XDVnjyy2N2qIEkAyUDGw==;
+	List-Owner; bh=i1Xv7Hm65yTBts7WP97k7QD2HTdXC30dXtGWkUTKFkA=; b=NmbNXdmGUGs83o
+	yo4E9Horm5p2hwtLOM4+d/iRYxlRo6hSEMUleF/hZLBBzpJ+9NSZkUbymOhwEb8D+8f53dqAx5/3i
+	QmIhIq4g+61Z00IScJ5HV0orlxLWM0zSOjMHq89mfH9kiNX237FlZwCXmrkJEgz3bP2gNrlOrk1Q/
+	qxR8Zmj+F6tlPXBtqcNd1sq8mzDDmKu9QncW3L4VQX49sMVYQR4LIluJKw9TtHEhaP/qJSyDYqkRn
+	uGkRYvTkZhm/GJKdcWEPG3Nt2jlax4RimE1RX7yLy84eB2RxeQsOcusDLSOiQUUk/6LbWGtkqQOr2
+	g7nEy3N1DrD5K3FEFuSg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xir9r-00000005RBe-1YNf;
-	Wed, 30 Dec 2026 10:43:51 +0000
-Received: from mail-ej1-x629.google.com ([2a00:1450:4864:20::629])
+	id 1xir9s-00000005REp-4BiK;
+	Wed, 30 Dec 2026 10:43:53 +0000
+Received: from mail-ej1-x632.google.com ([2a00:1450:4864:20::632])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xir9O-00000005Qng-1d7B
+	id 1xir9P-00000005QpU-3eje
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 30 Dec 2026 10:43:24 +0000
-Received: by mail-ej1-x629.google.com with SMTP id a640c23a62f3a-c598e30a5a8so1003908666b.2
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 30 Dec 2026 02:43:21 -0800 (PST)
+	Wed, 30 Dec 2026 10:43:25 +0000
+Received: by mail-ej1-x632.google.com with SMTP id a640c23a62f3a-c525b413cceso1154532366b.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 30 Dec 2026 02:43:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798627400; x=1799232200; darn=lists.infradead.org;
+        d=linaro.org; s=google; t=1798627402; x=1799232202; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nptScW2PC5JNCZ4+LjPxGuTYwfyDYOu7ChxYfZDAjj8=;
-        b=jz46N8wm23BxeTRRX/GfWsNdabdkcOeZC46xS82frK8SnRbvpCna67TKQKxqFifMHq
-         PhhyJq975n4GKEcVhOOgpioRLCS9yD6p37S8g7rwgWozVrudJAurXzAOJTwjNR1l5trp
-         FwwNzj37o9AI/SsUVOLnVr87xKdvp04VEMSwYU6SfLrzV8yFRVjybhjh+2bjd2bHc20c
-         WZtywVHqzeNEdBoRKQxLwUILPNfnZ1ED58ydVWl+gT+ipoiXi1VDkkj8zAQvoO5r2ngT
-         TY7N+wDu/loe5cCaMViCsJD9j4ntRrgITJ19ZMihu0KGn9WZXP3qUk5btUwU3VxPQ9ek
-         XuxA==
+        bh=i1Xv7Hm65yTBts7WP97k7QD2HTdXC30dXtGWkUTKFkA=;
+        b=afF21UKYlr0FODWlovXvLqIcdAoWsTkOvFBZGkn3NBcn78aCqkgnbQfrq7q6h9kJ+Q
+         flb4A7Xq+FZ3yvXbFHWZYVKSKZwIqsPSDlS6WevxzE/jesrvBTxZQvUtD2/ecu/2JDJB
+         PJRI45M26X6UHxa0YyWmfl7KRxxyxJ9x5uguNYb0ddW5iUKysJjCmLI78O9bOybGFZNh
+         /OAC6rJ+5BmhS0S4IPa3DZ7gi0MfqKbQeBcNJMqboQTj78aMoxiQzJfqvyIcWxA3gI6n
+         7vs5obhupYnQ9i+/f/Aktd1EILoDSDaKKH4S9glhCfG89aUXczx8pRXfCn2bx6N/IEHZ
+         helg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798627400; x=1799232200;
+        d=1e100.net; s=20260707; t=1798627402; x=1799232202;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nptScW2PC5JNCZ4+LjPxGuTYwfyDYOu7ChxYfZDAjj8=;
-        b=Tl/sitiZ31sSvxo3dPSKS1i94H1hrN/w0M3w1cYuAzvfd3MU6OFZP+fp2uoUJlhMOh
-         qZn3cLfLxwneLil9mYCWDwgAFAl3YKNO0W6qH18RAzDUVl25GlXuxZO3+AziweMXw5at
-         Zx2BRv+FcOO7v6wLz4SUnqtsLRECpMkW3WUPVI4LcN7I1TJ4S6u6qo8Ne+HbAQf4rZpS
-         KBU0NmWv66mQ5hdkwLik139RXG+cOpJuQVXhWtqDz5bsHjQ0Wpa0BMrzF6zj1/UfjGFV
-         s0z3QYeATJYZ4LpK9uA9eQTOcw340P0rZb7nGNjl94AITbZ7agbnclkdaCMExdmwahhP
-         p6ww==
-X-Forwarded-Encrypted: i=1; AL+hErHLjVnEXgpHXFMI/Jk7WqnU5tdOM9BDlPFDFgLfkj6TVk6NXh9Yi7wWVT2dGWgpGD5tCYKD1L8BSE+f+zS9oeSR@lists.infradead.org
-X-Gm-Message-State: AB4q+uGvw2MlA6Cn4g/i9+TEb2eA+fXffDZuNSemaI9gqVeJIEEeZGNp
-	NLDdNlMqvHt0LOX2m/DHNdB/18ZGWwHLNgcqLBthhBEO2KE+lnIUtHVhug10bUzdhQQ=
-X-Gm-Gg: AZFdTZcA3ccPz8Lyd/2M/g+axEWnI/5KYubbOl5tKwc5JIvrq7LUM+P5a64aNAl3Ax4
-	yrXnMTxw27yELh6EA4+W1ZwKTspCqwImAMUBIaRLvy197jrD/sKz4Zhsl3rIkYXtyee0bH0F0od
-	DteQv+Yw/VBHsmzM/UmfZsNpSFJJq42fGNzWecQkv20ns6DtHMgs/d8wcy6c8mtAp+SQLyo9AxA
-	cJtpT6Skzaky9uuUegK5mcya1m3dQJGS9L056ZHZwtpEXwYgxc8z+PeYsOjn5emf1iKy39afA0M
-	F83LU/jj7tfYbmvrwqinG5juEAMiZsSUU0x9ltGRdi8yw3e3SgwNsJsAJhhJLl64JE8SfLjMXim
-	s/jOCb7DHjn9d1swwsDqxkT5QcYHfAWVYPXYyg1KP3lIHYDuxphG+aA0irpsaXbQjqkeGtRULEj
-	qs3UXgAi83PLONtum0aSvMjAG7MeBEhKu52P9mljfai3+2MO2LYjcxgHXnKyPJBgkRHtJu2yie9
-	WDcn6ics41XQKpD6fdA/LL2d7xlsQbYsyzt/tDFxnpk44hBqGSkgjAwr1PwMqameNQb+lbixrvm
-	guli3WgE96Dj5ZOsWH9LZVAQx1lB6FDmuTcfuK2YRGnrtvoTX4zYnYRM20gDsoCSNP/1yWY7orH
-	FyCdOY0ylXGoz4rl7dElzRUO1vrOuXSV4uVnEElQ=
-X-Received: by 2002:a17:906:7953:b0:c59:90be:1896 with SMTP id a640c23a62f3a-c59ea82f14dmr1552604866b.40.1798627400302;
-        Wed, 30 Dec 2026 02:43:20 -0800 (PST)
+        bh=i1Xv7Hm65yTBts7WP97k7QD2HTdXC30dXtGWkUTKFkA=;
+        b=EGarYP3MGEQ1QJa42wltCDAEzWdg9bFZMlZmXnuPcgL/7qpITyKEsCYoCxJS9Cb4Vv
+         hDBycIX4P5fJdDL1/j3wRjvRIJSvOHTr9uiiOUa3orACYSaPpe9nJOGOppB9q1Jga762
+         YJDg+Ju3Pxa5lutcHv+GVqWx71edqURH9Wc11xXTUUOsft21fnWWNDQ2rpZAc0u62Z80
+         TkJr1XXX+7WmWOfahIPQJyeNg509LSyser5G/myMTZyFdHlY3n/AQJ9AhZnQu2nneVaE
+         S3l1pqepZEPXepYAXyU5zWKcY0J0XkB34pDhLQFdiaFx/fJ8pZpNTyXSWF5CdpKvVvpj
+         hSEA==
+X-Forwarded-Encrypted: i=1; AL+hErEIrZRoKFtF8WUChJie6uHqhXF6MLDZ0ndN+wg2Y5HVkziwuH0sMyqAuPo83cJhrZvegO0/p16JDt7atUEDvski@lists.infradead.org
+X-Gm-Message-State: AB4q+uF/zTMFeXazwWwQIkr3caurSmTDB0Vgznk7ZlcRtBWvRREcg2NU
+	NafR6vKfhpQEfWInukCfFsftnEPxW4b4DC1GDUU90c1PrC5rErenHYQgFQ4eNvi+Jwo=
+X-Gm-Gg: AZFdTZeD60ctY6wpimgpsUtoehtKdMO3yVV+tSZqRWyjXmVo44cv8uiBcY+tUuNzNtc
+	8HT0B2tKvxu4AR9keOt/SoVEmuVwtSvNpJltXPkYGn8Saq8BPRcNhVUNjfo4icmp1bj3Batwz/Q
+	GeFApOfruRZ9qSTz6nvDhQKOJOglIHL0M/i8D91um0vmEqppP4qPEDgL3D9wRQmz4LnygRJqGaa
+	C4Ad/WPBnY9eaDnXTFt3THfvQ7hDXrAYAA6yMvSbcKLiEjZstB1JN8F6B1g1oio+IUNWvIBC24z
+	y2pReXrBuAy5ir/Nyktq6vILjsaekIWfUk1IqeuUPNpl2OP95o3KGUK4qen1TMclGuLIevtEZXo
+	jL6S2gCmi1R3gS8Q/H83QxzMPpQ0HWYYO1BJapdGrJGSznVONOi0H0H137GKyAERMybu7Huca9S
+	mawPLA9fPcVhirsdQGV0ZFW92RXYX41CyA9JBWjd458ZANKp+8ZfSbn70IqcDUhxMYP6+JENXza
+	luU8sr4im3lCneRbAM2LXX28ayiOMfpcKxXyWhK2282uOxFzV813RUR9sE2NGjInw8VQha20szw
+	oGBWMxOGSp5CTc+Tg2SaKsuzA9n2zwE9YRHUxDfyJkjVRbYs/9VwjPsohcYU9oAf1zfrqiufx+q
+	acEufOaTXdiBbgbJ1DYNuRrbFeA50O6xhwB67se+qbsJQrDncSshcBHkj6Dlc
+X-Received: by 2002:a17:907:3f10:b0:c48:9228:bdcb with SMTP id a640c23a62f3a-c59ea5d8943mr1802862066b.3.1798627401779;
+        Wed, 30 Dec 2026 02:43:21 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6376ddsm939430466b.55.2026.12.30.02.43.19
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6376ddsm939430466b.55.2026.12.30.02.43.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 02:43:20 -0800 (PST)
+        Wed, 30 Dec 2026 02:43:21 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Wed, 30 Dec 2026 10:43:16 +0000
-Subject: [PATCH v2 11/15] scsi: ufs: dwc-google: add Tensor G5 glue driver
+Date: Wed, 30 Dec 2026 10:43:19 +0000
+Subject: [PATCH v2 14/15] scsi: ufs: dwc-google: enable per-queue MCQ IRQs
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261230-blazer-ufs-v2-11-e7a333deffb9@linaro.org>
+Message-Id: <20261230-blazer-ufs-v2-14-e7a333deffb9@linaro.org>
 References: <20261230-blazer-ufs-v2-0-e7a333deffb9@linaro.org>
 In-Reply-To: <20261230-blazer-ufs-v2-0-e7a333deffb9@linaro.org>
 To: Alim Akhtar <alim.akhtar@samsung.com>, 
@@ -100,8 +100,8 @@ Cc: Juan Yescas <jyescas@google.com>, kernel-team@android.com,
  =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_024322_632936_5FC0D6EB 
-X-CRM114-Status: GOOD (  23.91  )
+X-CRM114-CacheID: sfid-20261230_024324_209970_56F7C0F5 
+X-CRM114-Status: GOOD (  28.08  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -121,520 +121,564 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the ufs-dwc-google platform glue driver for the Google Tensor G5
-(Laguna) UFS host controller, supporting 36-bit DMA, HS-G5 2-lane
-FAST_MODE rate-B negotiation, device reset via reset-gpios, controller
-link-startup and CPort configuration, and MCQ register layout setup.
+Enable per-queue MCQ completion interrupts on Tensor G5 so completions
+are handled per hardware queue on the submitting CPUs instead of
+scanning every non-poll queue on the single main UFSHCI interrupt line.
 
-Honor DT lanes-per-direction, limit-hs-gear (capped at UFS_HS_G5), and
-limit-gear-rate via ufshcd_parse_gear_limits(), forcing Rate B with a
-one-time warning if Rate A is requested because Rate A is uncalibrated
-on this platform.
+This Synopsys DesignWare UFSHC revision does not support MSI-based ESI.
+Instead, Tensor G5 routes 16 dedicated level-high interrupts from MCQ
+interrupt aggregation groups 0 through 15 to the GIC. The number of
+hardware queues is only known once MCQ is set up, and the blk-mq queue
+map only once the SCSI host has been added, which happens before the
+core calls vops->config_esi.
 
-The SoC integrates a Synopsys DesignWare UFS 4.0 host controller behind
-a Google wrapper. It cannot use ufshcd_dwc_link_startup_notify() because
-that helper writes HCLKDIV=125 to offset 0xfc, which on this controller
-is EXTND_VENDOR_REG_POINTER (HCLKDIV is at 0xf8 and needs 200), and
-marks the host's N_DeviceID invalid.
+Implement vops->config_esi to request one named "mcq-iag<N>" interrupt
+per non-poll hardware queue on first entry (after hba->uhq and MCQ DMA
+rings are allocated, so devres frees them in reverse order) and set
+UFSHCD_QUIRK_MCQ_BROKEN_INTR so the core keeps CQES and IAGES masked on
+the main interrupt.
 
-The controller issues DME_RESET and DME_ENABLE itself during HCE
-initialization, so UFSHCI_QUIRK_BROKEN_HCE stays unset. It also
-mishandles requests whose task tag, LUN, and initiator ID are all zero,
-requiring UFSHCD_QUIRK_SET_IID_TO_ONE.
+Bind each completion queue to its aggregation group through REG_CQCFG
+and ufshcd_mcq_write_mcqiacr() (threshold 1), and register a CPU
+hotplug online callback (cpuhp_setup_state_multi() with
+CPUHP_AP_ONLINE_DYN) to steer each interrupt to the online CPUs blk-mq
+maps to its queue and restore that affinity across system suspend and
+CPU hotplug. If the device tree supplies fewer interrupts than there
+are queues, or requesting them fails, keep using the main interrupt.
 
-The bootloader initializes the M-PHY, and that state is only retained
-while the HSIO_S_UFS power domain stays on. Because full M-PHY firmware
-patching and calibration is not implemented yet, the driver keeps the
-M-PHY reset released without asserting it and vetoes
-GENPD_NOTIFY_PRE_OFF via a genpd notifier.
+Implement vops->mcq_set_irq_state so the core enables the per-queue
+interrupts only after ufshcd_mcq_make_queues_operational() and disables
+and synchronizes them in ufshcd_hba_stop() and probe teardown. Track
+operational state under cq_irq_lock so PM suspend, resume, and shutdown
+never re-enable per-queue interrupts while the controller is stopped.
 
-Auto-Hibern8 stays disabled until the required quirks and Hibern8
-handling are in place.
+In the per-queue handler, when CQIS is zero and INT_AGGR_STATUS_BIT is
+set, reset MCQIACR and poll the completion queue so a level-high
+aggregation line cannot stay asserted and no completion arriving between
+CQIS read and MCQIACR reset is lost.
 
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- MAINTAINERS                       |   1 +
- drivers/ufs/host/Kconfig          |  12 ++
- drivers/ufs/host/Makefile         |   1 +
- drivers/ufs/host/ufs-dwc-google.c | 412 ++++++++++++++++++++++++++++++++++++++
- drivers/ufs/host/ufshci-dwc.h     |   5 +
- 5 files changed, 431 insertions(+)
+ drivers/ufs/host/ufs-dwc-google.c | 384 +++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 380 insertions(+), 4 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 9bc4a17418f7..954026c46816 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -11624,6 +11624,7 @@ F:	drivers/mailbox/goog-mba*
- F:	drivers/phy/phy-google-usb.c
- F:	drivers/soc/samsung/gs101-pmu.c
- F:	drivers/phy/samsung/phy-gs101-ufs.c
-+F:	drivers/ufs/host/ufs-dwc-google.c
- F:	drivers/usb/dwc3/dwc3-google.c
- F:	include/dt-bindings/clock/google,gs101*
- F:	include/linux/mailbox/goog-mba-message.h
-diff --git a/drivers/ufs/host/Kconfig b/drivers/ufs/host/Kconfig
-index 9d96f5bb92ef..a30267882da6 100644
---- a/drivers/ufs/host/Kconfig
-+++ b/drivers/ufs/host/Kconfig
-@@ -181,3 +181,15 @@ config SCSI_UFS_STARFIVE
- 
- 	  Select this if you have UFS controller on StarFive chipset.
- 	  If unsure, say N.
-+
-+config SCSI_UFS_DWC_GOOGLE
-+	tristate "Google Tensor glue for the DesignWare UFS host controller"
-+	depends on SCSI_UFSHCD_PLATFORM && (ARCH_GOOGLE || COMPILE_TEST)
-+	help
-+	  This selects the Google Tensor glue for the Synopsys DesignWare
-+	  UFS host controller on top of UFSHCD DWC and the UFSHCD platform
-+	  driver, adding wrapper control, reset, link startup, power mode
-+	  negotiation, and Multi Circular Queue (MCQ) register layout setup.
-+
-+	  Select this if you have a UFS host controller on a Google Tensor SoC.
-+	  If unsure, say N.
-diff --git a/drivers/ufs/host/Makefile b/drivers/ufs/host/Makefile
-index 9c6c2897692d..a9e91cea3fda 100644
---- a/drivers/ufs/host/Makefile
-+++ b/drivers/ufs/host/Makefile
-@@ -17,3 +17,4 @@ obj-$(CONFIG_SCSI_UFS_SPRD) += ufs-sprd.o
- obj-$(CONFIG_SCSI_UFS_TI_J721E) += ti-j721e-ufs.o
- obj-$(CONFIG_SCSI_UFS_AMD_VERSAL2) += ufs-amd-versal2.o ufshcd-dwc.o
- obj-$(CONFIG_SCSI_UFS_STARFIVE) += ufs-starfive.o ufshcd-dwc.o
-+obj-$(CONFIG_SCSI_UFS_DWC_GOOGLE) += ufs-dwc-google.o ufshcd-dwc.o
 diff --git a/drivers/ufs/host/ufs-dwc-google.c b/drivers/ufs/host/ufs-dwc-google.c
-new file mode 100644
-index 000000000000..a78cca5f4054
---- /dev/null
+index 0bca8346eb40..bba31304ff62 100644
+--- a/drivers/ufs/host/ufs-dwc-google.c
 +++ b/drivers/ufs/host/ufs-dwc-google.c
-@@ -0,0 +1,412 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Google Tensor glue for the Synopsys DesignWare UFS host controller
-+ *
-+ * Copyright 2021 Google LLC
-+ * Copyright 2026 Linaro Ltd.
-+ */
-+
-+#include <linux/array_size.h>
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
-+#include <linux/clk.h>
-+#include <linux/delay.h>
-+#include <linux/dev_printk.h>
-+#include <linux/device.h>
-+#include <linux/dma-mapping.h>
-+#include <linux/err.h>
-+#include <linux/errno.h>
-+#include <linux/gpio/consumer.h>
-+#include <linux/io.h>
-+#include <linux/minmax.h>
-+#include <linux/module.h>
-+#include <linux/notifier.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm.h>
-+#include <linux/pm_domain.h>
-+#include <linux/regulator/consumer.h>
-+#include <linux/reset.h>
-+#include <linux/types.h>
-+
-+#include <ufs/ufshcd.h>
-+#include <ufs/ufshci.h>
-+#include <ufs/unipro.h>
-+
-+#include "ufshcd-dwc.h"
-+#include "ufshcd-pltfrm.h"
-+#include "ufshci-dwc.h"
-+
-+#define REG_HSIOS_UFS_AWUSER_VC		0x200
-+#define UFS_AWUSER_VC_MASK		GENMASK(2, 0)
-+#define UFS_ARUSER_VC_MASK		GENMASK(10, 8)
-+
-+/*
-+ * On this M-PHY, 0x8118 is CBULPH8 rather than CBCREGWRLSB, so
-+ * ufshcd_dwc_phy_reg_read() and ufshcd_dwc_phy_reg_write() must not be used.
-+ */
-+#define MPHY_CBULPH8			0x8118
-+
-+#define MCQ_SQD_OFFSET			0x4000
-+#define MCQ_SQIS_OFFSET			0x4200
-+#define MCQ_CQD_OFFSET			0x4400
-+#define MCQ_CQIS_OFFSET			0x4600
-+#define MCQ_SQD_STRIDE			0x14
-+#define MCQ_SQIS_STRIDE			0x8
-+#define MCQ_CQD_STRIDE			0x8
-+#define MCQ_CQIS_STRIDE			0xc
-+
-+struct ufs_dwc_google_host {
-+	void __iomem *top_mmio;
-+	struct gpio_desc *reset;
-+	struct notifier_block genpd_nb;
-+};
-+
-+static int ufs_dwc_google_genpd_notify(struct notifier_block *nb,
-+				       unsigned long action, void *data)
-+{
-+	if (action == GENPD_NOTIFY_PRE_OFF)
-+		return NOTIFY_BAD;
-+
-+	return NOTIFY_OK;
-+}
-+
-+static void ufs_dwc_google_remove_genpd_notifier(void *dev)
-+{
-+	dev_pm_genpd_remove_notifier(dev);
-+}
-+
-+static void ufs_dwc_google_disable_clk(void *clk)
-+{
-+	clk_disable_unprepare(clk);
-+}
-+
-+static int ufs_dwc_google_enable_clk(struct device *dev, struct clk *clk)
-+{
-+	int ret;
-+
-+	ret = clk_prepare_enable(clk);
-+	if (ret)
-+		return ret;
-+
-+	return devm_add_action_or_reset(dev, ufs_dwc_google_disable_clk, clk);
-+}
-+
-+static int ufs_dwc_google_init_mphy(struct device *dev)
-+{
-+	static const char * const supplies[] = { "vdd-mphy", "vddh-mphy" };
-+	struct reset_control *rst;
-+	int ret;
-+
-+	/*
-+	 * The bootloader initializes the M-PHY, which this driver cannot
-+	 * redo. Release its reset, but never assert it.
-+	 */
-+	rst = devm_reset_control_get_exclusive(dev, "phy");
-+	if (IS_ERR(rst))
-+		return dev_err_probe(dev, PTR_ERR(rst),
-+				     "failed to get M-PHY reset\n");
-+
-+	ret = devm_regulator_bulk_get_enable(dev,
-+					     ARRAY_SIZE(supplies), supplies);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to enable M-PHY supplies\n");
-+
-+	ret = reset_control_deassert(rst);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to release M-PHY reset\n");
-+
-+	return 0;
-+}
-+
-+static int ufs_dwc_google_init(struct ufs_hba *hba)
-+{
-+	struct platform_device *pdev = to_platform_device(hba->dev);
-+	struct ufs_dwc_google_host *host;
-+	struct device *dev = hba->dev;
-+	struct clk *ref, *aux;
-+	int ret;
-+
-+	host = devm_kzalloc_obj(dev, *host);
-+	if (!host)
-+		return -ENOMEM;
-+
-+	host->top_mmio = devm_platform_ioremap_resource_byname(pdev, "top");
-+	if (IS_ERR(host->top_mmio))
-+		return PTR_ERR(host->top_mmio);
-+
-+	host->reset = devm_gpiod_get(dev, "reset", GPIOD_ASIS);
-+	if (IS_ERR(host->reset))
-+		return dev_err_probe(dev, PTR_ERR(host->reset),
-+				     "failed to get reset gpio\n");
-+
-+	ref = devm_clk_get(dev, "ref");
-+	if (IS_ERR(ref))
-+		return dev_err_probe(dev, PTR_ERR(ref),
-+				     "failed to get ref clock\n");
-+
-+	aux = devm_clk_get(dev, "aux");
-+	if (IS_ERR(aux))
-+		return dev_err_probe(dev, PTR_ERR(aux),
-+				     "failed to get aux clock\n");
-+
-+	ret = ufs_dwc_google_init_mphy(dev);
-+	if (ret)
-+		return ret;
-+
-+	ret = gpiod_direction_output(host->reset, 1);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to assert reset gpio\n");
-+
-+	ret = ufs_dwc_google_enable_clk(dev, ref);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "failed to enable ref clock\n");
-+
-+	/* Let the reference clock stabilize before deasserting reset. */
-+	usleep_range(300, 310);
-+
-+	ret = ufs_dwc_google_enable_clk(dev, aux);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to enable aux clock\n");
-+
-+	/*
-+	 * Keep the UFS power domain on across runtime and system sleep so
-+	 * bootloader M-PHY initialization is retained (M-PHY init is not
-+	 * implemented).
-+	 */
-+	host->genpd_nb.notifier_call = ufs_dwc_google_genpd_notify;
-+	ret = dev_pm_genpd_add_notifier(dev, &host->genpd_nb);
-+	if (!ret) {
-+		ret = devm_add_action_or_reset(dev,
-+					       ufs_dwc_google_remove_genpd_notifier,
-+					       dev);
-+		if (ret)
-+			return ret;
-+	} else if (ret != -ENODEV && ret != -EOPNOTSUPP) {
-+		return dev_err_probe(dev, ret,
-+				     "failed to register genpd notifier\n");
-+	}
-+
-+	ufshcd_set_variant(hba, host);
-+	hba->quirks |= UFSHCD_QUIRK_BROKEN_AUTO_HIBERN8 |
-+		       UFSHCD_QUIRK_SET_IID_TO_ONE;
-+
-+	return 0;
-+}
-+
-+static void ufs_dwc_google_exit(struct ufs_hba *hba)
-+{
-+	struct ufs_dwc_google_host *host = ufshcd_get_variant(hba);
-+
-+	gpiod_set_value_cansleep(host->reset, 1);
-+}
-+
-+static int ufs_dwc_google_device_reset(struct ufs_hba *hba)
-+{
-+	struct ufs_dwc_google_host *host = ufshcd_get_variant(hba);
-+
-+	gpiod_set_value_cansleep(host->reset, 1);
-+	usleep_range(200, 300);
-+	gpiod_set_value_cansleep(host->reset, 0);
-+
-+	return 0;
-+}
-+
-+static int ufs_dwc_google_set_dma_mask(struct ufs_hba *hba)
-+{
-+	return dma_set_mask_and_coherent(hba->dev, DMA_BIT_MASK(36));
-+}
-+
-+static int ufs_dwc_google_link_startup_pre(struct ufs_hba *hba)
-+{
-+	struct ufs_dwc_google_host *host = ufshcd_get_variant(hba);
-+
-+	ufshcd_writel(hba, DWC_UFS_REG_HCLKDIV_DIV_200, DWC_UFS40_REG_HCLKDIV);
-+	writel(FIELD_PREP(UFS_AWUSER_VC_MASK, 1) |
-+	       FIELD_PREP(UFS_ARUSER_VC_MASK, 1),
-+	       host->top_mmio + REG_HSIOS_UFS_AWUSER_VC);
-+
-+	return 0;
-+}
-+
-+static int ufs_dwc_google_link_startup_post(struct ufs_hba *hba)
-+{
-+	u32 tactivate, val;
-+	int ret;
-+
-+	usleep_range(500, 600);
-+
-+	ret = ufshcd_dme_get(hba, UIC_ARG_MIB(PA_TACTIVATE), &tactivate);
-+	if (ret)
-+		return ret;
-+
-+	ret = ufshcd_dme_set(hba, UIC_ARG_MIB(PA_TACTIVATE), tactivate + 1);
-+	if (ret)
-+		return ret;
-+
-+	ret = ufshcd_dwc_connection_setup(hba, true);
-+	if (ret)
-+		return ret;
-+
-+	val = ufshcd_readl(hba, REG_BUSTHRTL);
-+	val &= ~(LP_AH8_POWER_GATING_EN | LP_POWER_GATING_EN);
-+	ufshcd_writel(hba, val, REG_BUSTHRTL);
-+
-+	return 0;
-+}
-+
-+static int
-+ufs_dwc_google_link_startup_notify(struct ufs_hba *hba,
-+				   enum ufs_notify_change_status status)
-+{
-+	switch (status) {
-+	case PRE_CHANGE:
-+		return ufs_dwc_google_link_startup_pre(hba);
-+	case POST_CHANGE:
-+		return ufs_dwc_google_link_startup_post(hba);
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int
-+ufs_dwc_google_negotiate_pwr_mode(struct ufs_hba *hba,
-+				  const struct ufs_pa_layer_attr *dev_max_params,
-+				  struct ufs_pa_layer_attr *dev_req_params)
-+{
-+	struct ufs_host_params host_params;
-+
-+	ufshcd_init_host_params(&host_params);
-+	host_params.tx_lanes = hba->lanes_per_direction;
-+	host_params.rx_lanes = hba->lanes_per_direction;
-+	host_params.hs_tx_gear = UFS_HS_G5;
-+	host_params.hs_rx_gear = UFS_HS_G5;
-+	ufshcd_parse_gear_limits(hba, &host_params);
-+	host_params.hs_tx_gear = min_t(u32, host_params.hs_tx_gear, UFS_HS_G5);
-+	host_params.hs_rx_gear = min_t(u32, host_params.hs_rx_gear, UFS_HS_G5);
-+	if (host_params.hs_rate != PA_HS_MODE_B) {
-+		dev_warn_once(hba->dev,
-+			      "HS Rate A is not supported, using Rate B\n");
-+		host_params.hs_rate = PA_HS_MODE_B;
-+	}
-+
-+	return ufshcd_negotiate_pwr_params(&host_params, dev_max_params,
-+					   dev_req_params);
-+}
-+
-+static int
-+ufs_dwc_google_pwr_change_notify(struct ufs_hba *hba,
-+				 enum ufs_notify_change_status status,
-+				 struct ufs_pa_layer_attr *dev_req_params)
-+{
-+	int adapt_val, ret;
-+
-+	if (!dev_req_params)
-+		return status == POST_CHANGE ? 0 : -EINVAL;
-+
-+	switch (status) {
-+	case PRE_CHANGE:
-+		if (dev_req_params->pwr_rx != dev_req_params->pwr_tx ||
-+		    dev_req_params->gear_rx != dev_req_params->gear_tx)
-+			return -EINVAL;
-+
-+		if (dev_req_params->pwr_tx == FAST_MODE ||
-+		    dev_req_params->pwr_tx == FASTAUTO_MODE)
-+			adapt_val = PA_INITIAL_ADAPT;
-+		else
-+			adapt_val = PA_NO_ADAPT;
-+
-+		ret = ufshcd_dme_configure_adapt(hba, dev_req_params->gear_tx,
-+						 adapt_val);
-+		if (ret)
-+			dev_warn(hba->dev, "failed to configure ADAPT (%d)\n",
-+				 ret);
-+		return ret;
-+	case POST_CHANGE:
-+		/* Keep M-PHY power gating in Hibern8 disabled. */
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB(MPHY_CBULPH8), 0);
-+		if (ret)
-+			return ret;
-+
-+		return ufshcd_dme_set(hba, UIC_ARG_MIB(VS_MPHYCFGUPDT), 1);
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int ufs_dwc_google_mcq_config_resource(struct ufs_hba *hba)
-+{
-+	hba->mcq_base = hba->mmio_base + ufshcd_mcq_queue_cfg_addr(hba);
-+
-+	return 0;
-+}
-+
-+static int ufs_dwc_google_op_runtime_config(struct ufs_hba *hba)
-+{
-+	static const struct {
-+		unsigned long offset;
-+		unsigned long stride;
-+	} opr_cfg[OPR_MAX] = {
-+		[OPR_SQD]  = { MCQ_SQD_OFFSET,  MCQ_SQD_STRIDE },
-+		[OPR_SQIS] = { MCQ_SQIS_OFFSET, MCQ_SQIS_STRIDE },
-+		[OPR_CQD]  = { MCQ_CQD_OFFSET,  MCQ_CQD_STRIDE },
-+		[OPR_CQIS] = { MCQ_CQIS_OFFSET, MCQ_CQIS_STRIDE },
-+	};
-+	struct ufshcd_mcq_opr_info_t *opr;
-+	int i;
-+
-+	for (i = 0; i < OPR_MAX; i++) {
-+		opr = &hba->mcq_opr[i];
-+		opr->offset = opr_cfg[i].offset;
-+		opr->stride = opr_cfg[i].stride;
-+		opr->base = hba->mmio_base + opr->offset;
-+	}
-+
-+	return 0;
-+}
-+
-+static const struct ufs_hba_variant_ops ufs_dwc_google_hba_vops = {
-+	.name			= "ufs-dwc-google",
-+	.init			= ufs_dwc_google_init,
-+	.exit			= ufs_dwc_google_exit,
-+	.set_dma_mask		= ufs_dwc_google_set_dma_mask,
-+	.link_startup_notify	= ufs_dwc_google_link_startup_notify,
-+	.negotiate_pwr_mode	= ufs_dwc_google_negotiate_pwr_mode,
-+	.pwr_change_notify	= ufs_dwc_google_pwr_change_notify,
-+	.device_reset		= ufs_dwc_google_device_reset,
-+	.mcq_config_resource	= ufs_dwc_google_mcq_config_resource,
-+	.op_runtime_config	= ufs_dwc_google_op_runtime_config,
-+};
-+
-+static int ufs_dwc_google_probe(struct platform_device *pdev)
-+{
-+	return ufshcd_pltfrm_init(pdev, &ufs_dwc_google_hba_vops);
-+}
-+
-+static const struct dev_pm_ops ufs_dwc_google_pm_ops = {
-+	SYSTEM_SLEEP_PM_OPS(ufshcd_system_suspend, ufshcd_system_resume)
-+	RUNTIME_PM_OPS(ufshcd_runtime_suspend, ufshcd_runtime_resume, NULL)
-+	.prepare	= pm_sleep_ptr(ufshcd_suspend_prepare),
-+	.complete	= pm_sleep_ptr(ufshcd_resume_complete),
-+};
-+
-+static const struct of_device_id ufs_dwc_google_of_match[] = {
-+	{ .compatible = "google,lga-ufs" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, ufs_dwc_google_of_match);
-+
-+static struct platform_driver ufs_dwc_google_driver = {
-+	.probe	= ufs_dwc_google_probe,
-+	.remove	= ufshcd_pltfrm_remove,
-+	.driver	= {
-+		.name		= "ufs-dwc-google",
-+		.pm		= pm_ptr(&ufs_dwc_google_pm_ops),
-+		.of_match_table	= ufs_dwc_google_of_match,
-+	},
-+};
-+module_platform_driver(ufs_dwc_google_driver);
-+
-+MODULE_AUTHOR("André Draszik <andre.draszik@linaro.org>");
-+MODULE_DESCRIPTION("Google Tensor glue for the Synopsys DesignWare UFS host controller");
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/ufs/host/ufshci-dwc.h b/drivers/ufs/host/ufshci-dwc.h
-index 6c290e272106..f37b436e7526 100644
---- a/drivers/ufs/host/ufshci-dwc.h
-+++ b/drivers/ufs/host/ufshci-dwc.h
-@@ -12,6 +12,11 @@
+@@ -9,17 +9,26 @@
+ #include <linux/array_size.h>
+ #include <linux/bitfield.h>
+ #include <linux/bits.h>
++#include <linux/blk-mq.h>
+ #include <linux/cleanup.h>
+ #include <linux/clk.h>
+ #include <linux/compiler.h>
++#include <linux/container_of.h>
++#include <linux/cpuhotplug.h>
++#include <linux/cpumask.h>
+ #include <linux/delay.h>
+ #include <linux/dev_printk.h>
+ #include <linux/device.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/err.h>
+ #include <linux/errno.h>
++#include <linux/gfp_types.h>
+ #include <linux/gpio/consumer.h>
++#include <linux/init.h>
++#include <linux/interrupt.h>
+ #include <linux/io.h>
++#include <linux/kconfig.h>
++#include <linux/lockdep.h>
+ #include <linux/minmax.h>
+ #include <linux/module.h>
+ #include <linux/mutex.h>
+@@ -30,8 +39,11 @@
+ #include <linux/pm_runtime.h>
+ #include <linux/regulator/consumer.h>
+ #include <linux/reset.h>
++#include <linux/sprintf.h>
+ #include <linux/types.h>
  
- /* DWC HC UFSHCI specific Registers */
- enum dwc_specific_registers {
-+	/*
-+	 * On the DesignWare UFS 4.0 host controller (release 1.01a), HCLKDIV
-+	 * is at 0xF8 and 0xFC is EXTND_VENDOR_REG_POINTER.
-+	 */
-+	DWC_UFS40_REG_HCLKDIV	= 0xF8,
- 	DWC_UFS_REG_HCLKDIV	= 0xFC,
++#include <scsi/scsi_host.h>
++
+ #include <ufs/ufshcd.h>
+ #include <ufs/ufshci.h>
+ #include <ufs/unipro.h>
+@@ -59,15 +71,42 @@
+ #define MCQ_CQD_STRIDE			0x8
+ #define MCQ_CQIS_STRIDE			0xc
+ 
++#define UFS_DWC_GOOGLE_MCQIACR_CONFIG	(INT_AGGR_ENABLE | \
++					 INT_AGGR_PARAM_WRITE | \
++					 INT_AGGR_COUNTER_AND_TIMER_RESET | \
++					 INT_AGGR_COUNTER_THLD_VAL(1))
++#define UFS_DWC_GOOGLE_MCQIACR_RESET	(INT_AGGR_ENABLE | \
++					 INT_AGGR_COUNTER_AND_TIMER_RESET)
++
++struct ufs_dwc_google_cq_irq {
++	struct ufs_hba *hba;
++	const char *name;
++	cpumask_var_t affinity;
++	int irq;
++	unsigned int qid;
++};
++
+ struct ufs_dwc_google_host {
++	struct ufs_hba *hba;
+ 	void __iomem *top_mmio;
+ 	struct gpio_desc *reset;
+ 	struct clk *aux;
+ 	struct notifier_block genpd_nb;
++	struct hlist_node cpuhp_node;
++	struct mutex cq_irq_lock;	/* serializes CQ IRQ enable/disable */
++	struct ufs_dwc_google_cq_irq *cq_irqs;
++	unsigned int nr_cq_irqs;
+ 	bool aux_enabled;
++	bool cq_irqs_probed;
++	bool cq_irqs_affinity_set;
++	bool cpuhp_registered;
++	bool mcq_active;		/* protected by cq_irq_lock */
++	bool cq_irqs_enabled;		/* protected by cq_irq_lock */
+ 	bool ah8_paused;		/* protected by hba->ahit_mutex */
  };
  
++static enum cpuhp_state ufs_dwc_google_cpuhp_state;
++
+ static int ufs_dwc_google_genpd_notify(struct notifier_block *nb,
+ 				       unsigned long action, void *data)
+ {
+@@ -128,6 +167,45 @@ static void ufs_dwc_google_disable_aux_action(void *host)
+ 	ufs_dwc_google_disable_aux(host);
+ }
+ 
++static void ufs_dwc_google_set_cq_irqs(struct ufs_dwc_google_host *host,
++				       bool enable)
++{
++	unsigned int i;
++
++	lockdep_assert_held(&host->cq_irq_lock);
++
++	if (!host->nr_cq_irqs || host->cq_irqs_enabled == enable)
++		return;
++
++	for (i = 0; i < host->nr_cq_irqs; i++) {
++		if (enable)
++			enable_irq(host->cq_irqs[i].irq);
++		else
++			disable_irq(host->cq_irqs[i].irq);
++	}
++
++	host->cq_irqs_enabled = enable;
++}
++
++static void ufs_dwc_google_enable_cq_irqs(struct ufs_dwc_google_host *host,
++					  bool enable)
++{
++	guard(mutex)(&host->cq_irq_lock);
++	if (enable && !host->mcq_active)
++		return;
++
++	ufs_dwc_google_set_cq_irqs(host, enable);
++}
++
++static void ufs_dwc_google_mcq_set_irq_state(struct ufs_hba *hba, bool enable)
++{
++	struct ufs_dwc_google_host *host = ufshcd_get_variant(hba);
++
++	guard(mutex)(&host->cq_irq_lock);
++	host->mcq_active = enable;
++	ufs_dwc_google_set_cq_irqs(host, enable);
++}
++
+ static int ufs_dwc_google_init_mphy(struct device *dev)
+ {
+ 	static const char * const supplies[] = { "vdd-mphy", "vddh-mphy" };
+@@ -167,10 +245,21 @@ static int ufs_dwc_google_init(struct ufs_hba *hba)
+ 	if (!host)
+ 		return -ENOMEM;
+ 
++	host->hba = hba;
++
++	ret = devm_mutex_init(dev, &host->cq_irq_lock);
++	if (ret)
++		return ret;
++
+ 	host->top_mmio = devm_platform_ioremap_resource_byname(pdev, "top");
+ 	if (IS_ERR(host->top_mmio))
+ 		return PTR_ERR(host->top_mmio);
+ 
++	/* The per-queue interrupts are requested once MCQ is set up. */
++	ret = platform_irq_count(pdev);
++	if (ret == -EPROBE_DEFER)
++		return ret;
++
+ 	host->reset = devm_gpiod_get(dev, "reset", GPIOD_ASIS);
+ 	if (IS_ERR(host->reset))
+ 		return dev_err_probe(dev, PTR_ERR(host->reset),
+@@ -241,7 +330,17 @@ static int ufs_dwc_google_init(struct ufs_hba *hba)
+ static void ufs_dwc_google_exit(struct ufs_hba *hba)
+ {
+ 	struct ufs_dwc_google_host *host = ufshcd_get_variant(hba);
++	unsigned int i;
++
++	if (host->cpuhp_registered) {
++		cpuhp_state_remove_instance_nocalls(ufs_dwc_google_cpuhp_state,
++						    &host->cpuhp_node);
++		host->cpuhp_registered = false;
++		for (i = 0; i < host->nr_cq_irqs; i++)
++			free_cpumask_var(host->cq_irqs[i].affinity);
++	}
+ 
++	ufs_dwc_google_enable_cq_irqs(host, false);
+ 	gpiod_set_value_cansleep(host->reset, 1);
+ }
+ 
+@@ -459,6 +558,8 @@ static int ufs_dwc_google_resume(struct ufs_hba *hba, enum ufs_pm_op pm_op)
+ 	if (ret)
+ 		return ret;
+ 
++	ufs_dwc_google_enable_cq_irqs(host, true);
++
+ 	/*
+ 	 * If an earlier resume rollback failed to re-enter Hibern8 after
+ 	 * PRE_CHANGE paused Auto-Hibern8, the link is already active and no
+@@ -470,6 +571,125 @@ static int ufs_dwc_google_resume(struct ufs_hba *hba, enum ufs_pm_op pm_op)
+ 	return 0;
+ }
+ 
++static irqreturn_t ufs_dwc_google_mcq_intr(int irq, void *data)
++{
++	struct ufs_dwc_google_cq_irq *cq_irq = data;
++	struct ufs_hba *hba = cq_irq->hba;
++	unsigned int qid = cq_irq->qid;
++	u32 events;
++
++	events = ufshcd_mcq_read_cqis(hba, qid);
++	if (!events) {
++		if (ufshcd_mcq_read_mcqiacr(hba, qid) & INT_AGGR_STATUS_BIT) {
++			ufshcd_mcq_write_mcqiacr(hba,
++						 UFS_DWC_GOOGLE_MCQIACR_RESET,
++						 qid);
++			ufshcd_mcq_poll_cqe_lock(hba, &hba->uhq[qid]);
++			return IRQ_HANDLED;
++		}
++		return IRQ_NONE;
++	}
++
++	ufshcd_mcq_write_cqis(hba, events, qid);
++	ufshcd_mcq_write_mcqiacr(hba, UFS_DWC_GOOGLE_MCQIACR_RESET, qid);
++
++	if (events & UFSHCD_MCQ_CQIS_TAIL_ENT_PUSH_STS)
++		ufshcd_mcq_poll_cqe_lock(hba, &hba->uhq[qid]);
++
++	return IRQ_HANDLED;
++}
++
++/*
++ * Request one interrupt per non-poll MCQ completion queue using the
++ * "mcq-iag<N>" interrupt names wired to MCQ interrupt aggregation groups
++ * 0..N-1. Keep them disabled until the core calls .mcq_set_irq_state() after
++ * making the queues operational. Without enough interrupts, fall back to the
++ * main interrupt.
++ */
++static void ufs_dwc_google_request_cq_irqs(struct ufs_hba *hba)
++{
++	struct platform_device *pdev = to_platform_device(hba->dev);
++	struct ufs_dwc_google_host *host = ufshcd_get_variant(hba);
++	struct ufs_dwc_google_cq_irq *cq_irqs;
++	struct device *dev = hba->dev;
++	unsigned int nr_irqs, i;
++	int nr_avail, ret;
++	char *name;
++
++	nr_irqs = hba->nr_hw_queues - hba->nr_queues[HCTX_TYPE_POLL];
++	if (!nr_irqs)
++		return;
++
++	nr_avail = platform_irq_count(pdev) - 1;
++	if (nr_avail <= 0)
++		return;
++
++	if (nr_irqs > FIELD_MAX(CQCFG_IAG_MASK) + 1) {
++		dev_warn(dev, "%u queues exceed %lu MCQ IAGs, using single interrupt\n",
++			 nr_irqs, FIELD_MAX(CQCFG_IAG_MASK) + 1);
++		return;
++	}
++
++	if (nr_avail < nr_irqs) {
++		dev_warn(dev, "%u queues but %d MCQ interrupts, using single interrupt\n",
++			 nr_irqs, nr_avail);
++		return;
++	}
++
++	cq_irqs = devm_kzalloc_objs(dev, *cq_irqs, nr_irqs);
++	if (!cq_irqs)
++		return;
++
++	for (i = 0; i < nr_irqs; i++) {
++		char irq_name[20];
++
++		snprintf(irq_name, sizeof(irq_name), "mcq-iag%u", i);
++		cq_irqs[i].hba = hba;
++		cq_irqs[i].qid = i;
++		cq_irqs[i].irq = platform_get_irq_byname(pdev, irq_name);
++		if (cq_irqs[i].irq < 0) {
++			ret = cq_irqs[i].irq;
++			goto err;
++		}
++
++		name = devm_kasprintf(dev, GFP_KERNEL, "%s-cq%u",
++				      dev_name(dev), i);
++		if (!name) {
++			ret = -ENOMEM;
++			goto err;
++		}
++		cq_irqs[i].name = name;
++
++		ret = devm_request_irq(dev, cq_irqs[i].irq,
++				       ufs_dwc_google_mcq_intr, IRQF_NO_AUTOEN,
++				       name, &cq_irqs[i]);
++		if (ret) {
++			devm_kfree(dev, name);
++			goto err;
++		}
++	}
++
++	host->cq_irqs = cq_irqs;
++	host->nr_cq_irqs = nr_irqs;
++
++	/*
++	 * Completions are signalled on the per-queue interrupts only, so keep
++	 * CQES and IAGES masked on the main interrupt.
++	 */
++	hba->quirks |= UFSHCD_QUIRK_MCQ_BROKEN_INTR;
++
++	return;
++
++err:
++	while (i--) {
++		devm_free_irq(dev, cq_irqs[i].irq, &cq_irqs[i]);
++		devm_kfree(dev, cq_irqs[i].name);
++	}
++	devm_kfree(dev, cq_irqs);
++	dev_warn(dev, "failed to request MCQ interrupts (%d), using single interrupt\n",
++		 ret);
++}
++
+ static int ufs_dwc_google_mcq_config_resource(struct ufs_hba *hba)
+ {
+ 	hba->mcq_base = hba->mmio_base + ufshcd_mcq_queue_cfg_addr(hba);
+@@ -501,6 +721,120 @@ static int ufs_dwc_google_op_runtime_config(struct ufs_hba *hba)
+ 	return 0;
+ }
+ 
++static int ufs_dwc_google_cpu_online(unsigned int cpu, struct hlist_node *node)
++{
++	struct ufs_dwc_google_host *host = container_of(node,
++							struct ufs_dwc_google_host,
++							cpuhp_node);
++	unsigned int i;
++	int ret;
++
++	for (i = 0; i < host->nr_cq_irqs; i++) {
++		struct ufs_dwc_google_cq_irq *cq_irq = &host->cq_irqs[i];
++
++		if (!cpumask_test_cpu(cpu, cq_irq->affinity))
++			continue;
++
++		ret = irq_set_affinity(cq_irq->irq, cq_irq->affinity);
++		if (ret)
++			dev_warn(host->hba->dev,
++				 "failed to set CQ%u IRQ affinity (%d)\n",
++				 i, ret);
++	}
++
++	return 0;
++}
++
++/*
++ * Steer each per-queue interrupt to the online CPUs that blk-mq maps to its
++ * hardware queue, and restore that affinity when CPUs come back online after
++ * system suspend or CPU hotplug.
++ */
++static void ufs_dwc_google_init_cq_irq_affinity(struct ufs_hba *hba)
++{
++	struct ufs_dwc_google_host *host = ufshcd_get_variant(hba);
++	struct blk_mq_tag_set *tag_set = &hba->host->tag_set;
++	const struct blk_mq_queue_map *map;
++	unsigned int i, type, cpu;
++	int ret;
++
++	if (!IS_ENABLED(CONFIG_SMP))
++		return;
++
++	for (i = 0; i < host->nr_cq_irqs; i++) {
++		if (!zalloc_cpumask_var(&host->cq_irqs[i].affinity, GFP_KERNEL))
++			goto err_free;
++
++		for (type = 0; type < tag_set->nr_maps; type++) {
++			map = &tag_set->map[type];
++			if (type == HCTX_TYPE_POLL || !map->nr_queues)
++				continue;
++
++			for_each_possible_cpu(cpu) {
++				if (map->mq_map[cpu] == i)
++					cpumask_set_cpu(cpu,
++							host->cq_irqs[i].affinity);
++			}
++		}
++	}
++
++	ret = cpuhp_state_add_instance(ufs_dwc_google_cpuhp_state,
++				       &host->cpuhp_node);
++	if (ret) {
++		dev_warn(hba->dev, "failed to register CPU hotplug state (%d)\n",
++			 ret);
++		goto err_free;
++	}
++
++	host->cpuhp_registered = true;
++
++	return;
++
++err_free:
++	while (i--)
++		free_cpumask_var(host->cq_irqs[i].affinity);
++}
++
++static int ufs_dwc_google_config_esi(struct ufs_hba *hba)
++{
++	struct ufs_dwc_google_host *host = ufshcd_get_variant(hba);
++	unsigned int i;
++
++	/*
++	 * Request the per-queue IRQs here rather than in mcq_config_resource()
++	 * so devres frees them before hba->uhq and MCQ DMA memory, and so an
++	 * SDB fallback never leaves unused IRQs registered.
++	 */
++	if (!host->cq_irqs_probed) {
++		ufs_dwc_google_request_cq_irqs(hba);
++		host->cq_irqs_probed = true;
++	}
++
++	if (!host->nr_cq_irqs)
++		return -EOPNOTSUPP;
++
++	ufs_dwc_google_mcq_set_irq_state(hba, false);
++
++	for (i = 0; i < host->nr_cq_irqs; i++) {
++		u32 events = ufshcd_mcq_read_cqis(hba, i);
++
++		if (events)
++			ufshcd_mcq_write_cqis(hba, events, i);
++
++		ufsmcq_writel(hba, CQCFG_IAGVLD | FIELD_PREP(CQCFG_IAG_MASK, i),
++			      ufshcd_mcq_cfg_offset(REG_CQCFG, i));
++		ufshcd_mcq_write_mcqiacr(hba, UFS_DWC_GOOGLE_MCQIACR_CONFIG, i);
++	}
++
++	/* The blk-mq queue map is known once config_esi() first runs. */
++	if (!host->cq_irqs_affinity_set) {
++		ufs_dwc_google_init_cq_irq_affinity(hba);
++		host->cq_irqs_affinity_set = true;
++	}
++
++	return 0;
++}
++
+ static const struct ufs_hba_variant_ops ufs_dwc_google_hba_vops = {
+ 	.name			= "ufs-dwc-google",
+ 	.init			= ufs_dwc_google_init,
+@@ -515,6 +849,8 @@ static const struct ufs_hba_variant_ops ufs_dwc_google_hba_vops = {
+ 	.device_reset		= ufs_dwc_google_device_reset,
+ 	.mcq_config_resource	= ufs_dwc_google_mcq_config_resource,
+ 	.op_runtime_config	= ufs_dwc_google_op_runtime_config,
++	.config_esi		= ufs_dwc_google_config_esi,
++	.mcq_set_irq_state	= ufs_dwc_google_mcq_set_irq_state,
+ };
+ 
+ static int ufs_dwc_google_probe(struct platform_device *pdev)
+@@ -529,8 +865,10 @@ static void ufs_dwc_google_shutdown(struct platform_device *pdev)
+ 
+ 	host = ufshcd_get_variant(hba);
+ 
+-	if (ufshcd_is_link_off(hba) && !hba->is_irq_enabled)
++	if (ufshcd_is_link_off(hba) && !hba->is_irq_enabled) {
++		ufs_dwc_google_enable_cq_irqs(host, false);
+ 		ufs_dwc_google_disable_aux(host);
++	}
+ }
+ 
+ static int ufs_dwc_google_pm_suspend(struct device *dev,
+@@ -541,10 +879,13 @@ static int ufs_dwc_google_pm_suspend(struct device *dev,
+ 	int ret;
+ 
+ 	host = ufshcd_get_variant(hba);
++	ufs_dwc_google_enable_cq_irqs(host, false);
+ 
+ 	ret = suspend_fn(dev);
+-	if (ret)
++	if (ret) {
++		ufs_dwc_google_enable_cq_irqs(host, true);
+ 		return ret;
++	}
+ 
+ 	if (!ufshcd_is_link_active(hba))
+ 		ufs_dwc_google_disable_aux(host);
+@@ -570,7 +911,13 @@ static int ufs_dwc_google_pm_resume(struct device *dev,
+ 	 * the shared hba->irq while aux is gated. host->aux_enabled keeps
+ 	 * subsequent enable and disable calls idempotent.
+ 	 */
+-	return resume_fn(dev);
++	ret = resume_fn(dev);
++	if (ret)
++		return ret;
++
++	ufs_dwc_google_enable_cq_irqs(host, true);
++
++	return 0;
+ }
+ 
+ static int ufs_dwc_google_system_suspend(struct device *dev)
+@@ -624,7 +971,36 @@ static struct platform_driver ufs_dwc_google_driver = {
+ 		.of_match_table	= ufs_dwc_google_of_match,
+ 	},
+ };
+-module_platform_driver(ufs_dwc_google_driver);
++
++static int __init ufs_dwc_google_driver_init(void)
++{
++	int ret;
++
++	if (IS_ENABLED(CONFIG_SMP)) {
++		ret = cpuhp_setup_state_multi(CPUHP_AP_ONLINE_DYN,
++					      "ufs/dwc-google:online",
++					      ufs_dwc_google_cpu_online, NULL);
++		if (ret < 0)
++			return ret;
++
++		ufs_dwc_google_cpuhp_state = ret;
++	}
++
++	ret = platform_driver_register(&ufs_dwc_google_driver);
++	if (ret && IS_ENABLED(CONFIG_SMP))
++		cpuhp_remove_multi_state(ufs_dwc_google_cpuhp_state);
++
++	return ret;
++}
++module_init(ufs_dwc_google_driver_init);
++
++static void __exit ufs_dwc_google_driver_exit(void)
++{
++	platform_driver_unregister(&ufs_dwc_google_driver);
++	if (IS_ENABLED(CONFIG_SMP))
++		cpuhp_remove_multi_state(ufs_dwc_google_cpuhp_state);
++}
++module_exit(ufs_dwc_google_driver_exit);
+ 
+ MODULE_AUTHOR("André Draszik <andre.draszik@linaro.org>");
+ MODULE_DESCRIPTION("Google Tensor glue for the Synopsys DesignWare UFS host controller");
 
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
