@@ -2,87 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C927606A69B
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 22:31:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07957606A68B
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 22:31:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XFMdlPd9;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=YFqkQGFH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=v02VWrmx;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=PKOWPRX5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ixcC+DLp8m9X14N1YakIo2QzVbpWeTsqnN3tMb2axVM=; b=XFMdlPd9n28+Bq
-	BHTOTVweIQWqXPiKJFtqJFxX4aUTg+aAueRZ2VQvWuHEY5twBtfanMYQ3etFrxHYDhC5KFTrpTcRO
-	1wTNwfqlZWqkUIn6NmC7vwncm5V15mENGP3dE49/3X1ffCP64rVZrSEAPSfjzq1L0fj+qE8+IlUA9
-	eORQTj+YHCew2BkaZ3iUpZjpa9JW9GD+YfagDylOwAyWdjQ3Ea1W6DbAel2df9516Guxo4mY+rGHr
-	2Rpw+HSBEYQLOPX05y2arcKWJIOhq5qaqYrmGl/2p60q0Bbyu5vUZnRXMMEzr+7fGUx0dHFhugWY4
-	frEtwJzki5yRtB9Ra2Eg==;
+	List-Owner; bh=UeCq96FkxmDGBzjB48C/hHmWaXCMYPw8LAaZF51ethw=; b=v02VWrmx5KuHhj
+	FahmCCKp7XVG7CzTYGDQ1hoV53yi63elENAEx9k3Y3bBqU3+hoZd5cHu7u+d1dzEb996uc8gc7nNW
+	wEg/H5kXXH9i0jcagVejet5UCGGe1wNfFG87pgBxshN3EIR6cMBD/yjwfpwr1BfaHWWKoz8KE1ma7
+	s04ryis5lsCDaavJqz/F9MAqDzGlFZXyh6UicywL6GiUMdLC9jok8U1Ixq9NDGqiHqjjd4Z17PeWj
+	b5pAq/MgWuxh1Yrp2rYmWWVqyPcr2pb4rprEsIEDdBfswx1J4OOehxsWNKsLzuOAlGByZj68K1RuY
+	dSOBbliCXtpjzo+9B6fA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj2Ca-00000006VHN-0rRA;
-	Wed, 30 Dec 2026 22:31:24 +0000
-Received: from mail-wr1-x434.google.com ([2a00:1450:4864:20::434])
+	id 1xj2Cb-00000006VJM-2ked;
+	Wed, 30 Dec 2026 22:31:25 +0000
+Received: from mail-wr1-x42b.google.com ([2a00:1450:4864:20::42b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj2C9-00000006UqX-310E
+	id 1xj2CB-00000006Uro-0CCL
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 30 Dec 2026 22:31:00 +0000
-Received: by mail-wr1-x434.google.com with SMTP id ffacd0b85a97d-4eff2ca98bdso4647464f8f.2
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 30 Dec 2026 14:30:57 -0800 (PST)
+	Wed, 30 Dec 2026 22:31:01 +0000
+Received: by mail-wr1-x42b.google.com with SMTP id ffacd0b85a97d-4f13ac1b5e1so5276554f8f.2
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 30 Dec 2026 14:30:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1798669856; x=1799274656; darn=lists.infradead.org;
+        d=baylibre.com; s=google; t=1798669857; x=1799274657; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ixcC+DLp8m9X14N1YakIo2QzVbpWeTsqnN3tMb2axVM=;
-        b=YFqkQGFHgFUyVM8IfYbtvDKBUboHjccHhy4YIyWfyQTpVV0jVubdXwsaM3JeZ2aA83
-         KhXc4+cxv18orbou3gbtHzn1vyt48PxckbajWi/uxwwsyMaTiH+gt4pXPJu3j2MEKdsq
-         tLO9KMsOkYvgan7s3p26R7agu12/Th9R3V77WaJF71qzERtGqRRSx+1CnNsbEUEx+n41
-         GnhP+I5h0QbaAL106L3CQsYdRtHzmpadjq7piCmskCMDGSltUREv8s/DFFmMUnICkwi9
-         fs8eXbDQ0Db0FVpz5yCyFAhniq6I8U1eTCr0dfXhbqRCGqZFo1xy3flr+kURr4iMH8NY
-         q/Aw==
+        bh=UeCq96FkxmDGBzjB48C/hHmWaXCMYPw8LAaZF51ethw=;
+        b=PKOWPRX5cZwpkKihbfF7jROz5axq/r+rD9oDy+WBHUkPJHxGMap1XkKe7gk9mu5RgY
+         xYbP+49x12yt6o7xJVsq7xe5sDWPVO+hcwNRA6WnQniVUE3aJKsWsukrndOUrTD/WDZE
+         D7rRC7WZUQWnI8qVqmTH0Iipy+C0sUwuK5wT4m6mM0HL+wxEDyE65+2X4vxl+ZQmnYoU
+         7myzCMaUD7Ngl58VtdGXIB0m5eAKZwd1OW4kNayXtmxXQZjPBZc+SbVxvPEmlKYkJkRb
+         sWzG4xFwTTEC1COcrnuMqafZ3sR8CLPmrta2L8Ox7q+1cIYILqEq4N7j0Pc3aC46SwFW
+         daLQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798669856; x=1799274656;
+        d=1e100.net; s=20260707; t=1798669857; x=1799274657;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ixcC+DLp8m9X14N1YakIo2QzVbpWeTsqnN3tMb2axVM=;
-        b=G8cOrOWIOyyLQXkxa52BM5l9SGVoQaISq/x/yfh17DkX6YbQ1QUum1gKI8r0FNo+xW
-         az6ZkgXRq028WyfjSeM1Nr6CGXt66Y31coEjxpmHywpRzfCINtHhgAA3OARFZBnNXPsS
-         GwUIFgHePDAENyeEbHJrL498ZOUXeav/1SUJq4eIXWP+X3UIlb4w0O/0WHGHAFm1uw1O
-         3O4D9jjjNzHVGDL3o9QUat/nR9EDMRAJw9r8PLoClQ94akMs1zhWZ2P7S/NpD53XujX2
-         dojlndu/Foa6CBIfVhIHFu2mxlgIhtZhebDQ6hT6qGJ2qQqep/Oca/dn/FIRwWDvXzAj
-         Xcaw==
-X-Forwarded-Encrypted: i=1; AL+hErHMzUZkf44s3huOgZLl6LToFKeVwqTFoPaaAMTJyFY4HFbgQtDMao1Myjs7I5jRm4+VpWSvW9kx6LNPb/WWKBjp@lists.infradead.org
-X-Gm-Message-State: AB4q+uFp+m7svq6B79xtqWP7DAgYD9cNkpkFToiGQyPqve0AiQVT2yzz
-	j5tY8OnUwovAtsPyYJXgVEhU32hTjMXlQfm+jeyA0xstow7BzVQ8Bq4O07ZYD7EepFw=
-X-Gm-Gg: AZFdTZfjImkOEtAMg9Sch8Y5Mnu9B+TXOP3G3jxMn9AJeaBx0QiQyw37+ryv4ZndLCC
-	0sIJ0Of9iQPcXXiLbZ2Quf0h7BzQJAcxASNYA+7tI0HLcyD0WJjkqYbmLHGHUo1rmZp84A5lKLK
-	NRgOi49b1toPGzqlajsh6+Wumv5ypOlC6U+atlKNDY2SYE6RqZbd/TOYW0qlVxWPa1QYXsBYDdy
-	FGczhDUJ+jqHySvuqDvkyGU7SgrtuQqstoRftj6fIlAo+DeIq8A5s1puD6HitywBL1IS9tUoOhJ
-	YGNEwvHSJmye4rKAE6wLd7jrivRXjZRY6ZncRDU1Kr4QNeKkF5DppDiMcOvSoLnxajhPXV+U+hn
-	NsAzIYteLkkwqBI43XgcT+zwGb/G/UP7oHL8Y8IkCliGkJR1nnQKjoeMsUznwY0vBFddd0bZYLn
-	FiqwuWOVsXvo2ucRFidqqUcF4+ZqBzxq/vaWN5fzFeLf2EJ82Gou9dVkbEXynhIyiimmhAtSbn2
-	Hm8cX0WIh/OWP/75rLJKrMfuwBUnHLn9GIrvMomAU18tZTslNBQP54cZLsibObr5MOfWTtZbk34
-	YbHJai0E5xQ83YAagJpRri20KXl8A2jCttgiBc1r/Owj37Nbc+aNyENPnH9G07Q+z0eOilPWV/V
-	+wZ+RkkN/JA29US8=
-X-Received: by 2002:a5d:5d09:0:b0:4f1:4ed1:2626 with SMTP id ffacd0b85a97d-4f14ed127b2mr32328429f8f.55.1798669856185;
-        Wed, 30 Dec 2026 14:30:56 -0800 (PST)
+        bh=UeCq96FkxmDGBzjB48C/hHmWaXCMYPw8LAaZF51ethw=;
+        b=YtiPiZai39AYnHKca7gG9yvV4aJW/jdTRj8mjvf7scNazJa2u/hAxdQp9LsS1tY1kK
+         6PKKLKNEoqI/ULqOlue8qOwsexPIJPOOexcJr69myZTqRpwBypkMGM3BvNNLxwPEz2fO
+         EVgn27w8qrkBcLeoFaRGB4F4iwo5cEQ7xHZIetaYJEI7vmmsiGi7qvd0TIp2nHdQWkeK
+         FM8SNck+eSJfMBV7qTgCAZ1u2IYYuMYvP60JD5hQ4hhNsrU2YBvycEqXKy19Kpzb5wP8
+         1es5w6UKnNNhiJ2Kl+4/Lm3ol60oHKJKL+Lior20O25/MZQM+XvuSSUyzwPXvorrTZix
+         m+6A==
+X-Forwarded-Encrypted: i=1; AL+hErENHBmXn4gqlY6du0aLOhlz0Ca1I1H4rmR+uvOLcwG6zMUA6eKqGXohE0q8+mwhFGfFYymiS7u7tN3Ookl9EPHE@lists.infradead.org
+X-Gm-Message-State: AB4q+uFfnCbw3xXwrOiSpapsQmsTw8s2xTHarv5MZFSW1vttMT5dyXBj
+	36lSeVSBR/6P85LhcT+Oc9bm471kDy24qwPwZBcp5oGN7p6zwP7uEfFp3nICo3Ddi5I=
+X-Gm-Gg: AZFdTZfUc/OCDqsfsCrMosC9s7ZGhY3G2NFWHClibvzmP6o6JaASiysBE6fRHc6Btyg
+	daDslnYTQznExlVFW6AAQG8d0pGu2wcoKKN/8/zaKcTXZ+rxSc1zSzocWgV3OV8VsuMFOKfsNSg
+	BPr1pRchDZxTsWU76VnhHTgdi7u/DZr7AZQFd7YfjNh53jUk6tQ9xzkoSfZORSxyLWoHkBDaKXT
+	pqy9EV7kwAgETiGNI8HyFemQHDFXTLHufy2oodSGRDPTBmefYGW5IbP/pA2Un0K3i7uXLYYStWl
+	4Ber0mZ9yAAG/QN1QyXTRB5E74a7p5iXsdXIQKKjnSONjmFfbbgO+b7J+AuU+6CXCAv9OhoaAgy
+	qq/zoPBQzfnNWb8Oh1jmDx9+4UiuCHsgOT6VSmwOKBkICaJoVSFERGwbBQWJs6irG5xTn4SWSv9
+	UZLGepm1j7PkBmDXqdQ2a8M2ZSx5Pvlguw5RCfqucqKH7PfSrPplAqVKcTYvEsjVH+UKyuNgYZf
+	y8KiSS+f52Mu9JXwTEvRxALlyGpg7HxYJ5f7Q75o+FeUJqn9QGKwoBR+0YzkTd5GVVcLVw2sr57
+	JPeNjonwRapeWAbxUfQoqsoi0bYSXcgRmdWAaW4f74JUPLkpDIEd3zfDFd1NltgV9+KbOg==
+X-Received: by 2002:a05:6000:240f:b0:4f1:5c53:aceb with SMTP id ffacd0b85a97d-4f15c53af0cmr26845237f8f.44.1798669857521;
+        Wed, 30 Dec 2026 14:30:57 -0800 (PST)
 Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efef94c775sm63163757f8f.31.2026.12.30.14.30.55
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a620sm44643140f8f.2.2026.12.30.14.30.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 14:30:55 -0800 (PST)
+        Wed, 30 Dec 2026 14:30:57 -0800 (PST)
 From: Jerome Brunet <jbrunet@baylibre.com>
-Date: Wed, 30 Dec 2026 23:30:37 +0100
-Subject: [PATCH v2 02/15] clk: report a rate of 0 when a clock cannot be
- resumed
+Date: Wed, 30 Dec 2026 23:30:38 +0100
+Subject: [PATCH v2 03/15] clk: return the rounding error from
+ clk_set_rate()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-clk-ccf-range-fixups-v2-2-bfa55375deb0@baylibre.com>
+Message-Id: <20261230-clk-ccf-range-fixups-v2-3-bfa55375deb0@baylibre.com>
 References: <20261230-clk-ccf-range-fixups-v2-0-bfa55375deb0@baylibre.com>
 In-Reply-To: <20261230-clk-ccf-range-fixups-v2-0-bfa55375deb0@baylibre.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
@@ -107,19 +106,19 @@ Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-rockchip@lists.infradead.org, linux-amlogic@lists.infradead.org, 
  linux-doc@vger.kernel.org, Jerome Brunet <jbrunet@baylibre.com>, 
- Sashiko <sashiko-bot@kernel.org>, stable+noautosel@kernel.org
+ stable+noautosel@kernel.org
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1607; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=cWnp36sdgoBK+X0ImJMFPXbUX7CUrS8VXpnW3k/M6hg=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmmbZJ37WZdDl72jIOB+5XpZMma5y+E5zVcDtlkxTm3p
- TKf+YtfRykLgxgXg6yYIksNd7X4O0mtL7Om69yGmcPKBDKEgYtTACbyoJHhr3hinf06r/nrVnMv
- 5QpsV72r6tU3/UYd7wobnqsbXnV8EWRkOOS4buXNFTd8rBbGWbyZMvv0rm+HBE7dOP787+/ZMez
- XctkA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2151; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=aDxduL0HEUndMr1bfwQKlLHjWg6R3uNe/j5nyfaIDmc=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmmbZKrYp2lFS8wPOkTNJ5Sqj75wbXV/twnn6gW9ppNe
+ zzFrFm3o5SFQYyLQVZMkaWGu1r8naTWl1nTdW7DzGFlAhnCwMUpABOZup3hf8Wn+XY7Vkbaf8j4
+ q6VUlfnvVt8ST4k5cwtaNZKyuKSlGBkZ7mSVOk/U3MxW+yxIumDpFVHh+q0GMayMX2JXFko7X17
+ DBwA=
 X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
  fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_143058_063633_90D9E617 
-X-CRM114-Status: GOOD (  17.90  )
+X-CRM114-CacheID: sfid-20261230_143059_148343_AAED5854 
+X-CRM114-Status: GOOD (  18.03  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -139,51 +138,71 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If clk_recalc() cannot resume the device of a clock, it returns the rate of
-the parent. This is just a guess, likely to be wrong, and it silently
-ignores the problem.
+clk_set_rate() first rounds the requested rate, and has nothing to do if
+the clock already runs at the rounded rate. If the rounding fails, the
+error is replaced by a rate of 0. For a clock at 0 Hz, this looks like the
+current rate: clk_set_rate() returns 0 and does nothing.
 
-Return 0 instead, to report that the rate is unknown. recalc_rate() already
-has to do so when a driver cannot figure out the rate, and the clk core
-does the same for a clock whose parent is not known yet.
+Return the error. clk_set_rate_range() now also fails for such a clock, and
+does not keep the range.
 
-Fixes: 9a34b45397e5 ("clk: Add support for runtime PM")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/r/sashiko-outbox-278496@kernel.org
-Cc: <stable+noautosel@kernel.org> # unlikely error path, clk_get_rate() behaviour change
+Fixes: ca5e089a32c5 ("clk: use round rate to bail out early in set_rate")
+Cc: <stable+noautosel@kernel.org> # clk_set_rate() behaviour change
 Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
 ---
- drivers/clk/clk.c | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ drivers/clk/clk.c | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-index 9ed58c088d02..6f6ef93a6339 100644
+index 6f6ef93a6339..bb6b3aa6807b 100644
 --- a/drivers/clk/clk.c
 +++ b/drivers/clk/clk.c
-@@ -1979,12 +1979,18 @@ EXPORT_SYMBOL_GPL(clk_get_accuracy);
- static unsigned long clk_recalc(struct clk_core *core,
- 				unsigned long parent_rate)
- {
--	unsigned long rate = parent_rate;
-+	unsigned long rate;
-+
-+	if (!core->ops->recalc_rate)
-+		return parent_rate;
-+
-+	/* The rate is unknown if the clock cannot be read */
-+	if (clk_pm_runtime_get(core))
-+		return 0;
-+
-+	rate = core->ops->recalc_rate(core->hw, parent_rate);
-+	clk_pm_runtime_put(core);
- 
--	if (core->ops->recalc_rate && !clk_pm_runtime_get(core)) {
--		rate = core->ops->recalc_rate(core->hw, parent_rate);
--		clk_pm_runtime_put(core);
--	}
- 	return rate;
+@@ -2548,17 +2548,15 @@ static void clk_change_rate(struct clk_core *core)
+ 	clk_pm_runtime_put(core);
  }
  
+-static unsigned long clk_core_req_round_rate_nolock(struct clk_core *core,
+-						     unsigned long req_rate)
++static int clk_core_req_round_rate_nolock(struct clk_core *core,
++					  unsigned long req_rate,
++					  unsigned long *rate)
+ {
+ 	int ret, cnt;
+ 	struct clk_rate_request req;
+ 
+ 	lockdep_assert_held(&prepare_lock);
+ 
+-	if (!core)
+-		return 0;
+-
+ 	/* simulate what the rate would be if it could be freely set */
+ 	cnt = clk_core_rate_nuke_protect(core);
+ 	if (cnt < 0)
+@@ -2575,7 +2573,12 @@ static unsigned long clk_core_req_round_rate_nolock(struct clk_core *core,
+ 	/* restore the protection */
+ 	clk_core_rate_restore_protect(core, cnt);
+ 
+-	return ret ? 0 : req.rate;
++	if (ret)
++		return ret;
++
++	*rate = req.rate;
++
++	return 0;
+ }
+ 
+ static int clk_core_set_rate_nolock(struct clk_core *core,
+@@ -2588,7 +2591,9 @@ static int clk_core_set_rate_nolock(struct clk_core *core,
+ 	if (!core)
+ 		return 0;
+ 
+-	rate = clk_core_req_round_rate_nolock(core, req_rate);
++	ret = clk_core_req_round_rate_nolock(core, req_rate, &rate);
++	if (ret)
++		return ret;
+ 
+ 	/* bail early if nothing to do */
+ 	if (rate == clk_core_get_rate_nolock(core))
 
 -- 
 2.53.0
