@@ -2,188 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0D2F606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 09:16:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37116606A335
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 09:30:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yVPINHBU;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=Dc5CrgM0;
-	dkim=pass (1024-bit key) header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=TkJX5w46
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=v9oBdV8o;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DRLFbmmV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:
-	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Ngi8ANw6iRZEPSJk6LlqlmJPN0r4kWuwmayMjvLoAx8=; b=yVPINHBUQ5r2NjTBXqTKtRxE8O
-	KP7fLSd+P3WaNPEn6SpG3JCFtbjgFaQJTaHgJ9BMkyduXc09tCfqITJYen8M/whSVhihi6FyB+jRj
-	j3lrUCFe+oVJ8DRlAoLubSM/xM3TGUjiRjV+vmVnZOEr5Lc8U366yK/Vmkt4wC0WfN8DbwrVgpt6H
-	PK/4XLyPXerQxipKBZ05JUeyiVMIToQgCU/Ks4yCJ+Yp3DcTNLc8ahDHXlY7DhHpPppOdfE6qR3rm
-	3u3mvbrhAceOY31+ZOFWq9Nlqp+PAu/R/+Op8BHpS5TQddG4NV+SR/++oGgeBKDbn98H63Tlf8tnt
-	y6cqCwFw==;
+	bh=qgWpPt+SnJXOOq5rMGubXJdXI9wOhPaAePJouVFEQxE=; b=v9oBdV8ou6gbnCYv3UXauR5Rfh
+	0O/8yu+B8OUSzFFkHfb2q1MvxdSqhSKXzPC86Gdxmv8kGHF8w+qdiExUne2W4vOzC0agwuxDxCgty
+	7kcVBMzHL6l1te7Al07jxtEYiBF19z6dDpvuK9VNUDGWYdCd7+Gr4j+1qBFCewpm2rtL+pEnuG52r
+	8qhjvBw+wfJTVmxhl7EBb/BafXNmYsPmROXc6G3uxwQlPzhA5MzGEf9z2GdXYV+OYeM+gg1u3yqFT
+	l8nFkuT3mOp+VdU7YkOAYq3jMHAZav9iXyjmwHulpM5492YDf9oKa2SruM03Ii1icAfpj89aWPAue
+	POkEgcLA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xipn4-00000005KYU-3f2e;
-	Wed, 30 Dec 2026 09:16:14 +0000
-Received: from mailgw02.mediatek.com ([216.200.240.185])
+	id 1xiq0M-00000005LQL-3XmA;
+	Wed, 30 Dec 2026 09:29:58 +0000
+Received: from mail-pl1-x630.google.com ([2607:f8b0:4864:20::630])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xipn2-00000005KXm-3kJM;
-	Wed, 30 Dec 2026 09:16:14 +0000
-X-UUID: a5aa56a8043111f2a170bf5142e12a73-20261230
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=MIME-Version:Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:Message-ID:Date:Subject:CC:To:From; bh=Ngi8ANw6iRZEPSJk6LlqlmJPN0r4kWuwmayMjvLoAx8=;
-	b=Dc5CrgM0w0rNuWrvKPhFr8ROdh31SZ0KkF0VtuR4c1N0VQioOq1cP7pXvcG9zEoaAEvEfm6VRygRy/GTYHroNuMh4+laNIvYsW3d0JIVUSVYSbSXLb0wyeRGUeyq6UQ/9JNoxBMUnPzXXD6sS54K1IYfixmoqC6oW3Did+5CdKo=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:7a258d1f-96a5-4e5d-bc9d-97436154ebf6,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:5ad3e6ae-948d-4265-9e20-dd2e93f645b7,B
-	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|160|836|865|888|898,TC
-	:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:99|1,File:130|132|133,RT:0,Bulk:n
-	il,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BR
-	E:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: a5aa56a8043111f2a170bf5142e12a73-20261230
-Received: from mtkmbs10n1.mediatek.inc [(172.21.101.34)] by mailgw02.mediatek.com
-	(envelope-from <ck.hu@mediatek.com>)
-	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1820809705; Wed, 30 Dec 2026 02:16:08 -0700
-Received: from mtkmbs10n2.mediatek.inc (172.21.101.183) by
- mtkmbs10n1.mediatek.inc (172.21.101.34) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 30 Dec 2026 17:16:05 +0800
-Received: from SG2PR04CU009.outbound.protection.outlook.com (172.21.101.237)
- by mtkmbs10n2.mediatek.inc (172.21.101.183) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Wed, 30 Dec 2026 17:16:05 +0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XIPJz65uZ2Gq5TABZ3XJzT8TUAefZIXCV/zUT59xdqBhO76KTPKv6qBRWnDi/Ldoh8AS7oyF7i+c34r5kSi6MlC+Yv+BOEcMAQPFAMl6RG2aWx7MrLw31k/GypI1fMK+zXklqCCl+t1NwwwK3wv7MepQUU7twDQ/FObVTLqqOQQWyEYiKmp7OhJqQo6NfXNNJi2F5J3rdw8LvDMX/wlju654d7Dfpnxl9Sz3ApLu1vHN9qZ9d/Ufar9XW09t7pgcczN+h5jS9Kthhd/e+dkj+EBC6K/5OZvrW+Ne1Z+L5NlMf36fS0Cwmq0+MMmLWzkQoE7jhVa42pQuRFhNmurOFQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Ngi8ANw6iRZEPSJk6LlqlmJPN0r4kWuwmayMjvLoAx8=;
- b=BZvJS1Kf/M7L2K+oLLSkXFJfxJZa7zpIyHN/ykBmQuyi/589dTTWsQZgA8B04tm1KTGaENWpmVj1jACBVY4DR6Evyfoe8aBy6BTnHPpsJiauzYPHcac/FB5h+MJs0pkIWI1NakUhIYLs4ZQ3/H2ow/U1rSS6ywboBMjZr4Q71px8vSMe/jmPkDSDp6T+2ab0S01r10oQf1lxz8DJSra5i8sbvYSgSo2cGXluQMohdxRNRyh50bHm9E30+zKfMn3WA5F0MyTShYyEW9gc7HKuV0fLZw7jwqssFPVLIRgFyLGp74s4ym22Xw11wBe7+ehZsGzFy9dg6j3rpo53UUNXfg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=mediatek.com; dmarc=pass action=none header.from=mediatek.com;
- dkim=pass header.d=mediatek.com; arc=none
+	id 1xiq0K-00000005LPj-1qkN
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 30 Dec 2026 09:29:57 +0000
+Received: by mail-pl1-x630.google.com with SMTP id d9443c01a7336-2f79ad9e321so44158755ad.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 30 Dec 2026 01:29:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=mediateko365.onmicrosoft.com; s=selector2-mediateko365-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Ngi8ANw6iRZEPSJk6LlqlmJPN0r4kWuwmayMjvLoAx8=;
- b=TkJX5w46o4xCajO3VwRX0/YNDM03Ypw1MibH/N2UztfPHBvnQzm5AzylKJL9+KD/7liBo/e9vTcR/642rtE/yqL5wiHbHfS5RckS4G0rBnJIXIushlSofxHMYw3dY0Lmn7CnfCK16h8mKhg8xJmWO3++o8BsEJc8izwwGIhuu+s=
-Received: from KUYPR03MB9902.apcprd03.prod.outlook.com (2603:1096:d10:91::20)
- by SI2PR03MB6759.apcprd03.prod.outlook.com with HTTP via P2P; Wed, 30 Dec
- 2026 09:16:02 +0000
-Received: from KUYPR03MB9902.apcprd03.prod.outlook.com
- ([fe80::9598:2e59:20dd:960b]) by KUYPR03MB9902.apcprd03.prod.outlook.com
- ([fe80::9598:2e59:20dd:960b%3]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
- 09:16:02 +0000
-From: =?utf-8?B?Q0sgSHUgKOiDoeS/iuWFiSk=?= <ck.hu@mediatek.com>
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	"chunkuang.hu@kernel.org" <chunkuang.hu@kernel.org>
-CC: "robh@kernel.org" <robh@kernel.org>, "tzimmermann@suse.de"
-	<tzimmermann@suse.de>, "simona@ffwll.ch" <simona@ffwll.ch>,
-	"mripard@kernel.org" <mripard@kernel.org>, "kernel@collabora.com"
-	<kernel@collabora.com>, "linux-mediatek@lists.infradead.org"
-	<linux-mediatek@lists.infradead.org>, "maarten.lankhorst@linux.intel.com"
-	<maarten.lankhorst@linux.intel.com>, "dri-devel@lists.freedesktop.org"
-	<dri-devel@lists.freedesktop.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "p.zabel@pengutronix.de"
-	<p.zabel@pengutronix.de>, "airlied@gmail.com" <airlied@gmail.com>,
-	=?utf-8?B?SnVzdGluIFllaCAo6JGJ6Iux6IyCKQ==?= <Justin.Yeh@mediatek.com>,
-	"matthias.bgg@gmail.com" <matthias.bgg@gmail.com>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>,
-	=?utf-8?B?SmFzb24tSkggTGluICjmnpfnnb/npaUp?= <Jason-JH.Lin@mediatek.com>
-Subject: Re: [PATCH v2 46/46] drm/mediatek: mtk_drm_drv: Fail init only if all
- paths are invalid
-Thread-Topic: [PATCH v2 46/46] drm/mediatek: mtk_drm_drv: Fail init only if
- all paths are invalid
-Thread-Index: AQHdE4ZoZyihhryG802GBxq/uHA50Ld2VbmA
-Date: Wed, 30 Dec 2026 09:16:01 +0000
-Message-ID: <77524bbff47f419bd958ccb6859d1b5e2779b8f5.camel@mediatek.com>
-References: <20260714114414.184512-1-angelogioacchino.delregno@collabora.com>
-	 <20260714114414.184512-47-angelogioacchino.delregno@collabora.com>
-In-Reply-To: <20260714114414.184512-47-angelogioacchino.delregno@collabora.com>
-Accept-Language: zh-TW, en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-user-agent: Evolution 3.52.3-0ubuntu1.1 
-x-ms-traffictypediagnostic: KUYPR03MB9902:EE_|SI2PR03MB6759:EE_
-x-ms-publictraffictype: Email
-client-request-id: ee58e7a3-0808-4ebb-a4cb-428cafd9c76c
-request-id: 84d389ec-d923-4c99-7301-08df6655863b
-x-ld-processed: a7687ede-7a6b-4ef6-bace-642f677fbe31,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|261223233116899003|42112799006|376014|7416014|366016|1800799024|5023799004|11063799006|56012099006|4143699003|261009223027099003|3023799007|22082099003|18002099003|261022105027099003|261102123227099003|261028144727099003|261021123027099003|261026140227099003|261021121427099003|10067099003;
-x-microsoft-antispam-message-info: 4wWDnESJfaadxmQwAMBd7CWjvYVHb8vGTtZJV2Y17ENB93lQe35XrSIVhMPubitsJmZpWWQqVmm2G9s+R5/MJqVfTfX8lQdrHsNAEhlqiNDDvpAPE/8dx8lKbM9DFWsfHADtPq65MI8bLGYYRzIEYWxIUDTdNObh8uMpGxvKf8TILSUlZ72SMREC9VAFIWITUq63Lv/65yhiMW9BQES4x/qnQJ/YqEXi4zW7fvGCGAGDw75iAKBz4lIRMqUfScr/sbxH0HjS7oaMrBsnOotUgBPG6y7OxIawJ9dn1DPzr77YdSO7IVNemAerJyQ+8YchLtVNH4IhgUaLqcF3zWkGmuItyY3WwCTJryBUUxMEk/gX5PGrc4Yfs3RQ6lZyrtatUNzGp0+7SjfAHPA0ZP5sR/9UbOKvVd+ZkIfNCuGmkJ9PnOaRSJEONcDqsJ15J0m8q8tLwgGkkW7ePTN9ZPLp05BndPR72MFSGPckGWbZEFY09KVyEpCdPgEltwAUS3gyaKf9Qz6OpDkZV1fLvvAMTpIcRfh40TthwhaA+0DbWGKgoiGNtT4AUM+RcSp3fiYpvmmtnQzambJ5nmrx1yoG4uIArb3CtHPgOgaB3LK+tx+pqf/78le7d64X0zVX1/Ib
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(42112799006)(376014)(7416014)(366016)(1800799024)(5023799004)(11063799006)(56012099006)(4143699003)(261009223027099003)(3023799007)(22082099003)(18002099003)(261022105027099003)(261102123227099003)(261028144727099003)(261021123027099003)(261026140227099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?MjNheUtqVi92YWdjM0ZWRkNwb05EejNaanRqMTNvK2Zzc2tvaWpRc08ydHAx?=
- =?utf-8?B?RjVMS3BtNGM5WUwwa04ySTczUFliY2tZaFNranNSaHA3cmRoVGJDTUtiYURu?=
- =?utf-8?B?QlNxVExvaVFFWTE1SG4wSURuRFRRdzVGZDJpNGpKa2VyK2JqZjZrVS9iemJ5?=
- =?utf-8?B?ZjltOUZ5VGdGdUF6NWNac0RiSWVGSktKTTJtMTlhVmszc0pGVlNFaENyRmc2?=
- =?utf-8?B?UC9UU0pLTGhGdDBBSXNWOTU1dGRxa3YwMzZPUUVKQzNETDA4QnlNQWlsQldh?=
- =?utf-8?B?Z24zNFJlaUlqN0lsYm52cnFiT2JHVytRUWtJTjYzcE5TOVZERHBzU1gySHZW?=
- =?utf-8?B?NVMxUnBpNUFKRVEwVmVYMkVQaC9jNmo2VEY3aTUvZXhTTldVdlFORk9nWEJP?=
- =?utf-8?B?VERPeWp4QWdCdlMwc0N2di9Yek5EdU82VTZTZXZCcmt0eS9sY3MrbU9TN3Ux?=
- =?utf-8?B?cjBqUHlETHZpL1hvTEE2TXVQZTg4RGRpbmRHc1lDbk84d01MUGRxSG9jbVpF?=
- =?utf-8?B?OWo2V1p4NHlGaXl5TlZrcXFZUXFGQ0hBZm1hS0R6VW1DeGN1SzJtYmx2VGxV?=
- =?utf-8?B?UzFUeS85NGQyY1N2bkhpZjdmUGFzb1Fxckc2VG42SDhJNXpJYktUL0g2VXg3?=
- =?utf-8?B?bTZNSUxqcExsd0RNa1RST3dQdy9qQ3RVeHQxbjRRYkhrcTE4ZTMzaXdKTUwy?=
- =?utf-8?B?M0ZCUC9YQnlYVTYxNEFFNjRKRm1LeFdWK3hxUnk3MkVxNmh6alVjU1N0TmRI?=
- =?utf-8?B?bDhiQTJqd3pUR3BpZzJURHppMmUvZHNHQ3RMZWl3MlRQb29waHYvOTdFZUxR?=
- =?utf-8?B?WGIyVGJKM0pCWkl0bXEvTlhVWTdtTnlaQ3AwNk4rb3dGcnNmcm5ncjE5UmhG?=
- =?utf-8?B?cUJDbnhCb2hqZWtWKzQzOHlta1ErQ1dZR2hoaHluNmpEK0dPWDlkcHZKYi9m?=
- =?utf-8?B?VzhPOGxyLzFXbGt0Uzl0N2NWanpLdHpSSk5vVml1dnFpL0xZSjFSREJOVjVQ?=
- =?utf-8?B?L0JMTm5iNElLSkV3bVVhS3FTVmtVRWpXekZRRE5wL2lHNVZteU12dlFkRUJy?=
- =?utf-8?B?d2sySi9kRHdFR01yQi9NM0srTTREL3ZmMGxWamx3R3ZYTCtjeWp1TGFFdmo4?=
- =?utf-8?B?ZGxwU1VXcnNsNXI5bzQvTFFYV0xzdHRzUlNEbEFOZDBjcm85dncweUlrVkpJ?=
- =?utf-8?B?Nmsvc2tiKzNMbzdaK3RzaEplbVVIUDNOWnJlUEc5TlVpcVNXNXYrNjR5QWdB?=
- =?utf-8?B?TG9DQUQ4ZHo3QkpvZzcvaWRheDdPWTBzL0lhcE1XanRMRVo5bEJSa1E4SjRG?=
- =?utf-8?B?SEp5SVVXTWxDZXM3aEpZQS80M1RPZm9hcEp0ekhxY3MzYXZOWUNDZjFCQ1dN?=
- =?utf-8?B?NzhGd1prSHU5QmVVSGQvMG81djM5dmpQVXpYRjBTWUptUWNvaHovelJaaW9j?=
- =?utf-8?B?VUdjVTlIaWV5R2MzVWxsZjIyUG8yZ3I0TWpjVmJjWVhvOGZEbnVHenpXWU5v?=
- =?utf-8?B?bE5USWNMSnBmYjhONVJ2L3M4RUczcSsyR0dsV1g3R1doclkxcERpaWVkOHdp?=
- =?utf-8?B?ZWh2REljM25oSHI2dEdFVmhhd2NsUFBFRTJHdTV2eDQwam55MXNzbXMxTzhx?=
- =?utf-8?B?a1BtZDZEQUNRNUhIYmxjeVprbXo3Vm9qQ0h0TTdTMFRid0VoSWNxZndZRUxu?=
- =?utf-8?B?UHpuUDJlWEJ3MURsY2tyNnh6cVJ0UDR0aEJoNGRTcU5Db3ZtZHl6TnhZaHdW?=
- =?utf-8?B?Y3R1WWhlMjVvVVpkZVFjR09NaHc1RDNqS1RQY3NoSHdQdVhFd2o2enY3WHR1?=
- =?utf-8?B?YTFFTHFNK2JCc3V4NUo0YmFQYW9CYzhza21rWHRvSEdtVndXZW9JbmlDUjVV?=
- =?utf-8?B?QXpkdDFic1hKZHpyOVRCZk5HdG1QVkt3eVJIUmV6bVhLcmM5b0Nrdnh2MWhs?=
- =?utf-8?B?RmpoZlBUdHNmWHJLMlpUdGVudjlKTS80aCthU1pWQUJ5cjZtL2ZZU2dWNHBU?=
- =?utf-8?B?WFVQU3BXOURKOHJNeW81eVFVNGJ0UUZrRUl2QzNHeFYyZjI4ZEdlSDR2KzZw?=
- =?utf-8?B?ZXFYN1B1ZGdpSzJxV1ZXV3E2YU1teVlDd21OT2tLM0JTSmE2S01xUXZaRzN3?=
- =?utf-8?B?c3psQm5nRkVpNlVQdFFpbWJraGVrdW4wcVZ3MTNac3hwNVNxNWtZNmZoTTll?=
- =?utf-8?B?eEZ1ZmY4QVBCM2VFemJQcFJZYk5YSjRWUjcrUTBBUytQdjdxZ1RPak45cWFO?=
- =?utf-8?B?S3pBbVRuZzhteDZ5TVZmcUtjOHNtRW1DQnJ6QU0wMmswQmpWOUE4K1hURm8v?=
- =?utf-8?B?U1hyQ3pPMk14T0lXMVpIZ0pNdlFZUmtNZGxveVJWZjNTTkludm1Kdz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <53BF1DC89D030E4EA438ECCF46CFDFA9@apcprd03.prod.outlook.com>
-Content-Transfer-Encoding: base64
+        d=gmail.com; s=20260707; t=1798622995; x=1799227795; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qgWpPt+SnJXOOq5rMGubXJdXI9wOhPaAePJouVFEQxE=;
+        b=DRLFbmmVyQtYu9oCu4HsgRLdPuVBFn7zpc4CNX8rSTWznc6WA746FNFMhN3RxaTmAZ
+         YT7QGbF5QnsJLHuVFRV8cjeadg8rnE6Op34RrltyujTyEvQbbtaJyqWaHL51sRM/CdNY
+         q+nSkkMznicUynDgGeKTQ99DSw+J1KlB/eGwZEK9+a5uziVNPjw3yxWya0u0EO4NDyiU
+         rMTKJbaby/vY5YRjjFyCjq834dPk2W6YF/SMJU+G0tygZL0B6S3QdOgRH3DE7FDBXrI6
+         tS1aQWf64UCNzIZZGdQ5qmmS419RpWn0nm/Zy1Cl6/QDDZjQo6X5VcpGF169NTHaWsKv
+         33UA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798622995; x=1799227795;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qgWpPt+SnJXOOq5rMGubXJdXI9wOhPaAePJouVFEQxE=;
+        b=a/gxG9Z7Xu4mlnh3L1cmQYyjZTnt7nnyQ7lxNx7lgYeSi83v4nEbdgOohXXhNQ1jIu
+         iMHO1ewcS83dpQkOqpqSH60I5Hp+RUU48Iyck697RT9ds1g6rvC1MpGXjI+RR2ZGqC/O
+         +sNujwLrzBKK7xMqzpq857swP7R0TBYoNI6EDJR307bPNnAbL1z0P4ytY4ZkbWWDsc5e
+         0jRKw9zhyVOyiYNevBawEU8iiyEuTlze+mJBfm2m/XbRNHCzTy0FMI1NqIGV7ID0RHqF
+         mjQI62zSFGzz/n/fU42rzAcTmAvb2rzJ/wShYwWB/4x9TUODrzXs8JHLi9Mz7XyDAjlC
+         WNnQ==
+X-Forwarded-Encrypted: i=1; AL+hErEmxUS2yzA5W+iIYHZJRDr7pTDNPD68VjmGe5N6pUU/B5OitkA9jhevAf2KEQLwaDszRhZtRUWknm7yLfZXgYGE@lists.infradead.org
+X-Gm-Message-State: AB4q+uFJx7xj4BvO6FpbR/jjCHnha5WMKdh2R+yVFXc6j/OvNaIyOQfw
+	DJSoVTso0POW5DGh/cNJaaNLRciV9iIXfSTa+hY3PprLIVv0Y0Drr2pp
+X-Gm-Gg: AZFdTZffNS6qfBiE+3c1FHqYeyG7WhgUtjXBLpGBpJg8it0nFXCMHNHtwldwqyygnAu
+	kz+oltXYxA7k3CO4HHdTBdwOZcNsQMbsypVBiOGIKJcGqYICOFviW9ItpordPdt/rouDnjO/w5y
+	wNES0j43NHJM55zwvSOArQv3JJb3Jkhpsgvi8P7ENp9auTLJC1hlSf2mjVg6USPgdi+fu82Mqpe
+	NMzs1Nn8cUZoL77uWQJVAP+OQH6zDUaHU2pCmRh9OnA11aNG6eMkbuxNzhyQSp41JvzcAdtfjTm
+	ja5/jLL//cPGXelok+P4HYgSkgiVjimBIzTcMdx4YDeKM1drfo8ArCJu7PVaYZ4DGw/06eFuBKI
+	zsfLIfpIm3R/jA740e3QLbav31P3OI2J0KQkVIZi0RYYUx86mgsvHGsItW98YAoEUZAio3yFlkh
+	AnaNpbQV2UsTtR9vRRnwsNEH6++H+Alk/cUVjNQwDhCR3fyjLBaFJV6+qub5lx2z7T6B2QcxzOt
+	a+QTP/+kXY/Bke+dyF3IqV9dReCNgYAnQoWESoYcXOa7Y0tu8+XK/SufidznMcZeHpg7EgFnePI
+	9PBpzjc3L4EBzRP03cpJ/3PmT57SntjlpUE=
+X-Received: by 2002:a17:903:191:b0:2f7:58be:d905 with SMTP id d9443c01a7336-2f7721483bamr236028375ad.39.1798622995365;
+        Wed, 30 Dec 2026 01:29:55 -0800 (PST)
+Received: from dell ([82.117.226.23])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59ff74681sm210469695ad.50.2026.12.30.01.29.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 01:29:55 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Eugen Hristev <ehristev@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>
+Cc: linux-media@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3] media: atmel-isi: stop streaming and free IRQ before freeing DMA descriptors
+Date: Wed, 30 Dec 2026 17:29:48 +0800
+Message-ID: <20261230092948.1506875-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: FkR6Byk1OlNh/5V8QmDrWjUSfMe088Z2XvTuKS2WQq3KIuQETqdS6Mlau2fx0gbMwTW3pNKgNuFiaRYvQi0sTFQqEXsKpQpEMn4LPVksuIl0bYY5f5lYLAovuLvtWT5fvXlyNqPX8Le0TSBsBCt44bj+YU5LnTBhuHdijOspITgMy2N17SOChptEMcZolYx7Fv9L7n2x2XC0EasSfK1U7/aLKEQnUv/aYb4oi6AR5rCmEMPa5cfr6zFXGfSUhNZGm2FPtSKx5Trcfdk+MxgzL4qNJXIVBLde+aXSKrxRWGG/j11T+cYtVg3GAoWVDgVmEnEYL+B5zib97yyHMcYEPg==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: KUYPR03MB9902.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 84d389ec-d923-4c99-7301-08df6655863b
-X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Dec 2026 09:16:01.9879
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: a7687ede-7a6b-4ef6-bace-642f677fbe31
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: O5tzmgQKSZ1Akd2LwfaKeld1/7j9haUQLykxmupNKShNKRqMmS4AkbnRq3qOBDjnq9ZH3WqNOH7DICmhH//YNA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SI2PR03MB6759
-X-MTK: N
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_011612_962621_5EB963F1 
-X-CRM114-Status: GOOD (  25.70  )
+X-CRM114-CacheID: sfid-20261230_012956_489524_E32BF81C 
+X-CRM114-Status: GOOD (  18.69  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -195,68 +103,182 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gVHVlLCAyMDI2LTA3LTE0IGF0IDEzOjQ0ICswMjAwLCBBbmdlbG9HaW9hY2NoaW5vIERlbCBS
-ZWdubyB3cm90ZToNCj4gVXAgdW50aWwgbm93LCBpZiBub3QgYWxsIGRpc3BsYXkgY29udHJvbGxl
-ciBwYXRocyB3ZXJlIHZhbGlkLCB0aGUNCj4gZHJpdmVyIHdvdWxkIGZhaWwgcHJvYmluZyBhbmQg
-cmVmdXNlIHRvIGJpbmQgY29tcG9uZW50czogd2hpbGUNCj4gdGhhdCB3YXMgYSBnb29kIGlkZWEg
-YmVmb3JlLCBub3cgdGhhdCBtZWRpYXRlay1kcm0gZ2FpbmVkIG11Y2gNCj4gbW9yZSBmbGV4aWJp
-bGl0eSwgaXQgaXMgZmluYWxseSBwb3NzaWJsZSB0byBncmFjZWZ1bGx5IGhhbmRsZQ0KPiB0aGlz
-IHNpdHVhdGlvbiBhbmQgcmVnaXN0ZXIgb25seSB0aGUgdmFsaWQgcGF0aHMgd2hpbGUgbGVhdmlu
-Zw0KPiB0aGUgaW52YWxpZCBvbmVzIHVucmVnaXN0ZXJlZCwgd2l0aG91dCBhbnkgY3Jhc2guDQo+
-IA0KPiBDb3VudCBob3cgbWFueSBvdXRwdXQgcGF0aHMgYXJlIGZvdW5kLCBhbmQgdGhlbiBjb3Vu
-dCBob3cgbWFueQ0KPiBoYXZlIGZhaWxlZCBwcm9iaW5nOiBpZiB0aGVyZSBpcyBhdCBsZWFzdCBv
-bmUgdmFsaWQgcGF0aCwgYXZvaWQNCj4gZXJyb3Jpbmcgb3V0LCBzbyB0aGF0IGF0IGxlYXN0IHNv
-bWUgb3V0cHV0cyB3aWxsIGp1c3Qgd29yay4NCj4gDQo+IE9mIGNvdXJzZSwgYW55IHBhdGggZmFp
-bGluZyBpcyBub3QgYSBjbGVhbiBzaXR1YXRpb24gYW5kIG11c3QgYmUNCj4gcmVzb2x2ZWQ6IGlu
-IHRoaXMgY2FzZSwgZnVuY3Rpb24gbXRrX2NydGNfY3JlYXRlKCkgc3RpbGwgcHJpbnRzDQo+IGVy
-cm9yIG1lc3NhZ2VzIHNvLCBldmVuIHRob3VnaCBzb21lIG91dHB1dCB3b3JrcywgdGhhdCB3aWxs
-IG5vdA0KPiBnbyB1bm5vdGljZWQsIGFzIGEgcXVpY2sgY2hlY2sgaW4ga21zZyB3aWxsIHNob3cg
-dGhlIGVycm9ycyB0aGF0DQo+IG1hZGUgYSBjZXJ0YWluIHBhdGggbm90IHRvIHJlZ2lzdGVyLg0K
-PiANCj4gU2lnbmVkLW9mZi1ieTogQW5nZWxvR2lvYWNjaGlubyBEZWwgUmVnbm8gPGFuZ2Vsb2dp
-b2FjY2hpbm8uZGVscmVnbm9AY29sbGFib3JhLmNvbT4NCj4gLS0tDQo+ICBkcml2ZXJzL2dwdS9k
-cm0vbWVkaWF0ZWsvbXRrX2RybV9kcnYuYyB8IDIwICsrKysrKysrKysrKysrKysrKy0tDQo+ICAx
-IGZpbGUgY2hhbmdlZCwgMTggaW5zZXJ0aW9ucygrKSwgMiBkZWxldGlvbnMoLSkNCj4gDQo+IGRp
-ZmYgLS1naXQgYS9kcml2ZXJzL2dwdS9kcm0vbWVkaWF0ZWsvbXRrX2RybV9kcnYuYyBiL2RyaXZl
-cnMvZ3B1L2RybS9tZWRpYXRlay9tdGtfZHJtX2Rydi5jDQo+IGluZGV4IDgyZDg0NGI2YWJmNy4u
-N2M5Y2I1MDkwOWM4IDEwMDY0NA0KPiAtLS0gYS9kcml2ZXJzL2dwdS9kcm0vbWVkaWF0ZWsvbXRr
-X2RybV9kcnYuYw0KPiArKysgYi9kcml2ZXJzL2dwdS9kcm0vbWVkaWF0ZWsvbXRrX2RybV9kcnYu
-Yw0KPiBAQCAtMzk0LDYgKzM5NCw4IEBAIHN0YXRpYyBpbnQgbXRrX2RybV9rbXNfaW5pdChzdHJ1
-Y3QgZHJtX2RldmljZSAqZHJtKQ0KPiAgCXN0cnVjdCBtdGtfZHJtX3ByaXZhdGUgKnByaXZfbjsN
-Cj4gIAlzdHJ1Y3QgZGV2aWNlICpkbWFfZGV2ID0gTlVMTDsNCj4gIAlzdHJ1Y3QgZHJtX2NydGMg
-KmNydGM7DQo+ICsJaW50IG51bV9mYWlsZWQgPSAwOw0KPiArCWludCBudW1fcGF0aHMgPSAwOw0K
-PiAgCWludCByZXQsIGksIGo7DQo+ICANCj4gIAlpZiAoZHJtX2Zpcm13YXJlX2RyaXZlcnNfb25s
-eSgpKQ0KPiBAQCAtNDYwLDE1ICs0NjIsMjkgQEAgc3RhdGljIGludCBtdGtfZHJtX2ttc19pbml0
-KHN0cnVjdCBkcm1fZGV2aWNlICpkcm0pDQo+ICAJCQlpZiAoIXByaXZfbi0+ZGF0YS0+b3V0cHV0
-X3BhdGhzW2ldLmxlbikNCj4gIAkJCQljb250aW51ZTsNCj4gIA0KPiArCQkJbnVtX3BhdGhzKys7
-DQo+ICsNCj4gKwkJCWRldl92ZGJnKGRybS0+ZGV2LA0KPiArCQkJCSAiW0NUUkwlZC1DUlRDJWRd
-IFBhdGggTGVuOiVkLCBDb250cm9sbGVyIE9yZGVyOiV1XG4iLA0KPiArCQkJCSBqLCBpLCBwcml2
-X24tPmRhdGEtPm91dHB1dF9wYXRoc1tpXS5sZW4sDQo+ICsJCQkJIHByaXZfbi0+ZGF0YS0+b3V0
-cHV0X3BhdGhzW2ldLm9yZGVyKTsNCj4gKw0KPiAgCQkJcmV0ID0gbXRrX2NydGNfY3JlYXRlKGRy
-bSwgaSwgaiwNCj4gIAkJCQkJICAgICAgcHJpdl9uLT5kYXRhLT5jb25uX3JvdXRlcywNCj4gIAkJ
-CQkJICAgICAgcHJpdl9uLT5kYXRhLT5udW1fY29ubl9yb3V0ZXMpOw0KPiArCQkJaWYgKHJldCA9
-PSAwKQ0KPiArCQkJCWJyZWFrOw0KPiAgDQo+IC0JCQlpZiAocmV0KQ0KPiAtCQkJCWdvdG8gZXJy
-X2NvbXBvbmVudF91bmJpbmQ7DQoNCkluIG10ODE3My1ldmIuZHRzIFsxXSwgdGhlIERTSSBpcyBk
-aXNhYmxlZC4gU28gd2hlbiBtdGtfY3J0Y19jcmVhdGUoKSB3b3VsZCBmYWlsIGZvciBmaXJzdCBw
-YXRoIChpID0gMCkuDQpJbiB0aGlzIHBhdGNoLCBoZXJlIGp1c3QgY29udGludWUgdG8gY3JlYXRl
-IGNydGMgZm9yIG5leHQgcGF0aCAoaSA9IDEpIGFuZCB0aGlzIHBhdGNoIHdvdWxkIGJlIGNydGMg
-MC4NCkJ1dCBpbiBtdGtfZmluZF9wb3NzaWJsZV9jcnRjcygpLCB0aGUgbmV4dCBwYXRoIChpID0g
-MSkgd291bGQgcmV0dXJuIEJJVCgxKSwNCnNvIHRoZXNlIHR3byBmdW5jdGlvbiB1c2UgYXN5bmNo
-cm9ub3VzIGluZGV4Lg0KUGxlYXNlIGZpeCB0aGlzLg0KDQpbMV0gaHR0cHM6Ly9naXQua2VybmVs
-Lm9yZy9wdWIvc2NtL2xpbnV4L2tlcm5lbC9naXQvdG9ydmFsZHMvbGludXguZ2l0L3RyZWUvYXJj
-aC9hcm02NC9ib290L2R0cy9tZWRpYXRlay9tdDgxNzMtZXZiLmR0cz9oPXY3LjQNCg0KUmVnYXJk
-cywNCkNLDQoNCj4gKwkJCW51bV9mYWlsZWQrKzsNCj4gIAkJfQ0KPiAgCX0NCj4gIA0KPiArCWlm
-IChudW1fZmFpbGVkID09IG51bV9wYXRocykgew0KPiArCQlkZXZfZXJyKGRybS0+ZGV2LCAiTm8g
-dmFsaWQgRGlzcGxheSBDb250cm9sbGVyIHBhdGghIEdvaW5nIG91dC5cbiIpOw0KPiArCQlyZXQg
-PSAtRU5PREVWOw0KPiArCQlnb3RvIGVycl9jb21wb25lbnRfdW5iaW5kOw0KPiArCX0NCj4gKw0K
-PiAgCS8qIElHVCB3aWxsIGNoZWNrIGlmIHRoZSBjdXJzb3Igc2l6ZSBpcyBjb25maWd1cmVkICov
-DQo+ICAJZHJtLT5tb2RlX2NvbmZpZy5jdXJzb3Jfd2lkdGggPSA1MTI7DQo+ICAJZHJtLT5tb2Rl
-X2NvbmZpZy5jdXJzb3JfaGVpZ2h0ID0gNTEyOw0KDQo=
+atmel_isi_remove() frees isi->p_fb_descriptors via dma_free_coherent()
+before unregistering the V4L2 async notifier and while the devm-managed
+IRQ handler is still active. Moreover, isi_graph_notify_unbind() calls
+video_unregister_device(), which does not stop active VB2 streaming, so
+hardware capture and callbacks can continue accessing the freed
+descriptors:
+
+  BUG: KASAN: use-after-free in buffer_prepare
+  __buf_prepare
+  vb2_core_qbuf
+  vb2_qbuf
+  vb2_ioctl_qbuf
+
+Use vb2_video_unregister_device() in isi_graph_notify_unbind() so active
+streaming is stopped via vb2_queue_release() before the device is torn
+down. Switch the IRQ from devm_request_irq() to request_irq() and
+explicitly free_irq() before dma_free_coherent() in both
+atmel_isi_remove() (after unregistering V4L2 devices and disabling
+runtime PM) and the isi_graph_init() error path in atmel_isi_probe().
+
+stop_streaming(), the start_streaming() error path, and
+isi_camera_set_bus_param() drop the runtime PM reference with
+pm_runtime_put(), which only schedules an asynchronous idle transition.
+When stop_streaming() is invoked from vb2_video_unregister_device()
+during unbind (or if a prior put is still pending when remove runs),
+pm_runtime_disable() in atmel_isi_remove() cancels that pending
+transition through __pm_runtime_barrier(), so
+atmel_isi_runtime_suspend() never runs and isi->pclk is left enabled.
+Use pm_runtime_put_sync() in those paths so the suspend callback
+completes synchronously before returning. When CONFIG_PM is unset,
+pm_runtime_put_sync() is a no-op like pm_runtime_put() and the runtime
+PM callbacks are not compiled in, preserving existing behavior.
+
+This does not cover a file descriptor opened before unbind and closed
+after remove returns: isi is devm-allocated, so isi_release() can still
+access freed driver state. vb2_video_unregister_device() also wakes
+threads blocked in a blocking VIDIOC_DQBUF, and such a thread
+reacquires isi->lock (q->lock) after waking up, which is a
+use-after-free if it runs after remove returns. Both are pre-existing
+devm lifetime issues that require a reference-counted V4L2 device
+lifetime, and are left for a separate patch.
+
+Fixes: c52c0cbfa70c ("[media] v4l: atmel-isi: Use devm_* managed allocators")
+Fixes: d12c9088c0b2 ("[media] atmel-isi: remove dependency of the soc-camera framework")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+---
+Changes in v3:
+- Use pm_runtime_put_sync() instead of pm_runtime_put() in
+  stop_streaming(), start_streaming()'s error path, and
+  isi_camera_set_bus_param(), so the runtime suspend callback disabling
+  isi->pclk runs synchronously before pm_runtime_disable() in
+  atmel_isi_remove() can cancel a pending asynchronous suspend.
+  Reported by Sashiko.
+- Document in the commit message that threads woken from a blocking
+  VIDIOC_DQBUF by vb2_video_unregister_device(), as well as
+  isi_release() on a file descriptor closed after remove returns, can
+  still access the devm-allocated isi (pre-existing devm lifetime
+  issue left for a separate patch).
+- v2: https://lore.kernel.org/r/20261230064455.1396130-1-0xbeac@gmail.com
+
+Changes in v2:
+- Use request_irq() and free_irq() instead of devm_request_irq() and
+  devm_free_irq(), since every exit path now frees the IRQ explicitly
+  before dma_free_coherent().
+- v1: https://lore.kernel.org/r/20261229044947.2618850-1-0xbeac@gmail.com
+
+Notes:
+  Compile-tested with W=1 on x86_64 with COMPILE_TEST under both
+  CONFIG_PM=y and CONFIG_PM=n (0 warnings), and re-verified under KASAN
+  in QEMU with a DT overlay and mock sensor (10/10 iterations, 0 KASAN
+  errors). Not tested on physical Atmel ISI hardware.
+
+ drivers/media/platform/atmel/atmel-isi.c | 25 +++++++++++++-----------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/media/platform/atmel/atmel-isi.c b/drivers/media/platform/atmel/atmel-isi.c
+index 08c65f6..c111522 100644
+--- a/drivers/media/platform/atmel/atmel-isi.c
++++ b/drivers/media/platform/atmel/atmel-isi.c
+@@ -458,7 +458,7 @@ err_reset:
+ 	v4l2_subdev_call(isi->entity.subdev, video, s_stream, 0);
+ 
+ err_start_stream:
+-	pm_runtime_put(isi->dev);
++	pm_runtime_put_sync(isi->dev);
+ 
+ 	spin_lock_irq(&isi->irqlock);
+ 	isi->active = NULL;
+@@ -515,7 +515,7 @@ static void stop_streaming(struct vb2_queue *vq)
+ 	if (ret < 0)
+ 		dev_err(isi->dev, "Disable ISI timed out\n");
+ 
+-	pm_runtime_put(isi->dev);
++	pm_runtime_put_sync(isi->dev);
+ }
+ 
+ static const struct vb2_ops isi_video_qops = {
+@@ -815,7 +815,7 @@ static int isi_camera_set_bus_param(struct atmel_isi *isi)
+ 	isi_writel(isi, ISI_CTRL, ISI_CTRL_DIS);
+ 	isi_writel(isi, ISI_CFG1, cfg1);
+ 
+-	pm_runtime_put(isi->dev);
++	pm_runtime_put_sync(isi->dev);
+ 
+ 	return 0;
+ }
+@@ -1126,7 +1126,7 @@ static void isi_graph_notify_unbind(struct v4l2_async_notifier *notifier,
+ 
+ 	dev_dbg(isi->dev, "Removing %s\n", video_device_node_name(isi->vdev));
+ 
+-	video_unregister_device(isi->vdev);
++	vb2_video_unregister_device(isi->vdev);
+ 	isi->vdev = NULL;
+ }
+ 
+@@ -1284,7 +1284,7 @@ static int atmel_isi_probe(struct platform_device *pdev)
+ 		goto err_req_irq;
+ 	}
+ 
+-	ret = devm_request_irq(&pdev->dev, irq, isi_interrupt, 0, "isi", isi);
++	ret = request_irq(irq, isi_interrupt, 0, "isi", isi);
+ 	if (ret) {
+ 		dev_err(&pdev->dev, "Unable to request irq %d\n", irq);
+ 		goto err_req_irq;
+@@ -1293,13 +1293,15 @@ static int atmel_isi_probe(struct platform_device *pdev)
+ 
+ 	ret = isi_graph_init(isi);
+ 	if (ret < 0)
+-		goto err_req_irq;
++		goto err_graph_init;
+ 
+ 	pm_suspend_ignore_children(&pdev->dev, true);
+ 	pm_runtime_enable(&pdev->dev);
+ 	platform_set_drvdata(pdev, isi);
+ 	return 0;
+ 
++err_graph_init:
++	free_irq(isi->irq, isi);
+ err_req_irq:
+ err_ioremap:
+ 	dma_free_coherent(&pdev->dev,
+@@ -1319,16 +1321,17 @@ static void atmel_isi_remove(struct platform_device *pdev)
+ {
+ 	struct atmel_isi *isi = platform_get_drvdata(pdev);
+ 
+-	dma_free_coherent(&pdev->dev,
+-			sizeof(struct fbd) * VIDEO_MAX_FRAME,
+-			isi->p_fb_descriptors,
+-			isi->fb_descriptors_phys);
+-	pm_runtime_disable(&pdev->dev);
+ 	v4l2_async_nf_unregister(&isi->notifier);
+ 	v4l2_async_nf_cleanup(&isi->notifier);
+ 	if (isi->vdev)
+ 		video_device_release(isi->vdev);
+ 	v4l2_device_unregister(&isi->v4l2_dev);
++	pm_runtime_disable(&pdev->dev);
++	free_irq(isi->irq, isi);
++	dma_free_coherent(&pdev->dev,
++			  sizeof(struct fbd) * VIDEO_MAX_FRAME,
++			  isi->p_fb_descriptors,
++			  isi->fb_descriptors_phys);
+ }
+ 
+ #ifdef CONFIG_PM
+
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+-- 
+2.53.0
+
 
