@@ -2,156 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73435606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 13:26:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC139606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 13:28:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=owO0iix5;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=eWMBRZGU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OVkyQ1E5;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ly963pKY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Nnp2Ntf39tUvDWLjYDmtv6co6KltHQdXnqyGh+RutiQ=; b=owO0iix52vI233/9TfZmw3InaM
-	EC5tnt1FkA/0QoppBatGcOSuitH9rWa2BOMA0MAM2Kdn+0xncGOUclfMroeQLXVwtGTco88VZcDsD
-	I/bi4a4IJJcWRfLi2ELQd3b2f/wC4UoiQLqpfSprFFEEQ6KeKi+Rhm6GIL3H7vuu1sW59jWcI3xPB
-	MqjfugK7jovWydKd85WwSeUP7SeouvXIFCeWNyMbFkRlNB0+Nn2izZSsdMwM8vLvHtAPMWaNDr3Ez
-	Fj9MTDORrCKWwPycLly3v3iwzr/Ds5ovEC+JULjjGdQFCm4AvG/FbzGMoj4yHaatmvATrMa1+QmuB
-	U/lsTnhA==;
+	bh=K8OUNNaJSPxgjdjnSKbIE7d2p2cOksSza0164rr2PBI=; b=OVkyQ1E5yaS90qNxPCsE3Hw7m8
+	mKsgEQo37u0JdcFNGdlXTSFZQrR0z6+PyTPHJJQfZoYT7RnTjD7NO9Ax9lJYRy2jRUfX1YWKKRyxE
+	SZ2tRJEopfZcUciuVoFIQQ14HCoq4kuh2vw9z3P1ECPwo31vVuEmi/PW5T0nyZHulT+qBxwmjBGN8
+	LG4ASuwU1y1vRpr96SLSS8Vb0cn/QT8aOGFPYp0CzKPpAgCbIaw2/K9UxfdQr2nEEOVJkKsA6lAO0
+	YtnVdoEWGG2oiYIK3GnijYzcPDqIRk0sCSODO6xkZnkhcKP/L82TuVi7m4B2/k9s8V35zVgGxPKcs
+	i9S7G6gA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xith9-00000005m7y-13Yb;
-	Wed, 30 Dec 2026 13:26:23 +0000
-Received: from mail-australiasoutheastazolkn190100000.outbound.protection.outlook.com ([2a01:111:f403:d40e::] helo=MEUPR01CU001.outbound.protection.outlook.com)
+	id 1xitiw-00000005mLN-3wc7;
+	Wed, 30 Dec 2026 13:28:14 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xith6-00000005m7C-1PPo
+	id 1xitiv-00000005mLG-1O0Z
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 30 Dec 2026 13:26:21 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LjUyoQpygmOLhG+EwCFOqn0U/9ePLB5MdEjfj+3M4oUdmkBNjF7426XEH+ZJ2vAjLSJaAOghf7nioLoFC4X39goMwh4pxLhXmU+4iPCRa5V1MAm4EF7B0y/4rgTwVt6C+VgAwGoSgZE3xH4AAdTduhCTPzY4KyBkMtpcHOeyVD/ffsAPQy59TuIuQrV9iMvsZsN7JALp5NxCUixVZ76d7qg4W7DEiijTk6GK0o1oLoOzvmEdN0HAu3KM3Xm+RZhF6mypqcqpZaKBpzKI19bZMn7Xh0G7d+mwfiGBoytji431OO4cYDWFIZngr99F4heKEmtgwYPNCAdOaWAtJnurbQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Nnp2Ntf39tUvDWLjYDmtv6co6KltHQdXnqyGh+RutiQ=;
- b=cSeCLVBcrvT/VqGc9NGJPzfRrMqOg1qs6zcDpYHlp/ttJIwUi7TkbHCZW1ZrdxEkyEkBG7nPVXQeo16e4g/M7Ds8Ktkv64tnk2F5N7pQEV29OZf7iPdtiQXLsYKOKnECK4t2srO1MhYImorOD/A89BhhsPqoA9aqXQ4+1De/bG4XrbxtYRCYmVP4WRBhd6JWs5M8XtEP8gsbfMiC1toOI1LNIoVDxRggkHH++xkBCvhAzeD1KGSBeE6wPgpP4JhvgU75uoWzBplYWEFkICIgGTqlje28r22tPBik4liIgTnuu6yQWWltIEdZbComjKOSvzwasXCukx4/ikENaidOAw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Nnp2Ntf39tUvDWLjYDmtv6co6KltHQdXnqyGh+RutiQ=;
- b=eWMBRZGU8kDyKEvt2ghTylpV7xXgr9XulZv2aXlyj9ejVr8kptUFi6fIAwMuS6jnUhIt2b3fOymNvWZ5pWG63IUa0gmjEFfpH3XNkhCR6zbRILX60Ou2U6gXxTi8znQr4BxYmTIx0ZZMvum0V7hjQPaK/PZ/5D8woQg97dHzheNTDbXI3oJbp5Pjg3K9OjnS3AyvCIcDGhlhPSHBUXSMDEIi49mfWrIWtbcihLPgWi0sVg4Y6Kdr1vbI+RiOQUrmy4OakO4XUXXTmi6y16NeHvP9xGbsRE0m5dwbJNvJY1JtGrBXbZ/BPyEwMiG0qmIQMZTt2YVgzYvElIqLllfC/A==
-Received: from SY8P300MB0041.AUSP300.PROD.OUTLOOK.COM (2603:10c6:10:261::8) by
- SY2PPFA2618C867.AUSP300.PROD.OUTLOOK.COM (2603:10c6:18::3a9) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.9; Wed, 30 Dec 2026 13:26:01 +0000
-Received: from SY8P300MB0041.AUSP300.PROD.OUTLOOK.COM
- ([fe80::338a:60df:663b:c222]) by SY8P300MB0041.AUSP300.PROD.OUTLOOK.COM
- ([fe80::338a:60df:663b:c222%3]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
- 13:26:01 +0000
-From: Fengwei Tan <tfx2001@outlook.com>
-To: Tony Lindgren <tony@atomide.com>,
-	Haojian Zhuang <haojian.zhuang@linaro.org>,
-	Alexander Sverdlin <alex@sverdlin.org>,
-	Linus Walleij <linusw@kernel.org>
-Cc: Fengwei Tan <tfx2001@outlook.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-omap@vger.kernel.org,
-	linux-gpio@vger.kernel.org
-Subject: [PATCH] pinctrl: single: use devm_platform_get_and_ioremap_resource()
-Date: Wed, 30 Dec 2026 21:23:32 +0800
-Message-ID: <SY8P300MB00411A22B47376E5DE56CC98B520A@SY8P300MB0041.AUSP300.PROD.OUTLOOK.COM>
-X-Mailer: git-send-email 2.98.0
-Content-Type: text/plain; charset="utf-8"
-X-Change-ID: 20261230-pinctrl-single-cleanup-b82b3a87a8d9
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: TPYP295CA0046.TWNP295.PROD.OUTLOOK.COM
- (2603:1096:7d0:8::17) To SY8P300MB0041.AUSP300.PROD.OUTLOOK.COM
- (2603:10c6:10:261::8)
-X-Microsoft-Original-Message-ID: <20261230-pinctrl-single-cleanup-v1-1-a09fc872971e@outlook.com>
+	Wed, 30 Dec 2026 13:28:13 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id CB21D4178F;
+	Wed, 30 Dec 2026 13:28:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 485331F000D9;
+	Wed, 30 Dec 2026 13:28:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798637292;
+	bh=K8OUNNaJSPxgjdjnSKbIE7d2p2cOksSza0164rr2PBI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ly963pKYUL7ib2xmOR4YJM3syqsKKkdYZ/SkJk62pNDfkHT6U1xHKY1Did/6yVHc/
+	 JTs8xbdYL50t7i6Tkp1Efp+k+hD1ke5IqOUgxXNEyZvhNDHlXol1z/syTx1u3ih5/8
+	 +NU2WijkYDuAiYCVGYDx/W+Hrx4UsRcseC1/f5/4GX+2hvTDNthXILK67GwPmFEK9j
+	 weydYsYVZp+gwRABEMjOwIXvU21d3opwspT6yPWbgivkCtU4WAEgMT9R27rndORRn5
+	 nQ9R/uEuNO9fy/pkofh9AqDjKdUt8X7w9ZdnTM4iAFl1yZ/wGdXA7d5bcCpU/pM7qE
+	 RgPIe7FFT97LA==
+Date: Wed, 30 Dec 2026 07:28:10 -0600
+From: Rob Herring <robh@kernel.org>
+To: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Alexey Klimov <alexey.klimov@linaro.org>,
+	Ulf Hansson <ulfh@kernel.org>, linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH v10 0/3] dt-bindings: soc: google: add GS101 DTZPC and
+ PMU power-domain bindings
+Message-ID: <20261230132810.GB3105846-robh@kernel.org>
+References: <20261228-b4-gs101-pmu-bindings-v10-0-7147996543f4@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SY8P300MB0041:EE_|SY2PPFA2618C867:EE_
-X-MS-Office365-Filtering-Correlation-Id: 47453007-530b-430b-9f1e-08df6678725a
-X-Microsoft-Antispam: BCL:0;ARA:14566002|23021999003|24021099003|15080799012|22091999003|24121999003|6090799003|25010399006|22141099003|4140399003|260925184616899003|41001999006|5072599009|8060799015|19110799012|5062599005|261223233016899003|39105399006|40105399003|26121999007|3412199025|440099028|26104999009|1710799026;
-X-Microsoft-Antispam-Message-Info: =?utf-8?B?cklqdFNVQW52clRmdm5BMjA3RTdnWk5lYzkyMzhxQmw4aUpiakp1SkdBOCtt?=
- =?utf-8?B?cTV5U2pYeTJNeGYyeFRyZDZqZzBvSTUvT0dGM01NOGZRUzk4MVZ6dFVmNHUr?=
- =?utf-8?B?cHhGbzdKOUpQN2M2NEFCMlRsbGsxdW5pK2xrT2NhaCtuMUU1TkVWcmd3cE5q?=
- =?utf-8?B?TzIyM2lrU3hSTlEvdm9kR3JnWXRyaE1WTjZsc3JCRVFEYkx3KzhaUE56bmg1?=
- =?utf-8?B?ZVhsVms4MFM5cEZOTVNLbXZZTnBzOWdQVHZkZFAwM0pYVUNZbTgxOTY3eDhl?=
- =?utf-8?B?SXNPUHc1cDl6QjFTcG5NYWMyRmIrdHV6aW9ZSmR0MEpKV1hpZWZaNVhNQ0Jj?=
- =?utf-8?B?ZGFWRXJqRzdiUVBZVHZoUXN4ejR3OTMrTThUWmpkcVpiY05xd3hKR1NoUk1t?=
- =?utf-8?B?UXdtc3lpeDJqdjdIbTRFQ0NVTm96MEk0d3VielRtcVBJRmFpL1h3ZWVRbU4x?=
- =?utf-8?B?bEQwb1ZaWmEvWkFlNitiV3dSRUt0azUwdWtyTE13ODdncWdZc3Z2bVBUNHRy?=
- =?utf-8?B?ZCszV1piWmtwVkgrRWVyTk5MWGluVHZtbmR5TTEzSGNRd2gwK2wvVFdGNlBZ?=
- =?utf-8?B?bHQ0cnFPcFcxU0NiTHBFUGZsTWF2ZSswUS9iWm1DRmNGWXpITmpsZVFhTGNv?=
- =?utf-8?B?WVFIa1lpUjdwUWVxVDNrTk5ETkFUR3FNSkdOZVZxNWx5TnFQQUZ6b0NNc0Ez?=
- =?utf-8?B?Rm9BbytPM04vRHRabEtiQnFua1BjT09mN0JDOW9uaDFFZExEVmJZWUloRkhy?=
- =?utf-8?B?YXdjZytVSU5YdHQ1Ri9PNDR3THA5UlVXRGpoRnc1Um1FV3M1VDRTY1RaWmox?=
- =?utf-8?B?VmZGWG1MYitqZm5ER0R3QjBkb1Zpd3h5YmdLNzZZQ21VNTlSbm9aMzh0UzhO?=
- =?utf-8?B?NmhpSG4vcE1xS2kvQzdUSjRDeVlTUm9kQVNHRWZUaFFyb0ZobmZUd0syMHRD?=
- =?utf-8?B?Wkx4ZjhmREl6cHVlWUtzemZxd241MVFSMEJUQnVzclBaUVJka2RURVJITEZH?=
- =?utf-8?B?Smp4aXRSYmpoR3RDMWptdGZ2ZmsrV0VYVk5CZklSVlpaV1poQ21LUkR5ZFBR?=
- =?utf-8?B?SWVkK2UvZDZDL0ZpQVpjR1k0U1JTcmRzbkxMd1RRYitKSDNNb21xcytjNkJh?=
- =?utf-8?B?MXV2dUVpZC9OQVI1YlVVODZFc1ZkT1JTb3NsMWY4bDhYZlNtamhBL0pYaW9W?=
- =?utf-8?B?THB6aTZmcnlvSFcraW9DYlBDYjcyYS90MXFERi9DeDR2cU1sb0MvcFRxWlBC?=
- =?utf-8?B?UU1BSElxYmRHclFjcjcxSmdPZkI5WVVKejZ2R0hkWWlnQmpnQkdQd3JMM1VI?=
- =?utf-8?B?c0ZHWmJmU1RvYXdxSXdaREtteWVMU1VWbDJPZHV0VUJYMC9IakFuS0ZGWlNy?=
- =?utf-8?B?SERmQTRQd2tWNUo4cm9aOHRXemxiV3Z6V2RQTFRzRGM3cHRPd0RLaUdHU09s?=
- =?utf-8?B?aElQZ0Z1b3lvRVlxT25HY1VzR3JCaUF2TjVmQ1FvU3I5YjVyQU15TTh5ZlBC?=
- =?utf-8?B?bjdQWmxxL1ZRRm5WM21HQWl5cFY1bTQvOENRSkZTdC8xTitERjBPRzAyLzlq?=
- =?utf-8?Q?o8ZSB112uLMZuki52tt+EAn6PeSrERXPp6R8gQSmQIYc0M?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?K0IvVURoRFhFcmJ5Z2llRjdBUUprTVVXUi8zT2x1T015MEhTdEtyNzE4V0po?=
- =?utf-8?B?SnNoV2RjSTJnMUU5RDdhdW9jSzd0TGRTcFFOZVB5MkcxU09kUU5TSURzVG5B?=
- =?utf-8?B?UW8zWnM4Z2FHMXhmckp0MlI2dmdmK3pXcGhGQUF2Q2tDaHpsVWZET0NoNlpN?=
- =?utf-8?B?Slk3YjNsa004aTU0aFRIOTQxTlZqR3VCMGI1QnpQeDhnQ0p3QnF0bE9GTEN2?=
- =?utf-8?B?UU5IT0QvWWRZeU92T3JSZ1FLOTlsdDcyU3AvdTF2a1QvVzQzeWpVWkJobEpH?=
- =?utf-8?B?bm9xWHZtVkRaejZVS2ZkU1RTOG5RQmZ2VjdOUWEwOVlrSEpUVWJWKys1RGFS?=
- =?utf-8?B?ZjMraGRkODZiTURBREdUUWhNRTJHam90dWJ0WGNpc0VqK0pGZzVVL3h3ZmVB?=
- =?utf-8?B?bDFuSnBGYnc3bnJUVXJQbERJdzdKMXJtTEVmOThqang1RHE3NUI1b3Myamo0?=
- =?utf-8?B?RXZRZExPTG44NDRJbmRCMlNDR0YxTEUrWVZUQ1dRejFPVUZ0dWhlaEtsM3lF?=
- =?utf-8?B?djZKa2Rnd0ptd2p0bUlneUdmN1dsdVRhY00xMHM5aExRVHVseFlBVDhXdC9G?=
- =?utf-8?B?NFVYZHJaVUlTb0txbGs0Q2E4eGNmcEcvSmJTVDY2enJsakpnaHh5eUU5N3R4?=
- =?utf-8?B?eVR2Ty9HYk03eWZnL0loaS80Q1hJZjdyaGJVcW9Mc0Q5VkxULzA0RkVhT0ZP?=
- =?utf-8?B?blg0UTRUK0hHQXFnTEFNMnU1NXpvZnJ5bG5heXJ5UnRyRXVYdWxqOGFQK3dD?=
- =?utf-8?B?eDVpTDdZK3JzYzloOHM1SkhkclhMN2RENDRRNVR5ZU5VRnVNYjQvbzlOZTFK?=
- =?utf-8?B?WlZaU3JURFVSUDVaaThxSk9QZ0xjZTduYVgzUDlKWWZmcnEvMThQaVFleWFt?=
- =?utf-8?B?M1ZKUzFRa2JtQTBMQW1Xc0NnSG84TGZhdTQ4M1N2dFV2cTlwQXhvU3orTE9y?=
- =?utf-8?B?N21YZWtGclg5My9JUW1vZE5DOGJzaHBQZHZ0eFh2SjBwNUExd2J2KzFWQ0RY?=
- =?utf-8?B?TElUTlMya2lBREhsQURlclhaVDNZMlJ2YzdRL09YRDhFbmEyME5CaTZ2b05a?=
- =?utf-8?B?ei9sejZxN1M3VzIzQ1FLSGZCTjBhOFFZbUZPRmx4UVJkNTZmVXJyK1hBVmY3?=
- =?utf-8?B?RW9QQmlOSm54eGw3WmpPZzIwMTdhblVXbDdhc1U0a3gwbjlOQURnYjRjelJz?=
- =?utf-8?B?K3FlSGdJVnBWZ0VvSG1XaldJRG5BWmRYYnNWOGhaazl1VzdKNnVhQnlyaWhy?=
- =?utf-8?B?VUhnYXdwMTlMd2FjS2M3bDRUeUN1aUxyZ0hNZlIwNm8va3NxYXk0Ui8wbUJI?=
- =?utf-8?B?TUdyaXJVZjIzQzJuelZRenUzRVBqcXdtditWbWtwWGVZR3kyaklYWSt1dm9Q?=
- =?utf-8?B?bVdhWi9zV1FDazdENTIyTFJleFgyM1N1UEJkWE9XNEZPbFhjSTVoS21FeUVv?=
- =?utf-8?B?cUdLTVAvbU9maE84TWt4UXRYZGZqWlIvaStJUVM4WUVDdGpBVnlHell5aE9W?=
- =?utf-8?B?YkpldUpDM0hMTmxoRFQ2TDNGTW4wRUdid2xlV0pKN3g4dGt2WkNFSFhCc1ZT?=
- =?utf-8?B?VVdSMFlPSVBmZklKZjVtak9PdHM3THcrOUphSUtmekJ6QmIyQmppUG5CUVZj?=
- =?utf-8?B?UEZteWpaNUpad1J5b1M4MUhuNC8vSDZwQXR2aHd3VmJnUlpXcDZlZjhobFV2?=
- =?utf-8?B?YVk2S3RGUkNLc2ZvUTdpS0hHdEdvNDcxSlk0RUFMRERHUGxoWmIzc2FVWnQ4?=
- =?utf-8?B?SEIvQ1o4Ly8rR2JETmF4UitVRWt4bjY5TjVHOWFiaE1HdDg0UEpiWWRkc0dM?=
- =?utf-8?Q?StRkitcxbOt8oh3rs1d2axX3tRqxkH7VJxvzQ=3D?=
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 47453007-530b-430b-9f1e-08df6678725a
-X-MS-Exchange-CrossTenant-AuthSource: SY8P300MB0041.AUSP300.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 13:26:01.4125
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SY2PPFA2618C867
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_052620_383915_DDE64704 
-X-CRM114-Status: UNSURE (   9.61  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.9 (-)
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261228-b4-gs101-pmu-bindings-v10-0-7147996543f4@linaro.org>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -162,69 +76,47 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replace platform_get_resource(), devm_request_mem_region() and
-devm_ioremap() with devm_platform_get_and_ioremap_resource().
+On Mon, Dec 28, 2026 at 04:46:25PM +0000, André Draszik wrote:
+> Hi,
+> 
+> This series prepares the Google GS101 SoC DT bindings for power domain
+> support:
+> * add the Distributed TrustZone Protection Control (google,gs101-dtzpc)
+>   binding,
+> * split google,gs101-pmu out of samsung/exynos-pmu.yaml into its own
+>   binding file, and
+> * allow power-domain@ child nodes under google,gs101-pmu.
+> 
+> Dual-licensing request (patch 2):
+> Patch 2 splits google,gs101-pmu out of GPL-2.0 exynos-pmu.yaml into a
+> new google,gs101-pmu.yaml licensed under (GPL-2.0-only OR BSD-2-Clause)
+> per DT binding guidelines. Krzysztof Kozlowski and Peter Griffin, please
+> provide your Acked-by for dual-licensing the copied and moved lines
+> (reboot-mode, syscon-poweroff, syscon-reboot,
+> google,pmu-intr-gen-syscon, the reboot-mode pattern, and
+> unevaluatedProperties).
+> 
+> Merge plan:
+> These patches were previously part of the v8 pmdomain series [1] and
+> have been split out here for the Samsung SoC tree alongside the
+> companion series "pmdomain: samsung: add support for Google GS101" [2]
+> for the pmdomain tree. Both series can be merged independently in any
+> order without an immutable branch. Applying only this series introduces
+> no build, dt_binding_check, or dtbs_check warnings and leaves existing
+> GS101 behavior unchanged. Only the follow-up GS101 DTS update adding
+> the DTZPC and power-domain nodes depends on both series having landed.
+> 
+> Link: https://lore.kernel.org/r/20260318-gs101-pd-v8-0-241523460b10@linaro.org [1]
+> Link: https://lore.kernel.org/r/20261226-gs101-pd-v9-0-82aed26e3e52@linaro.org [2]
 
-Signed-off-by: Fengwei Tan <tfx2001@outlook.com>
----
- drivers/pinctrl/pinctrl-single.c | 21 +++------------------
- 1 file changed, 3 insertions(+), 18 deletions(-)
+Doesn't this series have warnings without [2] applied?
 
-diff --git a/drivers/pinctrl/pinctrl-single.c b/drivers/pinctrl/pinctrl-single.c
-index 457fa90fbc50..752081acecbe 100644
---- a/drivers/pinctrl/pinctrl-single.c
-+++ b/drivers/pinctrl/pinctrl-single.c
-@@ -1800,7 +1800,6 @@ static int pcs_probe(struct platform_device *pdev)
- {
- 	struct device_node *np = pdev->dev.of_node;
- 	struct pcs_pdata *pdata;
--	struct resource *res;
- 	struct pcs_device *pcs;
- 	const struct pcs_soc_data *soc;
- 	int ret;
-@@ -1875,25 +1874,11 @@ static int pcs_probe(struct platform_device *pdev)
- 		return ret;
- 	}
- 
--	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
--	if (!res) {
--		dev_err(pcs->dev, "could not get resource\n");
--		return -ENODEV;
--	}
--
--	pcs->res = devm_request_mem_region(pcs->dev, res->start,
--			resource_size(res), DRIVER_NAME);
--	if (!pcs->res) {
--		dev_err(pcs->dev, "could not get mem_region\n");
--		return -EBUSY;
--	}
-+	pcs->base = devm_platform_get_and_ioremap_resource(pdev, 0, &pcs->res);
-+	if (IS_ERR(pcs->base))
-+		return PTR_ERR(pcs->base);
- 
- 	pcs->size = resource_size(pcs->res);
--	pcs->base = devm_ioremap(pcs->dev, pcs->res->start, pcs->size);
--	if (!pcs->base) {
--		dev_err(pcs->dev, "could not ioremap\n");
--		return -ENODEV;
--	}
- 
- 	platform_set_drvdata(pdev, pcs);
- 
-
----
-base-commit: 0ddc3f619a634427415a247b89ad6cb54e05e2a1
-change-id: 20261230-pinctrl-single-cleanup-b82b3a87a8d9
-
-Best regards,
---  
-Fengwei Tan <tfx2001@outlook.com>
+Rob
 
