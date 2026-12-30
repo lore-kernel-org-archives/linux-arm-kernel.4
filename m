@@ -2,69 +2,99 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA5A7606A691
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 15:35:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDAC7606A689
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 15:35:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ftGGNTeb;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Osaz4qk0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=svHaqBZB;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p4UFj3yr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
-	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=r/nVWyo7ugMJa4iZKEcTRZfnjHQJn1ZewCKcjxKzh5o=; b=ftGGNTebHXiVoZ
-	aRrEITV4EqCYttttkAfgYgmsRZy6XbJX8Ncqu8vVkNLzXzUw3Iwp3rU9fyDVmSX65xo4Pyw0g9M8c
-	on6RcDvboHLBjWSqchIUGmlr7OARJ3t43ZBBUCMKj0hR1zwyW6rjXyj7mhFs7BBbtCkXnC3RuyZEd
-	0AOp7k4HxojfxPMh9iCKxEXyLI4BCh2hVfBRyf4sp32giZIHM+9li/KPPeyknXHIxcM+MKGMwJxZv
-	6oHojrK/LKt0EF2ZSqqhMMAVL7Hm333u+YUWCHJdgfQWEtTSvrBmx4reO6qF0Wela4VLsBGHHxe+T
-	At/t9OM1hdCBQGD7mFDA==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=OdUPPtXqpo8w+2UkwvkMHddp6gi8iO7GOu/WsPBCo1Y=; b=svHaqBZBoyPrqIai0rdZiUu99G
+	fglZP/DsDafosgRECq2RVzS1GAVPbK9WhwcjYkGbQJdv29accERpZ8ZSGVPHTNnAbAenIbMA8Kk7B
+	tJNnNU7IYeQQ/bRtlSWPa4mv+4/kwDwpTKkkzXZkX7CIusIujBIqEv9mK56P3i9CRBQiHv1z5dXOf
+	lalg/xEpOw65l/LiGOPnZO0cMHQX17FysvR5EjSQiPQJ+86TCVbQdUYhhJ34vzdfan6ITDmAeeQV+
+	a8ArYTstP7bshLjjVorb/Sou32w3uW7UGwmbV3oevOR66a1zEPQe1IexU6g7VyzkuhGM+LBsAdz7K
+	BPjHdxCA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xivht-00000005yht-3fiN;
+	id 1xivht-00000005yi3-499l;
 	Wed, 30 Dec 2026 15:35:17 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+Received: from mail-pl1-x62d.google.com ([2607:f8b0:4864:20::62d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xivhr-00000005ygt-1RPe
+	id 1xivhr-00000005yh1-2QaS
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 30 Dec 2026 15:35:15 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6F2B76198A;
-	Wed, 30 Dec 2026 15:35:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 941641F000DE;
-	Wed, 30 Dec 2026 15:35:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798644914;
-	bh=r/nVWyo7ugMJa4iZKEcTRZfnjHQJn1ZewCKcjxKzh5o=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Osaz4qk0B5No0B+lSQM+KjtfpIcVEWpDGmtUFKr3ynrQa8zL4l1Q1MhALgCfIZLt7
-	 UXWDxm3mVayL6yGzP3yd5xv4NKwdqDU3pnpzUJ3l17QRwo8cGYTvh+a3WuyYrgY541
-	 WBqNjuqBNSb+Ub5tIW0/Qxjk6xFMjdLe+lVffztwEU6rhb1iMrbCvcjfY+0pPklOS6
-	 JvhL3X0NSFL0gbSY98GfhY6QS8YTS0Us0LmZeprzQaD/5KFFEF11H//sESpiq9hYcY
-	 RYhyAaxI7NcbqOGeE9lnkGwrpRfhYPqtOUt7WjYS7fqfJKZj3JBrghaSs0zufoH5OT
-	 s7Awk3PAIS03A==
-Date: Wed, 30 Dec 2026 07:35:12 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Marek Vasut <marex@nabladev.com>
-Cc: netdev@vger.kernel.org, "Christophe Leroy (CS GROUP)"
- <chleroy@kernel.org>, "David S. Miller" <davem@davemloft.net>, Andrew Lunn
- <andrew@lunn.ch>, Clark Wang <xiaoning.wang@nxp.com>, Claudiu Manoil
- <claudiu.manoil@nxp.com>, Conor Dooley <conor+dt@kernel.org>, Eric Dumazet
- <edumazet@kernel.org>, Frank Li <Frank.Li@nxp.com>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring
- <robh@kernel.org>, UNGLinuxDriver@microchip.com, Vladimir Oltean
- <olteanv@gmail.com>, Wei Fang <wei.fang@nxp.com>,
- devicetree@vger.kernel.org, imx@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org
-Subject: Re: [net-next,PATCH v2 1/3] dt-bindings: net: dsa: Document
- optional MDIO clock
-Message-ID: <20261230073512.5be05b96@kernel.org>
-In-Reply-To: <20261230145707.213850-1-marex@nabladev.com>
-References: <20261230145707.213850-1-marex@nabladev.com>
+	Wed, 30 Dec 2026 15:35:16 +0000
+Received: by mail-pl1-x62d.google.com with SMTP id d9443c01a7336-2f775b08c86so40147885ad.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 30 Dec 2026 07:35:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798644915; x=1799249715; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OdUPPtXqpo8w+2UkwvkMHddp6gi8iO7GOu/WsPBCo1Y=;
+        b=p4UFj3yr2eauXMwlwIan91ic/CZ68virX2TNojKLN5S9gPz1BSQEyEfMhe775cJvwW
+         uL/uyq/umHAfPgSfMC/LQNCS4UaWF9fXcOSFRCHYilYJFvIHpNpVWtZZADi7pwKItYzX
+         cRbRPYObMv6/FNoWEkIJZUySTw902B3w0VI1hwoYjhJCsBBxDr6rfcFtB6Oo5dJi3wSe
+         M93+lQk2dEwShU76A21YHGhq77x0o1z0QUPLE16L2VRKpiZAjIR+eX2a75uSWeSPQ8zV
+         hTld0zE54t72qJTEjZiUI2EC9/5Vdh1kkwwEQqrGDlFSO0IEJMnxMQHzC4mQg+SsH14E
+         xKIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798644915; x=1799249715;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OdUPPtXqpo8w+2UkwvkMHddp6gi8iO7GOu/WsPBCo1Y=;
+        b=lBR5SNe+2FAeK9Juk4+nilWTtY7ENMMZ318NQjYxRBjcpkt/WUkW04r6avxKQUb3ke
+         BXJ0dG7PlqRDyrr08gOx+Fijl2dX8Hq2R532neJZsBRocFkSRo2UNuSmsveNMa/lNMOt
+         bet99qRzTc3VNfUGD7II5sxCiyyr3X2JkMSBZhuE96+iQB58SHZk5eSOLm5WhCxz7sDJ
+         taMCZgCVWtJ81xHXeILC9zVg/L/R1jcu5fEvsgHFlSdkyyPXA8HC0IMSV99JewDqKOd1
+         FYzbnR8ogTxxALoWP/db1IPHvyWkeo5Ho1klpXOiD+n5bb+n4+zFn66pKtwTNFjD6dCv
+         cbMg==
+X-Forwarded-Encrypted: i=1; AL+hErGmogFFIg5rZv8pldpeUJqgtHvk0nqVYKmRw5FJQGLBHbdWexbQmGyd/HW4qskW20BC96JR2gUlX+1Vm0ftizPy@lists.infradead.org
+X-Gm-Message-State: AB4q+uHGZyCcBC3oDazn5R61qed5h9kewElaNtzeFC8vedj4dOAzniNE
+	zFRoAGLFX76Vmr1XKeIUZXDCrAK8AtEBt68OzeybrI7WjwIT3rUhbtKWvnk7VnJCTic=
+X-Gm-Gg: AZFdTZcCK7PkgQiRQk9GqAqCr/d1hrDVNDjPetJxEGnkLnLtL28YvMMH1Wi8Ech1hJv
+	J8ayAqmbN1VO+8QThUvJWSoQN8IIcF1hjTPDhWR7ZUwAYjJ5fGXNTbxE7WgqHY73EblJRaoZHYj
+	Z5Kz9iyUp5tF6eQukYhy2lrDmUDEEawYG7fozx2X+NM1OGM+xyfHC2/9VO0VZcSS5raaIZeDY5T
+	Gkjy1an7rih/LIyPwhq9VKknWC+A6+iJEkIUT4vhR4R5jmD3Ys5xEtArDtdivNEpQp491oNfGQ5
+	AXEt+s+fncfbh75UsSPeRObGXRUG6AghBLsj3REOI6PdTFcCQwvdwVxs6utq2rN7lXRiIHWTNXp
+	mZ/ZKNwnG+TjtAbEzw+4wGUxw1YMCT23NECF8EV4YzWkwPOK1CBdxWkYRgjDRnVHZ3IERG7GCPv
+	2DvW7bWMJGwr6yanG5DlTuMLjQCSmZX1LQbOeSKB1noQUq5AOiIlSRD3dMDTqBWRvLpIyKzf7IB
+	15DBvhJovd6UwClbRaaTfwMjWTRjYBNTl+SgfGmdzrEAznojRTBtsV003krJGMUdVi6LTnFfi5M
+	IhNr2hsE62js/dQaYUQ/T9HoRXBNhlZgHnM=
+X-Received: by 2002:a17:902:d2c2:b0:2ef:e285:7086 with SMTP id d9443c01a7336-2f77237bf35mr193526395ad.13.1798644914493;
+        Wed, 30 Dec 2026 07:35:14 -0800 (PST)
+Received: from dell ([82.117.226.23])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f727ade693sm210349235ad.12.2026.12.30.07.35.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 07:35:14 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Neal Liu <neal_liu@aspeedtech.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>
+Cc: Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	linux-aspeed@lists.ozlabs.org,
+	linux-crypto@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: [PATCH] crypto: aspeed - free IRQ before tasklet_kill() in aspeed_hace_remove()
+Date: Wed, 30 Dec 2026 23:35:07 +0800
+Message-ID: <20261230153507.1757728-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261230_073515_629341_FB3F0875 
+X-CRM114-Status: GOOD (  12.93  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,30 +105,136 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 30 Dec 2026 15:56:59 +0100 Marek Vasut wrote:
-> Document optional MDIO reference clock and clock-frequency property
-> which allows configuring of the MDIO bus MDC clock from DT.
+aspeed_hace_probe() registers aspeed_hace_irq() via devm_request_irq()
+before enabling the clock, initializing the hash and crypto tasklets,
+and allocating the four DMA buffers. In aspeed_hace_remove(),
+crypto_engine_exit(), tasklet_kill(), and clk_disable_unprepare() run
+without freeing hace_dev->irq.
 
-tree's closed, unfortunately, and a cover letter please.
+As a result, aspeed_hace_irq() remains active across tasklet_kill(),
+clock disable, and devres DMA teardown. An interrupt arriving during
+removal or probe error can touch unclocked registers and re-schedule
+either done_task after tasklet_kill(), causing a use-after-free once
+devres frees the DMA buffers and hace_dev.
 
-## Form letter - net-next-closed
+Move devm_request_irq() to right before aspeed_hace_register(), kill
+both tasklets on late DMA allocation or IRQ request failure, and call
+devm_free_irq() and tasklet_kill() before crypto_engine_exit() in
+aspeed_hace_remove().
 
-net-next pull request for v7.5 has already been merged, and therefore
-the net-next tree is closed for new drivers, features, code refactoring
-and optimizations. We are currently accepting bug fixes only.
+Fixes: 108713a713c7 ("crypto: aspeed - Add HACE hash driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+---
+Notes:
+  Compile-tested on x86_64 gcc 15.2.0 (CONFIG_COMPILE_TEST=y,
+  CONFIG_CRYPTO_DEV_ASPEED=y, CONFIG_CRYPTO_DEV_ASPEED_HACE_HASH=y,
+  CONFIG_CRYPTO_DEV_ASPEED_HACE_CRYPTO=y, make W=1, 0 warnings).
+  Reproduced pre-fix KASAN slab-use-after-free in
+  aspeed_hace_hash_done_task and verified 10/10 clean iterations
+  post-fix in QEMU with a DT-overlay harness; not tested on physical
+  hardware.
 
-Please repost when net-next reopens after January 4th.
+ drivers/crypto/aspeed/aspeed-hace.c | 28 ++++++++++++++++------------
+ 1 file changed, 16 insertions(+), 12 deletions(-)
 
-See: https://www.kernel.org/doc/html/next/process/maintainer-netdev.html#development-cycle
+diff --git a/drivers/crypto/aspeed/aspeed-hace.c b/drivers/crypto/aspeed/aspeed-hace.c
+index 4c44304..dd5776e 100644
+--- a/drivers/crypto/aspeed/aspeed-hace.c
++++ b/drivers/crypto/aspeed/aspeed-hace.c
+@@ -128,11 +128,6 @@ static int aspeed_hace_probe(struct platform_device *pdev)
+ 	if (hace_dev->irq < 0)
+ 		return hace_dev->irq;
+ 
+-	rc = devm_request_irq(&pdev->dev, hace_dev->irq, aspeed_hace_irq, 0,
+-			      dev_name(&pdev->dev), hace_dev);
+-	if (rc)
+-		return rc;
+-
+ 	/* Get clk and enable it */
+ 	hace_dev->clk = devm_clk_get(&pdev->dev, NULL);
+ 	if (IS_ERR(hace_dev->clk)) {
+@@ -185,7 +180,7 @@ static int aspeed_hace_probe(struct platform_device *pdev)
+ 	if (!hash_engine->ahash_src_addr) {
+ 		dev_err(&pdev->dev, "Failed to allocate dma buffer\n");
+ 		rc = -ENOMEM;
+-		goto err_engine_crypto_start;
++		goto err_tasklet_kill;
+ 	}
+ 
+ 	/* Allocate DMA buffer for crypto engine context used */
+@@ -197,7 +192,7 @@ static int aspeed_hace_probe(struct platform_device *pdev)
+ 	if (!crypto_engine->cipher_ctx) {
+ 		dev_err(&pdev->dev, "Failed to allocate cipher ctx dma\n");
+ 		rc = -ENOMEM;
+-		goto err_engine_crypto_start;
++		goto err_tasklet_kill;
+ 	}
+ 
+ 	/* Allocate DMA buffer for crypto engine input used */
+@@ -209,7 +204,7 @@ static int aspeed_hace_probe(struct platform_device *pdev)
+ 	if (!crypto_engine->cipher_addr) {
+ 		dev_err(&pdev->dev, "Failed to allocate cipher addr dma\n");
+ 		rc = -ENOMEM;
+-		goto err_engine_crypto_start;
++		goto err_tasklet_kill;
+ 	}
+ 
+ 	/* Allocate DMA buffer for crypto engine output used */
+@@ -222,16 +217,24 @@ static int aspeed_hace_probe(struct platform_device *pdev)
+ 		if (!crypto_engine->dst_sg_addr) {
+ 			dev_err(&pdev->dev, "Failed to allocate dst_sg dma\n");
+ 			rc = -ENOMEM;
+-			goto err_engine_crypto_start;
++			goto err_tasklet_kill;
+ 		}
+ 	}
+ 
++	rc = devm_request_irq(&pdev->dev, hace_dev->irq, aspeed_hace_irq, 0,
++			      dev_name(&pdev->dev), hace_dev);
++	if (rc)
++		goto err_tasklet_kill;
++
+ 	aspeed_hace_register(hace_dev);
+ 
+ 	dev_info(&pdev->dev, "Aspeed Crypto Accelerator successfully registered\n");
+ 
+ 	return 0;
+ 
++err_tasklet_kill:
++	tasklet_kill(&crypto_engine->done_task);
++	tasklet_kill(&hash_engine->done_task);
+ err_engine_crypto_start:
+ 	crypto_engine_exit(hace_dev->crypt_engine_crypto);
+ err_engine_hash_start:
+@@ -249,13 +252,14 @@ static void aspeed_hace_remove(struct platform_device *pdev)
+ 	struct aspeed_engine_hash *hash_engine = &hace_dev->hash_engine;
+ 
+ 	aspeed_hace_unregister(hace_dev);
+-
+-	crypto_engine_exit(hace_dev->crypt_engine_hash);
+-	crypto_engine_exit(hace_dev->crypt_engine_crypto);
++	devm_free_irq(&pdev->dev, hace_dev->irq, hace_dev);
+ 
+ 	tasklet_kill(&hash_engine->done_task);
+ 	tasklet_kill(&crypto_engine->done_task);
+ 
++	crypto_engine_exit(hace_dev->crypt_engine_hash);
++	crypto_engine_exit(hace_dev->crypt_engine_crypto);
++
+ 	clk_disable_unprepare(hace_dev->clk);
+ }
+ 
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
 -- 
-pw-bot: defer
-pv-bot: closed
+2.53.0
 
 
