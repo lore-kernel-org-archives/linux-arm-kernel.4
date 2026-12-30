@@ -2,119 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 264DB606A683
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 09:41:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3242606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 09:45:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Oy/Wci5U;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qnvg4JU/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=T97HmdTv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=MxSIllTRXHjiAv7UFGBNxSb8qh0JxkvsrJaR312VRf8=; b=Oy/Wci5Udg+q9M/6HhKrgTOjqY
-	fRAUezXzHXjWvWx/IQj26d3wzAM5pvRzTz+DMPiyA4MlDRw5zp5mGwvV4IPoOooSO5VE1wIoGecbP
-	AxBf+N8X/+Sdq+YRSeRXaDwFRCFWi+/7efBC/brksVvuhcBhVZX7d8pPkiSlVZCmy/B+7sfDU4xAR
-	575yzz2ONdS9Q/ri8B878hzDdSL7gc/FqjPZ/O/RgMReENCtjPuuvLzDILjA6UyLCoFqQhAbeLMcq
-	2tEFX5HfxxStyk5xVbPMI6rzRNMbJM7Ug0UUJjgqfRJ0JyL1aw6dIxkJf4eAxtjcmyansSqovLTWP
-	2tZR0Tig==;
+	bh=ysfi9xrtpCBaV0UCMMGA6ScSwoJY0gSLawqSN9CQthQ=; b=T97HmdTvvC98Z+gdoOP748iDZh
+	O0xDEfXPGRdT343OIq0fU5r3nJlK2BD6YwPsUK3jWMXjx1OaomCLPPb9Cjv+6GFcpP7gBF667DNGu
+	gR3SHuAngcO5mZmS9yRoKChmkRxP8mfPn6m1WsviFO0JQ1efVpo5QWeGlPV03wlm9COY+LJ8Md4Nt
+	t3oN08+AlfvGxgMdVhfHOa6yat8gICz45m6vus6lSnMTP9+03BCqTFZsjCkMeRwHL4XSgMcjfrnZD
+	WGm/E2OecrfGomIXj9YxNEev4e9W0KR70l46tIHOLFVukNXT+aj4Ja47dCBPD1n6b0ggSSOeGivSN
+	JGk3DQ0Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiqBA-00000005MG0-0Ujy;
-	Wed, 30 Dec 2026 09:41:08 +0000
-Received: from mail-ed1-x52e.google.com ([2a00:1450:4864:20::52e])
+	id 1xiqAK-00000005M6J-3YBP;
+	Wed, 30 Dec 2026 09:40:16 +0000
+Received: from mailgw.kylinos.cn ([124.126.103.232])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiqB7-00000005MFI-2Xvm
+	id 1xiqA6-00000005M3L-3me9
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 30 Dec 2026 09:41:07 +0000
-Received: by mail-ed1-x52e.google.com with SMTP id 4fb4d7f45d1cf-6d9f4089debso5406535a12.3
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 30 Dec 2026 01:41:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798623663; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pn2+XEM2jM/86Y6WOh4RIhF2S5RS5QSxIX38+/CIxZIEaI7DmwwzxF+VULQMXW6XPV
-         at6p+DjBVrBRxbwfm5dgnDpJEnZJNRAJYndORD6wDwJ32KuXDDw2sf+IIpJhxq5zz4ia
-         BMM7Tj/ZbevVGc+6k8OVuzubJb6/tC45qXm70zmUU7EHlwfMxMtwzgP8yUmkFvx8Bae7
-         ft4srJ2i+vzBtrfjOjkIejW4wqpNnTN/MuQCGKhzyJbXUk0V2k85ul8CGazrD2yhYCBy
-         iS2yD2bzAesKwcVyE6pY8Aa1RRLK/lfse8Mf+lsJFEVkuKCeGvdftKOeEbPOAvp9SFJ0
-         GXQQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=MxSIllTRXHjiAv7UFGBNxSb8qh0JxkvsrJaR312VRf8=;
-        fh=kUOVd0/pEuyRMNQEgnoRrciBsuVwv4fXxtSE1Olxl8g=;
-        b=H1aha4Pep8V1p9REwB8yY0qlx+a3SG7cR41ntTwvAr3qGcEjdr2O2dUkadETcmlpGo
-         pjaSEnUvenuZxQBe837QZINoVRDZD/viHrxYj02t25rHljJogKtiwDg0FFzDxwjMeqF6
-         eiEtIie3bGQMEBIzMW8MONl68JRN4i2EjScJ8/GSO4Yp3PdbKz3g/DaYr6jAccZpkYmu
-         WvNnHD7VCPZjuu+d0UtHmHL8MPRUEXr/Gzmp1KMFs+GjcdbnrOHQLebD1GQ09SRYAkq/
-         SZNSxqdGuMh446IRwpBHkn8eZLJKe0t2mXjcZdgdCiS0O/0lDVSktIxEh9CwjPiLA25O
-         RTtA==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798623663; x=1799228463; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MxSIllTRXHjiAv7UFGBNxSb8qh0JxkvsrJaR312VRf8=;
-        b=qnvg4JU/XfoNmz1YwNwESSTZDMkWX0oIdPc9fCctGgFsbYSZpECIV2vUouxpzUza6R
-         tbC9+MH5+KsXXd24RDE01R2cXt4Q9jmBD1tnrR9b7r/c/MWbdaus7ybr07LHrY0Kj/XH
-         iUQj+AKG4KkXPJHPWzu2FJMc9rSbxi0KuDQVrcROJpcwcgmw9Vf72gsRQK33gyGR1S2x
-         lNm6Fnl3QbG1wmZnFVvyk1DL3aqWQu2xTaFNHgH+KL8GFdwX3y7itOfsH4kVtULqMeNX
-         v//vpo04cTlTaG0UIvkBQzJI/PoWIvSNVoEng7OSexdj2T31mMGiJ/fSGkdiKjPJPGsm
-         d7+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798623663; x=1799228463;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=MxSIllTRXHjiAv7UFGBNxSb8qh0JxkvsrJaR312VRf8=;
-        b=1mxi3NnvA4M0nl3ikrqKfaSBq9uL5Nohk0oTnkvqbMTV/dYn5ywGn0uYcMHkZzYF3+
-         uckSwsP1pWR9QR3J/wpO8Zm3nBvfi7TXw61WOqebN6WHVnQk20coCRza83qyYeVbfIoG
-         r9VVUp/F8GzQNGULO0qd0G7DhqqQGo7q0EdG1VmtoT1JDvFKsGsKN4L/dXcZBvHCNseC
-         sLBk7aDQx8sTOhGj9JkAN1QlPEwMo5Aoji+Ty7yauvfGxb8+xHGm5JL6FFbV8gCamuaT
-         XrnqQuvnRirWHCfeM1wuKwqMM+Ia7/oQ7C68h8GUDKsiGePlcocMezsDc1vPcmEd+6b7
-         bOEg==
-X-Forwarded-Encrypted: i=1; AL+hErEVH3berHF1/C4pFMGtVz25PfCR+wfp1aN0WOq8MnDihE8g04p+bVitwF8QuUioUYVBBuSlhrlvD7/vV+WP4wdP@lists.infradead.org
-X-Gm-Message-State: AB4q+uG2Y2433nEyomfLFJ1+sOqqS1GAdSE2NyCw1vkKEWp//q56dMZk
-	VUlYBWcIq++CLU5TXcI7VGUlc1/HsR0P8jWN0YTYC4+YIEjF84N4UqhBZ2KhLr5bs4qxWkmICVS
-	wF6y+KRomVMZ5MyCmjpnhhWXqbpUmS/8=
-X-Gm-Gg: AZFdTZd1TfaYV540sp+lFLsJyumvW1VucL2mrEGvTUFuDsjH3OrEJifR9REcoNd331x
-	o8AVAZYMbty737Rtgt2gHf6eBroH/Iz5uKfw4NHYS2qy5E8NvkhVRWYDWjlajcEu/oW0FULO0y5
-	nnQx3jFj/Rrq7rXyKx0ZqmPN8c/j0hVE6PzK/aynT0yxxU3vsl1CXV78fAPC9a6FSw/xexXQ1QY
-	HUKTJk+eLgr7MuW7BeVImDhOOLbh7V+fWjUJIezQgnpA9MSPfKLiX5rTb9+Du2IOw5FgcnT0lsL
-	9OvPnqLoNXhxlbKwTejobNTLWm1E8gdMTejPAJYs9CXE/n/gQsblVsBpEvoKh7GEm4GhW1V+sV9
-	POJ3miB2P9TOR3xnqASrlbUwEufwHcCp62fNiBbqdAWGMSISwCKY81ybbXGXPwr9bunG/yBCMbq
-	shAPe1QbbiMqFG4BM=
-X-Received: by 2002:a05:6402:2113:b0:6d6:38a0:9473 with SMTP id
- 4fb4d7f45d1cf-6d638a097famr8245121a12.30.1798623663088; Wed, 30 Dec 2026
- 01:41:03 -0800 (PST)
+	Wed, 30 Dec 2026 09:40:15 +0000
+X-UUID: eef6e3b4043411f29a56ed5b684f684d-20261230
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:8769da51-bb1b-436f-8c08-7393b515ab11,IP:0,U
+	RL:0,TC:0,Content:-5,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:20
+X-CID-META: VersionHash:7db8b62,CLOUDID:282cfe27e3239b739dedf832b7853093,BulkI
+	D:nil,BulkQuantity:0,SF:102|850|865|898,TC:nil,Content:0|15|50|99,EDM:5,IP
+	:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,
+	LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: eef6e3b4043411f29a56ed5b684f684d-20261230
+X-User: heminhong@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <heminhong@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1690194560; Wed, 30 Dec 2026 17:39:39 +0800
+From: Minhong He <heminhong@kylinos.cn>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	Minhong He <heminhong@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH] KVM: arm64: Validate the host vCPU's VM in ctxt_has_mte()
+Date: Wed, 30 Dec 2026 17:39:29 +0800
+Message-Id: <20261230093929.528614-1-heminhong@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261119-hwmon-da9091-v2-0-d6c624272a9e@gmail.com>
- <20261119-hwmon-da9091-v2-2-d6c624272a9e@gmail.com> <d31045cf-389e-42f3-b894-e2458e39ee64@broadcom.com>
-In-Reply-To: <d31045cf-389e-42f3-b894-e2458e39ee64@broadcom.com>
-From: Sander Speetjens <sander.speetjens@gmail.com>
-Date: Wed, 30 Dec 2026 10:40:56 +0100
-X-Gm-Features: Aa3M54q3itKnGPd7Tz2S900m-wWTCDziufI0L-J94eJCnOdUgh56VE_rOxXuTis
-Message-ID: <CAAOJLPHcitw_O_-kMBnuCa9NF2H14qWMgfhj94cstrmot+TctA@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] firmware: raspberrypi: Register PMIC hwmon driver
- on Pi 5
-To: Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
-	Guenter Roeck <linux@roeck-us.net>, Ray Jui <rjui@broadcom.com>, 
-	Scott Branden <sbranden@broadcom.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	linux-kernel@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org, 
-	linux-doc@vger.kernel.org, Peter Robinson <pbrobinson@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_014105_657727_7519534B 
-X-CRM114-Status: UNSURE (   6.65  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261230_014003_248138_1513D770 
+X-CRM114-Status: GOOD (  11.09  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -125,18 +83,74 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Florian
+Under pKVM, a host vCPU's ->kvm is host-writable, while ctxt_has_mte()
+follows it through kern_hyp_va() and dereferences kvm->arch.flags via
+kvm_has_mte() without validating it first.
 
-V7 is already merged in 7.5-rc1:
-https://lore.kernel.org/all/20261201-hwmon-da9091-v7-0-cfe7a426f645@gmail.com/
+A malicious host can therefore point ->kvm at any address in the hyp
+linear map: an unmapped one faults at EL2 and panics the hypervisor,
+taking every protected VM down with it, while a mapped one lets the
+host probe bit 1 of an arbitrary word indirectly through the TFSR_EL1
+save/restore decision.
 
---
-Sander
+Resolve the VM through vcpu_get_kvm()/vcpu_put_kvm(), as already done
+for enter_exception64() by commit cf533b4d3630 ("KVM: arm64: Validate the
+host vCPU's VM before reading it under pKVM"). A loaded (protected)
+vCPU resolves to the hyp VM directly; an unloaded host vCPU's ->kvm
+is read once and pinned, and a pointer the host never shared leaves
+TFSR handling disabled, matching the enter_exception64() behaviour.
+
+Note that this helper runs on both the host and guest save/restore
+paths, so a non-protected VM pays one pin/unpin pair per call, whereas
+protected VMs take the hyp VM fast path and are unaffected. The sibling
+ctxt_has_*() helpers share the same pattern and will be addressed
+separately.
+
+Fixes: ea7fc1bb1cd1b ("KVM: arm64: Introduce MTE VM feature")
+Cc: stable@vger.kernel.org
+Signed-off-by: Minhong He <heminhong@kylinos.cn>
+---
+ arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+index f033b6ff077b..7ab3b6df23b7 100644
+--- a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
++++ b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+@@ -7,6 +7,8 @@
+ #ifndef __ARM64_KVM_HYP_SYSREG_SR_H__
+ #define __ARM64_KVM_HYP_SYSREG_SR_H__
+ 
++#include <hyp/adjust_pc.h>
++
+ #include <linux/compiler.h>
+ #include <linux/kvm_host.h>
+ 
+@@ -79,8 +81,14 @@ static inline void __sysreg_save_user_state(struct kvm_cpu_context *ctxt)
+ static inline bool ctxt_has_mte(struct kvm_cpu_context *ctxt)
+ {
+ 	struct kvm_vcpu *vcpu = ctxt_to_vcpu(ctxt);
++	struct kvm *kvm;
++	bool has_mte;
++
++	kvm = vcpu_get_kvm(vcpu);
++	has_mte = kvm && kvm_has_mte(kvm);
++	vcpu_put_kvm(vcpu, kvm);
+ 
+-	return kvm_has_mte(kern_hyp_va(vcpu->kvm));
++	return has_mte;
+ }
+ 
+ static inline bool ctxt_has_s1pie(struct kvm_cpu_context *ctxt)
+-- 
+2.25.1
+
 
