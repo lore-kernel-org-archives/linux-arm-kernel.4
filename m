@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 511FD606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 12:47:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83761606A688
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 12:47:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=T6MX6AJ4;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=UMX+JPrv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I+PCRhfF;
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=TOMnDmQZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
@@ -14,81 +14,86 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=bbLh5tBbXhBXrSYikUL4Gqe6yX1lXZToh48M1IphmcI=; b=T6MX6AJ4OzUV0CBOMli+D6SaKy
-	8W2Joorw4w7gXU1/D5k52deqYL5/Bkmlmaw1bctkonJcW7GeuehaZIYilr3Q884mV9qu08owqarN6
-	TK2TieFFccey6FYmxNh61mljX1x0AFSXM3Iq86mznQKKKuAXrQeLR6Y698pbIyeXaDquZ9ovl37GY
-	bUIg8GiaRG45zyQKloYANEV6z95B7iz9TlYZDEtMvSfSn7WmK89w4rloZVflcCvu2jeEbYj3BShnT
-	Egk3pwWLvVL2kSnvJqwNrIUMg7LL4JCFhcFzslfdHywlHyc6LMPMyq17YPtadimvJRZ71I0Ju0V/t
-	GFSYxx/Q==;
+	bh=GeTBFmrN/w221+nMifJmUy9Mu1VS3j9EAAufC92LQpw=; b=I+PCRhfFBtQL3F9iqflOEi7pUo
+	U0pSpN1G4UE1HwExQenjona3bH7HZcVH1g3lCIM1apzfDkv9NB3oxCSQPAyWZaaK9/b3rvgjTKNpR
+	vg/o7fcp2ySFq65TJfhvG9mIhsWiB4kjN9g1I1SFUcYaxkCRvIx6d+np/JXyhZmIRI5mPETm8NcVv
+	CeHKmm8kY+B2KzYn+YLWggWVd/fbuVy4JHVlr1ecr1FjBqgEvhf/wc+8KEpRbLVnctjbzvYEs5iqL
+	cdW+CVeh6FpQ3dt4lf4oWAvsP3WsuJA58T8KJSl7+mbF9iPIf6B6Ldg9GaDPYaekAjrVPQy9kdYra
+	os7qAttg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xit54-00000005deH-0zhj;
-	Wed, 30 Dec 2026 12:47:02 +0000
-Received: from mail-wm1-x334.google.com ([2a00:1450:4864:20::334])
+	id 1xit5S-00000005dij-1wKL;
+	Wed, 30 Dec 2026 12:47:26 +0000
+Received: from mail-wr1-x42b.google.com ([2a00:1450:4864:20::42b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xit52-00000005ddl-318H
+	id 1xit5N-00000005dhB-08OE
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 30 Dec 2026 12:47:01 +0000
-Received: by mail-wm1-x334.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so51516895e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 30 Dec 2026 04:46:59 -0800 (PST)
+	Wed, 30 Dec 2026 12:47:24 +0000
+Received: by mail-wr1-x42b.google.com with SMTP id ffacd0b85a97d-4f1579078b9so3716206f8f.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 30 Dec 2026 04:47:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1798634818; x=1799239618; darn=lists.infradead.org;
+        d=pereq.eu; s=google; t=1798634839; x=1799239639; darn=lists.infradead.org;
         h=content-disposition:content-type:mime-version:message-id:subject:cc
          :to:from:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bbLh5tBbXhBXrSYikUL4Gqe6yX1lXZToh48M1IphmcI=;
-        b=UMX+JPrveJLrp8xZH75pRz8RihFFD9w35wjPe8uwtvph1Jok6BEtp5NOP10pCpbCC4
-         LW8lzMd2DCpc1IXF37LSF8XeJjtPxmX/6284+OWbAoElZqB/mHkCGl8spdNkCPG9Fe/Z
-         aV0SQxTaGG55pAbg0KNSPMoUcZJFGgyP1UEcv6taoylJt55+VpXH5L2ht8KP/9ioPXsT
-         d96FaLgMJtXCUwuUsYGrYelN0asQVwUI6l7OA4l22EA71YzrrELJ0QtTCMcD8oRz8Qzb
-         MvE4rMraHf2G84i6Dyk2FUj9iksn3jk5FqpgpjGAwm9fMHb+Cf5zCZ2iL32/BuwIqunx
-         kskA==
+        bh=GeTBFmrN/w221+nMifJmUy9Mu1VS3j9EAAufC92LQpw=;
+        b=TOMnDmQZBaXUZ29rAzZqNEYNW7DKT0N0iD9Y8bYDFIA5uOX85XWyvjiqW7xydyk2AS
+         EMc4NC+U5qlKL3PxALUh7TvmdiYGKfMFYbVrT0HUziL0IeNJC5HP2Q9bRpI34iEnKanK
+         GuPIbfQ0wC3eIA02CS0nTk7IWk1y845ex/wpqEEW/wuEmrbzyePZRmq/XqyTwkTx/lvc
+         kQ4wH+pl8THrfeHgl7JbrSI2FK21gEUGOEi41K+4c3zN2Piftohgv5k9LzE+ekUfqLlw
+         2KAJ/ntmkyu8+MaphmkeQMl4HJqBdor8c5qdq8kiD4TZGBoPb2ktL5U6Da7yOCXcLbU0
+         kQGg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798634818; x=1799239618;
+        d=1e100.net; s=20260707; t=1798634839; x=1799239639;
         h=content-disposition:content-type:mime-version:message-id:subject:cc
          :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bbLh5tBbXhBXrSYikUL4Gqe6yX1lXZToh48M1IphmcI=;
-        b=pNJ9KFRlFQqZa/JVZzAJt4qHm2sFeBB7HRL0Uu8/OlaNzy1SdfFjCYSKruGu5MgRvH
-         6t4B9IAXIv0xGSOSWYbJk6UNYokoKOZyetfZqHK7gY4gZKx5dpZx2tD3du7AYSJOqrLk
-         7uE/8nDwHcjx5rXogLJXUx2iJUlXPT+NAAOJhLhPimKoJy+4X+gVDNUnA0M7sY4Q1LKr
-         t3K7RfuC4i0E4E9ESqerVb0Z/DBnIwME7c21du+ij66vrzD0Oo9kgEySQgcCFi0mh7xH
-         /OOrZRFEl6OK24kWbpbpY6NwPgqzcrkP28jjQwY5hhjk6NucSSSjg5YKe+EDdp0QGgQz
-         b8EQ==
-X-Forwarded-Encrypted: i=1; AL+hErHzzSEaMFDmOf6baFVKKU5urAbhOMGjLk0mVMh9iH6be2xDBfbk0wNuIf2KKxsQfJJIkdYpxcEycY+myCv9f2P4@lists.infradead.org
-X-Gm-Message-State: AB4q+uF/Fjte9pWkKcGw+SGtBg6niMHDTlRM8J56pai+8p91k5Fuiwjk
-	sESAJSlyWV8ASBdwPfTk0maOfRuv9WVJM8RIrasVVds48FFnw7uRsDkEHIPyPedzRW0=
-X-Gm-Gg: AZFdTZephz/vEeZvCEUT2DH1kBY8GN6sqrn8Mqg5NrVZKozXOlUDckilGV49KtbwO31
-	zFTP1qhNdsUwAoQkn+8rVqkvDEQq3CkT+Y0pbPng/ZWyDuz5wrNgvQL9DWREM4bjkADQemQRzVo
-	qZV2mOKRMVk1QHwG4Lu0RhnaMvTRkRl1xmVq7XAWMGrKZpXk48KUHdneB0DKXzsBE+Vt5AVIBZy
-	4KL34nVn09urf7Q5mNEAXv34j84hi0ldTiI/DmE7SFUoIagcc1Bvz3vB0F3CBWKBPngj64aw5B4
-	9c5jOeJHEqZ648bbuFMY9+XOp/1KjFbI0Bo7CUR/tXxVwdKb1pnq4BBIWPw4ooYxjKq2uh+vgOV
-	dW1TYDWxcV4yLyrK/nPhnz0olUWpm5AMop8kAVKAQOUApDC/MnLFbTaFmRcfMafxmMJp9KaDane
-	OcWEkhcveWcnTop59fIaznytTaYAnPn+uingaZNIWZo1qy4g7oz3bAKC3PAoam2r8S7LI1PzT5n
-	ijNkD11I1A42GYcGMRG0y2HrrB5zxqdiaCAHyPlkSwss+rtqKBDO9yKgoUMqeguPPhmKBRbu3zb
-	p6+dVL+ymTUkzS89cFsAsoCalzx4ewNgYlGXuIgh
-X-Received: by 2002:a05:600c:348c:b0:4bc:1be9:99bc with SMTP id 5b1f17b1804b1-4bdcf8aaeb5mr449330855e9.12.1798634818500;
-        Wed, 30 Dec 2026 04:46:58 -0800 (PST)
+        bh=GeTBFmrN/w221+nMifJmUy9Mu1VS3j9EAAufC92LQpw=;
+        b=B82fosn5FxB+HZvRuaKk1pbRQEVbfyerBoIaJz0GiYS3XJ2bqSbR9wqu0pd01n+nfv
+         kg+VCGLDcaaXGcWr6fcNYlHQd3nwHotUxCxCFvh79A/89dMOgTkSEr+/RtCqhvtHb8Cv
+         Nm9yMQoK121PyzuuhwItu0LGUO8Ai5s5vM2hEg8opIQcCfQwnm3+ug/aMRc8Dtk/uAxj
+         clHjx+uStDRydMeToSUVOkJNj/jqsTrb92ZulceeTbp8CSXcrAYkfqvlDFdSP7iDNiLi
+         x4cIbafjNLbamcqWBaz2fD+kpZZs4iyhGI5SRTxL/c5Zo1l9wZ7PTyTCmY404XlY7byz
+         jQ2g==
+X-Forwarded-Encrypted: i=1; AL+hErEQcCrQkm23bI9WZgd92MplR/LqO5VF14EPMp8qxLFYWtukgwp0yV0l2VpC1tgwYFRYBwJwRqLVIAPT+l9pcIbX@lists.infradead.org
+X-Gm-Message-State: AB4q+uGoTKcNH8adlKHcO78PhipVAXBi7mFx9tfMyZWnoRvHzZ/w3tSB
+	iYgfJ+5GqyLstzPeMdeJ4Zo/4AkGcv++gukuyk2aTKT050cwZKf69c639SXjLLZhFGY=
+X-Gm-Gg: AZFdTZf1Pl7cg1zeiLCl0AQ7nskqpXyD+3sbIlW5uqWAp8kanEGQjnPrTujPn47WktP
+	R/VOr306BWByAhBUk06dku75b1PuG8KXf8rCqvdpLrUpzFAMcfvLBBplr+BIagaiMG5EIPw9Euh
+	xnkz0CF+LXsb6y6jXSzLy0LRRWlH22k9Qs6uim0ONwXgxc7IQiIBbv9+uR6rYMU0RWSxd+rJstg
+	fy+RO31xGorUOGLKC3aExPCOlNQxt1lGNdwL0LD6RFWODDyvyaNmZx5kLJ+OSlHHsw1mY1w0f8G
+	9QpEHgCizWDd1kqUxNHuaKzRNJMntnK8OkWn2jfD76Jfmgu4kmJ81wpYvYG6hKX53Ocdtr89ESF
+	VS0npvl8WQI9rnaKddj0pTaylk8GhwKw3ycEA1QvBNUr5+Vq9rXcZ3sKfxqVWjXh3HoUhrN7lyc
+	KVlGI8Y3n/uta0Hve0Lnwlf2Zrb9d6HbFx8HRIRS0BCWXwniwhWR6VU6c8cTyUusHtXvrKFN83z
+	MAsORJ2SLS5dED6uXjWt1Ry2y0oUbYES87j54n+/a0QYlf/ih60y1YlKVNa6+jVlBivlkLyt8WL
+	inymM+6o/8jCVcnUYx7JLO6AsIJKjLhNEg4bgPj66K5SohpedRt6Wflo7VKZcQ==
+X-Received: by 2002:a05:6000:2507:b0:4f1:6f23:28d with SMTP id ffacd0b85a97d-4f16f2303c8mr12416639f8f.5.1798634838919;
+        Wed, 30 Dec 2026 04:47:18 -0800 (PST)
 Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdadf61d5esm875895415e9.0.2026.12.30.04.46.56
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f01653ea71sm53949296f8f.13.2026.12.30.04.47.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 04:46:57 -0800 (PST)
-Date: Wed, 30 Dec 2026 15:46:54 +0300
+        Wed, 30 Dec 2026 04:47:18 -0800 (PST)
+Date: Wed, 30 Dec 2026 15:47:15 +0300
 From: Dan Carpenter <dan@pereq.eu>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Imre Kaloz <kaloz@kernel.org>, Corentin Labbe <clabbe@baylibre.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	linux-arm-kernel@lists.infradead.org, linux-crypto@vger.kernel.org
-Subject: [PATCH] crypto: ixp4xx - fix error code in init_ixp_crypto()
-Message-ID: <azT9PqoZ-CTogt7f@stanley.mountain>
+To: Dave Stevenson <dave.stevenson@raspberrypi.com>
+Cc: Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Kieran Bingham <kieran.bingham@ideasonboard.com>,
+	Juerg Haefliger <juerg.haefliger@canonical.com>,
+	Dom Cobley <popcornmix@gmail.com>, linux-kernel@vger.kernel.org,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] platform/raspberrypi: vc-sm-cma: fix error checking for
+ kthread_create()
+Message-ID: <azT9Uymkkv3X-TzW@stanley.mountain>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_044700_771109_B01DD16E 
-X-CRM114-Status: GOOD (  14.77  )
+X-CRM114-CacheID: sfid-20261230_044721_085964_BC492CD1 
+X-CRM114-Status: GOOD (  13.32  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -108,29 +113,29 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On the device tree path, "ret" is set to zero by the successful calls
-to of_parse_phandle_with_fixed_args().  So if npe_request() fails then
-the function returns success.  Return -ENODEV instead.
+The kthread_create() function returns error pointers on failure.  It
+never returns NULL.  Fix the check so that we don't pass an error
+pointer to set_user_nice() and wake_up_process().
 
-Fixes: 76f24b4f46b8 ("crypto: ixp4xx - Add device tree support")
+Fixes: b67867ec7ed5 ("platform/raspberrypi: Add VideoCore shared memory support")
 Signed-off-by: Dan Carpenter <dan@pereq.eu>
 ---
- drivers/crypto/intel/ixp4xx/ixp4xx_crypto.c | 2 +-
+ drivers/platform/raspberrypi/vc-sm-cma/vc_sm_cma_vchi.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/crypto/intel/ixp4xx/ixp4xx_crypto.c b/drivers/crypto/intel/ixp4xx/ixp4xx_crypto.c
-index 6af50a01c96f2..75587cb174706 100644
---- a/drivers/crypto/intel/ixp4xx/ixp4xx_crypto.c
-+++ b/drivers/crypto/intel/ixp4xx/ixp4xx_crypto.c
-@@ -502,7 +502,7 @@ static int init_ixp_crypto(struct device *dev)
+diff --git a/drivers/platform/raspberrypi/vc-sm-cma/vc_sm_cma_vchi.c b/drivers/platform/raspberrypi/vc-sm-cma/vc_sm_cma_vchi.c
+index 77a9b81de8e16..25564bdd4f1a2 100644
+--- a/drivers/platform/raspberrypi/vc-sm-cma/vc_sm_cma_vchi.c
++++ b/drivers/platform/raspberrypi/vc-sm-cma/vc_sm_cma_vchi.c
+@@ -349,7 +349,7 @@ struct sm_instance *vc_sm_cma_vchi_init(struct vchiq_instance *vchiq_instance,
+ 	/* Create the thread which takes care of all io to/from videocore. */
+ 	instance->io_thread = kthread_create(&vc_sm_cma_vchi_videocore_io,
+ 					     (void *)instance, "vc-sm-cma-io");
+-	if (!instance->io_thread) {
++	if (IS_ERR(instance->io_thread)) {
+ 		dev_err(vchiq_instance->state->dev,
+ 			"%s: failed to create SMIO thread", __func__);
  
- 	npe_c = npe_request(npe_id);
- 	if (!npe_c)
--		return ret;
-+		return -ENODEV;
- 
- 	if (!npe_running(npe_c)) {
- 		ret = npe_load_firmware(npe_c, npe_name(npe_c), dev);
 -- 
 2.55.0
 
