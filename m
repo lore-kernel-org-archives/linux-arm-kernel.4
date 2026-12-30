@@ -2,71 +2,99 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28A3D606A697
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 17:49:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F1A6606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 17:52:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lQzwAz3n;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=j7W3TDWe
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z8T/ZStv;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lrg3C7d8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=YfxySuiSIisd8lGQfLNf1WPHCd29ZXx9Lf4Qzx1zPHo=; b=lQzwAz3nzpqpMB6U1612h6Mdl8
-	9uu2Sh2Np96Edv6C7H1ATDuwrnO1lzAqW5pijlSjpEdDmvI2CkjUjFoH/LqM3i65prONlu/HG9BPJ
-	wmXm/Vl54YHsqyxBlPZhKSNIEPCu3JHQItYgQfZy/f3HZkRwjj3MvgIUuDygBLBotoYOv05QnAc5h
-	8FHmehdrTqxfLO3byMkgXLqGv2rJsWNxmwO8y2r0gcvsL+RzTDGnggBOHrb5aTqsziAm+CNn0x5SU
-	hQsrxHX9+MDzwEtOOXCRl7VNECY5FkNqmBaj1sM8va1edlWl88yA9ZsC6xipsw1k86Oo2BPmPZFGh
-	YIHWsfcw==;
+	bh=r/kO4HyvKylpXcU3egsY57sWoXX6WBucN8A9ulanIwk=; b=Z8T/ZStvti2wIHnr5YTGDQW4Gy
+	lt8IHWUj1eaILYRrfNqDoy/PVv0zJi2sYfcR9bLT6Sz/55Bjb8ERji41LRmissJOu5oOtdx7XaAgb
+	OPY7fkpsOUxAY0B7jiduKZELi6WRamv4tHRlSDy2fSUQypl3rMgL3BxHmJktDGPLMteU4WS4zKU15
+	c9hRoB3VCetg8c3btvM+2+utsdOLYvStlGEvz+8MvVqO1VAwKm4JQjNUG0VfW5GXwDC5zwve18dZ2
+	4UPrxtlP1n7h7SF2V5jv2ubMmd0iiWChFKJGh7jF4S0zRHjqEk2+Se4QX6pfWnvGbujT5Lq4kKODw
+	qz8ntESg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xixnC-000000069xR-3Gi0;
-	Wed, 30 Dec 2026 17:48:54 +0000
-Received: from [213.167.242.64] (helo=perceval.ideasonboard.com)
+	id 1xixqa-00000006AI7-0mTg;
+	Wed, 30 Dec 2026 17:52:24 +0000
+Received: from mail-pj1-x102d.google.com ([2607:f8b0:4864:20::102d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xixn9-000000069wj-2syg
+	id 1xixqU-00000006AHX-1p0w
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 30 Dec 2026 17:48:53 +0000
-Received: from killaraus.ideasonboard.com (81-175-209-152.bb.dnainternet.fi [81.175.209.152])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 260ADFBE;
-	Wed, 30 Dec 2026 18:45:39 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1798652739;
-	bh=Oj7k2FdqI1RD3i0tS1ncF0OOxI6L3faM25E8IfOn5iA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=j7W3TDWeYguNY/diOZy9anMypB7ZTsbDvGp09LvN27681XOPHYIQrbjfClCw4Plf5
-	 +iAFmvTyno6uj6SqwV0E6Lf2vTBc0eXhmR/0pnFr0E6p9TYFkpaI1pG3IMQ1ic+WVf
-	 eg4mm3hmaxYqOzg4pdiWsUsNX3IQ/3KUW8HZSTXI=
-Date: Wed, 30 Dec 2026 19:48:37 +0200
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
-Cc: Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Christian Hemp <c.hemp@phytec.de>,
-	Guoniu Zhou <guoniu.zhou@nxp.com>, Jacopo Mondi <jacopo@jmondi.org>,
-	Dong Aisheng <aisheng.dong@nxp.com>,
-	Stefan Riedmueller <s.riedmueller@phytec.de>,
-	linux-media@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Wed, 30 Dec 2026 17:52:22 +0000
+Received: by mail-pj1-x102d.google.com with SMTP id 98e67ed59e1d1-3bbd771b6edso2984522a91.3
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 30 Dec 2026 09:52:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798653137; x=1799257937; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=r/kO4HyvKylpXcU3egsY57sWoXX6WBucN8A9ulanIwk=;
+        b=Lrg3C7d8Pk1/M5w1o+ZyGfee4SOJhamajj3QvQL4N7O+a2N+5O1GADbsaFERYIU2yf
+         f8Tx6mCU9f57piReTcalQUOfXpBcMS/AQahxEDFaqTJhIN0iBDps3/vc3pf3FZFTTsHJ
+         /LUre9tsERg/Fl+whopSJnmijsEvCFOte/PbFByl24LtbyhqTQZZfabBigIoKkuHLl2u
+         I2LHCHeWjKswLt5Ohyh1eY+KtbIBEZ3CzdG4Mh2WaeUYRWreTDrSlda56STKsZ/RUplW
+         xnqJPV8DHvf0reADFQKeHr+YFw1Yd22ztmQn30oPI0dl+bBbTZZLKPfJ/p6Gx+QxZDu8
+         k8Xw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798653137; x=1799257937;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=r/kO4HyvKylpXcU3egsY57sWoXX6WBucN8A9ulanIwk=;
+        b=sXpznyqFurXi+Hi4Q42CiKlz1dg0MCoYk5LCPO6qVkK/LHtj7DS37+IcdAdXJ8NGmg
+         m2PgLUNoCLO+Nj4575xsHRMYCbVJRhEd8uOZijBmM14o6bRc8p+VU+A8Oroh8WovzcvE
+         v+gze56+p6GFHIx6LHhUMDci+thCz5XAu/WyU4xCLpmgfXxKS9+C9eZMf4GuenWFvG4f
+         Z7Y59ldpjbkb97cY2f7l5bMLQtK6Ow7MQ2L4qqd6aXjgVCuIGfBV8tU1hZmfQd4/foTi
+         RUKpC4vBBvQ5HBQh+GW+a1QHpgV5cB9Wrx2wW4c42VSLZC6G9tyPIAbN5ScYzEjQOUvK
+         iJTw==
+X-Forwarded-Encrypted: i=1; AL+hErF8AIwT+fCvs+iAMK5uLO0JBUB3y5SgY9PWglIsLclnRYv3B+YAHpOI68egG60YZFVm/Z/h5JQWMKq78RsjK+J7@lists.infradead.org
+X-Gm-Message-State: AB4q+uEJaH1S6o0ADBKNVZ80pSLRAxzdwuV0o6jLNtjbD1qtavSqOyyB
+	aw6Y+ElbxBVveKylhjDqfQ/9xu9cR8q5UdbpzkF4ItmjINSeFh0MqCGK
+X-Gm-Gg: AZFdTZelY3CW7VnCSx5kdbZijBV8T+s0+LZukdzP9AZdjA66g/TdRo7b5Ow3qaYSeEv
+	LjxoEsVqN2zsoi7XBBGpHwM8zlssYEtVHMZ4AbbMyMvn+aEiJJvEjkHBlehWqt56NXyYnA6lGPy
+	KUhpgdvGSsnTMCvdRy5aLCvnRBVQrwQujh+bWKt4PGeiiEuNrrQOz5uovfD7ERC2OlKQXDhUOT9
+	txjyYbzDWnmiJ/GJv1/kriZhNY7JlOdvc8TNoQ62MQr79QaaVNrSkek9tlzfhlP5V/2/VZumNFK
+	w48fbPgZpBUWR0Kg0XKb2V0LzaBttZ/vDVDnR2iWaa+QkzhAEc0Ls3Sg3o6X7rdv7FAXGOnMKSz
+	kuDhx6J7ZUfmbdCv82ab2OiSUPypxp3CCpOdlv/uv+B9f08TTzY+zSnGQUAWErzgC0VcygGX6g/
+	CZOr3ciZJbIFCoRnTWiEtUQM9kLWxJOFA/tHBbSAv1qcuZqzU5BtvU0H9QwRf46CG7h9qkNItzJ
+	CzSmvVx0mqaLCrAIvfQGyCUP9qNsNxzJsYcHHCzNyEz5GW77XOHc9ZNeg5bR0mic3HF8vnOC3MF
+	zp3H+3EM+eonQzSF/UnX2FjsyCz/Y/FQwGzq7fHEfcBkJbeb8R6GZCKc
+X-Received: by 2002:a17:90b:4407:b0:3bb:73bb:766b with SMTP id 98e67ed59e1d1-3bbbb7ca330mr20657840a91.65.1798653137266;
+        Wed, 30 Dec 2026 09:52:17 -0800 (PST)
+Received: from dell ([82.117.226.23])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7a433861sm55274422a91.17.2026.12.30.09.52.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 09:52:16 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>
+Cc: Fan Wu <fanwu01@zju.edu.cn>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	linux-usb@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-aspeed@lists.ozlabs.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] media: imx8-isi: Fix chroma DMA addresses for discard
- buffers
-Message-ID: <20261230174837.GB274457@killaraus.ideasonboard.com>
-References: <20261215-isi_discard_buffer-v1-1-afb861e19c20@oss.nxp.com>
- <20261230164710.GA274457@killaraus.ideasonboard.com>
+Subject: [PATCH] usb: gadget: aspeed-vhub: free IRQ and disable clock outside spinlock on remove
+Date: Thu, 31 Dec 2026 01:52:10 +0800
+Message-ID: <20261230175210.1827302-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261230164710.GA274457@killaraus.ideasonboard.com>
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_094851_901030_C00A542C 
-X-CRM114-Status: GOOD (  36.05  )
-X-Spam-Score: -1.3 (-)
+X-CRM114-CacheID: sfid-20261230_095218_497201_058DEE8B 
+X-CRM114-Status: GOOD (  15.23  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,150 +105,118 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 30, 2026 at 06:47:11PM +0200, Laurent Pinchart wrote:
-> Hello Zhou,
-> 
-> On Tue, Dec 15, 2026 at 03:42:12PM +0800, Guoniu Zhou wrote:
-> > The driver allocates and initializes discard buffers at stream-on
-> > for use when no vb2 buffer is available.
-> > 
-> > For formats such as NV12, where multiple color planes share a single
-> > memory plane, the discard path initializes only the luma DMA address.
-> > This leaves the chroma DMA address unset, potentially causing the ISI
-> > to write chroma data outside the discard buffer and corrupt memory.
-> > 
-> > Reuse the existing chroma DMA address calculation for both vb2 and
-> > discard buffers.
-> > 
-> > Fixes: cf21f328fcaf ("media: nxp: Add i.MX8 ISI driver")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
-> > ---
-> >  .../media/platform/nxp/imx8-isi/imx8-isi-video.c   | 48 ++++++++++++++--------
-> >  1 file changed, 30 insertions(+), 18 deletions(-)
-> > 
-> > diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> > index af91bd65b2c1..439a16d9eaa7 100644
-> > --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> > +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> > @@ -767,9 +767,30 @@ static void mxc_isi_video_free_discard_buffers(struct mxc_isi_video *video)
-> >  	}
-> >  }
-> >  
-> > +static void
-> > +mxc_isi_video_fill_contiguous_chroma_dma_addrs(const struct mxc_isi_format_info *info,
-> 
-> That's a very long function name.
-> 
-> > +					       const struct v4l2_pix_format_mplane *pix,
-> > +					       dma_addr_t dma_addrs[3])
-> > +{
-> > +	unsigned int size;
-> > +	unsigned int i;
-> > +
-> > +	if (info->color_planes == info->mem_planes)
-> > +		return;
-> > +
-> > +	/* In a single memory plane, the chroma planes follow luma. */
-> > +	size = pix->plane_fmt[0].bytesperline * pix->height;
-> > +	for (i = 1; i < info->color_planes; ++i) {
-> > +		unsigned int vsub = i > 1 ? info->vsub : 1;
-> > +
-> > +		dma_addrs[i] = dma_addrs[i - 1] + size / vsub;
-> > +	}
-> > +}
-> > +
-> >  static int mxc_isi_video_alloc_discard_buffers(struct mxc_isi_video *video)
-> >  {
-> > -	unsigned int i, j;
-> > +	dma_addr_t dma_addrs[3] = { 0 };
-> > +	unsigned int i;
-> >  
-> >  	/* Allocate memory for each plane. */
-> >  	for (i = 0; i < video->pix.num_planes; i++) {
-> > @@ -783,19 +804,22 @@ static int mxc_isi_video_alloc_discard_buffers(struct mxc_isi_video *video)
-> >  			return -ENOMEM;
-> >  		}
-> >  
-> > +		dma_addrs[i] = buf->dma;
-> > +
-> >  		dev_dbg(video->pipe->isi->dev,
-> >  			"discard buffer plane %u: %zu bytes @%pad (CPU address %p)\n",
-> >  			i, buf->size, &buf->dma, buf->addr);
-> >  	}
-> >  
-> > -	/* Fill the DMA addresses in the discard buffers. */
-> > +	mxc_isi_video_fill_contiguous_chroma_dma_addrs(video->fmtinfo,
-> > +						       &video->pix, dma_addrs);
-> > +
-> > +	/* All discard buffers share the same memory. */
-> >  	for (i = 0; i < ARRAY_SIZE(video->buf_discard); ++i) {
-> >  		struct mxc_isi_buffer *buf = &video->buf_discard[i];
-> >  
-> >  		buf->discard = true;
-> > -
-> > -		for (j = 0; j < video->pix.num_planes; ++j)
-> > -			buf->dma_addrs[j] = video->discard_buffer[j].dma;
-> > +		memcpy(buf->dma_addrs, dma_addrs, sizeof(dma_addrs));
-> 
-> As the data will be discarded, we could set all dma_addrs to point to
-> the beginning of the buffer. That would allow decreasing the amount of
-> memory we allocate for discard buffers. The only thing I'm not sure
-> about is how the hardware will deal with concurrent DMA transactions
-> targetting the same addresses. Can that cause a significant slow down or
-> any other bad side effects ?
+ast_vhub_remove() calls clk_disable_unprepare() and
+reset_control_assert() while holding spin_lock_irqsave(&vhub->lock,
+flags). Because clk_unprepare() acquires prepare_lock and may sleep,
+this triggers a sleeping-in-atomic-context bug on unbind or probe error
+rollback.
 
-As that can be handled in a separate patch (it's an optimization
-compared to the existing code, not a regression introduced in this
-patch), I'll rename the mxc_isi_video_fill_contiguous_chroma_dma_addrs()
-function to mxc_isi_video_compute_chroma_addrs() and merge this.
+ast_vhub_remove() also removes port devices (freeing d->epns), disables
+the clock, asserts reset, and frees vhub->ep0_bufs without freeing or
+synchronizing the devm-managed ast_vhub_irq() handler. ast_vhub_irq()
+checks vhub->ep0_bufs outside vhub->lock and vhub->ep0_bufs is cleared
+only after dma_free_coherent(), so an in-flight interrupt can run on
+clock-gated or reset hardware and race with buffer teardown.
 
-Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Mask and acknowledge interrupts and free the devm-managed IRQ (storing
+vhub->irq only after devm_request_irq() succeeds so earlier probe
+failures stay balanced) before removing port devices and draining
+wake_work, and move clk_disable_unprepare() and reset_control_assert()
+outside vhub->lock.
 
-Note that I haven't been able to test this change as it requires a
-non-raw sensor, and I'm currently lacking one I can easily connect to my
-i.MX8 development boards. I hope to fix that at some point in the not
-too distant future.
+Fixes: 7ecca2a4080c ("usb/gadget: Add driver for Aspeed SoC virtual hub")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+---
+Notes:
+  Compile-tested on x86_64 gcc 15.2.0 (CONFIG_COMPILE_TEST=y,
+  CONFIG_USB_ASPEED_VHUB=y/m, make W=1, 0 warnings). Reproduced both
+  the sleeping-in-atomic-context bug in ast_vhub_remove() and KASAN
+  use-after-free in __ast_vhub_simple_reply(), and verified 10/10 clean
+  iterations post-fix in QEMU with a DT-overlay harness; not tested on
+  physical hardware.
 
-> >  	}
-> >  
-> >  	return 0;
-> > @@ -946,19 +970,7 @@ void mxc_isi_video_buffer_init(struct vb2_buffer *vb2, dma_addr_t dma_addrs[3],
-> >  	for (i = 0; i < info->mem_planes; ++i)
-> >  		dma_addrs[i] = vb2_dma_contig_plane_dma_addr(vb2, i);
-> >  
-> > -	/*
-> > -	 * For single-planar pixel formats with multiple color planes, split
-> > -	 * the buffer into color planes.
-> > -	 */
-> > -	if (info->color_planes != info->mem_planes) {
-> > -		unsigned int size = pix->plane_fmt[0].bytesperline * pix->height;
-> > -
-> > -		for (i = 1; i < info->color_planes; ++i) {
-> > -			unsigned int vsub = i > 1 ? info->vsub : 1;
-> > -
-> > -			dma_addrs[i] = dma_addrs[i - 1] + size / vsub;
-> > -		}
-> > -	}
-> > +	mxc_isi_video_fill_contiguous_chroma_dma_addrs(info, pix, dma_addrs);
-> >  }
-> >  
-> >  int mxc_isi_video_buffer_prepare(struct mxc_isi_dev *isi, struct vb2_buffer *vb2,
-> > 
-> > ---
-> > base-commit: fd568e1139cc43b39fad1108463d1f7681d82ce2
-> > change-id: 20261215-isi_discard_buffer-61ba310a3766
+ drivers/usb/gadget/udc/aspeed-vhub/core.c | 28 +++++++++++++----------
+ 1 file changed, 16 insertions(+), 12 deletions(-)
 
+diff --git a/drivers/usb/gadget/udc/aspeed-vhub/core.c b/drivers/usb/gadget/udc/aspeed-vhub/core.c
+index c8a6989..46ff985 100644
+--- a/drivers/usb/gadget/udc/aspeed-vhub/core.c
++++ b/drivers/usb/gadget/udc/aspeed-vhub/core.c
+@@ -263,6 +263,15 @@ static void ast_vhub_remove(struct platform_device *pdev)
+ 	if (!vhub || !vhub->regs)
+ 		return;
+ 
++	/* Mask & ack all interrupts before tearing down devices and clocks */
++	spin_lock_irqsave(&vhub->lock, flags);
++	writel(0, vhub->regs + AST_VHUB_IER);
++	writel(VHUB_IRQ_ACK_ALL, vhub->regs + AST_VHUB_ISR);
++	spin_unlock_irqrestore(&vhub->lock, flags);
++
++	if (vhub->irq > 0)
++		devm_free_irq(&pdev->dev, vhub->irq, vhub);
++
+ 	/* Remove devices */
+ 	for (i = 0; i < vhub->max_ports; i++)
+ 		ast_vhub_del_dev(&vhub->ports[i].dev);
+@@ -270,24 +279,18 @@ static void ast_vhub_remove(struct platform_device *pdev)
+ 	/* Final drain; the worker takes vhub->lock, so stay outside of it */
+ 	cancel_work_sync(&vhub->wake_work);
+ 
+-	spin_lock_irqsave(&vhub->lock, flags);
+-
+-	/* Mask & ack all interrupts  */
+-	writel(0, vhub->regs + AST_VHUB_IER);
+-	writel(VHUB_IRQ_ACK_ALL, vhub->regs + AST_VHUB_ISR);
+-
+ 	/* Pull device, leave PHY enabled */
++	spin_lock_irqsave(&vhub->lock, flags);
+ 	writel(VHUB_CTRL_PHY_CLK |
+ 	       VHUB_CTRL_PHY_RESET_DIS,
+ 	       vhub->regs + AST_VHUB_CTRL);
++	spin_unlock_irqrestore(&vhub->lock, flags);
+ 
+ 	if (vhub->clk)
+ 		clk_disable_unprepare(vhub->clk);
+ 
+ 	reset_control_assert(vhub->rst);
+ 
+-	spin_unlock_irqrestore(&vhub->lock, flags);
+-
+ 	if (vhub->ep0_bufs)
+ 		dma_free_coherent(&pdev->dev,
+ 				  AST_VHUB_EP0_MAX_PACKET *
+@@ -375,15 +378,16 @@ static int ast_vhub_probe(struct platform_device *pdev)
+ 	writel(VHUB_IRQ_ACK_ALL, vhub->regs + AST_VHUB_ISR);
+ 
+ 	/* Find interrupt and install handler */
+-	vhub->irq = platform_get_irq(pdev, 0);
+-	if (vhub->irq < 0) {
+-		rc = vhub->irq;
++	i = platform_get_irq(pdev, 0);
++	if (i < 0) {
++		rc = i;
+ 		goto err;
+ 	}
+-	rc = devm_request_irq(&pdev->dev, vhub->irq, ast_vhub_irq, 0,
++	rc = devm_request_irq(&pdev->dev, i, ast_vhub_irq, 0,
+ 			      KBUILD_MODNAME, vhub);
+ 	if (rc)
+ 		goto err;
++	vhub->irq = i;
+ 
+ 	dma_mask_ptr = (u64 *)of_device_get_match_data(&pdev->dev);
+ 	if (dma_mask_ptr) {
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 -- 
-Regards,
+2.53.0
 
-Laurent Pinchart
 
