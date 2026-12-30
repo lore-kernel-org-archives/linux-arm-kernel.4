@@ -2,78 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9F1D606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 05:23:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C332C606A682
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 05:23:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j8Pu7n34;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LnV9WmrZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0uZSXbUf;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=de+JexOp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=s+iSfzDHm8X4Oe8LtQNYMXG43sAKXvYLwCga9BXi7hI=; b=j8Pu7n34YmAf4T
-	tiDGMuJErb5t9QYz/vnEINBdwoLvJKPF/EcFgZASwOGcQ54BplV8l6nmIJOqyV9m2sGOmpUqoeHKv
-	IDoSxIM3k4mSBM/qP11xV1jFgNLj33G/jjRyRtBMKlkkIOYEUN/rwHn8BpwMw34rCXAP0PLynlEzi
-	Ii2Ix3j2OrYH3LVqmEVQEVnAkEALMt+34xmFRxQnwKeY6ulhIv3Q7Gxz3vssoADvJG1z0vC6uu9k7
-	3RUq3uuN3Ur4Ri2aggVgVfPpY6sJamZgk7L401Xwdl/mY5cxLzUFlxnlZbtnQIO1wlhnLrIIzn9VS
-	mIgT+B/BSvlTSt/Hvu/A==;
+	List-Owner; bh=e4uzmZyWdtDq1sr0BJtbs8XIOGoQXCeYdxk5wKLZVaU=; b=0uZSXbUfJ6iunA
+	G/DGmNuht3nlWtV6B0xaMK+K6WY5NzjckvhWKZYLNF7evGkEqvZ/oT74hb4k4UhMbzYD+Uj3n+46k
+	d4sZWz1q7LkRBLeXP78ULc1SkvnnELzCQoMIqm/kfPwsSB0tr5nJlE2pAkZl0mdFgkEY5fuOq6naT
+	H0bN3TMxDbCHAKaL3hd7HvxoCcGCmsBARO7U+fBgze70uZLh8Lwcjx+MADHnxkqHXSXKdwVmqw9Oz
+	mkbwTg+vUPyNJ1fVsh1d+cwpFd2Pljk7G93U0+S3dbkrs24n8XhPiy465EHuAw7dzwYq9DQQ1HsYW
+	FQwqoyzXqUyAxNjeLV7A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xim9X-000000054Du-0bro;
+	id 1xim9X-000000054E4-14e7;
 	Wed, 30 Dec 2026 05:23:11 +0000
-Received: from mail-oo1-xc32.google.com ([2607:f8b0:4864:20::c32])
+Received: from mail-ot1-x32d.google.com ([2607:f8b0:4864:20::32d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xim9O-000000054Bc-2iRI
+	id 1xim9P-000000054C5-3faC
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 30 Dec 2026 05:23:04 +0000
-Received: by mail-oo1-xc32.google.com with SMTP id 006d021491bc7-75badb9eb2eso328012eaf.3
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 29 Dec 2026 21:23:02 -0800 (PST)
+	Wed, 30 Dec 2026 05:23:05 +0000
+Received: by mail-ot1-x32d.google.com with SMTP id 46e09a7af769-8686f509cc1so749125a34.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 29 Dec 2026 21:23:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798608181; x=1799212981; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798608183; x=1799212983; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=s+iSfzDHm8X4Oe8LtQNYMXG43sAKXvYLwCga9BXi7hI=;
-        b=LnV9WmrZlY7MgFrLm/JwBkvQ/+gHZ0zjnKvSFDE5Pp1An3njQ4lxnNypGRq11vUyOw
-         fpo+6H1Wd0wRXMJQ0APnqOK73cNJqmmU7hty4LXdxj+lJgG4F15ejsA2Uenx2EMqTbNN
-         Oh4JEJxUy9b+JZd4Gn1amakeijZz6blYXLH7DHxhJc7FQua0gMeWG09IHrs7o423rFiZ
-         LPWyJF/5vnX3vwzbaZ7+H2l8beKy0avdgv2Iu14R4RAYOhwcLBKdYEcO9RRPD9wSf+/O
-         rCI5hQyFO2mGIfUR1kcmYLRwbeer7TzaJpc8hSRZOwP22Zmdme01bJj3kDp5JfWhXTJF
-         7zKw==
+        bh=e4uzmZyWdtDq1sr0BJtbs8XIOGoQXCeYdxk5wKLZVaU=;
+        b=de+JexOp518MJWYbI4lEaBky8bBnYv8k7Hzv8zN/2HFV0NyaOG0PUYnDiATbP7E2IG
+         17e0ZcJzxDoxbZWqOHdtY4juuz6AI3T+5mQk10yokj4M/CcoopYE3+w3EddqQeGj695F
+         Or886C0RVusqm2NhaNlbpUSG0Ze6Y8N3l0vfNu7v6wRaDHix3U+HrI4t5HFh1deGXOkq
+         xV9wD8ac1IkyhCu/UIZeD5MEWZLIhEhkVvTWJJ8JjZvPVJwlcNpx/RLKK4NvTQUFcfOU
+         srIULvSvr/LQPPkYPJBbNCU9GIqsZGBhpJMux63lyKlZSE98eURpJTKdb7LymjMHhkpZ
+         fIpA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798608181; x=1799212981;
+        d=1e100.net; s=20260707; t=1798608183; x=1799212983;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=s+iSfzDHm8X4Oe8LtQNYMXG43sAKXvYLwCga9BXi7hI=;
-        b=fmRKIyfeH+V8E1mXaEMo95l9S4MS7gWDbiXT1e823i8WTMMXPS2Ui0YVpYIeHeoPfB
-         +yR7CgHpJ1h1XZFqFJ/QzkiTS3VBQytFztwBRtM2Lm36wFeHBlO+6nM0ypDwNZNoFQtg
-         cV9YVKGqKu9ND0A1hbpJ9yWYiFk1lAMBhmikEZFNubmjCHxolVUorUEwk6T5AonoRZQy
-         ldw1B/Mm6ndKrVm3nqsD1p+NDcVrr/cTmI4ORUzT8zj0nRtDs9jyJladWm5uCnYDfgXx
-         HmTVkl8d7tlUrQXlijW83z1PwwO/9KE97h9m8RqAyGLM9fo4yCPatDDe+1i8NYbPgBl2
-         k4/Q==
-X-Forwarded-Encrypted: i=1; AL+hErHImHr7l6v4ZZG+e7rVrP/VLNlvC+EMMFbK8jfPfDyAY18IPhqRjJvZgzzkRjjwwoDA+zWQimBrBxnqaOoYGdGI@lists.infradead.org
-X-Gm-Message-State: AB4q+uEw8Gefv0vKRhq9bCogzV+FjzQRK62+Dm9MKTCN3sqXRcF4gn15
-	EpD8JU2vBydjfhEeTF+8VxShvMMTcVA34daY51QR0vl/ZMI/hmavvMX5
-X-Gm-Gg: AZFdTZclfC0bkqn5WMxKEygntqQpmz01QKpK5SeZdGy6aAdAu7m0WEg9sr6dAaDXv9h
-	WLrZSiwltf30cFrYZ8YWO3/06O+4AhpxkeYL3X52qwhLJUQkwaONKb8ed8FFcfpRoeINlCOvW8J
-	To5dKJeilscpn5+hA7vzhFoqCDHa0vG+RtFzt6HuxPNMzlcoAVVu6CwFqgpw3bzamUCBzYZjjrE
-	A2e71Czh774dmhfGmU+nyaUzR/dRW4tkjLI7SdR0+6Czq90Ea+xCq0Kgn52+I16Mf3NSbM2+ylL
-	ugdU+Rj9JTiA3BdX5Shn1YAQ7gZvfA1qUOnA4MPmDktlo7NhAvqRJd5e9RizrvqZdVfAvCLhL4h
-	b7OQAaHIuQv0dBheK7lLUIubnWQa17ArEeXHJaAEo6xxDZCu/DrPCi3WLO4re+uH/Uje4YuR4Sk
-	C1SeISngYJ3vZRbjSONgsChh6hh/+j+Bz9176yEbEa+n7o3iZ3S8dXgHLYdUOayXrzYZWk+jEU5
-	OT1LmVwgnRazgTc112MnZ2vq0P+plFjOKLdqFND/G/FtiTsiJomgEpa/XRZ3Wf23Dxkbp5QqU6R
-	ZIi5PsZVszdM6kX6oV39hwKYeo5qNtiktOQ3Q6SyZZRdMBLUr2ppa9mkDHcdOvyA+k3FzUuSmrv
-	T8dP36CzcC3+j8d61ZA6ILRq/ZoqLpV1PHxOR/ltyfrpslKwmm23rHT2QEXSyxfKm1FOCMqH4sk
-	WmTaSsDks7QrAm
-X-Received: by 2002:a05:6820:c746:b0:6dc:8f59:6ba7 with SMTP id 006d021491bc7-73ac7ca3711mr13014764eaf.73.1798608181438;
-        Tue, 29 Dec 2026 21:23:01 -0800 (PST)
+        bh=e4uzmZyWdtDq1sr0BJtbs8XIOGoQXCeYdxk5wKLZVaU=;
+        b=k3YrjeX24p6Jy6aOOrUO43AGQH1vUFLmHBTj0YQXy3mPop+uS36BYoYd2hBVpUL+Ub
+         HCVMw+set96RaDFvxraUYMwJZZ2MEQvzJtIvjBqS/FirBWJFk+F8qK5cJ2dtCzWXahAI
+         h3mQc/sqPz9riLBffLs5rzFopqQpvH6AoKCNZvABHtuf35/NBzdWAwRyIb6Zo0eekSs7
+         /AtINLMfz3YMeeSY5clmD2seM0ef8PKcd44lSwG67lxc/8vbO3L0VJSBTXiK4WKJo12O
+         XASwCC1JHSIApErX57ZTwaCNexBE6TyBS6VFJNCxe6392FuvpL1ObRzSUZn3FUSQljkX
+         0lIg==
+X-Forwarded-Encrypted: i=1; AL+hErH1nx0YI81HvRM5eiRV294aJxB++pmlZRPTBrU6lp6yNkjHhew7fS3mBWQ9WZwBGFdAXH3nVSmlGudmGIgfzOTz@lists.infradead.org
+X-Gm-Message-State: AB4q+uHmP+1hPKG8jffWzqr/1WYFNrZTymSL2mPDuY9lI+a9QeDAO3O6
+	1BYQClx6sBU0Y/lvMU3s8uoeb9mYRhIsiIwMxoIhIhSDbz1BkTsjjFsf
+X-Gm-Gg: AZFdTZffweqKnHySVur3szxtJk6iBjTL3RkZRbJkOxHM+oN+hTOPA7iwo5DipySV67I
+	XQzj1Q+FQiNpIbvu7enHdbRjbObbF+GnkZOW++VmFl2/NLLWoEay+mL6d1gJ2KGVMLF+GqZ8tr+
+	JPevhVCidaMDxPeKBmb00tgrit0MDNSBp6iu5mwE+JKPyFTg7gUTE9Kr9dkjXd6UR0Ur4LRb/3O
+	o4wRrAaoNdb8ka7u6RS6tehvtru63QC9+0DtXBT0Y2g0FnhHNUqpG+jgdNYce3uY3rA2fG991l3
+	ve/5BF4uA7Bg7fiCUMbMRx95BDgZZbh+B9EANduXWY/Kbhls/BSu1buTEXE8p2uEoKHAkG53CZP
+	k0jJl/mTwGIlYnUd9ZHaw9S58ynSQPq/9RhKBiMqS4mpWsDeNyFfWc2YBIPdq8R868BdApekfPV
+	38Z6obhL8eZWzuLd+sgEHgxTAbQ/7TL8WHGewsxwM1fo+IJyabHJ0OWxCiHKCDWZ9ag+Dw7Uc7Z
+	Y3POdlZQQkZJYJ/RA8cvcYebiIffisl2wdYTtY+/oZ9bkNjEclJO5/2UP1i9sBe/XDA0HpiT6VK
+	lId2MtTabnGFFV054NCOYCBQ9mx0bMH6EydS8uRHnhV0jhUkRl5GwiXv71EhlJz5eW3+tnPTNMj
+	KszlSD5tRzLVBGACLlUXbBXns1f9OJY5N+Sz+TnACz4CgXfTLSQkVAtHouKfddE8aN72nvVMkfJ
+	4AxB30xlcizQJu
+X-Received: by 2002:a05:6830:2642:b0:865:f391:4f3b with SMTP id 46e09a7af769-86683ff3a14mr23655081a34.5.1798608182769;
+        Tue, 29 Dec 2026 21:23:02 -0800 (PST)
 Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866540e8e91sm31176686a34.23.2026.12.29.21.23.00
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866540e8e91sm31176686a34.23.2026.12.29.21.23.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 21:23:00 -0800 (PST)
+        Tue, 29 Dec 2026 21:23:02 -0800 (PST)
 From: Yuho Choi <oss.patchbox@gmail.com>
 To: Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
 	Sakari Ailus <sakari.ailus@linux.intel.com>,
@@ -88,9 +88,9 @@ Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH 2/4] media: stm32: csi: disable runtime PM when registration fails
-Date: Wed, 30 Dec 2026 05:22:45 +0000
-Message-ID: <20261230052254.667640-8-oss.patchbox@gmail.com>
+Subject: [PATCH 3/4] media: am437x-vpfe: Disable runtime PM on probe errors
+Date: Wed, 30 Dec 2026 05:22:46 +0000
+Message-ID: <20261230052254.667640-9-oss.patchbox@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230052254.667640-6-oss.patchbox@gmail.com>
 References: <20261230052254.667640-6-oss.patchbox@gmail.com>
@@ -98,8 +98,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_212302_690156_A68B5D7D 
-X-CRM114-Status: GOOD (  11.65  )
+X-CRM114-CacheID: sfid-20261229_212303_936585_45780931 
+X-CRM114-Status: GOOD (  12.28  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -119,42 +119,57 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When v4l2_async_register_subdev() fails, stm32_csi_probe() returns with
+When a step after pm_runtime_enable() fails, vpfe_probe() returns with
 runtime PM enabled, and the next probe prints "Unbalanced
 pm_runtime_enable!".
 
-Disable it on this path.
+Disable it on these paths.
 
-Fixes: c631dc74b069 ("media: stm32: csi: register subdev only at end of probe")
+Fixes: 417d2e507edc ("[media] media: platform: add VPFE capture driver support for AM437X")
 Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
 ---
-Tested as described in the cover letter. Two other posted patches also
-change this driver: patchwork 14738665 and 14628544.
+Tested as described in the cover letter.
 
- drivers/media/platform/st/stm32/stm32-csi.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/media/platform/ti/am437x/am437x-vpfe.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/media/platform/st/stm32/stm32-csi.c b/drivers/media/platform/st/stm32/stm32-csi.c
-index c2b506e46f16..591da51337a0 100644
---- a/drivers/media/platform/st/stm32/stm32-csi.c
-+++ b/drivers/media/platform/st/stm32/stm32-csi.c
-@@ -1052,13 +1052,15 @@ static int stm32_csi_probe(struct platform_device *pdev)
+diff --git a/drivers/media/platform/ti/am437x/am437x-vpfe.c b/drivers/media/platform/ti/am437x/am437x-vpfe.c
+index 83450f1588b7..bded694af0f1 100644
+--- a/drivers/media/platform/ti/am437x/am437x-vpfe.c
++++ b/drivers/media/platform/ti/am437x/am437x-vpfe.c
+@@ -2440,7 +2440,7 @@ static int vpfe_probe(struct platform_device *pdev)
+ 	ret = pm_runtime_resume_and_get(&pdev->dev);
+ 	if (ret < 0) {
+ 		vpfe_err(vpfe, "Unable to resume device.\n");
+-		goto probe_out_cleanup;
++		goto probe_out_pm_disable;
+ 	}
  
- 	ret = v4l2_async_register_subdev(&csidev->sd);
- 	if (ret < 0)
--		goto err_cleanup;
-+		goto err_pm_disable;
+ 	vpfe_ccdc_config_defaults(ccdc);
+@@ -2451,7 +2451,7 @@ static int vpfe_probe(struct platform_device *pdev)
+ 				     ARRAY_SIZE(vpfe->cfg->asd));
+ 	if (!vpfe->sd) {
+ 		ret = -ENOMEM;
+-		goto probe_out_cleanup;
++		goto probe_out_pm_disable;
+ 	}
  
- 	dev_info(&pdev->dev,
- 		 "Probed CSI with %u lanes\n", csidev->num_lanes);
+ 	vpfe->notifier.ops = &vpfe_async_ops;
+@@ -2459,11 +2459,13 @@ static int vpfe_probe(struct platform_device *pdev)
+ 	if (ret) {
+ 		vpfe_err(vpfe, "Error registering async notifier\n");
+ 		ret = -EINVAL;
+-		goto probe_out_cleanup;
++		goto probe_out_pm_disable;
+ 	}
  
  	return 0;
  
-+err_pm_disable:
++probe_out_pm_disable:
 +	pm_runtime_disable(&pdev->dev);
- err_cleanup:
- 	v4l2_async_nf_unregister(&csidev->notifier);
- 	v4l2_async_nf_cleanup(&csidev->notifier);
+ probe_out_cleanup:
+ 	v4l2_async_nf_cleanup(&vpfe->notifier);
+ 	v4l2_device_unregister(&vpfe->v4l2_dev);
 -- 
 2.56.1
 
