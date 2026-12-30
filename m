@@ -2,86 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A227606A684
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 14:57:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F16E0606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 15:14:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t2wr0HPI;
-	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=LWoLt5VD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aHpz2upi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:References:Cc:To:Subject:From:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=0/dXJIz0n5/eqE1OO0C3bZ1YARwwcO5BvPa5LoBXId0=; b=t2wr0HPIdQe/WJ
-	1yO2EwcHmWVoTPTr880Ck7w/Q7pyU8a+ubNnjGu9YFRm59J76JFkv9ZTieZ7f2o61JJUIOwjG0v6u
-	FinrefZxJw8p97gI0H866coEkojl2iFjF0PnJvX1Qk8tyXhVSXubVBmDEaAat/Zh8E7yauqj1Ed3b
-	SMLmW0GWe7WV+Y9HbNzIKya8ZnXIYGBTH2ZLne3a/8QieBEVo8CNW4YftMcL7dGtQvexnrgpRzkvY
-	vVN56TP1r12FnLnLeMe82AXAHjqlOPfKDaa5sU8aoPSLVPHzsCVr+LajTAy/nVzWDEvoHLby7ZrTz
-	7omS5QX8aSnXw3bjZaZQ==;
+	List-Owner; bh=XKONiuwVnRRu+F9xtRzZhvIDqbgL4iDxfKozc89gOAE=; b=aHpz2upiC4uHcD
+	ynYxSOeHzBnNCkzeLpwCXz6XGeOwrYpAQKBsB9dY5jQ1Bhv/tK9D8XIvz2OTmTZ7zKQ4f5A+xEdT8
+	jsnbyAOjgbmWlvLHic4/y+S9ygln/qj54GDr5i82QfjUGsX97kS3/nmO+PlkQTqvvL7slicCjNP1z
+	L1cy7pXj4Wcv2B+q2MIB5F7og6SDpftRQFH5b8yKPh9lpxj/kV70X7RgqXI25tp+DVW7o+PtKzleV
+	zem4fTP9/vF2S8oi20Cj72Jbtpj15FpE7hFEv6KEk33XiQlRWqtJ2VT6TUZqGrsKP+M/zj+IYglJn
+	J17sgOA5Stk38MNPTB0A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiv7e-00000005vo6-2I2i;
-	Wed, 30 Dec 2026 14:57:50 +0000
-Received: from mx.nabladev.com ([178.251.229.89])
+	id 1xivNP-00000005wwQ-2fWB;
+	Wed, 30 Dec 2026 15:14:07 +0000
+Received: from mail.erikinkinen.fi ([172.234.120.78])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiv7X-00000005vlg-03Xd
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 30 Dec 2026 14:57:44 +0000
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1A75B10CE93;
-	Wed, 30 Dec 2026 15:57:36 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1798642657;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=0/dXJIz0n5/eqE1OO0C3bZ1YARwwcO5BvPa5LoBXId0=;
-	b=LWoLt5VDDZ1HObYoiTo3VKs16a3OOdL8x0+zl3rCJ/xoEqHrfFlLGcTfcVEc31lkGQR9oO
-	UYtDVRB5zWWNCbmdkyN7dGb4vpS60DkFoiSD2AeWHLLVljjiNx7loXcyV+oZafz347ldw6
-	aYwOllYqmKypmLkbRN0yF6WQMZJTVnRuHitEBBlec7W+8N9o3mL5KdwExb/Fy0OURTLT4G
-	5TfSiFkygoIZehWwBJTgVP+bWeQvW+gyP+GcOXVmTl/HZQfaf4lAnKX/Bc7vSRTNzGG4Yl
-	l/78S2N14SMqABUGfuYPnXe+wOuI7gHV+gKwKJAQFL8CBkvSMxINYMxFDwY1hw==
-Message-ID: <7c5d1290-f651-49a8-afa0-87698cc7286c@nabladev.com>
-Date: Wed, 30 Dec 2026 15:57:35 +0100
+	id 1xivNN-00000005wva-09Q5;
+	Wed, 30 Dec 2026 15:14:06 +0000
+Received: from toolbx (91-152-59-168.elisa-laajakaista.fi [91.152.59.168])
+	by mail.erikinkinen.fi (Postfix) with ESMTPSA id 8FC7B20076;
+	Wed, 30 Dec 2026 15:14:02 +0000 (UTC)
+From: Erik Inkinen <erik.inkinen@erikinkinen.fi>
+To: Roman Vivchar <rva333@protonmail.com>
+Cc: Lee Jones <lee@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	ChiYuan Huang <cy_huang@richtek.com>,
+	Andy Shevchenko <andy.shevchenko@gmail.com>,
+	ChiaEn Wu <chiaen_wu@richtek.com>,
+	mfd@lists.linux.dev,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH 0/2] mfd: mt6370: Allow boards without indicator LEDs
+Date: Wed, 30 Dec 2026 17:13:51 +0200
+Message-ID: <20261230151352.19935-1-erik.inkinen@erikinkinen.fi>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <l_QN1-_Peus6Q8ZQVCQeEjqrAfyrKgFEbjDtI29JMvL2OZYnybtf7Y2WX3nySqtw0LVFdCVtAULRI2Z0OCX4eYIthWQ444nz2CCsqzp305o=@protonmail.com>
+References: <cover.1798619643.git.erik.inkinen@erikinkinen.fi> <l_QN1-_Peus6Q8ZQVCQeEjqrAfyrKgFEbjDtI29JMvL2OZYnybtf7Y2WX3nySqtw0LVFdCVtAULRI2Z0OCX4eYIthWQ444nz2CCsqzp305o=@protonmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Marek Vasut <marex@nabladev.com>
-Subject: Re: [net-next,PATCH 2/2] enetc: Make eMDIO MDC rate configurable from
- DT
-To: Vladimir Oltean <vladimir.oltean@nxp.com>, Wei Fang <wei.fang@nxp.com>
-Cc: "Frank Li (OSS)" <frank.li@oss.nxp.com>,
- "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- "David S. Miller" <davem@davemloft.net>, Andrew Lunn
- <andrew+netdev@lunn.ch>, Clark Wang <xiaoning.wang@nxp.com>,
- Claudiu Manoil <claudiu.manoil@nxp.com>, Conor Dooley <conor+dt@kernel.org>,
- Eric Dumazet <edumazet@kernel.org>, Frank Li <frank.li@nxp.com>,
- Jakub Kicinski <kuba@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
- "UNGLinuxDriver@microchip.com" <UNGLinuxDriver@microchip.com>,
- "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
- "imx@lists.linux.dev" <imx@lists.linux.dev>,
- "linux-arm-kernel@lists.infradead.org"
- <linux-arm-kernel@lists.infradead.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "linuxppc-dev@lists.ozlabs.org" <linuxppc-dev@lists.ozlabs.org>
-References: <20261016193344.115518-1-marex@nabladev.com>
- <20261016193344.115518-2-marex@nabladev.com> <atKDNdxl0w65s8yQ@SMW015318>
- <DB9PR04MB933217F7ADCB6223A44DACA7889A2@DB9PR04MB9332.eurprd04.prod.outlook.com>
- <661412ff-3942-4d1c-be6f-1ef6c54620fd@nabladev.com>
- <AS4PR04MB933821150913BDCF35C4827F88982@AS4PR04MB9338.eurprd04.prod.outlook.com>
- <fe920b05-6d89-4dc1-83d3-0664fbc2e00c@nabladev.com>
- <AS4PR04MB93389CB9849950CFD78411DE88672@AS4PR04MB9338.eurprd04.prod.outlook.com>
- <ucqfjqsvvnxp7csa53lsbtxxeti4n53wdrybzuemargqkt556y@amr6rfv5oq4f>
-Content-Language: en-US
-In-Reply-To: <ucqfjqsvvnxp7csa53lsbtxxeti4n53wdrybzuemargqkt556y@amr6rfv5oq4f>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_065743_215854_4F1BBA8E 
-X-CRM114-Status: GOOD (  13.76  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261230_071405_233002_AB1A71ED 
+X-CRM114-Status: GOOD (  13.30  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -92,54 +68,56 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 10/21/26 5:15 PM, Vladimir Oltean wrote:
+Dear Roman,
 
-Hello everyone,
+Thank you for reviewing the series. I included the Devicetree
+maintainers and mailing list in Cc. Could you please clarify which
+recipients you would expect in To for the binding patch?
 
-I apologize for my late reply.
+> Are you sure the chip is physically present on the board?
 
-> On Tue, Oct 20, 2026 at 10:43:12AM +0300, Wei Fang wrote:
->>>>>> For ENETC device, we already have a 'ref' clock in the enetc node, so
->>>>>> devm_clk_get(dev, NULL) may get the 'ref' clock rather than the system
->>>>>> clock of NETC.
->>>>> Shouldn't the clock be described in the MDIO DT node ?
->>>>
->>>> The enetc_mdio_read_* and enetc_mdio_write_* interfaces are not only
->>>> used by EMDIO devices, the ENETCs and NETC switches also use them.
->>>> NETC switches and ENETCs can access external PHYs or internal PCS/Serdes
->>>> through their own port MDIO registers, instead of through EMDIO devices.
->>>>
->>>> Your first patch only modified the EMDIO binding-doc, not the ENETC and
->>>> switch binding-doc.
->>> So I need to patch also
->>> Documentation/devicetree/bindings/net/dsa/mscc,ocelot.yaml ? Any other
->>> binding document ?
->>>
->>
->> fsl,enetc.yaml and nxp,netc-switch.yaml.
->>
->> However, once again, I don't highly recommend adding a clocks property to
->> the DTS to obtain the MDC source clock frequency. My reasons are as follows:
->>
->> 1. The MDC source clock is the NETC system clock, which is a fixed configuration
->> with a fixed frequency for each SoC, hardcode the rate in driver is simpler.
-> 
-> In the RCW project (https://github.com/nxp-qoriq/rcw), we have for LS1028A:
-> - R_SQPP_0x85bb/rcw_800_sdboot.rcw and R_SQPP_0x85bb/rcw_800_emmcboot.rcw:
->    set CGA_PLL2_RAT=8, giving 800 / 3 = 266.67 MHz.
-> - R_SQPP_0x85bb/rcw_1500_gpu700.rcw: sets CGA_PLL2_RAT=14, giving 1400 / 3 =
->    466.67 MHz.
-> 
-> Apart from these, yes, the other RCWs do set CGA_PLL2_RAT=12, giving 400 MHz.
-> But the statement in general is false.
+Yes. On the Volla Phone, register 0x00 at I2C address 0x34 returned
+0xe6 on five consecutive reads. The upper nibble identifies the MT6370.
+I verified that flash channel 1 drives the rear LED on both phones.
+On the Volla Phone X, I also tried all four indicator outputs. None
+produced any visible light.
 
-I have now submitted a V2 patchset, I hope it is a bit better than this.
+I should have been clearer about "downstream". I reproduced the probe
+failure on both phones and tested the same driver change as patch 2/2
+on both. The kernels were based on v7.4-rc7 for the Volla Phone and
+next-20261218 for the Volla Phone X, with out-of-tree board support.
+I tested the standalone series in User-Mode Linux (UML) with a
+simulated I2C adapter. I had no board with indicator LEDs fitted.
+
+> Perhaps, add mt6370.dtsi like most PMICs do, include it in your board,
+> [...]
+
+I agree that a separate check for each unused function would not scale.
+I tried adding an indicator node with status = "disabled" and no LED
+children to both board DTBs. That cleared the missing-indicator error
+with the existing binding.
+
+In UML with CONFIG_SYSFS=y, the unmodified MFD core skipped the
+disabled indicator and the flash driver bound successfully.
+
+I did find one exception. With CONFIG_SYSFS=n, CONFIG_OF_KOBJ is also
+off, so the kernel drops disabled nodes when unflattening the tree.
+In that configuration the MFD core registered the indicator device
+and the RGB driver failed to probe, just as when the node was absent.
+
+Both phones use CONFIG_SYSFS=y, so a shared mt6370.dtsi with the
+indicator disabled by default looks sufficient for these boards.
+
+Would the MFD and Devicetree maintainers prefer the shared .dtsi
+approach, leaving the CONFIG_OF_KOBJ=n case to be addressed separately?
+
+Best regards,
+Erik Inkinen
 
