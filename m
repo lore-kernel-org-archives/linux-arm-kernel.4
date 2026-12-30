@@ -2,73 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8FDA606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 19:41:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 139F9606A683
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 30 Dec 2026 20:03:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nsXCFsjn;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PyIuw3Vq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=K5XagGrQ;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Nlo5nhYJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=fuEq3FPSgoYTrf45/9sIjAK2ponL+OecGyaETGTb8u4=; b=nsXCFsjn5HwlCc
-	OxtLlyaZ53hqZKyR1FvYROPoOMfdyrMktIZpXjDm5gTyREVnDulnsctPSx6M0Dl73tBVO2OkfmThO
-	woiVat/PH4EMffdUlTPSdu3mVh75lAJs5Qp7isQeAzd0pQkXfePcr9tBCjoP6TzLTUws4ry9QUPqr
-	qxbXi95JsU7u0svq2+3UARhzE6ZNNsx8Abmvp9TRbhZmXEE2Fgsp47eKA7w7OKZYKSjPph0RlImCK
-	MX/neuBLadxSQnLDPiStY7AxDTTA3HWvvy1noW4Q0FisIG/hNvXH3uxtd/zCW2JW2L0Sj/uMrSTq7
-	snIDemJZpSMNS0dHG3rA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=6l6HdgzdEtQMxVnl9SmhNbe28RmAvg2jfNg9f+llNfM=; b=K5XagGrQ4xIhaezBBXu9Ca/lR2
+	+Vt1OFKosq610MAXaTcps5V/NfBiRQnFHxkmLmcj1Z97ItTM5knQQlj9EbrHiAbHaERN92+22Sc9r
+	PfyYg/YGEH12cUXB/31Fb9Z3kKY26P+5Cp2N3eGU0Avm5fXQg58AHEStAn3G+WwneZY/ctXe9T/oM
+	3gJhgRrK6zNYd3q5qRTFW4PqBbfnEmSR+28tkhwCdpItUrdGmfj8NQTU8p5MbnDs20/7unNzWKaJH
+	SUxeYFo/9UL6GnBIXHHndO2htvmkBL3zT+Da9u8C+GbkWSisjei1TLVwDrmq+LoqbHgSPsSbpeF2+
+	xGDcpHyw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xizY8-00000006JdO-2Xx1;
-	Wed, 30 Dec 2026 19:41:28 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xizt8-00000006LNT-4BKE;
+	Wed, 30 Dec 2026 20:03:11 +0000
+Received: from mgamail.intel.com ([192.198.163.10])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xizY7-00000006JdD-3Aty
+	id 1xizt6-00000006LN0-3Hhr
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 30 Dec 2026 19:41:27 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id EB1A3619E8
-	for <linux-arm-kernel@lists.infradead.org>; Wed, 30 Dec 2026 19:41:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4E051F000DB
-	for <linux-arm-kernel@lists.infradead.org>; Wed, 30 Dec 2026 19:41:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798659686;
-	bh=fuEq3FPSgoYTrf45/9sIjAK2ponL+OecGyaETGTb8u4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=PyIuw3VqpGN8T28E8t+HcHJfAu9PwlEx+KfLil61qKxa39/gPdh6la894zUGeXw04
-	 3pCoWdYIbPxkE80mSK+7MNLYuvMEDpI9wl6UdRfXn9QW9Dx6M/d9KqtgAt8uDvj61p
-	 dk1MnNzw3lCp0Fzr8/Hc+Y1E8exGevSbu2tg0+6xwtdwovlt1C3/PCcYSpXP/ruhL9
-	 fIIp9mqmsS3wcPA2kSjBwalAkYfMghSEXS0yViM0d2Ifw3q3jZO8xeLrkXGhhTWiKD
-	 iuGmbKD7ruROCJgcpV6RvMj6uN+tTKrqFm1hwvccT/Jvg/FVEcuQrnDBcLFlDvYMOY
-	 LDY0OYjD5b6QA==
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6de3cd256a3so3594835a12.0
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 30 Dec 2026 11:41:26 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEzTEvhjgWcsmE0pwZ+SUSZ/Tu94zllweWUrEenBFKpLa3Jx+akzbVqP52Y2OARd5krRmB+AQe4QXYMaAfC2Mzk@lists.infradead.org
-X-Gm-Message-State: AB4q+uGzK1hSzRh2JGa6h9ojQQW9lnzPVtJLeSZyI1R46+sUxr48NPAf
-	QwRQe/iaJ2Hv8odrRjvwtDjvC1UGUFjhRkJwn3TFVNy/tSHOMnpZ+nwDAUNgNUJqyT0/H4OUGZF
-	jJLvz7jnrEUbXz7r/UWIvCAVVrcyAOA==
-X-Received: by 2002:a05:6402:5106:b0:6b7:8ace:4be0 with SMTP id
- 4fb4d7f45d1cf-6d2fed37720mr14120749a12.15.1798659685409; Wed, 30 Dec 2026
- 11:41:25 -0800 (PST)
+	Wed, 30 Dec 2026 20:03:10 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798660988; x=1830196988;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=6l6HdgzdEtQMxVnl9SmhNbe28RmAvg2jfNg9f+llNfM=;
+  b=Nlo5nhYJ5H6hIotxPjuKNbKCFpWSYnQFWYvd6t7H/Lt/ei2mJb1HONfH
+   s+N8m6yCo5oSlQHwZ/LA2lr8UF5neS45dkelrFrsrIZIGygVYjzxnzdua
+   9OBoh10EfYYTgEpYCMRoQsT0I/i3ifaT7FWd0eVehE5KST/yRT9T6cSTv
+   vJwLOHiTkb3qwX2rF8Jx6zRFMfDtez2a+3cL6k1LWDOFKU6oPsb0/TUBq
+   uKYj3A8WvwltPj72I7tt5nb2/uEW4BEzxiJnbd+EZY9IRCjezvb+LXj1V
+   Afgt/CXXczixKVOxj2xAQD+twdnr+cpHaIiLFAe5C+5DpempILOozb4/E
+   Q==;
+X-CSE-ConnectionGUID: em0HEF+VRomCaWuDm/+Fyg==
+X-CSE-MsgGUID: 9wYhT6zWT867nLflA1O3fQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7478251"
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="7478251"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 12:03:07 -0800
+X-CSE-ConnectionGUID: cB+Jm829SaWwPX1bh+EOqw==
+X-CSE-MsgGUID: Us+RGVCqRCaEwKtjCRODBQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="20417992"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.244.114])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 12:03:04 -0800
+Date: Wed, 30 Dec 2026 22:03:01 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Cc: james.morse@arm.com, ben.horgan@arm.com, reinette.chatre@intel.com,
+	fenghuay@nvidia.com, gregkh@linuxfoundation.org, rafael@kernel.org,
+	dakr@kernel.org, johan@kernel.org, corbet@lwn.net,
+	ruanjinjie@huawei.com, driver-core@lists.linux.dev,
+	linux-doc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, dinghao.liu@sdu.edu.cn,
+	guoshanqing@sdu.edu.cn
+Subject: Re: [PATCH v3 0/2] arm_mpam: Free per-CPU error IRQ dev_id on probe
+ failure and disable
+Message-ID: <azVjdRdFjqLpoUVm@ashevche-desk.local>
+References: <20261230125919.1743252-1-liguangshuo@mail.sdu.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261111-dtbs-hisi-v1-0-6c9f5f80716c@kernel.org> <6B0934D3.3020302@hisilicon.com>
-In-Reply-To: <6B0934D3.3020302@hisilicon.com>
-From: Rob Herring <robh@kernel.org>
-Date: Wed, 30 Dec 2026 13:41:12 -0600
-X-Gmail-Original-Message-ID: <CAL_JsqJ361PdokW76ZSACZKWYTYJ2_yLYTqu7Cx2iWDXAKyFUg@mail.gmail.com>
-X-Gm-Features: Aa3M54p902_7e0LTZmndDwxYEcGAKMHHbbgedjRA-lloEHDoXVMUTK7bKh5CGOU
-Message-ID: <CAL_JsqJ361PdokW76ZSACZKWYTYJ2_yLYTqu7Cx2iWDXAKyFUg@mail.gmail.com>
-Subject: Re: [PATCH 00/12] arm64: dts: hisilicon: DT warning fixes
-To: Wei Xu <xuwei5@hisilicon.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Arnd Bergmann <arnd@arndb.de>
-Cc: Lee Jones <lee@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Guodong Xu <guodong.xu@linux.dev>, mfd@lists.linux.dev, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261230125919.1743252-1-liguangshuo@mail.sdu.edu.cn>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261230_120308_861143_014712BA 
+X-CRM114-Status: GOOD (  10.27  )
+X-Spam-Score: -5.0 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,35 +91,32 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 1:44=E2=80=AFAM Wei Xu <xuwei5@hisilicon.com> wrote=
-:
->
-> Hi Rob,
->
-> On 2026/11/12 3:40, Rob Herring (Arm) wrote:
-> > Another batch of DT schema warning fixes for HiSilicon platforms. This
-> > fixes most of the remaining warnings on HiSilicon platforms.
-> >
-> > It's best if the whole series is taken together.
-> >
-> > Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
->
-> Thanks!
-> Series applied except the patch 02.
-> Maybe I will send the PR in the next cycle since the patch 03 depends on =
-patch 02.
+On Wed, Dec 30, 2026 at 08:59:17PM +0800, Guangshuo Li wrote:
+> __setup_ppi() allocates msc->error_dev_id with alloc_percpu(), leaking
+> the per-CPU allocation both when probe fails after
+> mpam_msc_setup_error_irq() and when mpam_disable() tears down MPAM at
+> runtime while the platform driver remains bound.
+> 
+> As suggested by Ben Horgan, patch 1 restores devm_free_percpu(), and
+> patch 2 switches __setup_ppi() to devm_alloc_percpu() while explicitly
+> freeing msc->error_dev_id with devm_free_percpu() in mpam_msc_destroy().
 
-Sigh. This should have gone into 7.5. Without patch 2 it just causes
-some warnings, but it's still far fewer than without the series. And
-IIRC, Lee picked up #2, so when everything is merged there aren't new
-warnings.
+Can somebody explain why do we need this revert? Wouldn't be better to follow
+the used pattern and add respective cleanup calls?
 
-Rob
+Using devm_*() and cleaning it explicitly should be well justified. Is the
+driver already using other devm_*() calls?
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
 
