@@ -2,77 +2,110 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04221606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 19:03:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 725D9606A684
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 19:04:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UgTS905/;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VjR/fyMW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yPtQo9In;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jKApaY0m
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
-	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=KjHdYL1JUMDmGbuZFzJkH9N8uIRp6nHSmnL+S81NTdU=; b=UgTS905/VYQidi
-	KmZKuseC/wZbWlUUcapbyfK58ClhLrm2CtV2rPEDoP+LqJIzfbe1ZuH7xVYroiOg0c8z5gLehgDFI
-	ahmoQvzWDqYBqlgcobZaQQQ6DwGAgbMlrcBvyPLNFGmKc7Qz5+AJsb5YWQejErOksG9zpvBG0jJg1
-	vTP5v4PNcMVZThN6/sKLcsO7tQ4FZfHfAdIIWA3tSGyuBshQrLCgULIzf4la7jl5rrgSIFLdavuUN
-	4nkikTHKwhbyLaO/b2G1NBFwplRh+EXcEX/zm6MMm+uFxqv+TBkSZpWOos0O1b/+i7V97S40B71KM
-	1xGWpECeHik/vECD3Fqw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=4rx2JLfnXd8QgYuzrl9ZB+DEnEUdYgv0eiwUswZRLTg=; b=yPtQo9InpWAvIzSrfaZQjLXbTO
+	KZYYvngJqc/li6scQmpkmQL0udDbZX+6D9TytLc9KNyOKakfhtTlGNE4EHd13/MVaKbbpFL2SzCq4
+	k/J4t8vTlI0PVFoJSKy+CR8W2TqOVls/qZKfjCOS+xDVwCGJOJDoDdH0BjN3VXxPcoU7/RA3tWkp1
+	t+JDHZPZNXdqB6pMyaED6tKPPZGvJY+v5ij5al0No7N/CQMdew0+owVlTS1BL672LRyXjsT4kEtn2
+	mvvQLEwS1i+Ry8Dw5dPPB9jN9S23FUDWOGvEtX86wy/PTvqoVvMnmFtz+GGBY8Fw9umCIY3h8q8y8
+	2jZzr8Cw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjLQf-00000000RGH-3zyw;
-	Thu, 31 Dec 2026 19:03:13 +0000
+	id 1xjLRk-00000000RO2-0Rov;
+	Thu, 31 Dec 2026 19:04:20 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjLQd-00000000RGB-4AoA
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 31 Dec 2026 19:03:12 +0000
+	id 1xjLRi-00000000RNF-2R2i;
+	Thu, 31 Dec 2026 19:04:18 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 27E4560E3B;
-	Thu, 31 Dec 2026 19:03:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B4A91F000CA;
-	Thu, 31 Dec 2026 19:02:59 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 08D0160CCA;
+	Thu, 31 Dec 2026 19:04:18 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798743857;
+	b=Zk/goKJoQiDPoTK3nYhwX348VpbRiEbp4g64ecBvOTdyyNPWvZUo+/tYwBH6it/LVzrp
+	 hSrsERqmdUNwoZ1/E+hMRCRsLqbB7GFgXjPj2OAlOeSnL0vOLc8wbIuvQYW+LJgaqU19Z
+	 +mcJQgBWmdcmpTnfJNdbiT5QM81YYPyXP1Gy00OoLABkLMlDNPqkE8Rs4ktwmk/0h2+d4
+	 bhANJ4rI6B+UXumn9eF12baQ919uIXg3LsnPvm8xyo5X1zD6WQRAOgeyVJi2HcPIoitr8
+	 hDUn+mI6BfSFtVZHMJGdDxPY1jZ/YV3B0B0vmyiS7MRIJBzGze7QPcDlYQWHKzv7aVw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798743857;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=4rx2JLfnXd8QgYuzrl9ZB+DEnEUdYgv0eiwUswZRLTg=;
+	b=ZoAB5HPU4UtjeYMzzK/BktARTbKf/UqmQxocY2P1ivZmLnZ8bVbhEUn4nz8Wcm1eDnxm
+	 37U0EbPO93mkFzM0/MSs8bvb5TKQLQjPOR0uTekoYDOoCvj4E2BDcP9oMcGA5FPA9rSv2
+	 C1QfzUg3G7BmcmPKHqDgwKgsDcOvmty2/OstIQ212imSzPgUXaQuvL4d9yj00r1SSthMQ
+	 JV11Ifvnuwjqk6dVHp4rFBW041zk19HtVFofgX2G7D9S66M6vMz9jvZLvRfkBXu4B+ow+
+	 VfvGEgVuTKAP7I4AwqhMEbmEPzzWYZA0sAWoyFl30nsB7GDIao1rB+BxovCj4UyjPyw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3F97C1F000C4;
+	Thu, 31 Dec 2026 19:04:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798743790;
-	bh=KjHdYL1JUMDmGbuZFzJkH9N8uIRp6nHSmnL+S81NTdU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=VjR/fyMWfMb1VibFKffZqSe4S4JcZJSWu6qI6hrnFh9nLcBoUjWxyE/IMaL7ddVYr
-	 QyBxR/p+aukhsg2JIyJVu43T12NJiTcLt++O030lz5lvn51p/uC3fQikNDkJlUTp6E
-	 VMBF/KsQs71av91ufyf8gVI4AACAT1kpYRUSmhDGNsKkYco1GTR3AbkQ5cnBoacs6u
-	 y8hHtT+rCg6lo2WbBoWGTHvDlhANxeasnBbWG3MpJKeQzr2N5BHHvmHb5+Jt8xNUQA
-	 V990AtaW0bnKTZOBGWfreLNu6OeFncxc9uo7AXsFYy+ezVO9cdOVEXDCPcS+NQKI5r
-	 UTS/bkhr2h+TA==
-Date: Thu, 31 Dec 2026 19:02:54 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Olivier Moysan <olivier.moysan@foss.st.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>, Stephen Boyd
- <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet
- <jbrunet+clk@baylibre.com>, Philipp Zabel <p.zabel@pengutronix.de>, Sumit
- Semwal <sumit.semwal@linaro.org>, Christian =?UTF-8?B?S8O2bmln?=
- <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, Arnaud
- Pouliquen <arnaud.pouliquen@foss.st.com>, "Liam Girdwood"
- <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, "Jaroslav Kysela"
- <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- <linux-iio@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
- <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
- <linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>,
- <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
- <linaro-mm-sig@lists.linaro.org>, <linux-sound@vger.kernel.org>
-Subject: Re: [PATCH v3 03/12] iio: adc: stm32-mdf: provide cck clocks
-Message-ID: <20261231190254.2d2ed62c@jic23-hlaptop>
-In-Reply-To: <20261215-upstream_mdf_v2-v3-3-62589170d6fd@foss.st.com>
-References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
-	<20261215-upstream_mdf_v2-v3-3-62589170d6fd@foss.st.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798743857;
+	bh=4rx2JLfnXd8QgYuzrl9ZB+DEnEUdYgv0eiwUswZRLTg=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=jKApaY0mQc3IE8/x+/zibENw4iyRmQFSAD0ORCXZbrin1aur9pWyZjwfsBaIBJ+D1
+	 EbnF+BnJLs5XeP6bMZebkoglVtNd+Hw9AGcblCBFNUpmYIgavvnpkrtqjX5JrHEw8e
+	 RmisCWzh6Zc0w2dKRr7xMIYKMbHPkl/BRn5JJ+12qQYcybMHnH5vv420Eg+rzRCpsU
+	 tGDnOV73Iqw5PQTnIygLPAUstw1YzVnvBw1gQabpG9P7GdFCfEkdGYgTNEF5Ed/B4X
+	 HvJluOoOVXO+jpQ2FwHVE8bvuRm1rAx4O0DILQgCQq7f3H+9mHhVEHWWP3a+kUCIn4
+	 4E3vewjMrmFUg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id AEBCD54E53;
+	Thu, 31 Dec 2026 19:04:16 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Subject: [PATCH net 0/3] net: ethernet: mtk_eth_soc: fix stale and unbound
+ offloaded flows
+Date: Thu, 31 Dec 2026 19:04:13 +0000
+Message-Id: <20261231-mtk-ppe-flow-fixes-v1-0-4db1d50e6e8e@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yVN2Q7CIBD8lWaf3WhprMevGB+ADhYPSlg8kqb/L
+ ujb3DOTIHkIHZuZEl5e/BQKaVcN2VGHC9gPhZPaqL5VXcuPfOMYwe4+vdn5D4T77W5/MK7TbnB
+ UijHhZ5TeiQIynf+iPM0VNte5GjNawCbpYMcqGRSwlqxTrgd1n5blC1dMgGyhAAAA
+X-Change-ID: 20261231-mtk-ppe-flow-fixes-65789bf3afdf
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Pablo Neira Ayuso <pablo@netfilter.org>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ netfilter-devel@vger.kernel.org, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, Gleb Pesin <dormancygrace@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798743855; l=1890;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=AFDTl+c319T0rIOs13obBb0kxAZeLVJEFMp+jezd0Ds=;
+ b=FnbhcI78k+08nxq9NK/80Grc3uFz34frxfoAMGDdwXdyVRDDXBdIS6DmUfhwqKPkGSGiqgVsW
+ R9lnJujBAzKCBYa/udiL/xbt4op/AIgd0ihEZ6UKs3kpW1YvB7rIQ+j
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,242 +115,59 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: dormancygrace@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 15 Dec 2026 18:38:08 +0100
-Olivier Moysan <olivier.moysan@foss.st.com> wrote:
+Three fixes for the flowtable offload of mtk_eth_soc. They apply
+independently of each other.
 
-> MDF clock outputs can supply the serial interfaces and their external
-> converters. Register CCK0 and CCK1 with the common clock framework so that
-> consumers can configure and gate these outputs through the clock API.
-> 
-> Implement rate selection using the processing and CCK dividers, checking
-> the hardware limits and clock accuracy.
-> 
-> Expose helpers for child drivers to retrieve the CCK rate and restore its
-> configuration.
-> 
-> Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
-> ---
->  drivers/iio/adc/stm32-mdf-core.c | 334 ++++++++++++++++++++++++++++++++++++++-
->  drivers/iio/adc/stm32-mdf.h      |   5 +
->  2 files changed, 336 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/iio/adc/stm32-mdf-core.c b/drivers/iio/adc/stm32-mdf-core.c
-> index 3a66a86f0aef..766ed5780c40 100644
-> --- a/drivers/iio/adc/stm32-mdf-core.c
-> +++ b/drivers/iio/adc/stm32-mdf-core.c
-> @@ -9,18 +9,25 @@
->  #include <linux/bitfield.h>
->  #include <linux/cleanup.h>
->  #include <linux/clk.h>
-> +#include <linux/clk-provider.h>
->  #include <linux/container_of.h>
->  #include <linux/delay.h>
->  #include <linux/device.h>
-> +#include <linux/device-id/of.h>
+Patch 1: flows that are still offloaded when the flowtable is deleted
+stay in the PPE and in the driver's table, and new flows that reuse
+their cookie are rejected.
 
-Shouldn't need this as bus header should be enough.
+Patch 2: lastused is computed from a timestamp that was never written
+for a flow direction the PPE has not bound. On 32-bit kernels one-way
+UDP flows are then removed and added again every few seconds.
 
->  #include <linux/err.h>
->  #include <linux/errno.h>
->  #include <linux/export.h>
-> +#include <linux/gfp_types.h>
->  #include <linux/io.h>
->  #include <linux/list.h>
-> -#include <linux/mod_devicetable.h>
+Patch 3: a flow that the PPE has aged out is written back as unbound
+when its traffic resumes, and stays in software.
 
-How to get Uwe to be really grumpy with you ;)
+Patches 1 and 3 were compared with and without the change on a
+Zbtlink Z8102AX (MT7981), and all three patches were run together
+there on net/main. The bug of patch 2 needs a 32-bit kernel; it was
+seen and tested on a WE826-T2 (MT7620A) with an out-of-tree port of
+the PPE code to that SoC. The numbers are in the changelogs.
 
-> +#include <linux/math.h>
-> +#include <linux/math64.h>
-> +#include <linux/minmax.h>
->  #include <linux/module.h>
->  #include <linux/mutex.h>
+Patch 1 works around the flow block being unbound before the flows are
+destroyed. Other drivers that keep per-flow state may see the same, so
+a fix in the flowtable core might be preferable. Comments welcome.
 
->  /**
->   * stm32_mdf_core_stop_mdf() - Stop an MDF channel
->   * @mdf: MDF instance
-> @@ -261,6 +323,265 @@ int stm32_mdf_core_stop_mdf(struct stm32_mdf *mdf)
->  }
->  EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_core_stop_mdf, "stm32-mdf-adc");
->  
-> +static int stm32_mdf_core_cck_dividers(struct device *dev, unsigned long rate,
-> +				       unsigned long parent_rate, unsigned long *procdiv,
-> +				       unsigned int *cckdiv)
-> +{
-> +	unsigned long ratio, delta, delta_ppm;
-> +
-> +	if (!rate || rate > STM32_MDF_MAX_CCK_RATE || !parent_rate)
-> +		return -EINVAL;
-> +
-> +	ratio = DIV_ROUND_CLOSEST(parent_rate, rate);
-> +	if (!ratio) {
-> +		dev_err(dev, "CCK frequency above kernel frequency\n");
-> +		return -EINVAL;
-> +	}
-> +
-> +	delta = abs(parent_rate - (ratio * rate));
-> +
-> +	delta_ppm = div64_ul(1000000ULL * delta, parent_rate);
-> +	if (delta_ppm > 1000) {
-> +		/* If frequency deviation is higher than 1000 ppm return error */
-> +		dev_dbg(dev, "CCK clock deviation [%lu] ppm too large: [%lu] vs [%lu] Hz\n",
-> +			delta_ppm, DIV_ROUND_CLOSEST(parent_rate, ratio), rate);
-> +		return -EINVAL;
-> +	} else if (delta_ppm) {
-	if (delta_ppm)
+The patches were written with Claude (claude-fable-5-2).
 
-given returned.
+---
+Gleb Pesin (3):
+      net: ethernet: mtk_eth_soc: remove offloaded flows when their block is unbound
+      net: ethernet: mtk_eth_soc: report lastused only for bound flows
+      net: ethernet: mtk_eth_soc: do not copy ib1 from an unbound FOE entry
 
-> +		dev_dbg(dev, "CCK clock frequency not accurate: [%lu] ppm deviation\n", delta_ppm);
-> +	}
-> +
-> +	/*
-> +	 * The total divider ratio must be split between proc divider and cck divider. Try to
-> +	 * maximize cck divider first, to help fulfilling frequency ratio requirements between fproc
-> +	 * and fcck.
-> +	 */
-> +	*cckdiv = min_t(unsigned long, ratio, MDF_CKG_CCKDIV_MAX);
+ drivers/net/ethernet/mediatek/mtk_ppe.c         |  12 ++-
+ drivers/net/ethernet/mediatek/mtk_ppe.h         |   2 +
+ drivers/net/ethernet/mediatek/mtk_ppe_offload.c | 118 ++++++++++++++++++++++--
+ 3 files changed, 121 insertions(+), 11 deletions(-)
+---
+base-commit: 32e1a480465c3651c2afcf064910df15726ba5c6
+change-id: 20261231-mtk-ppe-flow-fixes-65789bf3afdf
 
-min() doesn't work? 
-
-> +	while (ratio % *cckdiv)
-> +		(*cckdiv)--;
-> +	*procdiv = ratio / *cckdiv;
-> +
-> +	if (*procdiv > MDF_PROCDIV_MAX) {
-> +		dev_err(dev, "Proc divider out of range: %lu > %lu\n", *procdiv, MDF_PROCDIV_MAX);
-> +		return -EINVAL;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +struct clk_cckx_gate {
-> +	struct clk_hw hw;
-> +	struct regmap	*map;
-> +	u32		map_offset;
-> +	u8		bit_idx;
-> +	u8		flags;
-> +};
-> +
-> +#define to_clk_cckx_gate(_hw) container_of(_hw, struct clk_cckx_gate, hw)
-
-> +
-> +static struct clk_cckx_gate clk_cck0 = {
-> +	.map_offset = MDF_CKGCR_REG,
-> +	.bit_idx = 1,
-> +};
-> +
-> +static struct clk_cckx_gate clk_cck1 = {
-> +	.map_offset = MDF_CKGCR_REG,
-> +	.bit_idx = 2,
-> +};
-
-This is the non const static data I'm moaning about below
-
-> +
-> +static int stm32_mdf_core_register_clock_provider(struct platform_device *pdev,
-> +						  struct stm32_mdf_priv *priv)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +	struct device_node *node = dev_of_node(dev);
-> +	struct clk_hw_onecell_data *clk_data;
-> +	struct property *prop;
-> +	const char *clk_name;
-> +	u32 ckgcr = 0;
-> +	int index = 0, ret, clk_id;
-> +	struct clk_hw *mdf_hw[] = { &clk_cck0.hw, &clk_cck1.hw };
-> +	struct clk_cckx_gate *gate;
-> +
-> +	clk_cck.hw.init = CLK_HW_INIT_PARENTS_DATA("clk_cck", clk_cck_parent_data, &clk_cck_ops, 0);
-> +	clk_cck0.hw.init = CLK_HW_INIT_HW(STM32_MDF_CCK0, &clk_cck.hw, &clk_cckx_gate_ops,
-> +					  CLK_SET_RATE_PARENT | CLK_IGNORE_UNUSED);
-> +	clk_cck1.hw.init = CLK_HW_INIT_HW(STM32_MDF_CCK1, &clk_cck.hw, &clk_cckx_gate_ops,
-> +					  CLK_SET_RATE_PARENT | CLK_IGNORE_UNUSED);
-
-I'd rather we avoided the static data. Sure we may be guaranteed there is only one
-instance of this today, but maybe that'll change in future? It's too hard to reason
-about whether we are safe it that happens so best to avoid it.
-
-> +
-> +	clk_cck.priv = priv;
-> +
-> +	ret = devm_clk_hw_register(dev, &clk_cck.hw);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "Failed to register clk_cck");
-> +
-> +	clk_data = devm_kzalloc(dev, struct_size(clk_data, hws, STM32_MDF_MAX_CCK), GFP_KERNEL);
-
-devm_kzalloc_flex() IIRC.
-
-> +	if (!clk_data)
-> +		return -ENOMEM;
-> +
-> +	/*
-> +	 * Set num to max number of clock. This allows any clocks indice below maximum in
-> +	 * of_clk_hw_onecell_get, whatever the actual number of providers.
-> +	 */
-> +	clk_data->num = STM32_MDF_MAX_CCK;
-> +
-> +	of_property_for_each_string(node, "clock-output-names", prop, clk_name) {
-> +		if (index >= STM32_MDF_MAX_CCK) {
-> +			dev_err(dev, "Too many cck providers defined\n");
-> +			return -EINVAL;
-
-I'd use dev_err_probe() even for fixed return values just because
-it saves needing {}
-
-
-> +		}
-> +
-> +		if (!strncmp(clk_name, "cck0", 4)) {
-> +			clk_id = 0;
-> +		} else if (!strncmp(clk_name, "cck1", 4)) {
-> +			clk_id = 1;
-> +		} else {
-> +			dev_err(dev, "Unexpected cck clock provider name [%s]\n", clk_name);
-> +			return -EINVAL;
-> +		}
-> +
-> +		gate = to_clk_cckx_gate(mdf_hw[clk_id]);
-> +		gate->map = priv->regmap;
-> +
-> +		ret = devm_clk_hw_register(dev, mdf_hw[clk_id]);
-> +		if (ret)
-> +			return dev_err_probe(dev, ret, "Failed to register %s clock provider",
-> +					     clk_name);
-> +
-> +		clk_data->hws[clk_id] = mdf_hw[clk_id];
-> +
-> +		/* Configure the CCKx clock as output */
-> +		ckgcr |= clk_id ? MDF_CKG_CCK1DIR : MDF_CKG_CCK0DIR;
-> +
-> +		index++;
-> +	}
-> +
-> +	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get, clk_data);
-> +	if (ret) {
-> +		dev_err(dev, "Failed to add %s clock provider: %d\n",
-> +			clk_name ? clk_name : "", ret);
-> +		return ret;
-> +	}
-> +
-> +	/* Configure CKGCR register */
-
-Seems like an overly obvious comment. I'd drop it.
-
-> +	return regmap_update_bits(priv->regmap, MDF_CKGCR_REG,
-> +				  MDF_CKG_CCK1DIR | MDF_CKG_CCK0DIR, ckgcr);
-> +}
+Best regards,
+--  
+Gleb Pesin <dormancygrace@gmail.com>
 
 
 
