@@ -2,66 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F09D606A686
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 10:41:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ED2F606A683
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 10:59:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uZ9iQTDD;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=DIeP7/3M
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Pu6jQQXn;
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=IrWK+44R
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=fCzUX809YDd1B1xpldDLUMYDwo3qGyi9vW9VgpGRqT4=; b=uZ9iQTDDVdkqttcWv4P0hWZAVR
-	JvoUcYU3JsctethUBu+XpxGhv2WL3rNopOlBRRIr4BWzWxo1xqSu0mVvUCzXvn+lGuSb9PszDVCTx
-	ZK9OdaHFl6VjNLiTOQH8VkYPyam6z4tCxxKS6cSjITCCk+RdcopIfLL1UrWeUh1VU4rCqbLfnj8LM
-	RTG8DjTQ1q+E2deEtqYpizdyqe9b+nf1xWWCnjLYlb143JYlixY3QHvKhZExRbhhLae5wnC5AlauO
-	nC1y0EyskhhuXECWpTreJpzz75aHETMrcGJbouvQOinCTZEiE02ncsuM3wpSdhaXn0dsrKm7EUAOB
-	vdjXduiQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:References:Content-Type:
+	Content-Transfer-Encoding:In-Reply-To:From:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=X1YNimGpu2BsRUXkRgJJ0DGzLQ0pn/aNi1vgGth3IGs=; b=Pu6jQQXn5TTIM4
+	FqJLy3O7X2bnNt1oZ8i5TRvkjhPILDj492spKlwjSIaJDTxrjxjQu+ky/VCxMdObR9bTKMdaWj7BM
+	7UdS3YLlbDkyLok3FWHXk0I3y7BXVpmB4pvEkGtEqsb5xNbpO40Y6zNP7wke1fXqLJfRXygrELA8M
+	KnbTa5zMwEidEEfVbGWKQItwBREZOmNgajg3sZ8ac3g6GKmNW9NJit5oGKGa6evJotqhKx10pQ7Tr
+	7d1lz95A+wT6PsdiPdXZtGH79sY3RCM8uKn/KhCnKzmw2+IbusddwG0O+oXteiGZQU7T8TY+24TuM
+	nZXAyVMyGFxyrr4KL3IQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjDbS-00000007H57-2DAK;
-	Thu, 31 Dec 2026 10:41:50 +0000
-Received: from [213.167.242.64] (helo=perceval.ideasonboard.com)
+	id 1xjDsJ-0000000014B-448J;
+	Thu, 31 Dec 2026 10:59:15 +0000
+Received: from mailout1.w1.samsung.com ([210.118.77.11])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjDbP-00000007H46-3Gk3;
-	Thu, 31 Dec 2026 10:41:48 +0000
-Received: from ideasonboard.com (unknown [93.65.100.155])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 678008FD;
-	Thu, 31 Dec 2026 11:38:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1798713515;
-	bh=8j4bvGUIhVxu4yDvboxh0NRfh49iPTED43f/5k3iies=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=DIeP7/3Mrd6YDkbEV0j4i7W6Yceao+zekBfrr5D/gQSvceJ+kQPpUOiCNknehWNU4
-	 2Uvg9Ycyx3vzOhiOeV02ltDD4A/N33VV96x8mvvZUJrSsiNMOEmgm3G+YFCBXPEDOr
-	 REnoMqgONeAY7Nc11x0IVeunseSRmvsqf0jmoYaM=
-Date: Thu, 31 Dec 2026 11:41:32 +0100
-From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-To: Daniel Scally <dan.scally@ideasonboard.com>
-Cc: Jacopo Mondi <jacopo.mondi+renesas@ideasonboard.com>, 
-	Jai Luthra <jai.luthra+renesas@ideasonboard.com>, 
-	Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
-	Jacopo Mondi <jacopo.mondi@ideasonboard.com>, Keke Li <keke.li@amlogic.com>, 
-	Dafna Hirschfeld <dafna@fastmail.com>, Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
-	Heiko Stuebner <heiko@sntech.de>, linux-media@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
-	linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2 6/7] media: v4l2-isp: Introduce "reset buffer" concept
-Message-ID: <azYtX022joiy5cNF@zed>
-References: <20261218-v4l2-isp-resume-v2-0-f0b5fb6c22ca@ideasonboard.com>
- <20261218-v4l2-isp-resume-v2-6-f0b5fb6c22ca@ideasonboard.com>
+	id 1xjDsF-0000000013K-0riC
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 31 Dec 2026 10:59:14 +0000
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261231105906euoutp013ae4e9d392e116fd7ea5aca26a100222~2UYgxHPkP0496104961euoutp01I
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 31 Dec 2026 10:59:06 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261231105906euoutp013ae4e9d392e116fd7ea5aca26a100222~2UYgxHPkP0496104961euoutp01I
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1798714746;
+	bh=X1YNimGpu2BsRUXkRgJJ0DGzLQ0pn/aNi1vgGth3IGs=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=IrWK+44Ra8qfwAG3K4BeP0ESGgPxGyH2Ta8e2ifFffR85n3A6RhT9kVdsSKLdShgN
+	 tNVRy3yjvTZePn01nfMsOeF6QOA2YUmg0iMfdro1ClX0VFwYybKUkVEsIRJRN66rnQ
+	 HMTZoObxhA3nY+VnwcMwy5r1xPmqc8w8LhhaRUV8=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261231105905eucas1p1e8cbcc4997c5d7c255bc3219e4fac154~2UYfqYxo41592015920eucas1p13;
+	Thu, 31 Dec 2026 10:59:05 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261231105904eusmtip2abd46836ba3265412f42a6323c327996~2UYfPGv3a2651126511eusmtip2L;
+	Thu, 31 Dec 2026 10:59:04 +0000 (GMT)
+Message-ID: <aea06245-db8f-4496-9ae8-67dac49a58cc@samsung.com>
+Date: Thu, 31 Dec 2026 11:59:03 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261218-v4l2-isp-resume-v2-6-f0b5fb6c22ca@ideasonboard.com>
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH] media: s5p-mfc: Unregister the video devices before
+ clearing ctx->dev
+To: Ginger Li <ginger.jzllee@gmail.com>, Andrzej Hajda
+	<andrzej.hajda@intel.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <20261231092659.856308-1-ginger.jzllee@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261231105905eucas1p1e8cbcc4997c5d7c255bc3219e4fac154
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261231092708eucas1p2d8ca8f3bec256c15686fce29a3fdde6d
+X-EPHeader: CA
+X-CMS-RootMailID: 20261231092708eucas1p2d8ca8f3bec256c15686fce29a3fdde6d
+References: <CGME20261231092708eucas1p2d8ca8f3bec256c15686fce29a3fdde6d@eucas1p2.samsung.com>
+	<20261231092659.856308-1-ginger.jzllee@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_024147_983609_D98FFA92 
-X-CRM114-Status: GOOD (  53.05  )
-X-Spam-Score: -1.3 (-)
+X-CRM114-CacheID: sfid-20261231_025911_507919_C58BDF5D 
+X-CRM114-Status: GOOD (  21.13  )
+X-Spam-Score: -6.0 (------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,234 +91,89 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Dan
-
-On Fri, Dec 18, 2026 at 09:26:23AM +0000, Daniel Scally wrote:
-> The extensible parameters format defined in the v4l2-isp framework
-> is designed to allow userspace to pass a truncated buffer of params
-> for an ISP, which need not include all of its available configuration
-> settings. This allows heavy configuration like lens shading tables to
-> be passed by userspace to the driver a single time, and subsequent
-> per-frame buffers to be much lighter. This is problematic in the case
-> of suspend or hibernate and resume, in which scenario the hardware
-> will lose all settings, but userspace has no way of knowing that they
-> need to be re-applied.
+On 31.12.2026 10:26, Ginger Li wrote:
+> s5p_mfc_remove() clears ctx->dev of every open file while the video
+> devices are still registered. Everything that runs until they are
+> unregistered finds a NULL pointer:
 >
-> Introduce the concept of a "reset buffer" to v4l2-isp. When a driver
-> initialises the reset buffer through the v4l2-isp framework, each
-> block will be copied to a VB2Q-independent instance of a
-> v4l2_isp_params_buffer. An existing copy of the same block that was
-> already written to the reset buffer will be overwritten. This leaves
-> us with a copy of the last-seen version of each parameters block.
+>   CPU0 s5p_mfc_remove()             CPU1 s5p_mfc_poll()
+>   mutex_lock(&dev->mfc_mutex)
+>   ctx->dev = NULL
+>   mutex_unlock(&dev->mfc_mutex)
+>                                     dev = ctx->dev
+>                                     mutex_lock(&dev->mfc_mutex)
+>                                     -> NULL pointer dereference
+>   video_unregister_device(..)
 >
-> The intention with using the existing v4l2_isp_params_buffer is to
-> facilitate a driver easily using the normal function to apply a
-> params buffer to also apply the reset buffer on device reset.
+> The ioctls and the interrupt handler use ctx->dev in the same way.
 >
-> Signed-off-by: Daniel Scally <dan.scally@ideasonboard.com>
+> In s5p_mfc_remove(), unregister the devices before clearing the ctx->dev
+> pointers. Also disable the interrupt before the pointers are cleared.
+> Let s5p_mfc_poll() directly use video_drvdata() to get the device pointer.
+>
+> Found by an experimental static analyzer for concurrency bugs. The
+> bug was further examined through source-code inspection. The patch is
+> assisted by Claude-Opus-5.6.
+>
+> Fixes: d695c12c57fe ("[media] media: s5p-mfc fix invalid memory access from s5p_mfc_release()")
+> Signed-off-by: Ginger Li <ginger.jzllee@gmail.com>
 > ---
-> Changes in v2:
+>  drivers/media/platform/samsung/s5p-mfc/s5p_mfc.c | 14 ++++++++------
+>  1 file changed, 8 insertions(+), 6 deletions(-)
 >
->         - Dropped the flag to signify that a block should be stored
-> 	  and re-applied. Now all blocks are stored unconditionally
-> 	  provided the reset buffer was initialised. The effect is
-> 	  that the "last seen" version of each block is recorded.
-> ---
->  Documentation/userspace-api/media/v4l/v4l2-isp.rst | 19 +++++++
->  drivers/media/v4l2-core/v4l2-isp.c                 | 65 ++++++++++++++++++++++
->  include/media/v4l2-isp.h                           | 15 +++++
->  3 files changed, 99 insertions(+)
->
-> diff --git a/Documentation/userspace-api/media/v4l/v4l2-isp.rst b/Documentation/userspace-api/media/v4l/v4l2-isp.rst
-> index 8a3f05b5e85fd335e68e349234e2cfe5e7e83099..6bd72c7741816676d22a3197ae72ae6796973a5f 100644
-> --- a/Documentation/userspace-api/media/v4l/v4l2-isp.rst
-> +++ b/Documentation/userspace-api/media/v4l/v4l2-isp.rst
-> @@ -56,6 +56,25 @@ returns an error.
->  Extension to the parameters format can be implemented by adding new blocks
->  definition without invalidating the existing ones.
->
-> +ISP Reset buffers
-> +-----------------
-> +The parameters buffer format described by :c:type:`v4l2_isp_params_buffer`
-> +allows intentionally for userspace to pass a truncated buffer of parameters for
-> +an ISP which does not need to include all of its available configuration
-> +settings. This allows heavy configuration like lens shading tables to be passed
-> +by userspace a single time, and subsequent per-frame buffers to be much lighter.
-> +
-> +In the case of a suspend or hibernate action followed by a system resume this
-> +presents a problem. The hardware will have lost all settings, but userspace has
-> +no way of knowing that they were lost and need to be re-applied.
-> +
-> +The V4L2 ISP framework includes the concept of a "reset buffer". As part of the
-> +validation process, the framework will store the "last-seen" instance of each
-> +configuration block type in an instance of v4l2_isp_params_buffer. Drivers can
-> +then simply re-apply that "reset buffer" using their normal configuration
-> +function when resuming from hibernation with an active stream
-> +
-> +
->  ISP statistics
->  ==============
->
-> diff --git a/drivers/media/v4l2-core/v4l2-isp.c b/drivers/media/v4l2-core/v4l2-isp.c
-> index 925632e1037db18f0948ceb0ce7c652e167516c9..303af7e6be90718212a0534a6a39ef865658d3dc 100644
-> --- a/drivers/media/v4l2-core/v4l2-isp.c
-> +++ b/drivers/media/v4l2-core/v4l2-isp.c
-> @@ -54,6 +54,69 @@ int v4l2_isp_validate(struct v4l2_isp *isp)
->  }
->  EXPORT_SYMBOL_GPL(v4l2_isp_validate);
->
-> +int v4l2_isp_params_init_reset_buf(struct v4l2_isp *isp)
-
-I suggested to do this at init time, but I understand it's an optional
-feature for which users should opt-in, as we would otherwise allocate
-memory for no reason.
-
-I would still strive to do this at init() time instead of asking users
-to call a function for that.
-
-> +{
-> +	isp->params.reset_buf = devm_kzalloc(isp->dev, isp->params.max_size,
-> +					     GFP_KERNEL);
-> +	if (!isp->params.reset_buf)
-> +		return -ENOMEM;
-> +
-> +	isp->params.reset_buf->version = V4L2_ISP_PARAMS_VERSION_V0;
-> +
-> +	return 0;
-> +}
-> +EXPORT_SYMBOL_GPL(v4l2_isp_params_init_reset_buf);
-> +
-> +static void v4l2_isp_params_update_reset_buf(struct v4l2_isp *isp,
-
-'_params_' here it's fine maybe as this only applies to paramters
-
-nit: I would use the term 'snapshot' for whatever refers to this
-'most recent version of the isp parameters' buffer. The fact you use
-it for reset handling is a bit orthogonal imho.
-
-> +					     const struct v4l2_isp_params_block_header *block,
-> +					     const struct v4l2_isp_params_block_type_info *info)
-> +{
-> +	struct v4l2_isp_params_buffer *buffer = isp->params.reset_buf;
-> +	struct v4l2_isp_params_block_header *new_block;
-> +	struct v4l2_isp_params_block_header *old_block;
-> +
-> +	/*
-> +	 * If the reset buffer was never initialised then the driver didn't ask
-> +	 * us to handle this and we can just do nothing.
-> +	 */
-> +	if (!buffer) {
-> +		dev_dbg(isp->dev, "Reset buffer is not initialised\n");
-
-If this is an expected condition, there is no reason to debug it
-
-> +		return;
-> +	}
-> +
-> +	v4l2_isp_params_for_each_block(buffer, old_block) {
-> +		if (old_block->type != block->type)
-> +			continue;
-> +
-> +		memcpy(old_block, block, block->size);
-> +		return;
-> +	}
-> +
-> +	/*
-> +	 * If we didn't find an existing stored copy for the given block type
-> +	 * then we simply add it to the end of the array.
-> +	 */
-> +	new_block = (struct v4l2_isp_params_block_header *)
-> +		&buffer->data[buffer->data_size];
-> +
-> +	/*
-> +	 * This looks awkward! We're memcpy()ing with block->size but setting
-> +	 * new_block->size with info->size. The reason is that the source buffer
-> +	 * might have only contained the block header rather than a full block.
-
-Empty line
-
-> +	 * In that case, we need to only memcpy() the amount of space that it
-> +	 * actually used in the source buffer.
-
-	 * In that case, we need to only memcpy() the amount of space that it
-	 * actually used in the source buffer but advance the header
-         * pointer of the full block size.
-
-> +	 *
-> +	 * In future though userspace might queue a buffer with a full block for
-> +	 * the same block type. If we only reserved here enough space for the
-> +	 * header then things would need to be rearranged in the reset buffer.
-> +	 * Much easier to just reserve enough space for the full block right
-> +	 * away.
-
-And maybe you can drop this additional paragraph with the above
-suggestions.
-
-
-> +	 */
-> +	memcpy(new_block, block, block->size);
-> +	new_block->size = info->size;
-> +	buffer->data_size += new_block->size;
-> +}
-> +
->  int v4l2_isp_params_validate_buffer_size(struct v4l2_isp *isp,
->  					 struct vb2_buffer *vb)
+> diff --git a/drivers/media/platform/samsung/s5p-mfc/s5p_mfc.c b/drivers/media/platform/samsung/s5p-mfc/s5p_mfc.c
+> --- a/drivers/media/platform/samsung/s5p-mfc/s5p_mfc.c
+> +++ b/drivers/media/platform/samsung/s5p-mfc/s5p_mfc.c
+> @@ -1027,7 +1027,7 @@ static __poll_t s5p_mfc_poll(struct file *file,
+>  				 struct poll_table_struct *wait)
 >  {
-> @@ -170,6 +233,8 @@ int v4l2_isp_params_validate_buffer(struct v4l2_isp *isp, struct vb2_buffer *vb,
->  		if (info->block_validate && info->block_validate(dev, block))
->  			return -EINVAL;
->
-> +		v4l2_isp_params_update_reset_buf(isp, block, info);
+>  	struct s5p_mfc_ctx *ctx = file_to_ctx(file);
+> -	struct s5p_mfc_dev *dev = ctx->dev;
+> +	struct s5p_mfc_dev *dev = video_drvdata(file);
+
+s5p_mfc_poll nukes a few lines later if video_drvdata() returns NULL, so this change doesn't help much...
+
+>  	struct vb2_queue *src_q, *dst_q;
+>  	struct vb2_buffer *src_vb = NULL, *dst_vb = NULL;
+>  	__poll_t rc = 0;
+> @@ -1458,12 +1458,19 @@ static void s5p_mfc_remove(struct platform_device *pdev)
+>  
+>  	v4l2_info(&dev->v4l2_dev, "Removing %s\n", pdev->name);
+>  
+> +	timer_shutdown_sync(&dev->watchdog_timer);
+> +	cancel_work_sync(&dev->watchdog_work);
 > +
->  		block_offset += block->size;
->  		buffer_size -= block->size;
+> +	video_unregister_device(dev->vfd_enc);
+> +	video_unregister_device(dev->vfd_dec);
+> +
+>  	/*
+>  	 * Clear ctx dev pointer to avoid races between s5p_mfc_remove()
+>  	 * and s5p_mfc_release() and s5p_mfc_release() accessing ctx->dev
+>  	 * after s5p_mfc_remove() is run during unbind.
+>  	 */
+>  	mutex_lock(&dev->mfc_mutex);
+> +	disable_irq(dev->irq);
+>  	for (i = 0; i < MFC_NUM_CONTEXTS; i++) {
+>  		ctx = dev->ctx[i];
+>  		if (!ctx)
+> @@ -1473,11 +1480,6 @@ static void s5p_mfc_remove(struct platform_device *pdev)
 >  	}
-> diff --git a/include/media/v4l2-isp.h b/include/media/v4l2-isp.h
-> index 5f13651b53d3c06fc676b32826daa68ad77b5cf6..4cd1f088f030e524553f4962c44a398ee27eb4eb 100644
-> --- a/include/media/v4l2-isp.h
-> +++ b/include/media/v4l2-isp.h
-> @@ -72,6 +72,8 @@ struct v4l2_isp_params_block_type_info {
->   * @dev: pointer to the &struct device associated with the ISP
->   * @params: sub-struct holding data related to the V4L2 ISP parameters
->   * @params.types_info: pointer to array of params block information structs
-> + * @params.reset_buf: pointer to a buffer containing a copy of any block
-> + *		      flagged as needing re-application on device reset
-
-The flag is gone as far as I can tell
-
->   * @params.num_block_types: number of possible params block types
->   * @params.max_size: maximum size in bytes of the data member of
->   *		     &struct v4l2_isp_params_buffer
-> @@ -88,6 +90,7 @@ struct v4l2_isp {
->
->  	struct {
->  		const struct v4l2_isp_params_block_type_info *types_info;
-> +		struct v4l2_isp_params_buffer *reset_buf;
->  		size_t num_block_types;
->  		size_t max_size;
->  	} params;
-> @@ -104,6 +107,18 @@ struct v4l2_isp {
->   */
->  int v4l2_isp_validate(struct v4l2_isp *isp);
->
-> +/**
-> + * v4l2_isp_params_init_reset_buf - Init a buffer to store device reset data
-> + * @isp: pointer to the &struct v4l2_isp to allocate the buffer for
-> + *
-> + * This function allocates memory for &struct v4l2_isp.params.reset_buf, which
-> + * is intended to be populated with the "last seen" copy of each parameter block
-> + * queued by userspace.
-> + *
-> + * @return 0 on success, -ENOMEM on failure
-> + */
-> +int v4l2_isp_params_init_reset_buf(struct v4l2_isp *isp);
-> +
->  /**
->   * v4l2_isp_params_validate_buffer_size - Validate a V4L2 ISP buffer sizes
->   * @isp: the driver's &struct v4l2_isp pointer
->
+>  	mutex_unlock(&dev->mfc_mutex);
+>  
+> -	timer_shutdown_sync(&dev->watchdog_timer);
+> -	cancel_work_sync(&dev->watchdog_work);
+> -
+> -	video_unregister_device(dev->vfd_enc);
+> -	video_unregister_device(dev->vfd_dec);
+>  	v4l2_device_unregister(&dev->v4l2_dev);
+>  	s5p_mfc_unconfigure_dma_memory(dev);
+>  
 > --
-> 2.43.0
+> 2.46.0
 >
->
+Best regards
+-- 
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
+
 
