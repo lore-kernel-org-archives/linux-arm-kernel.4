@@ -2,32 +2,32 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30179606A6B3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A19E1606A685
 	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 23:47:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Akg/pM6W
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Tsa2FT54
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=xpDUkRoNFzRQh3usuV4AoEH7n9m+oEz2MSyu0nkxT1M=; b=Akg/pM6W/GwA7W
-	niCcIhAEC3lW0SXnds9PKPapRfi1m/nCVwVITCXAdv6hYb9gO6nseyb/1LHUA5bKRamT9nm12vGsy
-	ullmlN/gESbYYmgH7LGjxncFyy4ZNCJxWifuTHIyaxebLAFVHsXUVHUgyTYmw/kjyT0A0Gj7zqYOs
-	Xtzf7VMu/nQwYk3D+tJszGT1VjA1OBtrfLTRAyPp8gaCR4k3MIXZK2iSftvLCZfn8Vr+UGgvfhAIS
-	2/OtGunUQBLEnhclc/XMfQ7mC48VOoZhmJ3aCt7HcRn9FiFZKNHPCEzXtHzqxvtBQiPjcX9gCW54T
-	Xu2RNY1PBE8y1/SYxxhA==;
+	List-Owner; bh=7HKKSJygzdFNywuYCdQEZSwzzHfDQY5SkwKDJp/5Yng=; b=Tsa2FT54AgJZyM
+	VYRjIa3BUqAlArJbimiRY/AyXyoccnD/Af5Pu1cfwYhi0qQebl8yTbwjzvPLwvDQrJ8dRl5SZ78G3
+	8aY4e/5q3cB+kX5P9RT4sq7KaNcq/QfTyFCj82yvtcDs4bpbekS/Ip32a1OWbbCwxEu7zp71nGPIf
+	iX6GCw4z724FCI/C+zQrpTd91eJIdNw9u5ckVUa6BKdqgU2cOb4txk5JL2OFq/4Ti4lb2cEekCeo0
+	wU0vFFvRpgVmRn2GECuHwfsbGOJY1X5BWbdcbaIU78YuHSSmpY5SUEgRFFMg68Bzn8cWa4F6Kyvx8
+	WK8sMmvmc7v/UiA9K07A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjPrf-00000000ds7-3Fqm;
+	id 1xjPrf-00000000drw-2l8y;
 	Thu, 31 Dec 2026 23:47:23 +0000
 Received: from mail.erikinkinen.fi ([172.234.120.78])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjPqe-00000000dFZ-2OQ7;
+	id 1xjPqe-00000000dFL-1Pgy;
 	Thu, 31 Dec 2026 23:46:22 +0000
 Received: from toolbx (91-152-59-168.elisa-laajakaista.fi [91.152.59.168])
-	by mail.erikinkinen.fi (Postfix) with ESMTPSA id 2382620229;
+	by mail.erikinkinen.fi (Postfix) with ESMTPSA id 06BE320228;
 	Thu, 31 Dec 2026 23:46:13 +0000 (UTC)
 From: Erik Inkinen <erik.inkinen@erikinkinen.fi>
 To: Matthias Brugger <matthias.bgg@gmail.com>,
@@ -39,9 +39,9 @@ Cc: Conor Dooley <conor+dt@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	linux-mediatek@lists.infradead.org
-Subject: [PATCH 10/10] arm64: dts: mediatek: Add Volla Phone X
-Date: Fri,  1 Jan 2027 01:46:02 +0200
-Message-ID: <20261231-mt6763-initial-v1-10-5511d03af302@erikinkinen.fi>
+Subject: [PATCH 09/10] arm64: dts: mediatek: Add Volla Phone
+Date: Fri,  1 Jan 2027 01:46:01 +0200
+Message-ID: <20261231-mt6763-initial-v1-9-5511d03af302@erikinkinen.fi>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi>
 References: <20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi>
@@ -49,8 +49,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_154620_761305_79DF8880 
-X-CRM114-Status: GOOD (  14.77  )
+X-CRM114-CacheID: sfid-20261231_154620_528010_4517B2D7 
+X-CRM114-Status: GOOD (  14.47  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -70,41 +70,42 @@ X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Describe the MT6763V-based Volla Phone X (Yggdrasil X) with 4 GiB of
-single-channel LPDDR3. Enable UART0 for the serial console.
+Describe the MT6763V-based Volla Phone (Yggdrasil) with 4 GiB of
+dual-channel LPDDR4X. Enable UART0 for the serial console.
 
 Reserve 256 KiB for Arm Trusted Firmware. The bootloader supplies
 the RAM size and the remaining reservations, which depend on the
 firmware version.
 
-The boot firmware uses a different cluster power-up call than the
-original Volla Phone. Expose only the first four CPUs until we can
-verify that PSCI alone can start the second cluster.
+The stock firmware stalls in PSCI CPU_ON when starting the first CPU
+in the second cluster without a separate power-up call. Omit that
+cluster, its CPUs and its L2 cache so Linux can start the first four
+cores using PSCI alone.
 
 Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
 ---
  arch/arm64/boot/dts/mediatek/Makefile         |  1 +
- .../dts/mediatek/mt6763-volla-yggdrasilx.dts  | 48 +++++++++++++++++++
+ .../dts/mediatek/mt6763-volla-yggdrasil.dts   | 48 +++++++++++++++++++
  2 files changed, 49 insertions(+)
- create mode 100644 arch/arm64/boot/dts/mediatek/mt6763-volla-yggdrasilx.dts
+ create mode 100644 arch/arm64/boot/dts/mediatek/mt6763-volla-yggdrasil.dts
 
 diff --git a/arch/arm64/boot/dts/mediatek/Makefile b/arch/arm64/boot/dts/mediatek/Makefile
-index b26a09808dd0..24fb73bdf471 100644
+index a86fb313b1a9..b26a09808dd0 100644
 --- a/arch/arm64/boot/dts/mediatek/Makefile
 +++ b/arch/arm64/boot/dts/mediatek/Makefile
-@@ -2,6 +2,7 @@
+@@ -1,6 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0
  dtb-$(CONFIG_ARCH_MEDIATEK) += mt2712-evb.dtb
  dtb-$(CONFIG_ARCH_MEDIATEK) += mt6755-evb.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt6763-volla-yggdrasil.dtb
-+dtb-$(CONFIG_ARCH_MEDIATEK) += mt6763-volla-yggdrasilx.dtb
++dtb-$(CONFIG_ARCH_MEDIATEK) += mt6763-volla-yggdrasil.dtb
  dtb-$(CONFIG_ARCH_MEDIATEK) += mt6779-evb.dtb
  dtb-$(CONFIG_ARCH_MEDIATEK) += mt6795-evb.dtb
  dtb-$(CONFIG_ARCH_MEDIATEK) += mt6795-sony-xperia-m5.dtb
-diff --git a/arch/arm64/boot/dts/mediatek/mt6763-volla-yggdrasilx.dts b/arch/arm64/boot/dts/mediatek/mt6763-volla-yggdrasilx.dts
+diff --git a/arch/arm64/boot/dts/mediatek/mt6763-volla-yggdrasil.dts b/arch/arm64/boot/dts/mediatek/mt6763-volla-yggdrasil.dts
 new file mode 100644
-index 000000000000..cd3bc47e7f3e
+index 000000000000..17818a1cc3f6
 --- /dev/null
-+++ b/arch/arm64/boot/dts/mediatek/mt6763-volla-yggdrasilx.dts
++++ b/arch/arm64/boot/dts/mediatek/mt6763-volla-yggdrasil.dts
 @@ -0,0 +1,48 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/* Copyright (c) 2026 Erik Inkinen <erik.inkinen@erikinkinen.fi> */
@@ -114,8 +115,8 @@ index 000000000000..cd3bc47e7f3e
 +#include "mt6763.dtsi"
 +
 +/*
-+ * The stock firmware provides a separate cluster power-up call.
-+ * Keep cluster 1 out of the CPU map until PSCI can start it alone.
++ * The shipped firmware requires a separate cluster power-up sequence.
++ * PSCI CPU_ON alone hangs when bringing up the first CPU in cluster 1.
 + */
 +/delete-node/ &cluster1_map;
 +/delete-node/ &l2_1;
@@ -125,8 +126,8 @@ index 000000000000..cd3bc47e7f3e
 +/delete-node/ &cpu7;
 +
 +/ {
-+	model = "Volla Phone X";
-+	compatible = "volla,yggdrasilx", "gigaset,gx290", "mediatek,mt6763";
++	model = "Volla Phone";
++	compatible = "volla,yggdrasil", "gigaset,gs290", "mediatek,mt6763";
 +	chassis-type = "handset";
 +
 +	aliases {
