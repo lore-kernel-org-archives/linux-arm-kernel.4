@@ -2,88 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D586606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C56B3606A684
 	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 09:10:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IYEdQ7sz;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aHF+lt84
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R4Y2X1UD;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jTe0Dmfu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=dmShS457zT5KBZwe8Uq5z5tA7zT6mCrmG7HrKk1Ryvg=; b=IYEdQ7sz/6H3VZYZ1GLp97m1je
-	9TRv8Gv+J3a++PKjYEpQOchZIAUBC+80wQdhRfsAfEMKrjiAV7KAF3u+Du7ztSjLEIE4hQEjXo0ou
-	cjREOSPcKSkcK65cSWqF/rRgll49/+xCo0bYOm3F11IYRDbDczytKD7bUcxyfzSMoOGVesp927JPz
-	x2q0ZUDtkOdcGzzhL9kTAr4+WsGMEeolo/8ykdF7Fhsa8eMvjOOenlGsli/iM+b11zv7P682kIX69
-	gO9yW0sWczUKoYDJ0HuAt4ab9CjPgVNZRhN2vqdJKrbB799MmktxdTV6QFt+OdORwx77M4qsk+JlL
-	0VWQA18w==;
+	bh=M1h3Bwbk+16YVc74N0EMaX8/baBX2M7f3bDqN7a/lwU=; b=R4Y2X1UDYDG0WgCT6xNKEiL1Le
+	C7iyA6Aqp1dH1j9q9ygBPDDkw8Cuq2hRTy97bZKThyeXr6rjCHq4eW6jQdNSHzFAY3NLLEdZ5CaM6
+	6i4pbu/rZezNGqHZnmzxpW3FFIbUGMcCgYhz8dngo5BYuxfs4Ne4S72h0x6kCtEMzlnGXOcoXOBxE
+	vj1fA1zniyNKydhoTZR8M80uqXYRAdy85uMvrJO7FtjSmeDkpekcPN8OdmAwG9wK50GXkzZ8Jqsm1
+	a2Nf76XTs1OYe486yTu0TfqK44xEodXFWfyYCqQGwJBmQIMstfz8F008MEYLRIv08KNY6voTVuAVG
+	YD4UD2vQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjCAZ-000000075ym-1Kto;
+	id 1xjCAZ-000000075yu-1t9i;
 	Thu, 31 Dec 2026 09:09:59 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjCAX-000000075yK-1NLj;
+	id 1xjCAX-000000075yM-3wFx;
 	Thu, 31 Dec 2026 09:09:57 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B63BE42B88;
-	Thu, 31 Dec 2026 09:09:56 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 3DABB4371F;
+	Thu, 31 Dec 2026 09:09:57 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798708196;
-	b=oEctGc498jb850o2zXwyqD0mMGar8yKvxNOI3xi+EsKGqoFVmv2D2/ps2Rj82tleT7aK
-	 3F5qvZaUMV804bCG+T466vxnZ1l7mIrIPaTCV6JJKNL6kw/199rP7HQemMaOWQbKD/Uyx
-	 kdEUxV59N1VMVWMgyQBRWiDUIi81rTVin+u9A64kllDGQME81/n5dNZxl6tDFpdEDIf79
-	 VseUKZoK2Ap6pQQiFMWFieOfzaycryY+ElGL5taj2lYsS222oEnXMCbcizZ6t7S7QzxVv
-	 WPQ01Lux5Sk2da/bUtSf0r7OvoZpuI8mzbJRKKAKOeeXgNDwqQphC07ZT+KZND02ApQ==
+	t=1798708197;
+	b=DmjrK7uoY084M4BTBMxEyjhPgJVHmUvS5hhaQSQhyWpNqVnFfPdpmUh9yNzzF8HfFEX6
+	 /n4i5hykfBWHhworr4CDSV1fnvIzhIBn/LTHqBfLs9BcW1AeZASxy+mg/PuD7mZSen9QF
+	 LZdCOfvhD98+pUHO2kUtpzrp0kFwxwIiOs9Lp+b2XlaA3PdopQTyy3tkg2bRJ6/gGCQMM
+	 g6MKoVvjZ8tig7Ihf+t8QmT1aqX2xqXVD0m6j86/8FMe96fFZjrmm4gjs0FUrGQn/kFSw
+	 y5l8qwWGTJoVXSEcryUeRazO/6Lpr1LsaW6UX0vqjEWgJFk96CjklacaK9Gp6G1SCtw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798708196;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=dmShS457zT5KBZwe8Uq5z5tA7zT6mCrmG7HrKk1Ryvg=;
-	b=xGXq0AG/8cETSH0n6T3AJOkaK7TMCM+GD1OAyo+SPq2TfFHvzIGpk0N2U0nyFrKqw7pm
-	 ZkmY3+gTl1uHBUMu2mMpmaCE2oivhUu8mCnptRCGKZTE8t7faGS5RGCUrD9gwQ268hc8Z
-	 IlzW5SDi1inwQUEN/KU+sqQAF48RjE3m12TV5h46Fb07fmZTfKimHIZUnw9zbaDvAAoY2
-	 qEm6lyVVy9//TJBSTVQacs85XjSjrrTypXlxdBXcDIX6omUU2rfp4CJt3IqxItTymtui2
-	 j/FGUw3ejNOGFeKzJLI6qC2dLanpcRP6HZGrerS6e0VHzwrsA3Wh4Tu9Lyz7iVoMj3g==
+	c=relaxed/relaxed; t=1798708197;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=M1h3Bwbk+16YVc74N0EMaX8/baBX2M7f3bDqN7a/lwU=;
+	b=PITTHP9s9ScSrW6SUDSTYuNT/KfYP86aHEXjuHewnyFqQxowShjDR2WeEuXaLwtwxYvP
+	 W0faO8aq/0fjuBT8CoirElb90S/VPg8cqIeANUbLVZADHYUA8mErOIofhBLS6BHD24hiu
+	 Db13wPz4f8MF1YzOBxtTRjKJemLqzZd26UtTX11HrT83hyONZ/pLtYrR1yZ0o0Vrie1S9
+	 AVvAUeEVIsBC2+9DTPcYJu7P+8RBhwXQuNkbPQCVukjNft4AYb7q0fePzftpPHz9BJ0hn
+	 WxdQT0zsBKzWzwCtpDEGgt8LYJ4HBndbz0x3Q+lE5PsCawv/YLXlZ2fTyhp5Sq1dKGQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1BFC91F000DB;
+	by smtp.kernel.org (Postfix) with ESMTPS id 832091F000DA;
 	Thu, 31 Dec 2026 09:09:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798708196;
-	bh=dmShS457zT5KBZwe8Uq5z5tA7zT6mCrmG7HrKk1Ryvg=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=aHF+lt8478Nht4/JGK+Tgd/e/m5BPlkp9OclK99W2a5VOqdCzXeTwxbV3WyQltrVp
-	 qRc3AakMRhT36MJlw19gShA8KPyuhCtd3MpZS0M0h7azeu520eaJqVHIDAnTqtUlDC
-	 jb8nrIP1EJe/jTVXPzJT4d/Cc2dDQtA0t2Y3iqdo2A4dAWrzXUHQjiQ7KNhh8acRB1
-	 TaeqrZsIqKcwmV8/OYbpMRRAZhalCaSJIGDz4wy5ekjDc+iLxIWScKBruK05f+4bOA
-	 8r35EKCaZFOzdfhdAWxD2BiH5rPboWg334fGH51m+saRt1638F7Nne79Keh2RUNu1z
-	 +C4I/qRTYhmeQ==
+	s=k20260515; t=1798708197;
+	bh=M1h3Bwbk+16YVc74N0EMaX8/baBX2M7f3bDqN7a/lwU=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=jTe0Dmfu48UHzbPRXsIZSfkWyzhvlrapMROYoIlpfqDx3MEnqA83fMY6WK1bXKvUM
+	 m6usIRWSCuDu4b8bVoLtrUlItN43gSzcCsBos0zqg5dHaRDzUoTi+Ts5MUO2KG8Rn+
+	 n6Z8dwHJQXHvbM3zSPjriWamfSKVEcPuaxy89z682eTKVUYG3KhrW2VTCngHBSqQLO
+	 sztkq1FOmmDhmOAUYiJvxxasWaNGGKv+YngZI4UJTbMvpZG+lWcN3iKjJoDRRzOKZg
+	 GnK7F2bIRS35ehJj8V8K28CfX0CLF2ntSZxZwvcdUP+CeqkRO/wKJYkn+TlfDscGme
+	 VvtMLlIoHrHYA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 706B958E08;
-	Thu, 31 Dec 2026 09:09:55 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0E6D758E0C;
+	Thu, 31 Dec 2026 09:09:56 +0000 (UTC)
 From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Subject: [PATCH net 0/2] net: dsa: mt7530: two fixes for the TBF offload
-Date: Thu, 31 Dec 2026 09:09:52 +0000
-Message-Id: <20261231-mt7530-tbf-net-v1-0-782ad4fb1fc8@gmail.com>
+Date: Thu, 31 Dec 2026 09:09:54 +0000
+Subject: [PATCH net 2/2] net: dsa: mt7530: keep the rate limit of a
+ replaced TBF qdisc
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM2wrCMBBEf6Xss4u5YCP+ivQhSTc2glGyqwil/
- 25i32aGM2cFppqJ4TKsUOmTOT9LK/owQFx8uRHmuXUwyozaWI0PcSerUELCQoLeuTQqd7bKEbT
- Tq1LK37/wCg2AaR/5He4Upas6FjwThupLXPoUqIUji6/SzbBtP6iLHEGZAAAA
-X-Change-ID: 20261231-mt7530-tbf-net-a77f6078307e
+Message-Id: <20261231-mt7530-tbf-net-v1-2-782ad4fb1fc8@gmail.com>
+References: <20261231-mt7530-tbf-net-v1-0-782ad4fb1fc8@gmail.com>
+In-Reply-To: <20261231-mt7530-tbf-net-v1-0-782ad4fb1fc8@gmail.com>
 To: "Chester A. Unal" <chester.a.unal@arinc9.com>, 
  Daniel Golle <daniel@makrotopia.org>, Andrew Lunn <andrew@lunn.ch>, 
  Vladimir Oltean <olteanv@gmail.com>, 
@@ -96,16 +94,17 @@ Cc: Matthias Brugger <matthias.bgg@gmail.com>,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  Gleb Pesin <dormancygrace@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798708194; l=1158;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798708194; l=2977;
  i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=O2bBEaBoGWKNNZkINd1wVt8vG67Pis77TqUb2S16Zw4=;
- b=kmDiyKiNGtATyEHur/lbJLk/8X/ndIwabOwcLGWXhB5SzyNXr4tP8jom9dXOGW7UD6DbJHAn3
- ZDQ2o+p0JnYBx+NvmnM82jOrb5UBxUb0rUU2riMvtlDN0qjOE9755KF
+ bh=mZKllcFSxlJS0h9Ak2SMf/yRtU8KxNieQUOhwNG8j7U=;
+ b=hCz/P/gRk6tRB9UZ2xs+VfDAlx53GDf9v5IofOvWUFU0DQuIXPn0MCktEtI8TxivK0KJJ/pQk
+ vTeGitcRJiBCS4m9nZK2WtwAppLNY0Y/EmzBOiICARKET0BAj/p4HoW
 X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
  pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
 X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
  auth_id=1799
 X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -117,46 +116,94 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Reply-To: dormancygrace@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Two fixes for the TBF qdisc offload of the MT7530 family, both found
-on a ZBT-Z8102AX (MT7981B with MT7531AE).
+From: Gleb Pesin <dormancygrace@gmail.com>
 
-Patch 1: on MT7531 the token bucket mode is selected by another bit
-than on MT7530, and without it a port is limited to about 13 Mbit/s
-whatever the configured rate is.
+When a TBF qdisc at the root of a port is replaced by one with
+another handle, the new qdisc is set up before the old one is
+destroyed. The offload takes the destruction for the removal of the
+limit and disables the one that the new qdisc has just programmed.
+The qdisc is still shown with its rate, but frames that the switch
+forwards by itself are no longer limited.
 
-Patch 2: replacing the qdisc by one with another handle removed the
-limit that the new qdisc had just programmed.
+On a ZBT-Z8102AX (MT7981B with MT7531AE), with 600 Mbit/s of UDP
+routed to lan1 through the hardware flow table:
 
-Both were tested on that board on net/main, with and without the
-patches; the numbers are in the changelogs. MT7988 is changed by
-patch 1 on the strength of the vendor switch utility alone. No other
-switch of the family was at hand.
+  tc qdisc add dev lan1 root handle 1: tbf rate 100mbit ...
+      register 0x0c35c20f, 95.3 Mbit/s
+  tc qdisc replace dev lan1 root handle 2: tbf rate 100mbit ...
+      register 0x0000470f, about 596 Mbit/s
 
-Claude (Fable 5.2) assisted with the analysis and the changelogs.
+three times out of three. With this patch the second command leaves
+0x0c35c20f in the register and 95.3 Mbit/s, also three times out of
+three, and deleting the qdisc or replacing it by a pfifo removes the
+limit.
 
+Remember the handle of the qdisc that programmed the limit and ignore
+the destruction of any other.
+
+Claude (Fable 5.2) assisted with the analysis and the changelog.
+
+Fixes: 2e570cd187e3 ("net: dsa: mt7530: Add TBF qdisc offload support")
+Cc: Lorenzo Bianconi <lorenzo@kernel.org>
+Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 ---
-Gleb Pesin (2):
-      net: dsa: mt7530: select the token bucket mode on MT7531
-      net: dsa: mt7530: keep the rate limit of a replaced TBF qdisc
+ drivers/net/dsa/mt7530.c | 7 +++++++
+ drivers/net/dsa/mt7530.h | 2 ++
+ 2 files changed, 9 insertions(+)
 
- drivers/net/dsa/mt7530.c | 10 ++++++++++
- drivers/net/dsa/mt7530.h |  4 ++++
- 2 files changed, 14 insertions(+)
----
-base-commit: 32e1a480465c3651c2afcf064910df15726ba5c6
-change-id: 20261231-mt7530-tbf-net-a77f6078307e
+diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
+index 07c4751566d9..f41a2e604631 100644
+--- a/drivers/net/dsa/mt7530.c
++++ b/drivers/net/dsa/mt7530.c
+@@ -3342,10 +3342,17 @@ static int mt753x_tc_setup_qdisc_tbf(struct dsa_switch *ds, int port,
+ 	switch (qopt->command) {
+ 	case TC_TBF_REPLACE:
+ 		rate = div_u64(p->rate.rate_bytes_ps, 1000) << 3; /* kbps */
++		priv->ports[port].tbf_handle = qopt->handle;
+ 		fallthrough;
+ 	case TC_TBF_DESTROY: {
+ 		u32 val, tick;
+ 
++		/* A qdisc that replaces this one is set up before this one
++		 * is destroyed. Leave its limit alone.
++		 */
++		if (qopt->handle != priv->ports[port].tbf_handle)
++			break;
++
+ 		regmap_update_bits(priv->regmap, MT753X_GERLCR, EGR_BC_MASK,
+ 				   EGR_BC_CRC_IPG_PREAMBLE);
+ 
+diff --git a/drivers/net/dsa/mt7530.h b/drivers/net/dsa/mt7530.h
+index fd87a15e216a..6897f65809a9 100644
+--- a/drivers/net/dsa/mt7530.h
++++ b/drivers/net/dsa/mt7530.h
+@@ -823,6 +823,7 @@ struct mt7530_fdb {
+  * @pm:		The matrix used to show all connections with the port.
+  * @pvid:	The VLAN specified is to be considered a PVID at ingress.  Any
+  *		untagged frames will be assigned to the related VLAN.
++ * @tbf_handle:	Handle of the TBF qdisc that last set the egress rate limit
+  * @sgmii_pcs:	Pointer to PCS instance for SerDes ports
+  * @stats:	Cached port statistics for MDIO-connected switches
+  */
+@@ -831,6 +832,7 @@ struct mt7530_port {
+ 	bool isolated;
+ 	u32 pm;
+ 	u16 pvid;
++	u32 tbf_handle;
+ 	struct phylink_pcs *sgmii_pcs;
+ 	struct rtnl_link_stats64 stats;
+ };
 
-Best regards,
---  
-Gleb Pesin <dormancygrace@gmail.com>
+-- 
+2.53.0
 
 
 
