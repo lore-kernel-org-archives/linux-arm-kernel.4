@@ -2,70 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 550EF606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 17:45:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0716F606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 17:46:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oEqjkv/G;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VBzUegDJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=licsnBlk;
+	dkim=pass (2048-bit key) header.d=sartura.hr header.i=@sartura.hr header.a=rsa-sha256 header.s=sartura header.b=FT8n17Bg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=u+jMgNF2SGdS7W9UqZzFeBW7iN9Z4R4bEgjO5lnBb7A=; b=oEqjkv/G2OafKL
-	3BAxl329X/IyxGGhfjtkzpyDuwZh2AyZDbCdNqBfqy4cYkHYgIwlQTV4Dsi7zhBqL8uwsl4OpOnvm
-	g13eUHMvezy+PyFpaZZ5974SzozdgnEVswPI3TEOAE/KL9+cJpK+KBzmPruGuMhk7LgFcVbpe+U70
-	kmxbx2jhGYEUaVZxFefqeb0QbWdKKodWxIInKvHypMqXqCKPXRKWgdsdp1ccWbxhLUzvjw550hSrR
-	cYmUUj9ibxAk4RO+WWjgABWArw5XVQIRTt6plutKRiiy00mXHQo0j6vbkWPlXRM5KVf+bBXcnziMs
-	Gv23AFDgb1nVtQirJ1kQ==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=lXUcU2EVNvWUDmoWek0ggT9XHrx9UUiPgZ94f9Y3GN0=; b=licsnBlkCAWxwLI1NwPyY8lNH9
+	tlbAcO7c8k/+8aJloV+LF8dRpsaMy6IYrWn35AOxnFBHwvVgg/EM75aCBLCT12pPn73fFqersHhW/
+	g/J2gmUxY8CMpxQimnMxHp/gEeD3vm9y7wSt+Z/CXvcQoe+I1pNxWGhwjXlMPY73fbcSFyrV63iIH
+	gBrOhga86BSXIsLWtlf3XWXohR3nCfzYNJqUbibhdZAPqdYVZEsGWQs+T2rTi0zHPFJlnZDkZZyqp
+	4RehNn/F890sjwu7dCo4M6eBeKYTnUxffVC6JJW+rEBHFvTxDdQSqX9001gdkjghdpVt3iAr+40Gr
+	QhALbLPw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjKDc-00000000Meb-2yPq;
-	Thu, 31 Dec 2026 17:45:40 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjKDa-00000000Me0-0OQj;
-	Thu, 31 Dec 2026 17:45:39 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F369B497;
-	Thu, 31 Dec 2026 09:45:32 -0800 (PST)
-Received: from [10.211.55.3] (unknown [10.57.83.112])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 98C663F85F;
-	Thu, 31 Dec 2026 09:45:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798739135; bh=7kNlK3HlE3ppJmAJWJjXDxqWXu7siyxqBJCQLj7UmYI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=VBzUegDJEzmTpiLKWwuzeRLU8hd/jXRHg0Z1wO/Su103j9vWrMcp8ueuAN8SVw649
-	 koNTSEx51gKdtsqyez5h64F/nOJPfVyHDmMzgSOlsAuQexus/fwvGNmXYmHu0Bgodh
-	 ILzCjpV6sdL8IAAeWQgX0wSEbwe9QUHQ4wacCTdY=
-Message-ID: <8f328f4d-7a11-4150-b5b7-56ac64735c87@arm.com>
-Date: Thu, 31 Dec 2026 17:45:28 +0000
+	id 1xjKE9-00000000Mlv-003M;
+	Thu, 31 Dec 2026 17:46:13 +0000
+Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
+	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
+	id 1xjKE6-00000000Mkq-2vJN
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 31 Dec 2026 17:46:12 +0000
+Received: by mail-wm1-x332.google.com with SMTP id 5b1f17b1804b1-4bf48982fa0so5409755e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 31 Dec 2026 09:46:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=sartura.hr; s=sartura; t=1798739169; x=1799343969; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lXUcU2EVNvWUDmoWek0ggT9XHrx9UUiPgZ94f9Y3GN0=;
+        b=FT8n17BgREmajyLdpDw5bLmOmO/Lte7HBgOLyyM1+qhjk20pq50pAwcceyqke2L3v4
+         /Km4WEW8V4NVmCrEOq2XrrHv+dPfFNMVm+5kaNAnuRkd7qyaSuLpxUj4/2Ps7eUGoIsl
+         Fb3RxmsXin5uCDMWQXL4rJOzf8NqiSnvPyn4j8unBCKo/Hh5c2AvNRTFu8wodmmkEuy8
+         czf/bwqI+AL6pJzXDyO/a/Cwu2rL9D2+d8/2Ab5UZyoHnPwe/6DCHr4/tEDrE4lMSQcL
+         tMppAlSO1odbmKdSYOPyaYeKdNdUjTLSWZFN50htd443y/5TYPLPt0+4UDpt00tE0IPP
+         SO5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798739169; x=1799343969;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lXUcU2EVNvWUDmoWek0ggT9XHrx9UUiPgZ94f9Y3GN0=;
+        b=OUSkNReDmLRSl/ar1zN9HNJNjmajmNTmqZMi8MDfOvDl+nlpp+YVpOc9UlzyzLpL6F
+         3n78YzzVRuQReph81zMUBuuEX/lEAsBD9lnFBJi9KDXurZIf0iOy1h8hcwK1MXDgW0GE
+         Puj3AvWpDLtqX6lt3Mn2bfUyeBzytZQI4zqzfM6LloNUrrImwHNvhBATvXz607RQgPXu
+         0EPtBACAh3CMnWJgMSZdfkCbVXTpe/IKiReElDJUUoDM7X/22urzHKa6vz84Sj/PGCh1
+         wNC7RwH7uH/hlFviAGUL4rAchbFfKGIQX2IS/II448+watY6PXq3BaE49TXVYUh4gyke
+         wBMQ==
+X-Forwarded-Encrypted: i=1; AL+hErF1FPAV0crymD/CSmij6nZx5E/bmwYBhw/RfnMhPDhaRoTSaEua1gDin9HwnJy/ubiRxKuNzhHn62lXM1doqGnF@lists.infradead.org
+X-Gm-Message-State: AB4q+uGEZcSgLBD+r/zhLi5xX4kbBeo++27G5qatB2f/Tejrk+xKVA6y
+	WnuYlp0IGnqIsyac18BW91ywWe1HJm3atM075PFCWTcRtbWjEMQuito/gxugZKDkMs0=
+X-Gm-Gg: AZFdTZdi7H4FLZ4OA2RHbEzHN5Hn9m7Jw0pdHUb+mMAAglIwJwo7xZhAyLH1clFvpf8
+	3RLjL7NFOrryKWr8Hv/VL1oSXYITfw+ryl02ex58T7x05U/Ffd0vZD+zCHFXD8wGGTjN3mlCYxh
+	zFnTCRv/i9lkZw64W3Km/RiANilW6w1u3U9EP/Sog2WWE8lZUJ3yWtKoMgzkac99x3Aj8hbnrik
+	+YOi2b4jA650p7IkWcjFN3FxTbogs7zPP1QL+YrnlbOlKTFXf7ygtsK0HEJXV5qMNfpsho2HgQW
+	PU67XEvnrUx64+CTYF340HVU8O5b+8h8DvTGL50TzGgGh8yyq0GLGDAcL8mj0h0pvdCiivEYzHW
+	Kb4gB/USyDj1KH5V0stysqY/6npzNgeTQFZP0ShFUOUkrUVtorR9NGHXTlScxcG+F5dQjCh735y
+	8OIPfgFsMUBVfyeLaayu0ulOniwUos06tpSmEnakO3SVefr2z0b9riiF65sgmagRAG92Jv3m8hg
+	/huiPs13lgC5aed/vorzlPnwk23O23biLfrJb79npn5TUVEUCwQdvGqej39xlEffB0QGRMtrWbn
+	WznkYUEj408O21433FeSmPhGNIyW9XSOEK77xfY81lrhxA0hamn3Qx9VTHzRYZ9Xz1va1voAkW1
+	BRHFIoelZpWjJMmXtygvOPxMUvAF2YgIptoAOd2v83IiucIPTvtwOVjvqz11gNXa8S0G1vuPvkY
+	DePpA3KaFvNOirc7ld4p7TADZgbeMtOg40H12y0RZrmGxw
+X-Received: by 2002:a05:600c:6a90:b0:4bd:b9c9:550 with SMTP id 5b1f17b1804b1-4bdcf8bfdbfmr340754005e9.33.1798739168827;
+        Thu, 31 Dec 2026 09:46:08 -0800 (PST)
+Received: from threadripper-fedora-workstation (d-zg2-125.globalnet.hr. [213.149.37.125])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm954853875e9.5.2026.12.31.09.46.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 09:46:08 -0800 (PST)
+From: Robert Marko <robert.marko@sartura.hr>
+To: ulfh@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	nicolas.ferre@microchip.com,
+	alexandre.belloni@bootlin.com,
+	claudiu.beznea@tuxon.dev,
+	aubin.constans@microchip.com,
+	ehristev@kernel.org,
+	adrian.hunter@intel.com,
+	linux-mmc@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Cc: luka.perkov@sartura.hr,
+	Robert Marko <robert.marko@sartura.hr>
+Subject: [PATCH v3 0/5] mmc: sdhci-of-at91: add LAN969x support
+Date: Thu, 31 Dec 2026 18:45:05 +0100
+Message-ID: <20261231174601.1011498-1-robert.marko@sartura.hr>
+X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Thunderbird Daily
-Subject: Re: [RFC PATCH v2 00/25] resctrl: Introduce named allocation policies
-To: Yunhui Cui <cuiyunhui@bytedance.com>, tony.luck@intel.com,
- reinette.chatre@intel.com, james.morse@arm.com
-Cc: Dave.Martin@arm.com, babu.moger@amd.com, fustini@kernel.org,
- tglx@kernel.org, mingo@redhat.com, bp@alien8.de,
- dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com,
- shuah@kernel.org, skhan@linuxfoundation.org, corbet@lwn.net,
- rdunlap@infradead.org, brendan.higgins@linux.dev, david@davidgow.net,
- raemoar63@gmail.com, x86@kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org,
- linux-kselftest@vger.kernel.org, kunit-dev@googlegroups.com,
- linux-doc@vger.kernel.org
-References: <20261223033920.69380-1-cuiyunhui@bytedance.com>
-Content-Language: en-US
-From: Ben Horgan <ben.horgan@arm.com>
-In-Reply-To: <20261223033920.69380-1-cuiyunhui@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_094538_298326_90820EF3 
-X-CRM114-Status: GOOD (  42.55  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261231_094610_758336_D6B8A343 
+X-CRM114-Status: GOOD (  11.55  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,250 +111,79 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Yunhui,
+This series adds support for the two SDMMC controllers in the Microchip
+LAN969x family. It also enables the onboard eMMC storage on the EV23X71A
+evaluation board.
 
-On 23/12/2026 03:38, Yunhui Cui wrote:
-> This series lets resctrl control groups select named allocation policies.
-> Multiple groups can use the same resource settings while retaining
-> independent task and CPU assignments and monitoring.
-> 
-> Motivation
-> ----------
-> 
-> Resctrl normally uses the same ID to identify a control group and index
-> its hardware allocation settings. Consider an MPAM controller that
-> accepts 256 request PARTIDs and has 32 internal entries. Giving each
-> group its own entry limits the number of groups to 32, even when several
-> groups need identical settings. PARTID narrowing lets those groups
-> retain distinct request IDs and share an internal entry.
-> 
-> From RFC v1 to v2
-> -----------------
-> 
-> RFC v1 separated group IDs from hardware entries. A group could use a
-> private entry on a controller it configured and the default entry on
-> another controller. Each explicit allocation still used a private
-> entry on the affected controller. [1]
-> 
-> Ben Horgan pointed out that allocating an entry on a write to the
-> existing schemata file could make that write fail when entries ran out.
-> He proposed exposing the settings separately and letting users choose
-> which groups share them. V2 introduces an opt-in interface for that
-> choice. [2]
+The LAN969x SDMMC controller uses the same internally generated base clock
+layout as SAM9X60. However, gating its clocks during runtime suspend leaves
+the controller unable to complete software resets or stabilise its internal
+clock. This behaviour is similar to the "GCLK cannot be stopped" erratum
+documented for SAMA7G5 in Microchip DS80001016.
 
-Thanks for considering my comments.
+Use Claudiu Beznea's clock management changes to keep the LAN969x SDMMC
+clocks enabled across runtime suspend, while preserving the existing
+behaviour on SAMA5D2 and SAM9X60.
 
-> 
-> [1] https://lore.kernel.org/all/20261130022929.71748-1-cuiyunhui@bytedance.com/
-> [2] https://lore.kernel.org/all/e07e9a89-318a-4d16-9d73-6f2e29c37e54@arm.com/
-> 
-> Named allocation policies
-> -------------------------
-> 
-> The -o policy mount option exposes named policies under policies/ and
-> groups that select them under policy_groups/. A policy uses the
-> existing schemata format. A group can select several policies, with each
-> resource and domain pair specified by at most one selected policy.
-> 
->     /sys/fs/resctrl (-o policy)
->     |
->     +-- policies/
->     |   +-- cache/schemata           L3:1=f;2=f
->     |   `-- bandwidth/schemata       MB:0=60
+Describe both controllers using the fabric clock for the bus interface and
+their respective generated clocks for the controller core. Use clock rates
+suitable for the supported SD and eMMC modes, including 8-bit eMMC DDR on
+the EV23X71A.
 
-How many L3 resctrl domains and MB resctrl domains are in your example system? The resctrl domains for L3 and MB are
-both identified by the L3 cache ids and so have the same number of domains. If the MB resource is backed by the same
-MPAM class as the L3 resource then they necessarily have the same intPARTID mapping and so it doesn't seem right for
-them to have different policies. MB may be backed by a separate MPAM class from L3 only if there is a single L3
-instance.  Once NODE scope is introduced [1] then MB_NODE and L3 resources will be able to have different numbers of
-domains.
+Tested on LAN969x hardware with an 8-bit eMMC operating in DDR mode.
 
-For MPAM the scope and domain together, rather than the resource and domain, determine which mapping is used. Once we
-can distinguish MB_L3 and MB_NODE then we can consider having different policies for them.
+Signed-off-by: Robert Marko <robert.marko@sartura.hr>
 
-I think the policy files could do with some more structure rather than just allowing any domain and resource. Otherwise
-it could be quite difficult for the user to know what can go in the file and if a new file with a given set of resources
-and domains can be created.
+Changes in v3:
+* Replace the preparatory clock management patch with Claudiu Beznea's
+  implementation.
+* Adapt LAN969x support to the new clock management implementation.
+* Drop the SAM9X60 fallback from the binding and both SDMMC nodes.
+  Sashiko flagged that older kernels would gate the LAN969x clocks.
+* Drop the EV23X71A QSPI patch, which has already been merged.
+* Add no-sd and no-sdio properties to the eMMC node.
+* Drop leading zeros from the SDMMC register sizes.
+* Collect Reviewed-by tags.
+* Rebase onto next-20261229.
 
-Perhaps info/policies/<scope>/<domain>/<policy_name>/schemata? This is in info/ so it can't be confused with a control
-group.
+Link to v2:
+https://lore.kernel.org/all/20260907132617.1198548-1-robert.marko@sartura.hr/
 
-On creation of <policy_name> the schemata file would have all the controls with that scope populated with defaults. It
-would be simpler to not have domain in this hierarchy but there has been talk of supporting systems where the properties
-of the controls differ between caches and so different domains would need different policies. If we consider a setup
-where multiple controls per resource are supported [2] then this could look something like:
+Changes in v2:
+* Add driver support for the LAN969x SDMMC controller.
+* Add a preparatory option for controllers that must keep clocks enabled.
+* Restore capabilities and presets without unbalancing clock enable counts.
+* Use the fabric clock for the SDMMC bus interface clock.
+* Configure SDMMC1 with an exact 50 MHz generated clock.
+* Keep the SDMMC nodes ordered by unit address.
+* Remove the unnecessary maximum-frequency property.
+* Retain Conor Dooley's Acked-by on the binding patch.
+* Rebase onto next-20260904.
 
-Here there are two L3 instances and a single memory node. Both have MAX bandwidth controls. The default policy for each
-scope domain is shown in a schemata file at info/policies/<scope>/<domain>.
+Claudiu Beznea (1):
+  mmc: sdhci-of-at91: disable selectively clocks on pm runtime
 
-info/policies/L3/0/schemata: L3_MIN:0
-                             L3_MAX:128
-                             L3:FFFF
-			     MB_L3_MAX:256
+Robert Marko (4):
+  dt-bindings: mmc: atmel,sama5d2-sdhci: add LAN969x compatible
+  mmc: sdhci-of-at91: add LAN969x support
+  arm64: dts: microchip: lan969x: add SDMMC nodes
+  arm64: dts: microchip: ev23x71a: enable eMMC
 
-info/policies/L3/0/other/schemata: L3_MIN:50
-                                   L3_MAX:75
-                                   L3:FF0F
-	                           MB_L3_MAX:132
-info/policies/L3/0/...
+ .../bindings/mmc/atmel,sama5d2-sdhci.yaml     |  1 +
+ arch/arm64/boot/dts/microchip/lan9691.dtsi    | 22 +++++++
+ .../boot/dts/microchip/lan9696-ev23x71a.dts   | 12 ++++
+ drivers/mmc/host/sdhci-of-at91.c              | 61 +++++++++++++-----
+ 4 files changed, 81 insertions(+), 15 deletions(-)
 
-info/policies/L3/1/schemata: L3_MIN:0
-                             L3_MAX:128
-                             L3:FFFF
-                             MB_L3_MAX:256
-info/policies/L3/1/other/schemata: L3_MIN:60
-                                   L3_MAX:66
-                                   L3:F0FF
-                                   MB_L3_MAX:256
-info/policies/L3/1/...
-
-info/policies/NODE/0/schemata: MB_NODE_MIN:0
-                               MB_NODE_MAX:256
-
-info/policies/NODE/0/other/schemata: MB_NODE_MIN:40
-                                     MB_NODE_MAX:200
-info/policies/NODE/0/...
-
-
->     |
->     +-- policy_groups/
->     |   +-- g1/policy                cache bandwidth
->     |   `-- g2/policy                cache
->     |
->     `-- ordinary/schemata            per-group settings
-> 
-> Editing cache updates both groups. Editing bandwidth updates only g1.
-> Omitted settings use the defaults. A group can clear its selection by
-> writing "default" to its policy file.
-> 
-> Ordinary groups continue to configure their own allocations through
-> schemata. Selecting policies or editing a policy in use can return
-> ENOSPC if the operation requires a free hardware entry.
-
-I still think this kind of -ENOSPC behaviour for "ordinary" groups is undesirable. Even if it is hidden behind a mount
-option. Also, the distinction between ordinary groups and policy groups seems overly complicated to me. I'd hope that we
-can keep to just one kind of control group. Can we make the only difference between new control groups that support
-indirect configuration and the current control groups just be different schemata in the schemata files. Users will need
-to learn about new schemata anyway with the introduction of multiple controls per resource [2]. These new schemata could
-be named something like POLICY_<scope> for a system with PARTID narrowing supported and enabled at the L3 and MB but not
-at L2 the schemata in the control groups could look like:
-schemata: L2_MAX:0=128;1=85 # works as normal
-          L2_MIN:0=0;1=0
-          L2:0=FF;1=FF
-          POLICY_L3:0=;1=other # domain 0 uses the default policy and domain 1 a user chosen policy
-	  POLICY_NODE:0=other # a user chosen policy for the only domain
-
-My thoughts are all from an MPAM point of view and I don't know how this would adapt to RISC-V.
-
-[1] https://lore.kernel.org/linux-arm-kernel/20260831172245.42253-1-fenghuay@nvidia.com/
-[2] https://lore.kernel.org/lkml/b06e1fc2-87f1-4004-8102-c8cc8928345c@intel.com/
-
-Thanks,
-
-Ben
-
-> 
-> Architecture support
-> --------------------
-> 
-> On hardware with direct indexing, each group gets its effective
-> settings at its own CLOSID.
-> 
-> On Arm MPAM, an MSC shares its request-to-internal PARTID mapping table
-> across its narrowing RISs. A resource component can span multiple
-> MSCs, which must use the same internal index for that component. The
-> driver groups the linked components and MSCs into a policy scope.
-> Each scope selects its internal index independently.
-> 
-> The diagram follows g1's request PARTID across the two L3 domains in
-> the example. MSC A and MSC B use entry 7 in scope A. MSC C uses entry 5
-> in scope B.
-> 
->                        g1 (request PARTID 32)
->                                     |
->                    +----------------+----------------+
->                    v                                 v
->     + - - - - - - - - - - - - - - +   + - - - - - - - - - - - - - - +
->     : Scope A (L3 domain 1)       :   : Scope B (L3 domain 2)       :
->     : MSC A   32 -> 7             :   : MSC C   32 -> 5             :
->     :   +-- RIS 0                 :   :   `-- RIS 0                 :
->     :   `-- RIS 1                 :   :                             :
->     : MSC B   32 -> 7             :   :                             :
->     :   `-- RIS 0                 :   :                             :
->     + - - - - - - - - - - - - - - +   + - - - - - - - - - - - - - - +
-> 
-> Where g1 and g2 have identical effective settings within a scope,
-> their request PARTIDs can select the same entry. Editing their shared
-> cache policy can update both groups' mappings. The driver prepares
-> the entries and saves the affected mappings before changing them.
-> It verifies the writes before publishing the new bindings and attempts
-> to restore the previous mappings if a write fails.
-> 
-> RISC-V CBQRI controllers with RCID mapping could use the same resctrl
-> interface in a follow-up.
-> 
-> Reviews and feedback are welcome.
-> 
-> Yunhui Cui (25):
->   resctrl: Prepare CLOSID selection for policy groups
->   resctrl: Introduce named allocation policies
->   resctrl: Extend the CLOSID range for policy groups
->   resctrl: Allow groups to select multiple named policies
->   resctrl: Support named policies on direct-indexed hardware
->   resctrl: Enable named policies with -o policy
->   resctrl: Report errors when group allocation reads fail
->   arm_mpam: Record MSC request PARTID limits and RIS entry counts
->   arm_mpam: Build policy scopes for shared PARTID mapping tables
->   arm_mpam: Use the smallest internal PARTID count in each scope
->   arm_mpam: Set the request PARTID limit for policy groups
->   arm_mpam: Add a per-scope allocator for policy entries
->   arm_mpam: Bind a request PARTID to a policy entry
->   arm_mpam: Write policy settings to internal PARTID entries
->   arm_mpam: Unbind a request PARTID from a policy entry
->   arm_mpam: Reset and restore policy state on MSC hotplug
->   arm_mpam: Map one request PARTID across multiple policy scopes
->   arm_mpam: Read and write allocation settings using the mapped PARTID
->   arm_mpam: Reuse entries with matching policy settings
->   arm_mpam: Map multiple request PARTIDs in one update
->   arm_mpam: Wire up named resctrl allocation policies
->   Documentation: resctrl: Document named allocation policies
->   selftests: resctrl: Add a test for combining named policies
->   resctrl: Add KUnit tests for named policies
->   arm_mpam: Add KUnit tests for policy entries and PARTID mappings
-> 
->  Documentation/filesystems/resctrl.rst         |   58 +
->  drivers/resctrl/mpam_devices.c                | 1422 +++++++++++++++--
->  drivers/resctrl/mpam_internal.h               |   65 +
->  drivers/resctrl/mpam_resctrl.c                |  478 +++++-
->  drivers/resctrl/test_mpam_devices.c           |  898 +++++++++++
->  fs/resctrl/.kunitconfig                       |    7 +
->  fs/resctrl/Kconfig                            |   12 +
->  fs/resctrl/Makefile                           |    2 +-
->  fs/resctrl/ctrlmondata.c                      |   45 +-
->  fs/resctrl/internal.h                         |   32 +-
->  fs/resctrl/monitor.c                          |   28 +-
->  fs/resctrl/policy.c                           |  976 +++++++++++
->  fs/resctrl/policy_test.c                      |  865 ++++++++++
->  fs/resctrl/rdtgroup.c                         |  172 +-
->  include/linux/resctrl.h                       |   42 +
->  tools/testing/selftests/resctrl/policy_test.c |  301 ++++
->  tools/testing/selftests/resctrl/resctrl.h     |    6 +-
->  .../testing/selftests/resctrl/resctrl_tests.c |   16 +-
->  tools/testing/selftests/resctrl/resctrlfs.c   |   49 +-
->  19 files changed, 5171 insertions(+), 303 deletions(-)
->  create mode 100644 fs/resctrl/.kunitconfig
->  create mode 100644 fs/resctrl/policy.c
->  create mode 100644 fs/resctrl/policy_test.c
->  create mode 100644 tools/testing/selftests/resctrl/policy_test.c
-> 
-> base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+-- 
+2.98.0
 
 
