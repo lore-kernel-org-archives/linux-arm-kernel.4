@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E082606A692
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 14:15:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1822606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 14:15:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UIx6VF39;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nKDCHW3U
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=15HeIinK;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VOh3GIup
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=ERPqsCnjbbCfiUGk2TMymEExOjMLJF4vHo8/F7MKvmw=; b=UIx6VF39vI7GW9FD9Yxjo68lk4
-	DAKOD5Ngc9qHhr4g1TIS5MdrH5S3dhWk+2h690d5y6aJXRhDrvlTo68TS1KiSoR9Ila/s+8iDPn6w
-	+ITTShN3wWLXTB4nbCqGFX+90IAQnG7EGI+uKZ1Q6Thv7modNkLE8FLCUQjBQzKMu/RspiCGiBSXe
-	z+2YFSnpdlkfdvGYf7jjRcePVNBCG4oCHLUspqJjUFPEHTeEayM7O6Lb8eubp9StM0B9KFmvIF7IG
-	wuTrMgrBQlZ4rr45V1vy5gyErNkgavSJpFmrzWltle/pH6LEZ0Ekle4pnZzTaS3wjAvIMtDbWFvLM
-	vE3+zqcw==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=AtMwx2l1qOjCCXMDKkKEgMnuK8SIPANMJj2AuBW596w=; b=15HeIinKu36AWS
+	1Q/1TA1jrCmlODgRLCpTvF3M2pLpgYqnrRpdUT8mrcUmdOMKiTn0XkfBYEOxuZnP3LnNLNSU8EqpK
+	IkZPZ++mgq5FsqcN6/ZsBhoahkktldA8fNSbEQmP91LAZnvgPOKPgbDBDpLHAsip+KaOqiY5ClZWb
+	YBQaK8iOtz1qJsXM5mN5X7u97xEIvjbbB7iPyFnyfo9ex+PqE1Ogznc5x1IFuR+zUvz36D2G8ZZ5O
+	Oj2JnoiM6GXv4FfJ4Afuus/dnEZgKZqbCKe7e6BuOxaG3ThMKOqyt2QW+sxAcs79f5HwroxdPYGU1
+	Cn/bNvIcq9w/y2oIwxZw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjGvn-00000000AwS-27vR;
-	Thu, 31 Dec 2026 14:15:03 +0000
-Received: from mail-pj1-x1030.google.com ([2607:f8b0:4864:20::1030])
+	id 1xjGvx-00000000AzA-2VT0;
+	Thu, 31 Dec 2026 14:15:13 +0000
+Received: from mail-pj1-x102f.google.com ([2607:f8b0:4864:20::102f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjGvl-00000000Aw0-2Hs3
+	id 1xjGvo-00000000Awf-2ZH2
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 31 Dec 2026 14:15:03 +0000
-Received: by mail-pj1-x1030.google.com with SMTP id 98e67ed59e1d1-3bb81a06d39so3833506a91.2
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 31 Dec 2026 06:15:00 -0800 (PST)
+	Thu, 31 Dec 2026 14:15:05 +0000
+Received: by mail-pj1-x102f.google.com with SMTP id 98e67ed59e1d1-3bcb3cd4095so2034515a91.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 31 Dec 2026 06:15:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798726500; x=1799331300; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ERPqsCnjbbCfiUGk2TMymEExOjMLJF4vHo8/F7MKvmw=;
-        b=nKDCHW3Uo2bj5WC0408c+B7upHT10RlTp36NbIzvAHWf/VfazwE2CQNNssVSyPqWw7
-         0f3D2m8j/7CgjwpKmXSJ58Cp5rD6DEYDNbD7KORw8HnKZ7ryu3p9O378LfrT/Z5WlESq
-         k1QQ+ldSxf5vmajnBiPrdTzBKSSK7JMbjWNzTahome3Fhp163SmzcB/huL5jx6uXVnYm
-         xY/1maePJLUoqQEVBsfkY2BadwvNq4sGm21Dk81LOgOuLj++olyXNbqJe3tqsU8lq8GV
-         IakhmNyZidMKf8mKw6YUHmFcIG91fYHYhbwlCe8s4x9/lOLmTDsuU5N0pgSgrnjBFba4
-         kXbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798726500; x=1799331300;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798726503; x=1799331303; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ERPqsCnjbbCfiUGk2TMymEExOjMLJF4vHo8/F7MKvmw=;
-        b=r6jlDgB4M6eDSc25E/QlTnI79nhVOCItdQkjDubT7s76UT3I0m00sbTbY3rhjMITBK
-         CgEONs6qZbjSwvznIL5vAK4ekkEadFAI+SO0mDzOewH8rGjB5dhQ7fncrByP7FCwY/Mh
-         J5iLOqim+rvrtWS/34+JpSwj1+zoFDo20udpyECqVznhUzwNVmfsconqAAv3ZcKvBp9m
-         427eYPm3Ss+duk2ghfZbd0CAT/WEVUH/4pkz9mTqr4lEVdXhtc3leyrvvcbHciCvAVWG
-         wdliJE6yC25Niz+5n0UbrL8igoIp9X6gcRmkhWvgVv6nbYcgshmngKbNR7N5qPME/ea6
-         Fa0w==
-X-Forwarded-Encrypted: i=1; AL+hErGMUyrcx7jBD2xScDl5kjVSkFB/OPHebYZnRLm9GOO1YtiYi4LJV5QoSpPD8jXEHY+54zNH4XxO5GtHmhPfnID5@lists.infradead.org
-X-Gm-Message-State: AB4q+uGZSKeIHFcNQlCn3JIoEi/3k1DTbI2LnbHKZYGBSQu29oD/WVdb
-	MSb7QC4tpfjovD4hA4rF2YueltqZzf91P51Pj4eT19NfvbJ9+wq+JmIi
-X-Gm-Gg: AZFdTZc9tmQiEbHYgvTVj3DhRzO05mhRRjQRVdl2lS+3kaQ+f9+uIbFWeF60Gla+U7t
-	umF9qvJsw1JdhgtWGW/DF2mWX2A4Ojlf/i4+nno2YUj+g/GJi1mEx7PLTK2Pp0bP261wqWzzMh4
-	jThde/roxZ8KxcvEgWCzRHkoZNrpjATCjgixTeo4Fk3nKm8Q3GQaJUGAwiCgw4xFqHEv4vBQXnq
-	59Z8bab5uF6GT8S1vRFVkkfqrUuGSNQjvDA+b020wcIf78iAp1dRrwbdglpvdhvnOoBW6paJdxD
-	DDHCX5/J1clWBNm//m2DneLZ3WHDJ1FuUdITdSIpZM34Kj9/IUKE/1HfoNAmB0nlThyc6OcrDVc
-	UGTETJxQ/n1i4EtuBiFkoevTkfcv8djXZrot5FIK8E1rrsW4SGxPPpVUIWAM6pEJYYklhLeUR0P
-	tDVBRojL/xssE8JREAXmpjM4kj8cWvJHRqiv90VK9rCmPs32URgn4rm15jMQKVuc9FNL85AaIR1
-	GNlE6dbA1ufxp7wyDGXdeLt+jVelxILhMlaYU+9LLYBRwbDt67hcszVxdmwoUkubIP1foqUl88d
-	9m3i/5gY4PiFEQJyKEIxcNLYmFmmCpzdEcQmtCwGMIKc5BoLyJ/d2HKrvk7fdlgoKk2HcglOq54
-	j5oRdFgzKzjlXGu0KvvNsl5SM+fGntBy1LE1K2fEPwtIWpA==
-X-Received: by 2002:a17:90b:5210:b0:3bb:ec78:d09 with SMTP id 98e67ed59e1d1-3bbec783a45mr19302486a91.36.1798726500070;
-        Thu, 31 Dec 2026 06:15:00 -0800 (PST)
+        bh=AtMwx2l1qOjCCXMDKkKEgMnuK8SIPANMJj2AuBW596w=;
+        b=VOh3GIup7hUrAcmfkH5X8Rkjct1cGaK524lcUkNV0uXN8EwuysLLmP3KAZ79LCpPrg
+         Kl3DqlsgM7LOly482SclB7lqh79O0MgBdgVy2DIMwaVg1KnpFtJMFlgc7kHRcHNhf6dP
+         JjsWVaW1/Hq61Ifmf9dmaev0FdzjrZZFwC3NTrQEWwcSClAvxGu/YT2aujg03cu1blL1
+         dPSS3Aj8s3weErSVuyLpYBClAfgY+/hnDtkElBfYQ5oOgYIThXOCZIawKAPlyX0Xmtkf
+         SOuRJozzzFV8ODHftgh2Z9nn+SSdYRTO1/mkKD8k3o6DywBFD39mlvfHi1RkB9zdb2Ce
+         /xXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798726503; x=1799331303;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AtMwx2l1qOjCCXMDKkKEgMnuK8SIPANMJj2AuBW596w=;
+        b=GXWKxaEkZJXz71mzZ5gQV25LUSVKZQnWtgbeD1VIcAM6QdadYiw+Bsob2fdv75tWAN
+         PCEgpX8CEaR/oMpWV2ml+L4JLDbLMSf4FUGfAGM1Mindx6OSlT0orzNL4c5p9hzmpz0p
+         938/4cYMUQ34HY++H9D/wsr9LKF70AI0XfbhLaHcxifQFvno68nkB8EdoYAQ+488/Vos
+         NuqcP5W0PPpQv1dzbTh47+U2ugn08JuTKo4caXElyjnIZYwaI35V7uhEsZw7OM/iopbn
+         eWUYh9ncYYjxYZxKMUYh64nnA5ByIrueMy3gGSjJ8Ks5sGsRcwSoCt4rxhOrfnfjaLnH
+         SeRQ==
+X-Forwarded-Encrypted: i=1; AL+hErGEjjSewsfZstlZzfqBNvwD27gq5LGrAvxrUHP2wwkWc9yVnY1kMzwYQEMKb2kWJ4oH9mT5lnoT+8w55SE856O+@lists.infradead.org
+X-Gm-Message-State: AB4q+uHwM1y93ige2d5Tfhf4/bFIg7x/YjOpquaz1SWdKq9cJzQMtOyi
+	2+NP43c9oOlaSc5IctMz9w8cAOIDqgfhb2S2/qbiHbyUeMQRH7QiQm62
+X-Gm-Gg: AZFdTZfbqqk5pIURUzjHmM6l+Qgg1G7hlLuH0SnvTuAErQ67N2aMIWHoJAfr05l02YE
+	8Vza2NrvBF7yt2+lgq7YSggPnz6rLCB54zLAiLXLrNFGqyPrVgwhnf6L36FUx8V8ck3FvTziQ6o
+	DPLCfSW2VZN10jszhiMiE7Ik6sPsFeubYclCSK1x5Q7TsFf61V/XjfH+LywKhp7cijVhM9oL6o9
+	TqkZSc2/cKcYlbXeziOCKyCiBSKuG0tJ3bMfEnqaJjSGAIZttYeZkBmNKsxacLIDPR7H4UwpaJG
+	/d21qnK7JgLMuHzhZMYeY0xhfxTAu8jNiKct4Qw7wJ1TfQkwPL98GDr8pItNeIsb1tTrAHB7n71
+	QB68ivX4ACUoQi+ia9SKUowj1q2hIcEzjxLhSgmzmoHIWZw1szfK6OJ8yOoAwNbFHRVfzm2j/H/
+	rAGBsP20tUVNoMiu7ZmSsmGruHKTpsUc2/tXzWFPLCbMondH/j6t7YA2D2ofTo4dlb6mi3O8Ew5
+	AyCME4vREuazT+qRh4NBiI9WQKpa19Xig+JBRq4yDtiR+Cgl3tvUgfn83ZWprjmdap4jur/E6Ma
+	eTRt8ALk22ILqgRFOHFGcG3H4FQ2X03ottfDMHI7hQ5KkOPCRlUJUM8Go4HANhdIaVYjEZmURWW
+	yhp3WqJRKbyeqoVBb2xHimj8pGdqQRmO9lhG+liYED4P8/A==
+X-Received: by 2002:a17:90a:d88b:b0:3bb:b46f:3421 with SMTP id 98e67ed59e1d1-3bbbb7c3679mr23801211a91.36.1798726503548;
+        Thu, 31 Dec 2026 06:15:03 -0800 (PST)
 Received: from peterbmc.dhcpserver.bu9bmc.local (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb830e7970sm58087308a91.15.2026.12.31.06.14.56
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb830e7970sm58087308a91.15.2026.12.31.06.15.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 06:14:59 -0800 (PST)
+        Thu, 31 Dec 2026 06:15:03 -0800 (PST)
 From: Peter Yin <peteryin.openbmc@gmail.com>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -90,17 +90,21 @@ Cc: devicetree@vger.kernel.org,
 	linux-aspeed@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org,
 	Peter Yin <peteryin.openbmc@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>
-Subject: [PATCH v2 0/2] ARM: dts: aspeed: add Facebook Baliisland BMC
-Date: Thu, 31 Dec 2026 22:12:52 +0800
-Message-ID: <20261231141254.3381544-1-peteryin.openbmc@gmail.com>
+	Andrew Lunn <andrew@lunn.ch>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: [PATCH v2 1/2] dt-bindings: arm: aspeed: add Facebook Baliisland BMC
+Date: Thu, 31 Dec 2026 22:12:53 +0800
+Message-ID: <20261231141254.3381544-2-peteryin.openbmc@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261231141254.3381544-1-peteryin.openbmc@gmail.com>
+References: <20261231141254.3381544-1-peteryin.openbmc@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_061501_587760_C38A64A8 
-X-CRM114-Status: GOOD (  10.45  )
+X-CRM114-CacheID: sfid-20261231_061504_651854_26A09FAA 
+X-CRM114-Status: UNSURE (   8.64  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -120,39 +124,26 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds device tree bindings and initial device tree support
-for the Facebook Baliisland BMC platform based on the ASPEED AST2600 SoC.
+Add compatible string for Facebook Baliisland BMC based on AST2600.
 
-Changes in v2:
-- Patch 1/2: Add Acked-by from Krzysztof Kozlowski.
-- Patch 2/2:
-  - Drop redundant max-speed = <1000> on mac0 and clarify rgmii-rxid
-    comment and commit message per Andrew Lunn's review.
-  - Rename standby-power-regulator to generic regulator-1v8-standby.
-  - Remove unused mac2 RMII3 node and conflicting GPIOC0/GPIOD3 names.
-  - Switch i2c1-i2c15 clock-frequency to bus-frequency for i2c-aspeed.
-  - Add mctp-controller on i2c4 CX8 NIC mux child buses.
-  - Drop idle-state = <1> on i2c-mux-pdb to avoid mid-transfer NACK on
-    downstream linking board CPLD.
-  - Add linking board LTC4287 HSC (0x46, 100 uOhm), FRU EEPROM (0x56),
-    and two Delta Q54SW120A7 bricks (0x65, 0x66) under i2c_pdb_linking.
-  - Relocate fan board and linking board I2C aliases from i2c20-25 to
-    i2c60-65.
-
-Link to v1: https://lore.kernel.org/all/20261211102821.1874867-1-peteryin.openbmc@gmail.com/
-
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Peter Yin <peteryin.openbmc@gmail.com>
+---
+ Documentation/devicetree/bindings/arm/aspeed/aspeed.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-Peter Yin (2):
-  dt-bindings: arm: aspeed: add Facebook Baliisland BMC
-  ARM: dts: aspeed: baliisland: add Facebook Baliisland BMC
-
- .../bindings/arm/aspeed/aspeed.yaml           |    1 +
- arch/arm/boot/dts/aspeed/Makefile             |    1 +
- .../aspeed/aspeed-bmc-facebook-baliisland.dts | 1245 +++++++++++++++++
- 3 files changed, 1247 insertions(+)
- create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-baliisland.dts
-
+diff --git a/Documentation/devicetree/bindings/arm/aspeed/aspeed.yaml b/Documentation/devicetree/bindings/arm/aspeed/aspeed.yaml
+index 0c53ed2bf420..2522bdc0dc4b 100644
+--- a/Documentation/devicetree/bindings/arm/aspeed/aspeed.yaml
++++ b/Documentation/devicetree/bindings/arm/aspeed/aspeed.yaml
+@@ -86,6 +86,7 @@ properties:
+               - asus,ast2600-kommando-ipmi-card
+               - asus,x4tf-bmc
+               - facebook,anacapa-bmc
++              - facebook,baliisland-bmc
+               - facebook,bletchley-bmc
+               - facebook,catalina-bmc
+               - facebook,clemente-bmc
 -- 
 2.43.0
 
