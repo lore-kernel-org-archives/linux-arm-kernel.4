@@ -2,92 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93D01606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 17:44:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 550EF606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 17:45:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=p2xvyOvp;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MLqjSof9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oEqjkv/G;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VBzUegDJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=UF4KhMns+Hzwb7s74sexCf7P7So4qGW4vAq9ukqjHFI=; b=p2xvyOvpmHCJu+yQCEihgMfPT8
-	rq0HUT5Me9Leec5R39kuCPnzSIvBzT7Q1gi5z+VHOMP6sszik2n09/19fzpa2utVHShP9Jh4emHLI
-	Lf06kOQLphiqaq4MLhakfZKaYqspVYfqK1bSXRQwPTodf6y8NqrP5gweXXCtxbHydwcEqSSvBmhKG
-	0iBSNt5XKmzthFJhbZyZDG5z+JFv3D8B3IFGLfZZU25RlZx4nFeWbs3xMt9gnJCCX+Vb8I8h3+43C
-	uGRDiFEBIqT23N/2b5w5AQ8QoCKZevVfAzFerUPUc810IrbpQi22akKvlcz58NgvqzkEsUqrYr/JN
-	QmYIIHBg==;
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=u+jMgNF2SGdS7W9UqZzFeBW7iN9Z4R4bEgjO5lnBb7A=; b=oEqjkv/G2OafKL
+	3BAxl329X/IyxGGhfjtkzpyDuwZh2AyZDbCdNqBfqy4cYkHYgIwlQTV4Dsi7zhBqL8uwsl4OpOnvm
+	g13eUHMvezy+PyFpaZZ5974SzozdgnEVswPI3TEOAE/KL9+cJpK+KBzmPruGuMhk7LgFcVbpe+U70
+	kmxbx2jhGYEUaVZxFefqeb0QbWdKKodWxIInKvHypMqXqCKPXRKWgdsdp1ccWbxhLUzvjw550hSrR
+	cYmUUj9ibxAk4RO+WWjgABWArw5XVQIRTt6plutKRiiy00mXHQo0j6vbkWPlXRM5KVf+bBXcnziMs
+	Gv23AFDgb1nVtQirJ1kQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjKCD-00000000MVf-2DTa;
-	Thu, 31 Dec 2026 17:44:13 +0000
-Received: from mail-dl1-x122a.google.com ([2607:f8b0:4864:20::122a])
-	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjKCB-00000000MUl-19Vs
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 31 Dec 2026 17:44:12 +0000
-Received: by mail-dl1-x122a.google.com with SMTP id a92af1059eb24-1a2761c69fbso16559045c88.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 31 Dec 2026 09:44:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798739050; x=1799343850; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UF4KhMns+Hzwb7s74sexCf7P7So4qGW4vAq9ukqjHFI=;
-        b=MLqjSof9zv9Seh/dZuhGF1qIRPSTE80QXiXl6KibaT4vj70DqbwQOL2kwekwNR3Gm4
-         17DC50pTjx5rME4t9V7TVwrtgfnaPU1axMy8GWzDj3qtH8bbRm769wAm2pGM8Jh9gbRU
-         yPELHEDlZMVhiDOgUCLiKaPTHW02dW32MPPiavg/GU1yIml32wdcELKJyo8d8IGy9vUd
-         BjJdkt4NEp9Uc2iguaNt4Cl4Zg2j+Os8cWt4RfR5btUUcxJL+7+lxnhi619RycDOwzOi
-         PL9RO4dOjJe8TSglesHghdFGVasTkmGdlU8/PF+4LVOSALFih9LR0wxw55Ha2sBkZi53
-         04Gg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798739050; x=1799343850;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UF4KhMns+Hzwb7s74sexCf7P7So4qGW4vAq9ukqjHFI=;
-        b=MSVL+x4U4QBQe0o1A7IYfwl+Ciyl2Jwg/rVIVHw35iRWeFP1auPr8bVt9JIq9hK/Ay
-         QXOZju7pZIO7fFfcEIptLrU43YNY1xKQTwOFN0UgnhJF4A2lFvxP1wVRd0d/ZeE7HAX5
-         faS5UGm0mgxut0VhdrtkNWNphyl7JibFOnf/o9Fb6N9z1sJrb3/8jyys22Updc91adiO
-         hIUSUUwMIoWonn1mwnR2PbJ/00+XkHAxxoY+2y/TQc3cctfoQY8C7sVkuiEiKTjVUG5y
-         7ICKnBZ2UkLgQyNSLqTopr1o/sTo1y6lIzivPtsRIJ58l64pV3hxhxJc+l5I2LzoXR/t
-         OYJg==
-X-Gm-Message-State: AB4q+uGjM1vfKXiZyECZZdvUybCARp/UqYGEB1t7ve7OalXo4UJaT2sk
-	sv3otqKQOVw9rIHi0fEblg34uU9lHyS8sC6DwSw8kN7d0F8jtec68eh8O0P+uQ==
-X-Gm-Gg: AZFdTZeD7HAKKRBGvLEa47ECOB8nVuABAFdCAi+IdpG9ThBZb1z1N9ecBq8BtQb7v+q
-	BXXtwbHGx+V3nle+L7cd2Wf4hJgRUCDk1PWE8xNFKml8JVBQB/QAU+40+bDeDUGF1CLCpfv7TE2
-	HqxOO2tSp8vCZ1GK1P5kky4W+rAqGPHl4n9c7JjlBq1I1JyoJ6Zsi6TBjcR2BWoDnD9GEQbmnFN
-	OMRPCOjI23o1Sf1hdBIcMiwKoGEY/fQZd9sbhUbnppQM8Xsf/7qy1PhSFX5bQzYEDPYPkZWHw7l
-	mU6XsmO5427bFFWSo/aAQo/MK2OsQ2HK3Tfb7x5ZEDCbM8CnwlSl04Yl95UtB7/L+1zxXXsowgy
-	p827ojL874RqPhYNcR6MEVQFTQE0a6e9X93GqG2yFFOxWp4FCSzo/OORg3ufPddBQdXtC/6QFX9
-	ZgdtjOlJT6iKe5jrnGTzOpA8TxlV9sPiQ0XmIXL2DtmKfX/HL61uzidx1KLafdArqtsikvH4pWN
-	pf6Mwk06DBzzDRYLoe/MECVOsG5IMLE/jx3U2dZhK6xW0PObENJAV40rqDQLjque4JYqvkK6f/w
-	kLzMwksU7u8RigxelPrqpoWhK/Hsx2Jdw1F/4N8P5oA38n8dtqPzVWrYWC2rSgwSUnHbuNIiQqM
-	=
-X-Received: by 2002:a05:701a:814d:10b0:1b6:2b65:a574 with SMTP id a92af1059eb24-1c9b7bc8367mr30311654c88.19.1798739049903;
-        Thu, 31 Dec 2026 09:44:09 -0800 (PST)
-Received: from gentoo ([49.204.144.207])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm114372040c88.0.2026.12.31.09.44.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 09:44:09 -0800 (PST)
-From: Shreesh Adiga <16567adigashreesh@gmail.com>
-To: Eric Biggers <ebiggers@kernel.org>,
-	Ard Biesheuvel <ardb@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-crypto@vger.kernel.org
-Subject: [PATCH v2] lib/crc: arm64: Replace rev64+ext with tbl for reversing bytes
-Date: Thu, 31 Dec 2026 23:14:04 +0530
-Message-ID: <20261231174404.1332456-1-16567adigashreesh@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	id 1xjKDc-00000000Meb-2yPq;
+	Thu, 31 Dec 2026 17:45:40 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
+	id 1xjKDa-00000000Me0-0OQj;
+	Thu, 31 Dec 2026 17:45:39 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F369B497;
+	Thu, 31 Dec 2026 09:45:32 -0800 (PST)
+Received: from [10.211.55.3] (unknown [10.57.83.112])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 98C663F85F;
+	Thu, 31 Dec 2026 09:45:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798739135; bh=7kNlK3HlE3ppJmAJWJjXDxqWXu7siyxqBJCQLj7UmYI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=VBzUegDJEzmTpiLKWwuzeRLU8hd/jXRHg0Z1wO/Su103j9vWrMcp8ueuAN8SVw649
+	 koNTSEx51gKdtsqyez5h64F/nOJPfVyHDmMzgSOlsAuQexus/fwvGNmXYmHu0Bgodh
+	 ILzCjpV6sdL8IAAeWQgX0wSEbwe9QUHQ4wacCTdY=
+Message-ID: <8f328f4d-7a11-4150-b5b7-56ac64735c87@arm.com>
+Date: Thu, 31 Dec 2026 17:45:28 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Thunderbird Daily
+Subject: Re: [RFC PATCH v2 00/25] resctrl: Introduce named allocation policies
+To: Yunhui Cui <cuiyunhui@bytedance.com>, tony.luck@intel.com,
+ reinette.chatre@intel.com, james.morse@arm.com
+Cc: Dave.Martin@arm.com, babu.moger@amd.com, fustini@kernel.org,
+ tglx@kernel.org, mingo@redhat.com, bp@alien8.de,
+ dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com,
+ shuah@kernel.org, skhan@linuxfoundation.org, corbet@lwn.net,
+ rdunlap@infradead.org, brendan.higgins@linux.dev, david@davidgow.net,
+ raemoar63@gmail.com, x86@kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org,
+ linux-kselftest@vger.kernel.org, kunit-dev@googlegroups.com,
+ linux-doc@vger.kernel.org
+References: <20261223033920.69380-1-cuiyunhui@bytedance.com>
+Content-Language: en-US
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <20261223033920.69380-1-cuiyunhui@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_094411_313238_0B055983 
-X-CRM114-Status: GOOD (  11.38  )
-X-Spam-Score: -1.4 (-)
+X-CRM114-CacheID: sfid-20261231_094538_298326_90820EF3 
+X-CRM114-Status: GOOD (  42.55  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -98,175 +76,250 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,FROM_STARTS_WITH_NUMS,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Load the bswap_mask vector with contents [0xf, 0xe, ... 1, 0] and use
-tbl with bswap_mask like x86 does with pshufb for reversing the bytes
-of a vector to perform equivalent of rev64+ext.
+Hi Yunhui,
 
-This improves performance for 4kB input size and observed around 15-20%
-speedup on Cortex-X925, X4, A720 cores using userspace benchmark
-for the same logic.
+On 23/12/2026 03:38, Yunhui Cui wrote:
+> This series lets resctrl control groups select named allocation policies.
+> Multiple groups can use the same resource settings while retaining
+> independent task and CPU assignments and monitoring.
+> 
+> Motivation
+> ----------
+> 
+> Resctrl normally uses the same ID to identify a control group and index
+> its hardware allocation settings. Consider an MPAM controller that
+> accepts 256 request PARTIDs and has 32 internal entries. Giving each
+> group its own entry limits the number of groups to 32, even when several
+> groups need identical settings. PARTID narrowing lets those groups
+> retain distinct request IDs and share an internal entry.
+> 
+> From RFC v1 to v2
+> -----------------
+> 
+> RFC v1 separated group IDs from hardware entries. A group could use a
+> private entry on a controller it configured and the default entry on
+> another controller. Each explicit allocation still used a private
+> entry on the affected controller. [1]
+> 
+> Ben Horgan pointed out that allocating an entry on a write to the
+> existing schemata file could make that write fail when entries ran out.
+> He proposed exposing the settings separately and letting users choose
+> which groups share them. V2 introduces an opt-in interface for that
+> choice. [2]
 
-Tested for correctness using KUnit for AArch64 using QEMU for both p64
-and p8 code paths.
+Thanks for considering my comments.
 
-Signed-off-by: Shreesh Adiga <16567adigashreesh@gmail.com>
----
-Changes in v2:
- Use dedicated storage for bswap_mask instead of deriving it from
- byteshift_table and place it infront of byteshift_table.
+> 
+> [1] https://lore.kernel.org/all/20261130022929.71748-1-cuiyunhui@bytedance.com/
+> [2] https://lore.kernel.org/all/e07e9a89-318a-4d16-9d73-6f2e29c37e54@arm.com/
+> 
+> Named allocation policies
+> -------------------------
+> 
+> The -o policy mount option exposes named policies under policies/ and
+> groups that select them under policy_groups/. A policy uses the
+> existing schemata format. A group can select several policies, with each
+> resource and domain pair specified by at most one selected policy.
+> 
+>     /sys/fs/resctrl (-o policy)
+>     |
+>     +-- policies/
+>     |   +-- cache/schemata           L3:1=f;2=f
+>     |   `-- bandwidth/schemata       MB:0=60
 
- lib/crc/arm64/crc-t10dif-core.S | 61 ++++++++++++++++-----------------
- 1 file changed, 30 insertions(+), 31 deletions(-)
+How many L3 resctrl domains and MB resctrl domains are in your example system? The resctrl domains for L3 and MB are
+both identified by the L3 cache ids and so have the same number of domains. If the MB resource is backed by the same
+MPAM class as the L3 resource then they necessarily have the same intPARTID mapping and so it doesn't seem right for
+them to have different policies. MB may be backed by a separate MPAM class from L3 only if there is a single L3
+instance.  Once NODE scope is introduced [1] then MB_NODE and L3 resources will be able to have different numbers of
+domains.
 
-diff --git a/lib/crc/arm64/crc-t10dif-core.S b/lib/crc/arm64/crc-t10dif-core.S
-index 878c1c50d0c6..b5a477d58f59 100644
---- a/lib/crc/arm64/crc-t10dif-core.S
-+++ b/lib/crc/arm64/crc-t10dif-core.S
-@@ -74,6 +74,7 @@
- 	init_crc	.req	w0
- 	buf		.req	x1
- 	len		.req	x2
-+	byteshift_ptr	.req	x4
- 	fold_consts_ptr	.req	x5
- 
- 	fold_consts	.req	v10
-@@ -86,6 +87,7 @@
- 	t8		.req	v22
- 
- 	perm		.req	v27
-+	bswap_mask	.req	v28
- 
- 	.macro		pmull16x64_p64, a16, b64, c64
- 	pmull2		\c64\().1q, \a16\().2d, \b64\().2d
-@@ -181,13 +183,11 @@ SYM_FUNC_END(__pmull_p8_16x64)
- 
- 	pmull16x64_\p	fold_consts, \reg1, v8
- 
--	rev64		v11.16b, v11.16b
--	rev64		v12.16b, v12.16b
-+	tbl		v11.16b, {v11.16b}, bswap_mask.16b
- 
- 	pmull16x64_\p	fold_consts, \reg2, v9
- 
--	ext		v11.16b, v11.16b, v11.16b, #8
--	ext		v12.16b, v12.16b, v12.16b, #8
-+	tbl		v12.16b, {v12.16b}, bswap_mask.16b
- 
- 	eor		\reg1\().16b, \reg1\().16b, v8.16b
- 	eor		\reg2\().16b, \reg2\().16b, v9.16b
-@@ -207,6 +207,11 @@ SYM_FUNC_END(__pmull_p8_16x64)
- 
- 	.macro		crc_t10dif_pmull, p
- 
-+	adr_l		byteshift_ptr, .Lbyteshift_table
-+	// Load bswap_mask reg with .Lbswap_mask contents, which immediately
-+	// precedes .Lbyteshift_table.
-+	ldr		q28, [byteshift_ptr, #-16]
-+
- 	// For sizes less than 256 bytes, we can't fold 128 bytes at a time.
- 	cmp		len, #256
- 	b.lt		.Lless_than_256_bytes_\@
-@@ -220,22 +225,14 @@ SYM_FUNC_END(__pmull_p8_16x64)
- 	ldp		q4, q5, [buf, #0x40]
- 	ldp		q6, q7, [buf, #0x60]
- 	add		buf, buf, #0x80
--	rev64		v0.16b, v0.16b
--	rev64		v1.16b, v1.16b
--	rev64		v2.16b, v2.16b
--	rev64		v3.16b, v3.16b
--	rev64		v4.16b, v4.16b
--	rev64		v5.16b, v5.16b
--	rev64		v6.16b, v6.16b
--	rev64		v7.16b, v7.16b
--	ext		v0.16b, v0.16b, v0.16b, #8
--	ext		v1.16b, v1.16b, v1.16b, #8
--	ext		v2.16b, v2.16b, v2.16b, #8
--	ext		v3.16b, v3.16b, v3.16b, #8
--	ext		v4.16b, v4.16b, v4.16b, #8
--	ext		v5.16b, v5.16b, v5.16b, #8
--	ext		v6.16b, v6.16b, v6.16b, #8
--	ext		v7.16b, v7.16b, v7.16b, #8
-+	tbl		v0.16b, {v0.16b}, bswap_mask.16b
-+	tbl		v1.16b, {v1.16b}, bswap_mask.16b
-+	tbl		v2.16b, {v2.16b}, bswap_mask.16b
-+	tbl		v3.16b, {v3.16b}, bswap_mask.16b
-+	tbl		v4.16b, {v4.16b}, bswap_mask.16b
-+	tbl		v5.16b, {v5.16b}, bswap_mask.16b
-+	tbl		v6.16b, {v6.16b}, bswap_mask.16b
-+	tbl		v7.16b, {v7.16b}, bswap_mask.16b
- 
- 	// XOR the first 16 data *bits* with the initial CRC value.
- 	movi		v8.16b, #0
-@@ -288,8 +285,7 @@ SYM_FUNC_END(__pmull_p8_16x64)
- 	pmull16x64_\p	fold_consts, v7, v8
- 	eor		v7.16b, v7.16b, v8.16b
- 	ldr		q0, [buf], #16
--	rev64		v0.16b, v0.16b
--	ext		v0.16b, v0.16b, v0.16b, #8
-+	tbl		v0.16b, {v0.16b}, bswap_mask.16b
- 	eor		v7.16b, v7.16b, v0.16b
- 	subs		len, len, #16
- 	b.ge		.Lfold_16_bytes_loop_\@
-@@ -310,13 +306,11 @@ SYM_FUNC_END(__pmull_p8_16x64)
- 	// v0 = last 16 original data bytes
- 	add		buf, buf, len
- 	ldr		q0, [buf, #-16]
--	rev64		v0.16b, v0.16b
--	ext		v0.16b, v0.16b, v0.16b, #8
-+	tbl		v0.16b, {v0.16b}, bswap_mask.16b
- 
- 	// v1 = high order part of second chunk: v7 left-shifted by 'len' bytes.
--	adr_l		x4, .Lbyteshift_table + 16
--	sub		x4, x4, len
--	ld1		{v2.16b}, [x4]
-+	sub		byteshift_ptr, byteshift_ptr, len
-+	ldr		q2, [byteshift_ptr, #16]
- 	tbl		v1.16b, {v7.16b}, v2.16b
- 
- 	// v3 = first chunk: v7 right-shifted by '16-len' bytes.
-@@ -343,8 +337,7 @@ SYM_FUNC_END(__pmull_p8_16x64)
- 
- 	// Load the first 16 data bytes.
- 	ldr		q7, [buf], #0x10
--	rev64		v7.16b, v7.16b
--	ext		v7.16b, v7.16b, v7.16b, #8
-+	tbl		v7.16b, {v7.16b}, bswap_mask.16b
- 
- 	// XOR the first 16 data *bits* with the initial CRC value.
- 	movi		v0.16b, #0
-@@ -381,8 +374,7 @@ SYM_FUNC_START(crc_t10dif_pmull_p8)
- 
- 	crc_t10dif_pmull p8
- 
--	rev64		v7.16b, v7.16b
--	ext		v7.16b, v7.16b, v7.16b, #8
-+	tbl		v7.16b, {v7.16b}, bswap_mask.16b
- 	str		q7, [x3]
- 
- 	frame_pop
-@@ -449,6 +441,13 @@ SYM_FUNC_END(crc_t10dif_pmull_p64)
- 	.quad		0xf65a57f81d33a48a	// floor(x^80 / G(x)) - x^64
- 	.quad		0x8bb7000000000000	// (G(x) - x^16) * x^48
- 
-+// bswap_mask = {0xf, 0xe, ... 0x1, 0x0}, the tbl indices for reversing
-+// the bytes within a vector. It is loaded relative to .Lbyteshift_table,
-+// so it must immediately precede .Lbyteshift_table.
-+.Lbswap_mask:
-+	.byte		 0xf,  0xe,  0xd,  0xc,  0xb,  0xa,  0x9,  0x8
-+	.byte		 0x7,  0x6,  0x5,  0x4,  0x3,  0x2,  0x1,  0x0
-+
- // For 1 <= len <= 15, the 16-byte vector beginning at &byteshift_table[16 -
- // len] is the index vector to shift left by 'len' bytes, and its bitwise
- // NOT is the index vector to shift right by '16 - len' bytes.
--- 
-2.56.1
+For MPAM the scope and domain together, rather than the resource and domain, determine which mapping is used. Once we
+can distinguish MB_L3 and MB_NODE then we can consider having different policies for them.
+
+I think the policy files could do with some more structure rather than just allowing any domain and resource. Otherwise
+it could be quite difficult for the user to know what can go in the file and if a new file with a given set of resources
+and domains can be created.
+
+Perhaps info/policies/<scope>/<domain>/<policy_name>/schemata? This is in info/ so it can't be confused with a control
+group.
+
+On creation of <policy_name> the schemata file would have all the controls with that scope populated with defaults. It
+would be simpler to not have domain in this hierarchy but there has been talk of supporting systems where the properties
+of the controls differ between caches and so different domains would need different policies. If we consider a setup
+where multiple controls per resource are supported [2] then this could look something like:
+
+Here there are two L3 instances and a single memory node. Both have MAX bandwidth controls. The default policy for each
+scope domain is shown in a schemata file at info/policies/<scope>/<domain>.
+
+info/policies/L3/0/schemata: L3_MIN:0
+                             L3_MAX:128
+                             L3:FFFF
+			     MB_L3_MAX:256
+
+info/policies/L3/0/other/schemata: L3_MIN:50
+                                   L3_MAX:75
+                                   L3:FF0F
+	                           MB_L3_MAX:132
+info/policies/L3/0/...
+
+info/policies/L3/1/schemata: L3_MIN:0
+                             L3_MAX:128
+                             L3:FFFF
+                             MB_L3_MAX:256
+info/policies/L3/1/other/schemata: L3_MIN:60
+                                   L3_MAX:66
+                                   L3:F0FF
+                                   MB_L3_MAX:256
+info/policies/L3/1/...
+
+info/policies/NODE/0/schemata: MB_NODE_MIN:0
+                               MB_NODE_MAX:256
+
+info/policies/NODE/0/other/schemata: MB_NODE_MIN:40
+                                     MB_NODE_MAX:200
+info/policies/NODE/0/...
+
+
+>     |
+>     +-- policy_groups/
+>     |   +-- g1/policy                cache bandwidth
+>     |   `-- g2/policy                cache
+>     |
+>     `-- ordinary/schemata            per-group settings
+> 
+> Editing cache updates both groups. Editing bandwidth updates only g1.
+> Omitted settings use the defaults. A group can clear its selection by
+> writing "default" to its policy file.
+> 
+> Ordinary groups continue to configure their own allocations through
+> schemata. Selecting policies or editing a policy in use can return
+> ENOSPC if the operation requires a free hardware entry.
+
+I still think this kind of -ENOSPC behaviour for "ordinary" groups is undesirable. Even if it is hidden behind a mount
+option. Also, the distinction between ordinary groups and policy groups seems overly complicated to me. I'd hope that we
+can keep to just one kind of control group. Can we make the only difference between new control groups that support
+indirect configuration and the current control groups just be different schemata in the schemata files. Users will need
+to learn about new schemata anyway with the introduction of multiple controls per resource [2]. These new schemata could
+be named something like POLICY_<scope> for a system with PARTID narrowing supported and enabled at the L3 and MB but not
+at L2 the schemata in the control groups could look like:
+schemata: L2_MAX:0=128;1=85 # works as normal
+          L2_MIN:0=0;1=0
+          L2:0=FF;1=FF
+          POLICY_L3:0=;1=other # domain 0 uses the default policy and domain 1 a user chosen policy
+	  POLICY_NODE:0=other # a user chosen policy for the only domain
+
+My thoughts are all from an MPAM point of view and I don't know how this would adapt to RISC-V.
+
+[1] https://lore.kernel.org/linux-arm-kernel/20260831172245.42253-1-fenghuay@nvidia.com/
+[2] https://lore.kernel.org/lkml/b06e1fc2-87f1-4004-8102-c8cc8928345c@intel.com/
+
+Thanks,
+
+Ben
+
+> 
+> Architecture support
+> --------------------
+> 
+> On hardware with direct indexing, each group gets its effective
+> settings at its own CLOSID.
+> 
+> On Arm MPAM, an MSC shares its request-to-internal PARTID mapping table
+> across its narrowing RISs. A resource component can span multiple
+> MSCs, which must use the same internal index for that component. The
+> driver groups the linked components and MSCs into a policy scope.
+> Each scope selects its internal index independently.
+> 
+> The diagram follows g1's request PARTID across the two L3 domains in
+> the example. MSC A and MSC B use entry 7 in scope A. MSC C uses entry 5
+> in scope B.
+> 
+>                        g1 (request PARTID 32)
+>                                     |
+>                    +----------------+----------------+
+>                    v                                 v
+>     + - - - - - - - - - - - - - - +   + - - - - - - - - - - - - - - +
+>     : Scope A (L3 domain 1)       :   : Scope B (L3 domain 2)       :
+>     : MSC A   32 -> 7             :   : MSC C   32 -> 5             :
+>     :   +-- RIS 0                 :   :   `-- RIS 0                 :
+>     :   `-- RIS 1                 :   :                             :
+>     : MSC B   32 -> 7             :   :                             :
+>     :   `-- RIS 0                 :   :                             :
+>     + - - - - - - - - - - - - - - +   + - - - - - - - - - - - - - - +
+> 
+> Where g1 and g2 have identical effective settings within a scope,
+> their request PARTIDs can select the same entry. Editing their shared
+> cache policy can update both groups' mappings. The driver prepares
+> the entries and saves the affected mappings before changing them.
+> It verifies the writes before publishing the new bindings and attempts
+> to restore the previous mappings if a write fails.
+> 
+> RISC-V CBQRI controllers with RCID mapping could use the same resctrl
+> interface in a follow-up.
+> 
+> Reviews and feedback are welcome.
+> 
+> Yunhui Cui (25):
+>   resctrl: Prepare CLOSID selection for policy groups
+>   resctrl: Introduce named allocation policies
+>   resctrl: Extend the CLOSID range for policy groups
+>   resctrl: Allow groups to select multiple named policies
+>   resctrl: Support named policies on direct-indexed hardware
+>   resctrl: Enable named policies with -o policy
+>   resctrl: Report errors when group allocation reads fail
+>   arm_mpam: Record MSC request PARTID limits and RIS entry counts
+>   arm_mpam: Build policy scopes for shared PARTID mapping tables
+>   arm_mpam: Use the smallest internal PARTID count in each scope
+>   arm_mpam: Set the request PARTID limit for policy groups
+>   arm_mpam: Add a per-scope allocator for policy entries
+>   arm_mpam: Bind a request PARTID to a policy entry
+>   arm_mpam: Write policy settings to internal PARTID entries
+>   arm_mpam: Unbind a request PARTID from a policy entry
+>   arm_mpam: Reset and restore policy state on MSC hotplug
+>   arm_mpam: Map one request PARTID across multiple policy scopes
+>   arm_mpam: Read and write allocation settings using the mapped PARTID
+>   arm_mpam: Reuse entries with matching policy settings
+>   arm_mpam: Map multiple request PARTIDs in one update
+>   arm_mpam: Wire up named resctrl allocation policies
+>   Documentation: resctrl: Document named allocation policies
+>   selftests: resctrl: Add a test for combining named policies
+>   resctrl: Add KUnit tests for named policies
+>   arm_mpam: Add KUnit tests for policy entries and PARTID mappings
+> 
+>  Documentation/filesystems/resctrl.rst         |   58 +
+>  drivers/resctrl/mpam_devices.c                | 1422 +++++++++++++++--
+>  drivers/resctrl/mpam_internal.h               |   65 +
+>  drivers/resctrl/mpam_resctrl.c                |  478 +++++-
+>  drivers/resctrl/test_mpam_devices.c           |  898 +++++++++++
+>  fs/resctrl/.kunitconfig                       |    7 +
+>  fs/resctrl/Kconfig                            |   12 +
+>  fs/resctrl/Makefile                           |    2 +-
+>  fs/resctrl/ctrlmondata.c                      |   45 +-
+>  fs/resctrl/internal.h                         |   32 +-
+>  fs/resctrl/monitor.c                          |   28 +-
+>  fs/resctrl/policy.c                           |  976 +++++++++++
+>  fs/resctrl/policy_test.c                      |  865 ++++++++++
+>  fs/resctrl/rdtgroup.c                         |  172 +-
+>  include/linux/resctrl.h                       |   42 +
+>  tools/testing/selftests/resctrl/policy_test.c |  301 ++++
+>  tools/testing/selftests/resctrl/resctrl.h     |    6 +-
+>  .../testing/selftests/resctrl/resctrl_tests.c |   16 +-
+>  tools/testing/selftests/resctrl/resctrlfs.c   |   49 +-
+>  19 files changed, 5171 insertions(+), 303 deletions(-)
+>  create mode 100644 fs/resctrl/.kunitconfig
+>  create mode 100644 fs/resctrl/policy.c
+>  create mode 100644 fs/resctrl/policy_test.c
+>  create mode 100644 tools/testing/selftests/resctrl/policy_test.c
+> 
+> base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
 
 
