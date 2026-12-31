@@ -2,108 +2,113 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCA6B606A683
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 17:46:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0980606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 17:47:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4TczzFua;
-	dkim=pass (2048-bit key) header.d=sartura.hr header.i=@sartura.hr header.a=rsa-sha256 header.s=sartura header.b=NPXsaGLf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AJGWd+Wv;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pqX8v3eN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1J+aEh3wjskMgsnxLGJziBa1+fTB7knva1ol1Y/pknE=; b=4TczzFuaNdNxvH
-	pghHdfGO4BUslOqmaCpUP4PmjHUt09YB0PhaffOqc+MOs8V590DwTyy5mYtwooENvZdUAr+QPxqay
-	j+z7x24oFBj4Jqm4kkfAx/TXgkRqcO0Ifk8Spmfp70/H0VglU7xzG/JjAhjvfV5jcXgYNyeZYAEBQ
-	v3XY5R3FaMz9EUyq25sIZHVqTNrOMzbCZpGa0YLqMzAnEswC5FTPye055/WsEQ6D20Tx3j38V6wRk
-	C1sNgCqWIT0gDf0IGE6BtS1AtSsEEv6FpoKM1yGMe1aNjgs+np93rigJ8PfTdINgSWW1k1SI4WUzf
-	n+k4Nnmht7wlkDalaxgA==;
+	List-Owner; bh=B1gjGGum6Y0KJ6SdceCSUPUMbdSejv9LKsRo4KiMe+I=; b=AJGWd+Wvfz1p1w
+	6MbebExHZn348EiupSRJhD/IxV6KCDQg5/yNU9NbRBj065oR5nQ6L8jq/PpG8doBppHKBeoo+cmd3
+	pYJJwbl3JQEgbHZE0bbFsbDZG7NsLUZsbU/nEFBd5B8Ws1GJMbDNbC5nN590sQtFmbcQ3Xrrc3Aw/
+	ALi0mq5a2yAe9uvJgw1jbQucCwmT1VP17GVKfavOe4xjg45Y8osWPf8L/8hXtInJRVUCt7UkK2L22
+	yr9AjNgOHTqaxy4aDEDDt+PoTmPML8bv/qfkrPJM0jQAq3gG2D+eRCR+wZVZWowLR72I2T72w8i0/
+	04jr8lP8vqTkDbZARoBg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjKEJ-00000000Ms5-1ary;
-	Thu, 31 Dec 2026 17:46:23 +0000
-Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
+	id 1xjKF1-00000000NJK-340I;
+	Thu, 31 Dec 2026 17:47:07 +0000
+Received: from mail-ej1-x633.google.com ([2a00:1450:4864:20::633])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjKEC-00000000MnM-1WX2
+	id 1xjKEO-00000000Mwh-3hmv
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 31 Dec 2026 17:46:17 +0000
-Received: by mail-wm1-x333.google.com with SMTP id 5b1f17b1804b1-4bdb779be7fso53946065e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 31 Dec 2026 09:46:15 -0800 (PST)
+	Thu, 31 Dec 2026 17:46:30 +0000
+Received: by mail-ej1-x633.google.com with SMTP id a640c23a62f3a-c5a7fbba3ecso313354966b.3
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 31 Dec 2026 09:46:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798739187; cv=none;
+        d=google.com; s=arc-20260327;
+        b=eFm/4dmHGxJC9wwBI55bzSKzRuF4jxu3es2+xcUt0vSiDxVGniuiuy09aMDcM66M9g
+         6Yf+WFvT63mdOJpG/30uTRWyuF2+dckG/25PqY02cVNI2dTCPRg6Rk3rtrG1tPMBcVeH
+         xRvHjGYHzxh0O6hjg7KqqoaAv5kDN1aww1zstPp7WoR9P/ZGaUIrXJfWXF2hB15YnyLf
+         KZPJPurqsV7cfemw3rDH/wK1XefboKGXfbz8UV6UiPDGlJcF4/dZPeydHeA3/39eEJ87
+         jNeBVYnWQQv4ARh3ROqBGT/p4DN/4y867yYSyuoiQHTAKjP+xDFMrElNtW+GGlQEYT9a
+         1NMw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=B1gjGGum6Y0KJ6SdceCSUPUMbdSejv9LKsRo4KiMe+I=;
+        fh=NUG0i5WHcgeG+qXinpNLy57obBNGSOsZrPQ38mCLlmM=;
+        b=pODAyNqIIyS1IlfOztL9zBb9N1emGIgCyYdiMA3mEjLIVVE87emlJP5yeiGAKmB+S5
+         lr1H+S1tW+uZMPSd+L1jAQR80H+Kaagty/fQuC4CkgoS8CqPGrq41AlT0Tzczfv9mLpO
+         3YiCYutRaJFv0hPATsD7PsRyBHREpS7jfldSLHHcsQPdlmQn3+949PK3S0KaPfpcn3uN
+         qpDhcSPQu+vlNVNg8hGn1GNMpEZu0thsEItIo5HhnlEdoPCirIsxK1afvdUKJSW8Tu4e
+         5UuHbD/cLVL90JWAhMX9MFCdIOlgciF4Xus0YRv4TzNZLeBwwIac2jxl1Qs21otfDDT8
+         s5gw==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sartura.hr; s=sartura; t=1798739174; x=1799343974; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1J+aEh3wjskMgsnxLGJziBa1+fTB7knva1ol1Y/pknE=;
-        b=NPXsaGLfDX7hFwPIC9k3Gm7a93e11BkEwTyQkFH792zFLjypS8QktKJ+6B4lHLRYVC
-         DAQwyL0S/0DO54S36ob11WYjwO5irKV0Jd8bS/kZ5s+RknRTF254LzIwsMGvlFAeQ5+M
-         Eg4pPGy/9CQvhFIOl8z5+tp8TD7Z/nfmOvsIFZupGV71xOxhOg4MzCPhCVfeh0VX04vt
-         ZTEgj2Py9AMMImBlcQRYOKJBFt2f33CKqOsGrtO/aDgqI227niZFKptT5ZGOqzIdIUlj
-         1md94yixwKpyoCZuxyvxt+GnOkB3VSBH/qp5W4fYomNX8qpYKM5nENG3PcChLyPUdozo
-         ckUA==
+        d=gmail.com; s=20260707; t=1798739187; x=1799343987; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=B1gjGGum6Y0KJ6SdceCSUPUMbdSejv9LKsRo4KiMe+I=;
+        b=pqX8v3eNavbjmF0KLaUNKVmxo7k750O08cY+ZXHaxTH8y0rTNarh6FKvez51PWMjST
+         Ri33Qr8hUSUTBe1BBuLXVvNJbrUC4tNZqiaS2CaWg7jvOZtJRxtBb+8bBtNFCJsreuXi
+         t0afxnXaNNmAMU8BxlHHXzsx7Uwogo1U6hkNxgZaXeIiPf2oQpV7c6SFjrHXQrjb14Tl
+         iJS4a/s9TWCBzHSvZDNluCu+QXESjegaSVqJnKHCq3KSMFsJAIPw4r0O109dUrQYf8RN
+         vomUDKaR+i+JHxJCCqSrAoNbB/8aSdDfvQQgo9aWJb9YHphbNAz524nEPhsJVMOUxhdU
+         tZ7Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798739174; x=1799343974;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1J+aEh3wjskMgsnxLGJziBa1+fTB7knva1ol1Y/pknE=;
-        b=bEv+LzYBWkl/dLw93p4EQ/6Ha+5ULgJwNYEo5n4BwQ6nnkFeUBwJfuzz5z2zczFwnc
-         a40DLSqjciK0AJnb1hMgdloZJX2Kae107YhJ+PG1XZ3EpxdE1s4ZgTRIuctsr9pc6CCr
-         O/6gwC000HlrUARVFuZnKWZS3iAmBWy4VcSgZ/Jhoer3SEODCbAfAHA4+EVHIm2t40Mh
-         l2wdNMAcnqifUuhIowpMVW8uLuEfSMkSy8BFpe+ZhucmdVeENeAC1qhpD1w83LRquSzl
-         67+F9KwKqvOw/KLykyNv7xJEta5aO7eG+MNHLLn1mIqfOKc/zVRSH8xscATW1J9SbDvu
-         l0zg==
-X-Forwarded-Encrypted: i=1; AL+hErHus7SOXNZKKUTA/gFtc/lXfjBThqLn6tJ0fozgz3FoMA3s5XWZEvOawa98tP86EQWXosZbETVPpD9awpT01W8X@lists.infradead.org
-X-Gm-Message-State: AB4q+uFpCeG1wI31pkZgvnTgS+qNXcO5dCqdwPaaoWvRXSKZ0ez8PMs0
-	oWA2KUGL0oSoFUedeKulw/0E8QQV6e9Rht8fO8NNxKHRHaO5LUtLIzHADhtcPtKm0bc=
-X-Gm-Gg: AZFdTZe5a52EmQrri8Q+c9SDeGC9JdIp6ga5H2chzM7jVXjrd1niYjrZnSNxUGxfqSq
-	854ALsNIaz6bBQIfzRwniJsWf8fBE6C3z0Ldc38bk2i7Nbfdk5wW6PrPiILykIpDYR7ier2kBhd
-	6zpX0GbxIzdfjGn5xQ8Q08q92iD/ASngzs9rE9LXwHymrniOUdZftN/lrm5R92/RgD3oCXQMS3f
-	s7ImcDoLVSU0Ls/KD/vv/STxE7jbS+Pn95oAQjNt9FdAjkZKlUZrkFTgj1ID0SQV0Gl1AaPgia6
-	S5p91sq0Z4/toHU6OhShQiFHdyCKhuN6005kspnaZ0xUuALCk/NCSHLOHC4vdYgeFeHt5zWI69c
-	8+iuglmsCOncxHcYsjsjec00zhI62zCvvFaJu+4OCACsIN4Qk0Ik8flhNSW3KBpT6eshRqXFtMU
-	5Ir4BF7kl7l6+P1kwK2MYxfj49CpcHlfedJBLvmfRTEgN2SL4hwG8ywKOu98bWzv8tECAhICQTj
-	GH2wiLf41Ra+fTCVdCwp0OW34cx/zF34OtJEY54kc4iCJldVdEpNxjar2bD4weTE06c5uN4J0YY
-	9YvXDK0MtdgsjAh87V4w/Vgj9HoGchiSOZaH9cuy8/JKY780mlratRjU+zRB/jMeEGv60SwHkof
-	sPb+4THMQ/1A6k5SFEj96nyHoqlhRBu4TJ5blIGSOi9Y5HPc1RXn3n5r7n+za8Nf+PH6t3Fp+C9
-	2bR50DHI9Nw8n5LymQlQB7/WCtfN0T9uzUMm9VDsazQE4G
-X-Received: by 2002:a05:600c:1d22:b0:4bd:ccd3:7281 with SMTP id 5b1f17b1804b1-4bdcf8d9ddfmr481525995e9.28.1798739174521;
-        Thu, 31 Dec 2026 09:46:14 -0800 (PST)
-Received: from threadripper-fedora-workstation (d-zg2-125.globalnet.hr. [213.149.37.125])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm954853875e9.5.2026.12.31.09.46.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 09:46:14 -0800 (PST)
-From: Robert Marko <robert.marko@sartura.hr>
-To: ulfh@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	nicolas.ferre@microchip.com,
-	alexandre.belloni@bootlin.com,
-	claudiu.beznea@tuxon.dev,
-	aubin.constans@microchip.com,
-	ehristev@kernel.org,
-	adrian.hunter@intel.com,
-	linux-mmc@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Cc: luka.perkov@sartura.hr,
-	Robert Marko <robert.marko@sartura.hr>
-Subject: [PATCH v3 5/5] arm64: dts: microchip: ev23x71a: enable eMMC
-Date: Thu, 31 Dec 2026 18:45:10 +0100
-Message-ID: <20261231174601.1011498-6-robert.marko@sartura.hr>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261231174601.1011498-1-robert.marko@sartura.hr>
-References: <20261231174601.1011498-1-robert.marko@sartura.hr>
+        d=1e100.net; s=20260707; t=1798739187; x=1799343987;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=B1gjGGum6Y0KJ6SdceCSUPUMbdSejv9LKsRo4KiMe+I=;
+        b=VwXBu6auVN3LqXyaRUl/seT/7FgGxvRs+9X+xrZy2ZhOmBUX6kXg5MwYolVAeicWs9
+         020WS+ZZEJNGNB8topDFKd1OGADlRDvpYPX/s4bVTj8f0HrUPVGQ6hTmdT3zH9Vh+vR4
+         mSwlo7FF4vdxl+z0HrbnmOt6DfQoF4m9w7+Yry0hVZK9iI73b3dVNgprhYiZiIplGHpA
+         4KwWepdD79X6vVg28t4haFhldERB8UmuFNaJz6JYB8V+wahGISdaNzhsTrRQ/k0WuGxf
+         UQN8VSdL4BMUTtCb9R8ARyvsaswnxL6UKBCA2Pv7cDVz6fdjvE8DJseVRrGrXYhoRQfB
+         WyyA==
+X-Forwarded-Encrypted: i=1; AL+hErHvkMkFoosMcz45iVwHdBQ+DcT3R0Ms6bQCOkfjLyjOFlc9LBBD7f7Z26UKw+4CtzEknj7BW6pDFKyejWwU5OGz@lists.infradead.org
+X-Gm-Message-State: AB4q+uEGe0MSZj74Lhc6Ro1pSUf6jL2eOvEwvd6qQXY2e9405lSi5QRc
+	qdC/RVBV9qAwgQNjz1zNSG1/NER18XAfLrVsvx+6ENzM+MWUp+/CeazY7qlu7ghMtbaquZFIW2Z
+	RdUASZAersaUAWHk9W7pRSbscOrcK4lQ=
+X-Gm-Gg: AZFdTZdAFTkIywJcNh7ZdwT1KeRX2B9hh1auPRk8G0Q49JHWHMYQriQgzDqG0Nqf88+
+	LapY+foLJjbgTGLJp8G2vmNQD5KHOfUYZy1WUlaalkCuDbc0s1C2UG8AVH0MAgB1M+9ccZchzqW
+	cqng/6ZrU94mA5PU7JSnAnQnGFTvguXSWMbd+UF5g1wlSW5BCdIFuaT7xf5hwoBmBJJ7+58YHsu
+	uhCfed4McmIWAD1qvAnrK0izEAL8vkMoYUxt1epE42OtiwofSMt5Cm9GITVpiUe30WzVWLUEVdB
+	rSDGirV6BPq320XPAvU5e+Vc4W3M4PI35HFgbySPWBJsANwvrPOxgJBtghWj+uIntuTXQFp4LHm
+	zb57iRp1S9Xm4YbBrbUPytk8vr/8c1Z/0WkC3xag2HQd+/wo9A0Z13UJh1j0=
+X-Received: by 2002:a17:906:c141:b0:c52:55ed:709f with SMTP id
+ a640c23a62f3a-c59ea5fd546mr1787318266b.5.1798739186830; Thu, 31 Dec 2026
+ 09:46:26 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261220133943.1347593-1-16567adigashreesh@gmail.com>
+ <20261223203401.GG6642@quark> <CA+-x59ZhefHq_B7fZzfN0=MNJzUmRcKC9ta7ZPp4LCmSBbUNjg@mail.gmail.com>
+ <20261230184154.GA2498@sol>
+In-Reply-To: <20261230184154.GA2498@sol>
+From: Shreesh Adiga <16567adigashreesh@gmail.com>
+Date: Thu, 31 Dec 2026 23:16:13 +0530
+X-Gm-Features: Aa3M54rpgL1M3z__RoxN0A6gwzvco5g0YdMKi-qlY4hpl9k_JaWCt3QGYZiMphM
+Message-ID: <CA+-x59bxqq_USBxXzuzK+yWQuT98Q78k0HixdB=ar73ybB0iqA@mail.gmail.com>
+Subject: Re: [PATCH] lib/crc: arm64: Replace rev64+ext with tbl for reversing bytes
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: Ard Biesheuvel <ardb@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+	linux-crypto@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_094616_420884_9825CF03 
-X-CRM114-Status: UNSURE (   8.70  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261231_094629_130425_79DD8B1D 
+X-CRM114-Status: GOOD (  32.71  )
+X-Spam-Score: -1.4 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,55 +119,84 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-2.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,FROM_STARTS_WITH_NUMS,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enable the non-removable eMMC connected to SDMMC0.
+On Thu, Dec 31, 2026 at 12:11=E2=80=AFAM Eric Biggers <ebiggers@kernel.org>=
+ wrote:
+>
+> On Thu, Dec 24, 2026 at 11:40:49AM +0530, Shreesh Adiga wrote:
+> > Hi Eric,
+> >
+> > On Thu, Dec 24, 2026 at 2:04=E2=80=AFAM Eric Biggers <ebiggers@kernel.o=
+rg> wrote:
+> > >
+> > > On Sun, Dec 20, 2026 at 07:09:42PM +0530, Shreesh Adiga wrote:
+> > > > Load the bswap_mask vector with contents [0xf, 0xe, ... 1, 0] and u=
+se
+> > > > tbl with bswap_mask like x86 does with pshufb for reversing the byt=
+es
+> > > > of a vector to perform equivalent of rev64+ext.
+> > > >
+> > > > This improves performance for 4kB input size and observed around 15=
+-20%
+> > > > speedup on Cortex-X925, X4, A720 cores using userspace benchmark
+> > > > for the same logic.
+> > >
+> > > Could you clarify whether these results are for the p64 path, the p8
+> > > path, or both?  It would also be helpful to test smaller input sizes
+> > > such as 16, 64, 255, and 512 bytes, since this adds prologue overhead=
+ on
+> > > every call.  If you can run a kernel on that hardware,
+> > > CONFIG_CRC_BENCHMARK in crc_kunit benchmarks a full range of sizes.
+> > The speedup seems to hold for p64, for p8 it is lesser (around 5%).
+> > The 16 byte case seems to be slightly slower given it only uses tbl
+> > once, 64 bytes and above seems to be better with tbl.
+> > Given that it is based on a C implementation which doesn't map to same
+> > asm, it might not be exactly accurate.
+> > I only have an Android device without root access, so can't run custom
+> > kernel to try the crc_kunit accurately :(
+> >
+> > > > +     // bswap_mask =3D {0xf, 0xe, ..., 0x0}, the tbl indices for r=
+eversing
+> > > > +     // the bytes of a vector. The first 16 bytes of .Lbyteshift_t=
+able are
+> > > > +     // {0xff, 0xfe, ..., 0xf0}, so load from that and clear high =
+nibble.
+> > > > +     adr_l           byteshift_ptr, .Lbyteshift_table
+> > > > +     movi            v8.16b, #0xf
+> > > > +     ld1             {bswap_mask.16b}, [byteshift_ptr]
+> > > > +     and             bswap_mask.16b, bswap_mask.16b, v8.16b
+> > >
+> > > Since crc_t10dif_pmull is expanded twice, movi + and adds 16 bytes of
+> > > .text to save 16 bytes of .rodata, while adding extra instructions an=
+d
+> > > latency to every call.  Did you consider storing a dedicated 16-byte
+> > > .Lbswap_mask constant instead, or did reusing .Lbyteshift_table measu=
+re
+> > > better due to cache footprint?
+> > I observed that we have 96 bytes of fold constants and 32 bytes of the
+> > byteshift_table. So I thought we could reuse it instead of adding
+> > another table which is only used once. I didn't really observe any
+> > measurable difference in both approaches given that it is done only
+> > once at startup and amounts to a couple of clock cycles only, even for
+> > small 16b cases.
+> >
+> > At this point I think for reducing latency we can use another
+> > dedicated 16b .Lbswap_mask storage and avoid movi + and. Kindly let me
+> > know your thoughts on whether that is sufficient or if we should move
+> > loading bswap_mask inside the 128b loop only.
+>
+> I think the dedicated .Lbswap_mask would be better, as long as it's
+> placed before .Lbyteshift_table.
+Thanks for your inputs! I have submitted v2 follow-up for this based
+on this suggestion.
 
-Signed-off-by: Robert Marko <robert.marko@sartura.hr>
-Reviewed-by: Aubin Constans <aubin.constans@microchip.com>
-Reviewed-by: Claudiu Beznea <claudiu.beznea@tuxon.dev>
----
-Changes in v3:
-* Add no-sd and no-sdio to skip SD and SDIO probing on the eMMC bus.
-* Add Reviewed-by tags from Aubin Constans and Claudiu Beznea.
-
-Changes in v2:
-* Remove the unnecessary maximum-frequency property.
-* Expand the commit description.
-
- arch/arm64/boot/dts/microchip/lan9696-ev23x71a.dts | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/microchip/lan9696-ev23x71a.dts b/arch/arm64/boot/dts/microchip/lan9696-ev23x71a.dts
-index c0ed3013e877b..134770a49eec3 100644
---- a/arch/arm64/boot/dts/microchip/lan9696-ev23x71a.dts
-+++ b/arch/arm64/boot/dts/microchip/lan9696-ev23x71a.dts
-@@ -476,6 +476,18 @@ flash@0 {
- 	};
- };
- 
-+&sdmmc0 {
-+	pinctrl-0 = <&emmc_sd_pins>;
-+	pinctrl-names = "default";
-+	bus-width = <8>;
-+	mmc-ddr-1_8v;
-+	non-removable;
-+	no-sd;
-+	no-sdio;
-+	disable-wp;
-+	status = "okay";
-+};
-+
- &serdes {
- 	status = "okay";
- };
--- 
-2.98.0
-
+Thanks,
+Shreesh
 
