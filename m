@@ -2,111 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92F33606A684
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 12:09:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7ECB606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 12:12:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sqSWG+Ha;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=couthit.com header.i=@couthit.com header.a=rsa-sha256 header.s=default header.b=xq2Kr0IZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D/OPpvmw;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E13Butlo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Subject:References:In-Reply-To:Message-ID:Cc:To:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
 	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=L03H2iRHaSFhtzUPmvjbfnu7xXZPx/0XYcwdB/S9oWc=; b=sqSWG+Ha7xzDY2
-	958AOgsT2TBAOTuRdQm89lUEj15fPRoLsA8l95vZRqkwi+4PXoYnjKduhCw/L5Y6/Un8Im94LphF+
-	uNHj0fMTQOG/aZf45ZkhPRa0M514tku8WVUuNoDQBKLOqC155tcDi3UYDjuKNcyyuutxvdPaSlnuz
-	JHZS0ypB33tKPZfY0pntklSOwe9AMzbYX9HoRNRhgT1kmC5tB7O6MS3Fc+adje6S54yzkZT6zZPcn
-	XpZPIe79TgnyyB02TkwVQexbldWtdVVyqOJecZ/4/HgEKUSq9JOoGQZb1f6QjngAr6uJyW9Xtv5aS
-	KmkUXfidkQXP+86QktPQ==;
+	List-Owner; bh=5qMOL6QCeyOHK8+nj3imu4d7MtcppPZLrEEKRl9MP64=; b=D/OPpvmwhQiwL4
+	yVo4XfPEhsR6Wo+uxl5w0Eu9IunJ9xHGEAEse+9svU3E8H5vRtVElyuXTL/sugyoaO1OI7wDqI4f1
+	Q+KDBFGGN3Wb/yqwSMEPKMknnQ8ekBe+oBdAoT/cCSt2FYbqmhX1eoON0vHeEUJuBaDJLX/5ASjJO
+	ggDCqKVR9jg+C6/JEEJ3k6r+4pghgyRbM5zeve/FNiAdib/UjTmFJEjEx6ex5nvRAZi8O6CiUWxt4
+	6y4Uv0K2dSfK988NCH/yVbAoc1s6N34ce9OZtbuhNFsOQCtGw63AgDmd8/ao5qTorkxaonj4IxWjN
+	hUfCJysxeZmvsmiih1cg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjEyP-000000004bh-1xz5;
-	Thu, 31 Dec 2026 12:09:37 +0000
-Received: from server.couthit.com ([162.240.164.96])
+	id 1xjF17-000000004ko-3hOj;
+	Thu, 31 Dec 2026 12:12:25 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjEyM-000000004bD-2r0C
+	id 1xjF16-000000004kf-1V2f
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 31 Dec 2026 12:09:36 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=couthit.com
-	; s=default; h=Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:
-	References:In-Reply-To:Message-ID:Cc:To:From:Date:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=L03H2iRHaSFhtzUPmvjbfnu7xXZPx/0XYcwdB/S9oWc=; b=xq2Kr0IZYaH74ZJN5Fv7ldkbgR
-	YsXqmmXvtHd0/+eumXrpbEihc8dib3edjkH+ZSqiFG+yIoddQImKSlCpr6JrNO5gCKfBVN+Afpsr2
-	znAgjCywl2wpFqmId+0yd5kdAcXaImy/7tXFz5BmTyipf0SqScZzFTSAeZgrjxh+Q0seHqmpgfK64
-	4OJN0ZaTqXlHrp5ap1xZMQvcQJWjWGHygR0d0th/mnnnH9EjFichnJCdTsyDBH7ntcLRqKzHFGpph
-	EagRNO2W+wPjKs2zuGpCYb5WONxMwldv1Ks36Yz7NF8S1CLF6JO+iIX/oexpPYEpXLESKjh1KrE7J
-	ECwDHMMQ==;
-Received: from [115.246.246.98] (port=52099 helo=zimbra.couthit.internal)
-	by server.couthit.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <saivarun@couthit.com>)
-	id 1xjEyK-00000004N09-1xm2;
-	Thu, 31 Dec 2026 07:09:32 -0500
-Received: from localhost (localhost [127.0.0.1])
-	by zimbra.couthit.internal (Postfix) with ESMTP id F1D7A1A65F70;
-	Thu, 31 Dec 2026 17:39:28 +0530 (IST)
-Received: from zimbra.couthit.internal ([127.0.0.1])
- by localhost (zimbra.couthit.internal [127.0.0.1]) (amavis, port 10032)
- with ESMTP id o6e0y4_c8qPe; Thu, 31 Dec 2026 17:39:28 +0530 (IST)
-Received: from localhost (localhost [127.0.0.1])
-	by zimbra.couthit.internal (Postfix) with ESMTP id 52D691A65F45;
-	Thu, 31 Dec 2026 17:39:28 +0530 (IST)
-X-Virus-Scanned: amavis at couthit.internal
-Received: from zimbra.couthit.internal ([127.0.0.1])
- by localhost (zimbra.couthit.internal [127.0.0.1]) (amavis, port 10026)
- with ESMTP id vf7HRvyDW3xO; Thu, 31 Dec 2026 17:39:28 +0530 (IST)
-Received: from zimbra.couthit.internal (zimbra.couthit.internal [10.10.10.103])
-	by zimbra.couthit.internal (Postfix) with ESMTP id 2C73A1A65F70;
-	Thu, 31 Dec 2026 17:39:28 +0530 (IST)
-Date: Thu, 31 Dec 2026 17:39:28 +0530 (IST)
-From: Saivarun Mudepally <saivarun@couthit.com>
-To: netdev-bot+sashiko <netdev-bot+sashiko@kernel.org>
-Cc: danishanwar <danishanwar@ti.com>, parvathi <parvathi@couthit.com>, 
-	rogerq <rogerq@kernel.org>, pmohan <pmohan@couthit.com>, 
-	vadim fedorenko <vadim.fedorenko@linux.dev>, 
-	andrew+netdev <andrew+netdev@lunn.ch>, davem <davem@davemloft.net>, 
-	edumazet <edumazet@kernel.org>, kuba <kuba@kernel.org>, 
-	pabeni <pabeni@redhat.com>, afd <afd@ti.com>, 
-	basharath <basharath@couthit.com>, arnd <arnd@arndb.de>, 
-	haokexin <haokexin@gmail.com>, 
-	linux-arm-kernel <linux-arm-kernel@lists.infradead.org>, 
-	netdev <netdev@vger.kernel.org>, 
-	linux-kernel <linux-kernel@vger.kernel.org>, 
-	pratheesh <pratheesh@ti.com>, vigneshr <vigneshr@ti.com>, 
-	praneeth <praneeth@ti.com>, srk <srk@ti.com>, 
-	j-rameshbabu <j-rameshbabu@ti.com>, m-malladi <m-malladi@ti.com>, 
-	rogerq <rogerq@ti.com>, krishna <krishna@couthit.com>, 
-	mohan <mohan@couthit.com>
-Message-ID: <307031818.160996.1798718968086.JavaMail.zimbra@couthit.internal>
-In-Reply-To: <179707817697.3148.11089839998313834196@kernel.org>
-References: <20261208114839.115963-3-saivarun@couthit.com> <179707817697.3148.11089839998313834196@kernel.org>
-Subject: Re: [PATCH net-next v7 2/3] net: ti: icssm-prueth: Add priority
- based RX IRQ handlers
+	Thu, 31 Dec 2026 12:12:24 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 5DF7F60F13;
+	Thu, 31 Dec 2026 12:12:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFBEA1F000DD;
+	Thu, 31 Dec 2026 12:12:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798719143;
+	bh=5qMOL6QCeyOHK8+nj3imu4d7MtcppPZLrEEKRl9MP64=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=E13ButloPJTgI4LDfOt2gumFvEM2d+VLViW4sDAsQKIPsuOnMu8VrqBI7QDlf/A9e
+	 5XKa1JjMJxFTB5SHD19MLKtz70AYwyu4S2X9Xtu7ZqyP3+9Cc2MKQdWySuNPfL6Pbr
+	 bGmv1APoKVj8XSLplqss3ZBcnvOSnOMrTms45FwP7tD5c68Uie4UGlya+EdgZdKOSq
+	 iAj+5yFJYN/li9VEI2oFkdvG8lfuX8hXuqD/YsEqg+9wBYlF4CW+PMpAJ0HTTRiTTy
+	 ToxlxaBKC02ghJLsavXvg9a5xmxVvqrOKgHVoAJUGhfSnewFh4PY7nz3gXBmFosGP8
+	 dKLSA4eacBrsg==
+Date: Thu, 31 Dec 2026 12:12:12 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
+Cc: maoyixie.tju@gmail.com, David Lechner <dlechner@baylibre.com>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>, imx@lists.linux.dev, Cai
+ Huoqing <cai.huoqing@linux.dev>, Sascha Hauer <s.hauer@pengutronix.de>,
+ Frank Li <Frank.Li@nxp.com>, Haibo Chen <haibo.chen@nxp.com>,
+ linux-arm-kernel@lists.infradead.org, linux-iio@vger.kernel.org, Fabio
+ Estevam <festevam@gmail.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>
+Subject: Re: [PATCH] iio: adc: imx8qxp-adc: clamp the FIFO count in
+ imx8qxp_adc_isr()
+Message-ID: <20261231121212.4ec537f8@jic23-hlaptop>
+In-Reply-To: <20261231-imx8qxp-adc-fifo-count-v1-1-ca11d576d67d@gmail.com>
+References: <20261231-imx8qxp-adc-fifo-count-v1-1-ca11d576d67d@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Mailer: Zimbra 9.0.0_ZEXTRAS_20240927 (ZimbraWebClient - GC156 (Linux)/9.0.0_ZEXTRAS_20240927)
-Thread-Topic: icssm-prueth: Add priority based RX IRQ handlers
-Thread-Index: baVXbmPrOZYV9fdXx1fj70FfrQwYEw==
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - server.couthit.com
-X-AntiAbuse: Original Domain - lists.infradead.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - couthit.com
-X-Get-Message-Sender-Via: server.couthit.com: authenticated_id: smtp@couthit.com
-X-Authenticated-Sender: server.couthit.com: smtp@couthit.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_040934_785891_4C8ABD25 
-X-CRM114-Status: GOOD (  42.41  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -117,404 +73,59 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Thu, 31 Dec 2026 14:41:20 +0800
+Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org> wrote:
 
-Hi,
+> From: Maoyi Xie <maoyixie.tju@gmail.com>
+> 
+> imx8qxp_adc_isr() reads the 5-bit FCOUNT field of the FCTRL register
+> and stores that many RESFIFO entries in adc->fifo[]. The array has
+> IMX8QXP_ADC_MAX_FIFO_SIZE (16) entries and is the last member of the
+> private data, so a count of 17 to 31 writes up to 60 bytes past it.
+> This needs an ADC that reports more than 16 entries.
+> 
+> Clamp the count to the size of adc->fifo.
+> 
+> Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
+Sashiko is assuming that there are devices that have large fifos, but given
+the naming of the define, I'm going to assume that's not true.
 
-> Thank you for your contribution! Sashiko AI review found 5 potential
-> issue(s) to consider.
->=20
-> Critical: 0 =C2=B7 High: 0 (1) =C2=B7 Medium: 4 =C2=B7 Low: 1
->=20
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->=20
-> - [Medium] fw_offsets_v1_0 sets iep_wrap =3D NSEC_PER_SEC, and its commen=
-t
->  says the 32-bit IEP counter on AM335x/AM437x resets every second.
-> - [Medium] The shared HPQ/LPQ NAPI reads
->  'READ_ONCE(prueth->emac_configured) & BIT(emac_p->port_id)' without=E2=
-=80=A6
-> - [Medium] net: ti: icssm-prueth: shared NAPIs on MII0 outlive MII0 stop
->  and unregister
-> - [Medium] net: ti: icssm-prueth: SKB alloc failure strands RX frames in
->  common NAPI
-> - [Low] This patch also fixes a TX-quiesce race that already existed, but
->  the commit message presents the change as something the new feature=E2=
-=80=A6
->=20
-> Pre-existing issues:
-> - [High] If icssm_prueth_change_mode() fails part way through, the later
->  teardown is unbalanced, and this patch extends that to the new shared=E2=
-=80=A6
->=20
-> --
->=20
-> net: ti: icssm-prueth: Add priority based RX IRQ handlers
->=20
-> In switch, HSR and PRP modes, this commit replaces the per-port RX
-> interrupts with shared high and low priority NAPI instances and IRQs. The
-> shared path compares the per-frame IEP arrival timestamps from both PRU
-> ports so frames reach the stack in wire-arrival order. It also converts
-> the emac stats to atomic64_t, adds a firmware revision field for the IEP
-> wrap value, and reorders ndo_stop() so TX is quiesced before teardown.
->=20
->> diff --git a/drivers/net/ethernet/ti/icssm/icssm_prueth.c
->> b/drivers/net/ethernet/ti/icssm/icssm_prueth.c
->> index 04a59d8fa45b3..e2a57bbd1fdd5 100644
->> --- a/drivers/net/ethernet/ti/icssm/icssm_prueth.c
->> +++ b/drivers/net/ethernet/ti/icssm/icssm_prueth.c
->> @@ -44,6 +44,21 @@
->>  #define NETIF_PRUETH_LRE_OFFLOAD_FEATURES       (NETIF_F_HW_HSR_FWD | \
->>  =09=09=09=09=09=09 NETIF_F_HW_HSR_TAG_RM)
->> =20
->> +/* ICSSM (v2.1) - supports 64-bit IEP counter.
->> + * Firmware stores packet timestamps using lower 32 bits
->> + * which wraps at 0xffffffff.
->> + */
->> +static const struct prueth_fw_offsets fw_offsets_v2_1 =3D {
->> +=09.iep_wrap =3D 0xffffffff,
->> +};
->> +
->> +/* ICSSM (v1.0) - supports 32-bit IEP counter, which resets the
->> + * counter every one second (nanosecond resolution).
->> + */
->> +static const struct prueth_fw_offsets fw_offsets_v1_0 =3D {
->> +=09.iep_wrap =3D NSEC_PER_SEC,
->> +};
->=20
-> [Severity: Medium]
-> Does anything in the driver actually make the v1.0 IEP counter reset ever=
-y
-> second?
->=20
-> ICSSM calls icss_iep_init(prueth->iep, NULL, NULL, 0). For
-> am335x_icss_iep_plat_data (flags =3D 0, used for both am3356 and am4376),
-> cycle_time_ns =3D=3D 0 means icss_iep_init() ends up here:
->=20
-> drivers/net/ethernet/ti/icssg/icss_iep.c:icss_iep_init() {
->    ...
->=09if (cycle_time_ns)
->=09=09icss_iep_enable_shadow_mode(iep);
->=09else
->=09=09icss_iep_enable(iep);
->=09icss_iep_settime(iep, ktime_get_real_ns());
->    ...
-> }
->=20
-> icss_iep_enable() only sets CNT_ENABLE. Only
-> icss_iep_enable_shadow_mode() sets IEP_CMP_CFG_CMP0_RST_CNT_EN and loads
-> CMP0. icss_iep_settime() also seeds the counter with the low 32 bits of
-> wall time, which can be well above 1e9.
->=20
-> Unless the v1.0 PRU firmware programs CMP0 itself, the counter would
-> free-run and wrap at 2^32 ns, about 4.29 s. Wouldn't the comparison in
-> icssm_prueth_common_emac_rx_packets() then use the wrong threshold?
->=20
->=09if (pkt_ts > pkt_ts_o)
->=09=09port =3D (pkt_ts - pkt_ts_o) > (iep_wrap / 2) ?
->=09=09=090 : 1;
->=20
-> With iep_wrap / 2 =3D 0.5 s, two pending frames whose real arrival gap is
-> between 0.5 s and about 3.8 s would be treated as wrapped, and the later
-> frame would be delivered first.
->=20
-> If the firmware does set up the 1 s reset, could the comment say so?
->=20
-> [ ... ]
+So applied.
 
-We will address this in the next version.
+> ---
+> Found with a CodeQL-based static analysis tool and compile-tested only
+> with W=1.
+> 
+> I used an LLM to help write the harness and this patch.
+> ---
+>  drivers/iio/adc/imx8qxp-adc.c | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/drivers/iio/adc/imx8qxp-adc.c b/drivers/iio/adc/imx8qxp-adc.c
+> index d7cc9774359e..b5ef5cc6a87c 100644
+> --- a/drivers/iio/adc/imx8qxp-adc.c
+> +++ b/drivers/iio/adc/imx8qxp-adc.c
+> @@ -269,6 +269,7 @@ static irqreturn_t imx8qxp_adc_isr(int irq, void *dev_id)
+>  
+>  	fifo_count = FIELD_GET(IMX8QXP_ADC_FCTRL_FCOUNT_MASK,
+>  			       readl(adc->regs + IMX8QXP_ADR_ADC_FCTRL));
+> +	fifo_count = min(fifo_count, ARRAY_SIZE(adc->fifo));
+>  
+>  	for (i = 0; i < fifo_count; i++)
+>  		adc->fifo[i] = FIELD_GET(IMX8QXP_ADC_RESFIFO_VAL_MASK,
+> 
+> ---
+> base-commit: d0ac0ed03397698072d7b3b146b75cef734b70f9
+> change-id: 20261231-imx8qxp-adc-fifo-count-68cf0f9340a6
+> 
+> Best regards,
 
->=20
->> @@ -1120,17 +1158,41 @@ static int icssm_emac_ndo_stop(struct net_device=
- *ndev)
->>  {
->>  =09struct prueth_emac *emac =3D netdev_priv(ndev);
->>  =09struct prueth *prueth =3D emac->prueth;
->> +=09unsigned long flags;
->> =20
->> -=09prueth->emac_configured &=3D ~BIT(emac->port_id);
->> +=09/* Mark the port as down. Queue wakeups check this bit under
->> +=09 * emac->lock, so no wakeup can happen after this point.
->> +=09 */
->> +=09spin_lock_irqsave(&emac->lock, flags);
->> +=09WRITE_ONCE(prueth->emac_configured,
->> +=09=09   prueth->emac_configured & ~BIT(emac->port_id));
->> +=09spin_unlock_irqrestore(&emac->lock, flags);
->> =20
->>  =09/* disable the mac port */
->>  =09icssm_prueth_port_enable(emac, false);
->> =20
->> +=09/* Stop TX first. netif_tx_disable() also waits for an xmit that is
->> +=09 * already running. Then cancel any tx_hrtimer that xmit may have
->> +=09 * armed.
->> +=09 */
->> +=09netif_tx_disable(ndev);
->> +=09hrtimer_cancel(&emac->tx_hrtimer);
->=20
-> [Severity: Low]
-> This isn't a bug, but this reordering seems to also fix a race that was
-> already there before this patch.
->=20
-> Before, icssm_emac_ndo_stop() ran phy_stop() -> napi_disable() ->
-> hrtimer_cancel(). icssm_emac_tx_timer_callback() woke the queue whenever
-> it was stopped, without checking any state.
->=20
-> icssm_prueth_change_mode() calls ndo_stop() and ndo_open() directly while
-> netif_running() stays true. A tx_hrtimer armed earlier by the -ENOBUFS
-> xmit path could fire before hrtimer_cancel() and wake the queue:
->=20
-> icssm_prueth_change_mode()
->  icssm_emac_ndo_stop()
->    phy_stop()
->                          icssm_emac_tx_timer_callback()
->                            netif_wake_queue()
->                          icssm_emac_ndo_start_xmit()
->    hrtimer_cancel()
->=20
-> TX could then write into OCMC and the shared RAM queue descriptors while
-> the PRUs are halted and icssm_prueth_hostinit() re-initialises them. The
-> existing EMAC <-> switch transition is already exposed to this.
->=20
-> Could this part be split out as a separate fix with a Fixes: tag, so it
-> can go to net and stable? As it stands, it is bundled into a feature patc=
-h.
->=20
-
-Yes this is a pre-existing issue, this will be posted as a fix patch.
-
->> =20
->>  =09/* stop PHY */
->>  =09phy_stop(emac->phydev);
->> =20
->> -=09napi_disable(&emac->napi);
->> -=09hrtimer_cancel(&emac->tx_hrtimer);
->> +=09if (PRUETH_IS_EMAC(prueth)) {
->> +=09=09napi_disable(&emac->napi);
->> +=09=09free_irq(emac->rx_irq, ndev);
->> +=09} else {
->> +=09=09if (!prueth->emac_configured &&
->> +=09=09    (PRUETH_IS_SWITCH(prueth) || prueth_is_lre(prueth))) {
->> +=09=09=09napi_disable(&prueth->napi_lpq);
->> +=09=09=09napi_disable(&prueth->napi_hpq);
->> +=09=09}
->> +=09=09/* Free IRQs on last port before halting PRU */
->> +=09=09icssm_prueth_common_free_irqs(emac);
->> +=09}
->=20
-> [Severity: Medium]
-> Are the shared NAPI instances attached to the right net_device here?
->=20
-> napi_hpq and napi_lpq service the host queues of both PRU ports.
-> netif_napi_add() puts them on the MII0 ndev only, though. If MII0 is
-> stopped while MII1 stays up, icssm_emac_ndo_stop() sees
-> emac_configured still non-zero. It then leaves both NAPIs enabled on a
-> netdev that the core now considers closed. __dev_close_many() expects
-> the driver to have disabled its NAPIs by that point.
->=20
-> This shows up even in normal use. netdev_nl_napi_fill_one() and
-> netdev_nl_napi_dump_one() skip NAPIs whose dev is not up. As a result,
-> NETDEV_CMD_NAPI_GET hides the two instances that actually carry MII1
-> traffic. The threaded, gro_flush_timeout and napi_defer_hard_irqs knobs
-> on MII1 only touch the idle emac->napi. The same knobs on the down MII0
-> control the live path.
->=20
-> The removal path is worse. icssm_prueth_remove() unregisters MII0
-> before MII1. Only MII1's ndo_stop() reaches napi_disable() and
-> napi_hash_del().
->=20
-> The ndev does not set netns_immutable. Unlinking MII0 alone from the
-> bridge or HSR master keeps Switch/HSR/PRP mode, because br_members or
-> hsr_members is still non-zero. So MII0 can be moved into another netns
-> while the shared NAPIs stay live.
->=20
-> If that netns is being torn down during remove, netdev_run_todo() for
-> MII0 calls net_unreg_done(). cleanup_net() can then go on to free
-> net->mib.net_statistics in ipv4_mib_exit_net(). At that point napi_hpq
-> and napi_lpq are still hashed with napi->dev =3D=3D MII0.
->=20
-> A busy poller can find them through napi_by_id(), for example via an
-> io_uring registered NAPI ID. It can then run __napi_busy_loop() and do
->=20
->=09__NET_ADD_STATS(dev_net(napi->dev),
->=09=09=09LINUX_MIB_BUSYPOLLRXPACKETS, work);
->=20
-> into the freed per-CPU memory. Setting this up needs root, but it is
-> still a use-after-free write.
->=20
-> Would it be cleaner to host the shared NAPIs on a dummy netdev from
-> alloc_netdev_dummy()? Some drivers with NAPIs shared between ports do
-> that. Or is there a reason these have to sit on MII0?
->=20
-
-We will address this in the next version.
-
-> [Severity: High]
-> This is a pre-existing issue, but this patch extends it to the new shared
-> NAPI and IRQ resources.
->=20
-> Can this teardown run when the shared NAPIs were never enabled, or were
-> already disabled?
->=20
-> icssm_prueth_change_mode() returns on the first ndo_open() failure. It
-> does not roll back or reopen the remaining ports, so the core still sees
-> every port as netif_running:
->=20
->=09ret =3D ndev->netdev_ops->ndo_open(ndev);
->=09if (ret < 0) {
->=09=09netdev_err(ndev, "failed to start: %d", ret);
->=09=09return ret;
->=09}
->=20
-> For example, bridge linking switches to SWITCH mode and
-> icssm_prueth_sw_boot_prus() fails, e.g. because the switch firmware is
-> missing. ndo_open() then fails before napi_enable() of napi_hpq and
-> napi_lpq, and emac_configured stays 0.
->=20
-> The other case is icssm_prueth_common_request_irqs() failing. Its error
-> path has already disabled both NAPIs:
->=20
-> free_napi_hpq_lpq:
->=09napi_disable(&prueth->napi_lpq);
->=09napi_disable(&prueth->napi_hpq);
->=20
-> A later 'ip link set ethX down' goes dev_close() -> icssm_emac_ndo_stop()=
-.
-> With emac_configured =3D=3D 0 and eth_type =3D=3D SWITCH, it calls napi_d=
-isable()
-> on a NAPI that is already disabled. napi_disable_locked() would then spin
-> forever with RTNL held:
->=20
->=09while (val & (NAPIF_STATE_SCHED | NAPIF_STATE_NPSVC)) {
->=09=09usleep_range(20, 200);
->=09=09val =3D READ_ONCE(n->state);
->=09}
->=20
-> Even without the hang, icssm_prueth_common_free_irqs() would call
-> free_irq() on rx_lpq_irq and rx_hpq_irq, which were never requested.
->=20
-> The old code had the same unbalanced pattern for emac->napi and
-> emac->rx_irq. Should ndo_stop() track whether the shared NAPIs and IRQs
-> were actually set up before it tears them down?
->=20
-> [ ... ]
->=20
->> diff --git a/drivers/net/ethernet/ti/icssm/icssm_prueth_common.c
->> b/drivers/net/ethernet/ti/icssm/icssm_prueth_common.c
->> new file mode 100644
->> index 0000000000000..aa870a23892f8
->> --- /dev/null
->> +++ b/drivers/net/ethernet/ti/icssm/icssm_prueth_common.c
->> @@ -0,0 +1,316 @@
->=20
-> [ ... ]
->=20
->> +=09=09} else if (!(READ_ONCE(prueth->emac_configured) &
->> +=09=09=09     BIT(emac_p->port_id))) {
->> +=09=09=09/* The port is down or being stopped, but the shared
->> +=09=09=09 * NAPI is still running for the other port. Frames that
->> +=09=09=09 * firmware queued before it saw the port go down may
->> +=09=09=09 * still be pending. Drop them, so they are not
->> +=09=09=09 * delivered to a down netdev or left stale until the
->> +=09=09=09 * port is opened again.
->> +=09=09=09 */
->> +=09=09=09update_rd_ptr =3D *bd_wr_ptr_p;
->> +=09=09} else {
->> +=09=09=09update_rd_ptr =3D *bd_rd_ptr_p;
->> +=09=09=09ret =3D icssm_emac_rx_packet(emac_p, &update_rd_ptr,
->> +=09=09=09=09=09=09   pkt_info_p, rxqueue_p);
->=20
-> [Severity: Medium]
-> What happens to the pending frames when netdev_alloc_skb_ip_align()
-> fails here?
->=20
-> icssm_emac_rx_packet() returns -ENOMEM. Then
-> icssm_prueth_common_emac_rx_packets() returns used without writing
-> queue_desc->rd_ptr or queue_desc_o->rd_ptr. Because used is below
-> quota, icssm_prueth_common_napi_poll_hpq() and
-> icssm_prueth_common_napi_poll_lpq() call napi_complete_done() and
-> enable_irq(). They behave as if both queues had been drained.
->=20
-> The PRUSS INTC uses handle_level_irq(). pruss_intc_irq_ack() has
-> already cleared the system event through PRU_INTC_SICR before
-> icssm_prueth_common_emac_rx_hardirq() ran. Re-enabling the IRQ does
-> not raise it again for frames that are already in the queue.
->=20
-> The failed frame then waits, along with everything queued behind it on
-> both ports for that priority. It waits until another frame arrives and
-> the firmware raises a new event. On a quiet link that could take a long
-> time. If the ring fills in the meantime, frames are lost to overflow.
->=20
-> icssm_emac_rx_packets() has the same pattern. This patch adds a new
-> instance of it that now handles all switch, HSR and PRP traffic.
->=20
-> Should an allocation failure return budget, so that NAPI polls again?
-> Or should it drop the frame, advance the read pointer and count the
-> drop? Which one fits the firmware better?
->=20
-
-In case of RSTP/HSR/PRP we will address this in next version. This needs to
-be addressed in icssm_prueth.c i.e.,for EMAC protocol as well and we will p=
-ost
-this as a separate fix for EMAC protocol.
-
-> [Severity: Medium]
-> Is this check enough to keep frames away from a port that is being
-> stopped?
->=20
-> The bit is read here without a lock. icssm_emac_ndo_stop() clears it
-> under emac->lock, which the RX path never takes.
->=20
-> When the peer port is still configured, ndo_stop() skips napi_disable()
-> on napi_hpq and napi_lpq. It also does not call napi_synchronize() or
-> synchronize_net().
->=20
-> A poll that saw the bit set just before it was cleared could then do
-> this:
->=20
-> CPU0 (shared NAPI poll)              CPU1
-> reads emac_configured, bit set
->                                     icssm_emac_ndo_stop(port B)
->                                       clears bit under emac->lock
->                                       ...
->                                       returns
-> icssm_emac_rx_packet(port B)
->  netdev_alloc_skb_ip_align()
->  netif_receive_skb()
->  icssm_prueth_sw_learn_fdb()
->=20
-> Threaded NAPI or PREEMPT_RT widens the window, because the poll can be
-> preempted between the check and the delivery.
->=20
-> icssm_prueth_remove() has the same window. It unregisters MII0 first,
-> while the shared NAPIs bound to MII0 are still active for MII1.
->=20
-> Before this patch, ndo_stop() called napi_disable() on each port's own
-> emac->napi, which waited for any in-flight poll.
->=20
-> Should ndo_stop() synchronize with the shared NAPIs after clearing the
-> bit? Without that, the commit message's claim that this "keeps frames
-> from being delivered to a netdev that is down" does not fully hold.
->=20
-
-We will address this in the next version.
-
-> --
-> Sashiko AI review =C2=B7
-> https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208114839.115963=
--1-saivarun%40couthit.com
-
-Thanks and Regards,
-Sai Varun M.
 
