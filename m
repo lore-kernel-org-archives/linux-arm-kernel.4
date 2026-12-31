@@ -2,74 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7B61606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 14:08:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08129606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 14:11:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ih782pa+;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRrXMQYD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MODfpatI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Subject:Cc:To:From:
-	Message-ID:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=CdnTAqmVC/lqM1UQ4i0+v/h2ZSAB5gZInUgQbQUVE2A=; b=ih782pa+9FZ27A+sJAIOQXeEgd
-	t0Dly9Ka2pgprgx+ssT6dlA30eUdFe3OI+ZSXWyBgU4KUzfNdtGwjS0MIvZe2FlZzvNntDTVk95zl
-	7gg7y9eaBYOGcDErCvRPNhXO6OPauL8z+o49n+S3fRhk+8RxYNhrT44iOaJXQcyA3S5Pu1ML6r6/q
-	kIhKSNEQi8Y49gPw/A29zxJGR/hazeF5VNYA1ei6YYTZAi9zi3CMafqdxKlcRlVTnvFGRtv4U3JdN
-	IyXSUXonVxM1tf8+eO4lKsc9y0vItcP9NUJ/nFuQgDkYZDAepfrgD1YwXkxxp6fFo/R7KREH4iA0S
-	DNj/Et1w==;
+	bh=MOYjfJnp3tUCiWs1x9eeLePLPq0L1LSXzGnCs2uoRmw=; b=MODfpatIym10M2IoTG70NN8Jha
+	++EXKX7LhntLlZVrR0nDrlseNf6Qc4FE8mi1BwjvhtApFkzixs8OFuu4JyuB7G0P3Td8+YHFIysQU
+	VM/suN/XBpRPcDc4nGnqsbf8vw8q8bARDAu0l5WX6yhSSe69p7ki8Ye26kuDO0OVXcgqQ2ngKf8+E
+	bfR3PQRKkXqO7WQeBtavM5KFzZlvjW198wI9K3vWzPCtkf7JexNbAw3Y4rSsGaBEajBdFSEEtsSov
+	E9kiOqFPnuHC54apULicLYFjhpm0x3u9ZeXsO6Zo3uZl6pCoiNQfN01QwkwzAAbISLz3Zdw9vi5iv
+	zHrkbkDA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjGox-00000000ALp-1UoY;
-	Thu, 31 Dec 2026 14:07:59 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xjGsT-00000000Ahp-0Q9K;
+	Thu, 31 Dec 2026 14:11:37 +0000
+Received: from mail.erikinkinen.fi ([172.234.120.78])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjGow-00000000AL2-26Pc
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 31 Dec 2026 14:07:58 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E9E594382A;
-	Thu, 31 Dec 2026 14:07:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE2B81F000DB;
-	Thu, 31 Dec 2026 14:07:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798726077;
-	bh=CdnTAqmVC/lqM1UQ4i0+v/h2ZSAB5gZInUgQbQUVE2A=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=CRrXMQYDh5el3UaJIu/czkWtGsrJ5SC+f9lTBrxYAd6FQL17v/+ftT08p3zJAKMDL
-	 iDrq8H6l8FQz4vByzQtTxAtE5xefNig/v8QkupL5u5X4azSeYQWAyn087AvBKm+iG0
-	 62oyWT39QvDS+46nXLccQ/l68W4Ng5mPLKjK+Oc/ODAVsovKb/mXjhFiU4snI8ChTY
-	 WmmNSEPfnC6xTGk9rOuqaAEi8uZlCcE2/0tH5rC0VSCqYj0T+rYI+qzDh5zxGXcqMF
-	 RngYGkc5O1vsdOCOBlmDnQpNi6GRl6eLS1G6t398xcDZ0+VsezPqsmuUnBiqIkKrm2
-	 TEbCyCXG7StyQ==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xjGos-0000000Ghnf-2dX9;
-	Thu, 31 Dec 2026 14:07:55 +0000
-Date: Thu, 31 Dec 2026 14:10:05 +0000
-Message-ID: <87pkuhfsn6.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Mostafa Saleh <smostafa@google.com>
-Cc: linux-arm-kernel@lists.infradead.org,	kvmarm@lists.linux.dev,	linux-kselftest@vger.kernel.org,	oupton@kernel.org,	fuad.tabba@linux.dev,	joey.gouly@arm.com,	seiden@linux.ibm.com,	yuzenghui@huawei.com,	catalin.marinas@arm.com,	will@kernel.org,	mark.rutland@arm.com,	suzuki.poulose@arm.com,	seanjc@google.com,	pbonzini@redhat.com,	shuah@kernel.org,	Punit Sharma <punitsharmas@google.com>
-Subject: Re: [PATCH 1/2] KVM: arm64: vgic-v3: Notify irqfds on EOI even if not seen active
-In-Reply-To: <20261229125417.3639792-2-smostafa@google.com>
-References: <20261229125417.3639792-1-smostafa@google.com>
-	<20261229125417.3639792-2-smostafa@google.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	id 1xjGsP-00000000AgV-3k3Y;
+	Thu, 31 Dec 2026 14:11:35 +0000
+Received: from toolbx (91-152-59-168.elisa-laajakaista.fi [91.152.59.168])
+	by mail.erikinkinen.fi (Postfix) with ESMTPSA id DC15C20076;
+	Thu, 31 Dec 2026 14:11:28 +0000 (UTC)
+From: Erik Inkinen <erik.inkinen@erikinkinen.fi>
+To: Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>
+Cc: Griffin Kroah-Hartman <griffin@kroah.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	ChiaEn Wu <chiaen_wu@richtek.com>,
+	Jacek Anaszewski <jacek.anaszewski@gmail.com>,
+	ChiYuan Huang <cy_huang@richtek.com>,
+	Alice Chen <alice_chen@richtek.com>,
+	Roman Vivchar <rva333@protonmail.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	linux-leds@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: [PATCH v2] leds: rgb: mt6370: Turn off unused indicator outputs
+Date: Thu, 31 Dec 2026 16:10:50 +0200
+Message-ID: <b660e401754b0db8452f91fe8559a117477ca544.1798725461.git.erik.inkinen@erikinkinen.fi>
+X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: smostafa@google.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kselftest@vger.kernel.org, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, suzuki.poulose@arm.com, seanjc@google.com, pbonzini@redhat.com, shuah@kernel.org, punitsharmas@google.com
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261231_061134_090561_CA60202D 
+X-CRM114-Status: GOOD (  14.93  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,193 +67,94 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	TVD_PH_BODY_ACCOUNTS_PRE autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 29 Dec 2026 12:54:16 +0000,
-Mostafa Saleh <smostafa@google.com> wrote:
->=20
-> When a level-triggered SPI is injected into a VM, the guest can ack and
-> deactivate it within the same vCPU run. This raises a maintenance
-> interrupt, which exits the guest. kvm_vgic_sync_hwstate() then calls
-> vgic_fold_state() and vgic_v3_fold_lr_state(), which inspects each LR
-> in vgic_v3_fold_lr(). If the guest has handled the interrupt, this
-> calls kvm_notify_acked_irq() to lower the virtual line and trigger
-> resampling, so that VFIO unmasks the physical interrupt.
->=20
-> KVM decides whether the interrupt was deactivated with:
->=20
->   deactivated =3D irq->active && !(val & ICH_LR_ACTIVE_BIT);
->=20
-> However, the LR state is only copied to irq->active when the LRs are
-> folded, so KVM misses that the interrupt was briefly active during the
-> last vCPU run. The notification is then skipped, so the virtual line
-> stays asserted and KVM injects the same interrupt again after each EOI.
-> This repeats until an unrelated exit, such as a host timer tick, lands
-> between the guest's ack and EOI and lets KVM see the interrupt active.
-> Until then, VFIO keeps the physical interrupt masked, so the next
-> device interrupt is delayed.
->=20
-> Also treat an interrupt as deactivated if it was in an LR that now
-> signals an EOI maintenance interrupt. Emulated deactivations, such as a
-> trapped DIR write, still check irq->active. Add an argument to
-> vgic_v3_fold_lr() to tell the two apart, as checking irq->on_lr instead
-> is racy: vgic_v3_deactivate() drops irq->irq_lock before folding, so
-> another vCPU can load the interrupt into an LR in between and cause a
-> spurious notification.
->=20
-> Fixes: 1c3b3cadcd69 ("KVM: arm64: GICv3: Add SPI tracking to handle asymm=
-etric deactivation")
-> Reported-by: Punit Sharma <punitsharmas@google.com>
-> Signed-off-by: Mostafa Saleh <smostafa@google.com>
-> ---
->  arch/arm64/kvm/vgic/vgic-v3.c | 16 +++++++++++-----
->  1 file changed, 11 insertions(+), 5 deletions(-)
->=20
-> diff --git a/arch/arm64/kvm/vgic/vgic-v3.c b/arch/arm64/kvm/vgic/vgic-v3.c
-> index 65b77fb35be3..38cd21171bcb 100644
-> --- a/arch/arm64/kvm/vgic/vgic-v3.c
-> +++ b/arch/arm64/kvm/vgic/vgic-v3.c
-> @@ -71,7 +71,7 @@ static bool lr_signals_eoi_mi(u64 lr_val)
->  	       !(lr_val & ICH_LR_HW);
->  }
-> =20
-> -static void vgic_v3_fold_lr(struct kvm_vcpu *vcpu, u64 val)
-> +static void vgic_v3_fold_lr(struct kvm_vcpu *vcpu, u64 val, bool from_lr)
->  {
->  	struct vgic_irq *irq;
->  	bool is_v2_sgi =3D false;
-> @@ -93,7 +93,13 @@ static void vgic_v3_fold_lr(struct kvm_vcpu *vcpu, u64=
- val)
->  		/* Always preserve the active bit for !LPIs, note deactivation */
->  		if (irq->intid >=3D VGIC_MIN_LPI)
->  			val &=3D ~ICH_LR_ACTIVE_BIT;
-> -		deactivated =3D irq->active && !(val & ICH_LR_ACTIVE_BIT);
-> +
-> +		/*
-> +		 * The guest can ack and deactivate an IRQ between two folds, so
-> +		 * one that was in an LR may never have been seen active.
-> +		 */
-> +		deactivated =3D (irq->active && !(val & ICH_LR_ACTIVE_BIT)) ||
-> +			      (from_lr && lr_signals_eoi_mi(val));
->  		irq->active =3D !!(val & ICH_LR_ACTIVE_BIT);
-> =20
->  		/* Edge is the only case where we preserve the pending bit */
-> @@ -153,7 +159,7 @@ void vgic_v3_fold_lr_state(struct kvm_vcpu *vcpu)
->  	DEBUG_SPINLOCK_BUG_ON(!irqs_disabled());
-> =20
->  	for (int lr =3D 0; lr < cpuif->used_lrs; lr++)
-> -		vgic_v3_fold_lr(vcpu, cpuif->vgic_lr[lr]);
-> +		vgic_v3_fold_lr(vcpu, cpuif->vgic_lr[lr], true);
-> =20
->  	cpuif->used_lrs =3D 0;
->  	if (!irq)
-> @@ -189,7 +195,7 @@ void vgic_v3_fold_lr_state(struct kvm_vcpu *vcpu)
->  		if (lr & ICH_LR_HW)
->  			vgic_v3_deactivate_phys(FIELD_GET(ICH_LR_PHYS_ID_MASK, lr));
-> =20
-> -		vgic_v3_fold_lr(vcpu, lr);
-> +		vgic_v3_fold_lr(vcpu, lr, false);
->  		eoicount--;
->  	}
->  }
-> @@ -286,7 +292,7 @@ void vgic_v3_deactivate(struct kvm_vcpu *vcpu, u64 va=
-l)
->  	if ((lr & ICH_LR_HW) && !vgic_state_is_nested(vcpu))
->  		vgic_v3_deactivate_phys(FIELD_GET(ICH_LR_PHYS_ID_MASK, lr));
-> =20
-> -	vgic_v3_fold_lr(vcpu, lr);
-> +	vgic_v3_fold_lr(vcpu, lr, false);
-> =20
->  put:
->  	vgic_put_irq(vcpu->kvm, irq);
+The MT6370 binding requires an indicator node even on boards such as
+the Volla Phone, which has no LEDs connected to the indicator outputs.
+The node may have no LED children, but mt6370_leds_probe() rejects it
+with -EINVAL before accessing the hardware. This can leave ISNK4 under
+automatic charge control.
 
-This doesn't feel quite right. There is no reason why the folding
-process should be any different based on how we deactivate an IRQ, be
-it by trapping or normal handling.
+When there are no available LED children, disable all four current
+sinks and return success without registering any LED class devices.
+Clear the enable bits before switching ISNK4 to software control so
+that a stale enable bit cannot turn it on. Keep rejecting a missing
+firmware node and excessive child counts.
 
-I think the correct way to deal with this is to not take the
-transition into account at all when it comes to performing the
-notification. After all, having the LR in an invalid state with the
-EOI bit set is a clear indication of the need for notification.
-Funnily enough, this is exactly what GICv2 does already. In this case,
-it is the handling of active_spi that is totally wrong. See below for
-what I think is the correct approach.
-
-Additionally, the use of MMIO-based deactivation should result in the
-same notification process.
-
-I've pushed out a branch at [1] with both fixes. It'd be great if you
-could update the test to deal with both deactivation paths.
-
-Thanks,
-
-	M.
-
-[1] https://web.git.kernel.org/pub/scm/linux/kernel/git/maz/arm-platforms.g=
-it/log/?h=3Dkvm-arm64/vgic-notify-fixes
-
-=46rom 4a2511f97a154fc996d8abb9b2e4e3d296b742a7 Mon Sep 17 00:00:00 2001
-From: Marc Zyngier <maz@kernel.org>
-Date: Thu, 31 Dec 2026 10:49:06 +0000
-Subject: [PATCH] KVM: arm64: vgic-v3: Correctly handle notification of a
- deactivated interrupt
-
-The conditions gating the notification of an interrupt being deactivated
-are wrong, and result in missing resamplefd signalling.
-
-The core issue is that 1c3b3cadcd69 ("KVM: arm64: GICv3: Add SPI tracking to
-handle asymmetric deactivation") introduced a new variable to handle asymme=
-tric
-deactivation, and mostly the tracking of in-flight active SPIs. This variab=
-le
-also gates the notification of deactivated interrupts, which is wrong. It
-should solely gate the active_spi predicate, and nothing else.
-
-Fix the brain fart.
-
-Fixes: 1c3b3cadcd69 ("KVM: arm64: GICv3: Add SPI tracking to handle asymmet=
-ric deactivation")
-Reported-by: Punit Sharma <punitsharmas@google.com>
-Reported-by: Mostafa Saleh <smostafa@google.com>
-Signed-off-by: Marc Zyngier <maz@kernel.org>
-Cc: stable@vger.kernel.org
+Fixes: 5c38376ef5b4 ("leds: rgb: mt6370: Add MediaTek MT6370 current sink type LED Indicator support")
+Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
 ---
- arch/arm64/kvm/vgic/vgic-v3.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Dear Maintainers,
 
-diff --git a/arch/arm64/kvm/vgic/vgic-v3.c b/arch/arm64/kvm/vgic/vgic-v3.c
-index 65b77fb35be37..117830c4614e5 100644
---- a/arch/arm64/kvm/vgic/vgic-v3.c
-+++ b/arch/arm64/kvm/vgic/vgic-v3.c
-@@ -124,10 +124,12 @@ static void vgic_v3_fold_lr(struct kvm_vcpu *vcpu, u6=
-4 val)
- 	}
-=20
- 	/* Notify fds when the guest EOI'ed a level-triggered SPI, and drop the r=
-efcount */
--	if (deactivated && lr_signals_eoi_mi(val) && vgic_valid_spi(vcpu->kvm, in=
-tid)) {
--		kvm_notify_acked_irq(vcpu->kvm, 0,
--				     intid - VGIC_NR_PRIVATE_IRQS);
--		atomic_dec_if_positive(&vcpu->kvm->arch.vgic.active_spis);
-+	if (vgic_valid_spi(vcpu->kvm, intid)) {
-+		if (lr_signals_eoi_mi(val))
-+			kvm_notify_acked_irq(vcpu->kvm, 0,
-+					     intid - VGIC_NR_PRIVATE_IRQS);
-+		if (deactivated)
-+			atomic_dec_if_positive(&vcpu->kvm->arch.vgic.active_spis);
- 	}
-=20
- 	vgic_put_irq(vcpu->kvm, irq);
---=20
-2.47.3
+Please consider this revision for the LED tree. Thank you to
+Krzysztof Kozlowski and Roman Vivchar for reviewing v1.
 
---=20
-Jazz isn't dead. It just smells funny.
+In v2 I dropped both the binding and MFD patches. The controller
+remains present and enabled even when no indicator LEDs are wired.
+The RGB driver now handles this case, including the fourth channel's
+automatic charge indication mode.
+
+On a Volla Phone running a staging kernel, the driver bound without
+registering any indicator LEDs. All four enable bits were clear and
+ISNK4 switched to software control. The separate rear flash driver
+remained bound across an indicator reprobe.
+
+I also tested the original failure, populated controllers and register
+write errors under User-Mode Linux with a simulated I2C bus.
+
+Yours sincerely,
+Erik Inkinen
+
+v1: https://lore.kernel.org/r/cover.1798619643.git.erik.inkinen@erikinkinen.fi
+
+ drivers/leds/rgb/leds-mt6370-rgb.c | 22 ++++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/leds/rgb/leds-mt6370-rgb.c b/drivers/leds/rgb/leds-mt6370-rgb.c
+index 2c0ccd1ba7fb..26c4b217d00e 100644
+--- a/drivers/leds/rgb/leds-mt6370-rgb.c
++++ b/drivers/leds/rgb/leds-mt6370-rgb.c
+@@ -908,9 +908,10 @@ static int mt6370_leds_probe(struct platform_device *pdev)
+ 	unsigned int i = 0;
+ 	int ret;
+ 
++	if (!dev_fwnode(dev))
++		return dev_err_probe(dev, -EINVAL, "Missing indicator node\n");
++
+ 	count = device_get_child_node_count(dev);
+-	if (!count || count > MT6370_MAX_LEDS)
+-		return dev_err_probe(dev, -EINVAL,
+-				     "No child node or node count over max LED number %zu\n",
+-				      count);
++	if (count > MT6370_MAX_LEDS)
++		return dev_err_probe(dev, -EINVAL, "Too many LEDs: %zu\n", count);
+ 
+@@ -934,6 +935,19 @@ static int mt6370_leds_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "Failed to allocate regmap field\n");
+ 
++	if (!count) {
++		/* Clear the enables before taking software control of ISNK4. */
++		ret = regmap_field_write(priv->fields[F_RGB_EN], 0);
++		if (ret)
++			return dev_err_probe(dev, ret, "Failed to disable current sinks\n");
++
++		ret = regmap_field_write(priv->fields[F_CHGIND_EN], 1);
++		if (ret)
++			return dev_err_probe(dev, ret, "Failed to set CHRIND to SW\n");
++
++		return 0;
++	}
++
+ 	device_for_each_child_node_scoped(dev, child) {
+ 		struct mt6370_led *led = priv->leds + i++;
+ 		struct led_init_data init_data = { .fwnode = child };
+
+base-commit: 811324a0480318c72c662f66b2f895998ded4be7
 
