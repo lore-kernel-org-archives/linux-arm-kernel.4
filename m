@@ -2,124 +2,113 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E2D6606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 17:13:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04A98606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 17:29:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MBuZJpsC;
-	dkim=pass (2048-bit key, unprotected) header.d=astier.eu header.i=@astier.eu header.a=rsa-sha256 header.s=fm1 header.b=JtfjApPQ;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=DcGgIcku
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X6Yh7nAs;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sIZuNBTE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:To:References:Message-Id:
+	Content-Transfer-Encoding:Cc:Date:In-Reply-To:From:Subject:Mime-Version:
+	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ORZOufeC/TCPPtTNcIE8KLQVINnq4Kzc/xEPgzmJDng=; b=MBuZJpsCQLXVJw
-	XlJohMZGoOcXY7DLDRHPp1bHTDNZA6bi+UnS8vCDluG8/+NmzwOy1lTSWAEw/Kqqufjbs7rRiNXZ/
-	addx9LpCnmQbQEnFDaXajNsZy1JJN5QUpADAk8GmKOd/iKTxZE7ydxehnXRwWja8yBntzYwaY+4Yn
-	LLL7nyzrsZ0VaJ0d0X+9gnzDeVH6u9F/dh+QtqzNwj09olD5h9VEXowlU3MHRg6EKoQBTIiKDiTm1
-	Se1mtteMxagFVRB/nJB7s1R3uVCCQCThZFpRO0Y8B06DBzMnCumsKy5K2cIhiv4dhqojDNXQRGT63
-	bJsOEvKEIN9GGvvHFlBA==;
+	List-Owner; bh=NjINkmy3+C5EV/X+6kaOxu4VRj24xRM/kls+yzkW5g4=; b=X6Yh7nAsDQ6v08
+	rcvOOBQDAfbCi+yfcWCGtu62gPhJZQOOVMauZCorQB+tEjfkOzY3FEp4r1UT/0U/aIBtkC++1fku9
+	WTQhDpkXqk/JEF4+6Bcby7qay29Q3HrG4VQxBLXv8cT4lxLYhNxyDmHyEYU84u4jQotyGupBQyt12
+	GgEprF9cSdDb2hFxHk1mCCNiOpMaxz6JPJHa4zFxhOciM9zmrTXC3IA4XVbGzgKjXvnwOStSrkkUs
+	tSDSsuC2pFXWXuOrzCO6hw7GSu4MkQv/juxDwTNmPNb6r36hdMo40FTw5PtlK4S0SEfYerVbq0/5Z
+	a35YhyVU6E0NCWE110hw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjJid-00000000LLa-0Tts;
-	Thu, 31 Dec 2026 17:13:39 +0000
-Received: from fhigh-b6-smtp.messagingengine.com ([202.12.124.157])
+	id 1xjJxp-00000000LlG-2aij;
+	Thu, 31 Dec 2026 17:29:21 +0000
+Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjJiZ-00000000LLF-3JEj
+	id 1xjJxn-00000000LkT-0w0L
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 31 Dec 2026 17:13:37 +0000
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id E18757A00DF
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 31 Dec 2026 12:13:33 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-06.internal (MEProxy); Thu, 31 Dec 2026 12:13:33 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=astier.eu; h=cc
-	:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1798737212; x=
-	1798823612; bh=ORZOufeC/TCPPtTNcIE8KLQVINnq4Kzc/xEPgzmJDng=; b=J
-	tfjApPQVH0f+4UrNeaiOeJgv9irPrtDrhwGqlbNSZUz5Dx6E85gvjHBpONPtIm/R
-	jdg1WVouReQvTVCS8q1j9zJGYSddNdy5IePlox+Hf4I6Braq7d4PWMv1lMBORWKh
-	zcyACE2lq+QyTS/dtkkdf2MbiThSEX3efIb5/lBFNm1heOeaAdN+HYdqiuQklkq3
-	BFvHBlKbs+U08xhe3u63nMs6r3ntE/rEitcwGkx6CE80SxV6vIg62uuTgA3CPDoa
-	xW3VADFxjdWJWxuxN7k6qU7u3ORyQpO6lAj1oVgpNVYhstz1K/LecOmAjNcEkhXU
-	ASGXYaGnOvoi8xGs4+D3w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1798737212; x=1798823612; bh=O
-	RZOufeC/TCPPtTNcIE8KLQVINnq4Kzc/xEPgzmJDng=; b=DcGgIckuTsbSq6QIw
-	dfdHxjgslqez9x0kzyl+7S1/WojkKNfS0MDu5F8cBb562f4wPe81N0f7D1oWuCOQ
-	KdX0nFw+bmE86ADbreHC/bpCukbX8VvfmmllLJ8+3ZwQIz9O0xi4eKX8XJlHg7ua
-	usfoIN4OjsDbbgwmqVH50f5EEoCSYtpTAT12ERwU0gcI513OqZBaO0eFrTc2qUuJ
-	ovVqoRif4yistHaRAhyd+xC3NfpAcXjDA1Ac7Gj53WJP37WS1qdfPvKnJTE21wtF
-	FgjBxUZ1c2XZTAmBcOa7XpmcpaWCUxysufc0aZDCr0nSp8vfShVEZLbF+nEZewlp
-	g55Ng==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=astier.eu a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798737212; d=astier.eu;
-	mf=PGFuaXNzZUBhc3RpZXIuZXU+;
-	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
-	s=fm1:rsa-sha256:wCaM/T1nWg5mr6K0iFfacfPN3w4MAhb6ZvUv8xMM8HSSwNO
-	WioHYfx1J+p7eiiAC5kT/efMh/PtwF1mHWEtQVJudM5eTDCySsph/AgIs0ydDfY8
-	L0IxutGIWzczUWkfGEZ/fy5yc5AcQAg4uqPToDUDI8CPQwYIHUn7HomAJU8kjoaX
-	Zd9Mvv10YDjthWqMTVze1kMhFz1fAIvG6QBq8FZqyO96LnuGw3s/tjq3A1zh30tL
-	Y03pJbdArqNiD6oecUCILsGQ1CQWS5yTwMXeLpUfwjwkrIXNz44i+lc8JGVEDQMk
-	+wSsAF65Kl6Qcf4Z/oE84qZ7iOmSW3bx0Wfd6aQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:eOqNM3IKPXmDe3pYUydZOEbvxUBmD4gj1LegUog6aqQ=:1Fj/xdfWb8wp2UfVrQOT+KhYXYGo1TtlvG1KAk8n5W8=;
-X-ME-Sender: <xms:PI02ax6YbG6E7rmxPaZXoNKfujO7ZOEJdEbTZljYus_VzyiqwUbBHA>
-    <xme:PI02a_VuMebE_XrKj0jEdVIjrEcO8cZ1E7F4KHdZERHbmk_5qUxrm5sz5xR7rAtQB
-    9PKDFkTjgAgGRoLpOs2OFYN2hg9HFDq8sbrLs9RU_AqLNKz8v4HYdhp>
-X-ME-Received: <xmr:PI02a5JYn_X5KnlbcaBSvB9cEKD6xVBi4dgqg-t6_TVwy1leMKKvgv10ze8JxLCOPVxKUC1TXHqGkHmV0nuV-8TeJ8m4>
-X-ME-Proxy-Cause: dmFkZTG1Vi77z0fUMp1ahfLN0GPCub6rBI/W0HA0wz4QT3Pk7G7rxz/xY+3+yKySQi5klV
-    fk48XWrUeQV7XHh3wW4P0IgPxWSEmUuGkP7vwpnDNbXo+OVCOo0BdU25PzskpSbB5U28yW
-    9Igc2QKTiF/9yc5HqGgyt0fj5zG0XnWKaMxPLZsevFQ/P6BLSXNQOWMXfgXzCaWRwgO14s
-    /GmCnKokO7yaxwW+zQXaodvXzMoGPhdebJed3ZkmsPBTYhMSv885jCWnZFNJGrruMxcGvE
-    ym4IxaZRP/J1QhjQ2ilhAhv3vrbHfY0+RjJSfUj5+j7wjBVVPnnRQoqaK0CiISENmqQsCP
-    f8fJLP9xXAWZUUBoXssoDsA7iGtvd6vVt3CsMdkmxTZGIyd2yZqjBF6yr61qrrmpqEBjEN
-    C2jvrrbKENjI/t7rmcVrtS3r5dQtiRBz3lUFJkz51UzYHqgOO5AOMRk2GEMR0n6+9onjua
-    QEEXbwdHD/yaOKgk57JKVI8GwvGZDMvOKBRw/la3maDVUgHeKM/puMbAQjqTHNtSelaq7B
-    HxO30pAqy8docJKsqlw14HSsRamXUGrm4JF2dQfAnTElod/TjCtjlZVWSzG2pNDxgQHsi+
-    TB+oIQLGkSHeiGU3bjTFuW3lz3qC+sjYY/jeoql84tiMFq4ZzZPWSc4VdHQA
-X-ME-Proxy: <xmx:PI02axvJz3j1q3lbFo0BWDRLEkhDZaBqmvrhQHsydcurdh4orAX8FQ>
-    <xmx:PI02a2IbsWENtK2mrLs3Yr4n8Im72KYsFJ9BLhA5tb7tZxaCokcRPQ>
-    <xmx:PI02axO2zyHFSebwHEx3kEMmsbPx-W9Fxd8oMuyLYwtTSFNSfLxa5Q>
-    <xmx:PI02axVwp7K_3wqoGQqCHutR4Fha6lQh-v22umx9KbQ5n3W4M0DQfA>
-    <xmx:PI02a-OHcEs-eRQ3-_r52w98XpWNpvOdFjE4bfrQzR9dSUnbpmX7Q5Fv>
-Feedback-ID: iccec46d4:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 31 Dec 2026 12:13:31 -0500 (EST)
-From: Anisse Astier <anisse@astier.eu>
-To: Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>,
-	Neal Gompa <neal@gompa.dev>,
-	Sebastian Reichel <sre@kernel.org>
-Cc: Satya Benson <satya@benson.earth>,
-	Anisse Astier <anisse@astier.eu>,
-	asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-pm@vger.kernel.org
-Subject: [PATCH v2] power: supply: macsmc-power: fix unit of charge counter
-Date: Thu, 31 Dec 2026 18:13:24 +0100
-Message-ID: <20261231171324.9615-1-anisse@astier.eu>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261231144217.67479-1-anisse@astier.eu>
-References: <20261231144217.67479-1-anisse@astier.eu>
+	Thu, 31 Dec 2026 17:29:20 +0000
+Received: by mail-wr1-x435.google.com with SMTP id ffacd0b85a97d-4eff4679153so7084190f8f.2
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 31 Dec 2026 09:29:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798738157; x=1799342957; darn=lists.infradead.org;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=NjINkmy3+C5EV/X+6kaOxu4VRj24xRM/kls+yzkW5g4=;
+        b=sIZuNBTEtXAJZAISpWIvoF3G7G3zwLJVw0sZPHy9EYVi08WQWjclV57XQMle+lQF9a
+         wq93vbbX91RevnnMBpkFvRLx96eVxwmFIHX7RSvkqovgCu3vSXTDTe2m6sNfiFr+n+J/
+         vO526//0p9v0dBZiS9r9G4NvzC6PPECcnlmSc2hsPFBZn0+dplySyD+MwRsfzVRGEoY+
+         JRjmduvdu8vjzyxbVg2KRi81W07zZlKtMO7ms3NUZC0IjJSwjFH5pRhWKQPQROl1g5mR
+         JsHRWgdRsH8hKCKGFYRG5EjBDF7ob0nOR1mOF7ukK3nvkqgqMsx7WOV4DO7R9RS9662z
+         FRiw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798738157; x=1799342957;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NjINkmy3+C5EV/X+6kaOxu4VRj24xRM/kls+yzkW5g4=;
+        b=ANqCm0x6b2aJlfODVFijK1BBnI3AZ2SlBYS5lmSiRKYiMTS2rd60ZN40+vEIdtBi9y
+         1gF3sUmSKL4gb4jnhuQ6B1m/kVKEjPm4+GYpNe5ODkuJlxDnhkOLIKNd5bH27Mmmh1sO
+         ikngFl2B1BVnCmUrUUzOE12Z8DlkLTOpGqpp2UUT0kprWukx9OA078BY9uaaVwdR9NKD
+         W90jMvPBGxVz7MYJqnopzfKWKbxEwyaSRgBolxqLfFlANBTMK23UKo+IBHrkFk3Jcn+R
+         /9Lhn3//VN9MhO/G0ocoug3ACbkMxXU1I8xxgqcKFbP8BVANfNPd+pWv68iabvBgiibl
+         tlMA==
+X-Forwarded-Encrypted: i=1; AL+hErG6+98Yr/jye8+dhwIbjTrG6XsRjYiqEitVevOgKNtDaTcRpSfRB2yR7YRzufWVCeYSpdI4AKLgLcV+6ZszhR/d@lists.infradead.org
+X-Gm-Message-State: AB4q+uEdB1wCi9LiIAuHGsvpCiK4mql6Ou2UqY/9gykPHcmNqxkIE6Yu
+	5Nto35lOzQobZfVeXux7CG7HDZ7fdCdnGpdO0B1u8gafWT+JQOQmxU0=
+X-Gm-Gg: AZFdTZcD+fCb6uNe6hEZcgfN5hHW1w4OXmmtR7W/DbfjG1wDVdkwitf+B5New029rOg
+	QKz0wlEysb9BNhs7C+I4XiDFN1VkUf4qIvUqg/wy020ichVakPvAzN7LZg5grk51czG+NHYrgUc
+	IzZLxzfISyj7H/klSPdVaxUt+f7sUUzPF8VFfUbfG0EAwd8nuT4ASGNMDkw3BYYMA/SKghbcqDc
+	/DoVvXubIExYwW5+03VfvHNEp10xoDM0+kxh0TZjlbRQvkE7HSdAHSehjdMVN57VwK6xj8l3kQh
+	Y/Nr2ewm+SN8l2Os04u65uqGIN9F5juQrwIvssae+/WdS1GvuGtpQTBpJk01j4Nbyf7nlOznSjb
+	V4zHsa3HRcbrCoo2PEG25EBFTqQQrBvNzh2sMkeoUgBEjHjUgnjgEvOmPzLq4w0lMsWESMJClqT
+	1TdyIlX5P0TDBu9T/9ofLlxjNB5oaFB4a7BNrpXTWrFaWQdC/cG026aGpaQNtDLUW2hEeZ2iZEb
+	KawSSSa1X+Mb3Hp4PlNezBS6kUeQzxFYnBw9vDqheBbxQEB9uExqm0SV5sGZ1OVsBm0fi7H02k0
+	4uCLYcKSK6GvO7x2xbF1gNHQDdtS0ezz5813lQMsx6MRfT+/t2fvY+cNvtTmBmo+zvGSYPaqyds
+	lisdhn8YbH3dvoQEOoawfwTEEVksibZk=
+X-Received: by 2002:a05:6000:41d1:b0:4ef:d9c8:f7b2 with SMTP id ffacd0b85a97d-4f00e1d673bmr47348881f8f.49.1798738157230;
+        Thu, 31 Dec 2026 09:29:17 -0800 (PST)
+Received: from smtpclient.apple ([151.57.14.169])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8187493sm60620856f8f.33.2026.12.31.09.29.14
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Thu, 31 Dec 2026 09:29:15 -0800 (PST)
+Content-Type: text/plain;
+	charset=us-ascii
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2] media: rkvdec: Do not keep the clocks enabled from
+ probe
+From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+In-Reply-To: <2AA04ED1-75C6-4187-B18A-AB8F6245384C@gmail.com>
+Date: Thu, 31 Dec 2026 18:29:03 +0100
+Cc: Jiaxing Hu <gahing@gahingwoo.com>,
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+ Detlev Casanova <detlev.casanova@collabora.com>,
+ Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+ Hans Verkuil <hverkuil+cisco@kernel.org>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Heiko Stuebner <heiko@sntech.de>,
+ Diederik de Haas <diederik@cknow-tech.com>,
+ Jonas Karlman <jonas@kwiboo.se>,
+ linux-media@vger.kernel.org,
+ linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <44C8C556-DFFA-49A1-AA8A-903E732E157E@gmail.com>
+References: <20261030-rkvdec-runtime-pm-clocks-v2-1-8ff510a231de@iav.lv>
+ <179606297701.348956.13811482124364500509.b4-ty@collabora.com>
+ <20261230041724.3140293-1-gahing@gahingwoo.com>
+ <20261230-062009-re-ef6aebf6@iav.lv>
+ <2AA04ED1-75C6-4187-B18A-AB8F6245384C@gmail.com>
+To: Igor Velkov <iav@iav.lv>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_091336_230875_BF853EA0 
-X-CRM114-Status: GOOD (  13.84  )
+X-CRM114-CacheID: sfid-20261231_092919_331323_60B64C58 
+X-CRM114-Status: GOOD (  17.71  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -131,59 +120,57 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This unit seems to be in mA*s and not uAh, as it should be in kernel
-uapi.
+Sorry, wrong thread.
 
-This can be seen easily with a simple test:
 
-    cat /sys/class/power_supply/macsmc-battery/{capacity,charge_counter}
-
-With 70 minutes of discharge (sleeping, mostly), I lose about 2% of
-battery capacity, and charge_counter reduces by "333170"; if it were
-uAh, it would mean I have a ~16Ah battery, while the current charge_full
-of my battery is 4.2Ah. As mA*s, I get an estimated battery size of
-4.6Ah instead (FYI: design size 5.1 Ah according to charge_full_design).
-
-On a charge cycle of 10 minutes, I see capacity increasing by 10% and
-"charge_counter" by "1591643"; and I get the same result: ~15.9Ah
-battery as uAh, and ~4.4Ah as mA*s.
-
-After this patch, the reported unit is now coherent with document kernel
-uapi.
-
-Signed-off-by: Anisse Astier <anisse@astier.eu>
----
-You know how it goes. Send PATCH, immediately notice typos. Sorry for
-the spam, and happy new year.
-
-Changes since v1:
-    - fixed typos in commit message
-    - rewrite mA/s -> mA*s
-
- drivers/power/supply/macsmc-power.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/power/supply/macsmc-power.c b/drivers/power/supply/macsmc-power.c
-index ad2c4dea0334..d97adc89c686 100644
---- a/drivers/power/supply/macsmc-power.c
-+++ b/drivers/power/supply/macsmc-power.c
-@@ -442,7 +442,7 @@ static int macsmc_battery_get_property(struct power_supply *psy,
- 		break;
- 	case POWER_SUPPLY_PROP_CHARGE_COUNTER:
- 		ret = apple_smc_read_s64(power->smc, SMC_KEY(BAAC), &vs64);
--		val->intval = vs64;
-+		val->intval = vs64 * 5 / 18; /* mA*s to uAh */
- 		break;
- 	case POWER_SUPPLY_PROP_CYCLE_COUNT:
- 		ret = apple_smc_read_u16(power->smc, SMC_KEY(B0CT), &vu16);
--- 
-2.98.0
+> Il giorno 31 dic 2026, alle ore 18:00, Francesco Saverio Pavone =
+<pavone.lawyer@gmail.com> ha scritto:
+>=20
+> You're right, I missed that path. If the committed state has =
+scrambling or FRL, the reconnect already does the modeset, so my hunk =
+isn't needed for the case I described.
+> The only gap I still see is a mode that runs on TMDS at 340 MHz or =
+less, without scrambling. drm_connector_hdmi_sync_scdc() returns early =
+there. If the new sink supports FRL and its max TMDS clock is below that =
+rate, the next commit with the same mode switches the config to FRL =
+without a modeset. This is again from reading the code, and I don't know =
+of a display like that, so it probably belongs with your theoretical =
+cases.
+> I can test the next version on my ROCK 5B+ with an LG C1.
+>=20
+> Happy new year!
+>=20
+> Sav
+>=20
+>> Il giorno 30 dic 2026, alle ore 05:26, Igor Velkov <iav@iav.lv> ha =
+scritto:
+>>=20
+>> On Wed, Dec 30, 2026 at 17:17 +1300, Jiaxing Hu wrote:
+>>> The patch itself is fine, but it uncovers a missing clock: vdec_mmu =
+in
+>>> rk3576.dtsi also needs ACLK_RKVDEC_ROOT_BAK.
+>>=20
+>> Thanks for tracking this down. Please send the DTS and binding =
+change, and
+>> mark the DTS part for stable too.
+>>=20
+>>> Since this is marked for stable,
+>>> could you hold it until that is in, or keep the clocks on from probe =
+for
+>>> the RK3576?
+>>=20
+>> Holding it is fine with me: it should not reach a release or stable =
+before
+>> the DTS change.
+>>=20
+>> Igor
+>=20
 
 
