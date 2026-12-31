@@ -2,107 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4404606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 19:04:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0D4F606A683
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 19:08:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1VjWiq1L;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8zQfm/Y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L3Db5S6D;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TPtcTnd4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=GwRt6YyaOfvj3cvnpgedsjTxSz+AXA0Z/yXTsAsP4WM=; b=1VjWiq1LwzAwwts0HqGr5va1yk
-	WVh77wjwG+SF8durwoTUVcjIz2uL4G7P3KsmaGZDXPvbfKMc6TEDYmOKdlw6vqEeq9gzOEWrtY4Lj
-	tw3pwR80jTQTjVfgcNOJfqq2rwdcTT2E3GxPVAm3ed36RdP3+6qAngQweUHVa6QVkIFbUO7ZoUota
-	fIfse9E0kUkmswE/LBRPYXXcwKhQ4gMKH5DHQ/cGKPE4ubuyZM91RXQIRdcUPnhhoIjM1bsSONnp0
-	Qts9IhnLgjU7+wRBfznm0fgjQXFT7x9Yhgl8jXoV3IhQJxkhGgyiDgCP9eNfspiJ8DzH5YcYBcedZ
-	hLraXORA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=dAD7uCCcXQQQtB4cieHtydcUkzwD22kKTpe2+GgnDAE=; b=L3Db5S6D8i+Ev7
+	HM5K8ECSlK9HP92pENoXnPOBfbM7MRmc4PhwpZ0f6JkR4v6IkwAoyq7JO7Wr6mS3rNqR5SxgeRihw
+	4CMtXjujG78yXIN/vJRBwTXC7vocmQcgGMl4sYy1GGC7XDOWWwe9A6UhgKqo4EI49tnSuCE1Lfvq5
+	OU/xtlcYzBtEUPVw9j0FeTz3FzH2yJncgpeK9ewJhjaq8E5s09fxgWhWxTB0ABS8aEAPD2taaoq7g
+	gBfiKMTgZOlWC8nrvC47ymZ82uxlvxlTHCyKPJDTE283+3DVcyIqtPqctk/crIhVn7mhDmkfe07hf
+	RCXDmi5J7+Ctvta1Cvfw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjLRt-00000000RS9-0xxw;
-	Thu, 31 Dec 2026 19:04:29 +0000
+	id 1xjLVp-00000000RvH-1Qdd;
+	Thu, 31 Dec 2026 19:08:33 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjLRj-00000000RNU-129K;
-	Thu, 31 Dec 2026 19:04:19 +0000
+	id 1xjLVo-00000000Rv8-2adb
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 31 Dec 2026 19:08:32 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AC4F460E70;
-	Thu, 31 Dec 2026 19:04:18 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798743858;
-	b=ZkgwTeuVikXIiiiocNQnss7urOe8JqnduPlSRjQRRdrHfQbPuhOOWrn+TH1hAEEEJw4v
-	 udf76uMFMu/LBg5Eyjndy02b270K+SW0AvOcLlV9dIzD5VtT+k5234AdBhTGHNNIkn1q5
-	 Rft+CpSHaBGPDXFrrfGhdlV1C7p8fetAqB3ve6guEgYUT7lj7jnYFgHg1RHN4JutHSR/q
-	 b+0bnmGdSzWBCj0CHocxAhRVY9KUJEX4zosqJvjzvPmoJ832OJv+QATkGuMdJNeuf8iVa
-	 psmtoz5PPn190igLPkq0DHFg0tYKHuacZ/Z/3Ie08b0AdNrrIonwDdVjGA5JSsfPhWw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798743858;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GwRt6YyaOfvj3cvnpgedsjTxSz+AXA0Z/yXTsAsP4WM=;
-	b=lE2yzKeXy82/xT9H7VWPxpd49RpXzYuQcBggnnS9Ifb5AbIBZ0yuN23tYN8yYsFDOJZS
-	 LywHWYHplnmWvwi9XvAEHsKub8JCAXncZQyfKBYwPt7XzABRYPdKky45hmePHIJiWPEFO
-	 u40nUsdgGzmjIwfiajp79Rk6yoKQz5V4G/qhpIfWWXJxneFPqbElv9W5dYiOxwv6q4OqC
-	 GILW3Bm/3Ajdaf62xpJcqx7cj94ETPeVhstdetHkKE9xPPUpy7L+CkzdaQgV/GrK0ESHp
-	 8P0kEl/1G0zVHo8XSUP0HBmV51OoPqr0Xyeh5E6kEOzMw2Fnnx7IHpl5K0WDzKVqQZw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BA29E1F000D0;
-	Thu, 31 Dec 2026 19:04:17 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id BEEF460CBA;
+	Thu, 31 Dec 2026 19:08:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F0AE1F000C4;
+	Thu, 31 Dec 2026 19:08:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798743858;
-	bh=GwRt6YyaOfvj3cvnpgedsjTxSz+AXA0Z/yXTsAsP4WM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=U8zQfm/YKHIZXIvvqJIIJo1lYpQA9uP2Q1+VwdQrQYw5D33qUzg9xp29mmubNcPEB
-	 q/D1ZIoq+BHiFiEuOdPMPRmH8XBV/rrNWXKndBNld2WIpm+RcLwKhHZ+wBzOkCx2x7
-	 S3oRSxuV/Zo3zXWDoaIG+0oZp25yXQkcIAJvI0SLNHg0Bb9LWY0QqE+kodSXxMrKVf
-	 A+iRM1LBmtpoWQM/tTyIqxeE7oJiGHkbaia1zSp2ND8lIKesvjfG5rivj1bwORJKFz
-	 fIZxG0R6rzSMYU81SFPPF2tyWrqBzrwnbKwZ9yD0dUBOk3eWhgNUZIeyUZV4dCia2/
-	 AFdZ+Fur0uIwg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 45CBA54E57;
-	Thu, 31 Dec 2026 19:04:17 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Thu, 31 Dec 2026 19:04:15 +0000
-Subject: [PATCH net 2/3] net: ethernet: mtk_eth_soc: report lastused only
- for bound flows
+	s=k20260515; t=1798744111;
+	bh=dAD7uCCcXQQQtB4cieHtydcUkzwD22kKTpe2+GgnDAE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=TPtcTnd4TcESv5YAIk07V2oL3BFwRxj5yUu/42loTqo310tOccsCsgb9kOSgSGHGI
+	 zsQ09YE8DOs0RvAVGy+XOvIOZ6u2VG5KYibK81RYjGjfm2LRVF94h+GWjkDqneRAYR
+	 IYZh9k7kAlqNgh8bY5mKCH3MzJU0qxV2cI5QB9A2RRvIT2HfAMgn9ibtTFcnlLECwN
+	 UErxMquOZHukCZzGRy1Tz+M0nfNiSX5b11qCZsh2u0piCHAX40dPm5j+g/r/492+0T
+	 OxgWFWygyle363qMxu2UBlEzAHyJvxAgln/2Ez3LaCZgksEnRfGmPwqd8RbVjHW3u9
+	 junGPeCazJ4IA==
+Date: Thu, 31 Dec 2026 19:08:15 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Olivier Moysan <olivier.moysan@foss.st.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, Stephen Boyd
+ <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet
+ <jbrunet+clk@baylibre.com>, Philipp Zabel <p.zabel@pengutronix.de>, Sumit
+ Semwal <sumit.semwal@linaro.org>, Christian =?UTF-8?B?S8O2bmln?=
+ <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, Arnaud
+ Pouliquen <arnaud.pouliquen@foss.st.com>, "Liam Girdwood"
+ <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, "Jaroslav Kysela"
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ <linux-iio@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+ <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+ <linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>,
+ <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <linaro-mm-sig@lists.linaro.org>, <linux-sound@vger.kernel.org>
+Subject: Re: [PATCH v3 04/12] iio: adc: stm32-mdf: add serial interfaces
+ support
+Message-ID: <20261231190815.29ae35f8@jic23-hlaptop>
+In-Reply-To: <20261215-upstream_mdf_v2-v3-4-62589170d6fd@foss.st.com>
+References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
+	<20261215-upstream_mdf_v2-v3-4-62589170d6fd@foss.st.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-mtk-ppe-flow-fixes-v1-2-4db1d50e6e8e@gmail.com>
-References: <20261231-mtk-ppe-flow-fixes-v1-0-4db1d50e6e8e@gmail.com>
-In-Reply-To: <20261231-mtk-ppe-flow-fixes-v1-0-4db1d50e6e8e@gmail.com>
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Pablo Neira Ayuso <pablo@netfilter.org>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- netfilter-devel@vger.kernel.org, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, Gleb Pesin <dormancygrace@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798743855; l=3108;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=kK6bXwi1iMRc6z+sxcaiBQOHZIExSSH27IskWmmVDCo=;
- b=snhldxV8dMmPMvJzls4FBC95JkkFPRVP9WsuwrjUMRghaFjVb1V9pEjSpDMhAV2/59K2of7vP
- JNvhTZFGUwQDQrj/yn4iCaNHN3Sdy1ZCLvEsolpk3/cOtaofZZz0Th/
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -113,88 +83,210 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: dormancygrace@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+On Tue, 15 Dec 2026 18:38:09 +0100
+Olivier Moysan <olivier.moysan@foss.st.com> wrote:
 
-mtk_flow_offload_update_stats() derives lastused from the timestamp in
-the driver's copy of the FOE entry. That copy only gets a timestamp when
-the entry is written to the hardware. For a flow direction that the PPE
-never bound, such as the reply direction of a one-way UDP stream, the
-timestamp is zero and the idle time is the whole PPE uptime.
+> The MDF serial interfaces receive the bitstreams from external sigma delta
+> modulators supporting SPI and Manchester protocols.
+> 
+> Select an external serial clock or an MDF CCK output, validate the clock
+> requirements of each mode and program the serial interface.
+> Expose reference-counted start and stop helpers so that multiple filters
+> can share an interface.
+> 
+> Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
 
-lastused then is jiffies minus the uptime, which is a constant near
-INITIAL_JIFFIES. On a 32-bit kernel, once jiffies has wrapped five
-minutes after boot, this value is larger than the lastused of the bound
-direction when the flowtable compares them as u64. The flow timeout is
-then set from it and lies in the past, so the flow is torn down and
-offloaded again every few seconds.
+A few things inline.
 
-Report lastused only while the hardware has the flow bound, and leave it
-unset otherwise.
+> diff --git a/drivers/iio/adc/stm32-mdf-serial.c b/drivers/iio/adc/stm32-mdf-serial.c
+> new file mode 100644
+> index 000000000000..58a1c69169b0
+> --- /dev/null
+> +++ b/drivers/iio/adc/stm32-mdf-serial.c
+> @@ -0,0 +1,240 @@
 
-Seen on a WE826-T2 (MT7620A, 32-bit MIPS) with an out-of-tree MT7620
-PPE port of this driver: from 300 seconds of uptime on, every one-way
-UDP flow was removed and added again every 4 seconds. TCP flows, which
-bind both directions, were not affected. With the change four UDP flows
-of 40 seconds each, started after 370 seconds of uptime, were offloaded
-once each. The problem does not show on a 64-bit kernel; an MT7981
-board runs with the change without regressions.
+> +/**
+> + * stm32_mdf_sitf_start() - Enable an MDF serial interface
+> + * @sitf: Serial interface to enable
+> + *
+> + * Enable the serial interface and increment its active-user count on success. Each successful call
+> + * must be balanced by stm32_mdf_sitf_stop().
+> + *
+> + * Return: 0 on success, or a negative error code on failure.
+> + */
+> +int stm32_mdf_sitf_start(struct stm32_mdf_sitf *sitf)
+> +{
+> +	int ret;
+> +
+> +	guard(spinlock)(&sitf->lock);
+> +
+> +	ret = regmap_set_bits(sitf->regmap, MDF_SITFCR_REG, MDF_SITFCR_SITFEN);
+> +	if (!ret)
+> +		sitf->refcnt++;
+I'd prefer
+	if (ret)
+		return ret;
 
-This change was written with Claude (claude-fable-5-2).
+	sitf->refcnt++;
 
-Fixes: 502e84e2382d ("net: ethernet: mtk_eth_soc: add flow offloading support")
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
----
- drivers/net/ethernet/mediatek/mtk_ppe.c         | 5 +++++
- drivers/net/ethernet/mediatek/mtk_ppe_offload.c | 5 +++--
- 2 files changed, 8 insertions(+), 2 deletions(-)
+	return 0;
 
-diff --git a/drivers/net/ethernet/mediatek/mtk_ppe.c b/drivers/net/ethernet/mediatek/mtk_ppe.c
-index c60aac7fcf03..1519ab498052 100644
---- a/drivers/net/ethernet/mediatek/mtk_ppe.c
-+++ b/drivers/net/ethernet/mediatek/mtk_ppe.c
-@@ -818,6 +818,11 @@ int mtk_foe_entry_idle_time(struct mtk_ppe *ppe, struct mtk_flow_entry *entry)
- {
- 	mtk_flow_entry_update(ppe, entry);
- 
-+	/* The timestamp is only valid while the hardware has the flow bound. */
-+	if (entry->type == MTK_FLOW_TYPE_L2 ? hlist_empty(&entry->l2_flows) :
-+					      entry->hash == 0xffff)
-+		return -ENOENT;
-+
- 	return __mtk_foe_entry_idle_time(ppe, entry->data.ib1);
- }
- 
-diff --git a/drivers/net/ethernet/mediatek/mtk_ppe_offload.c b/drivers/net/ethernet/mediatek/mtk_ppe_offload.c
-index a947c354a75f..1b9a964a6a71 100644
---- a/drivers/net/ethernet/mediatek/mtk_ppe_offload.c
-+++ b/drivers/net/ethernet/mediatek/mtk_ppe_offload.c
-@@ -532,10 +532,11 @@ mtk_flow_offload_update_stats(struct mtk_eth *eth, struct flow_cls_offload *f,
- 			      struct mtk_flow_entry *entry)
- {
- 	struct mtk_foe_accounting diff;
--	u32 idle;
-+	int idle;
- 
- 	idle = mtk_foe_entry_idle_time(eth->ppe[entry->ppe_index], entry);
--	f->stats.lastused = jiffies - idle * HZ;
-+	if (idle >= 0)
-+		f->stats.lastused = jiffies - idle * HZ;
- 
- 	if (entry->hash != 0xFFFF &&
- 	    mtk_foe_entry_get_mib(eth->ppe[entry->ppe_index], entry->hash,
+as then easier to spot good and bad paths.
+Generally errors out of line is where we expect to see them.
 
--- 
-2.53.0
+> +
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_sitf_start, "stm32-mdf-adc");
+
+...
+
+> +static const struct clk_ops stm32_mdf_sitf_clk_ops = {
+> +	.get_parent = stm32_mdf_sitf_clk_get_parent,
+> +	.set_parent = stm32_mdf_sitf_clk_set_parent,
+> +	.determine_rate = clk_hw_determine_rate_no_reparent,
+> +};
+> +
+> +static int stm32_mdf_sitf_register_clk(struct device *dev, struct stm32_mdf_sitf *sitf)
+> +{
+> +	static const char *const parents[] = { STM32_MDF_CCK0, STM32_MDF_CCK1 };
+> +
+> +	char *name __free(kfree) = NULL;
+
+See below.
+
+> +	int ret;
+> +
+> +	name = kasprintf(GFP_KERNEL, "%s-sitf%u", dev_name(dev), sitf->id);
+> +	if (!name)
+> +		return -ENOMEM;
+> +
+> +	sitf->mux.init =
+> +		CLK_HW_INIT_PARENTS(name, parents, &stm32_mdf_sitf_clk_ops, CLK_SET_PARENT_GATE);
+> +	ret = devm_clk_hw_register(dev, &sitf->mux);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to register %s\n", name);
+> +
+> +	sitf->sck = devm_clk_hw_get_clk(dev, &sitf->mux, NULL);
+> +
+> +	return PTR_ERR_OR_ZERO(sitf->sck);
+> +}
+
+
+> +int stm32_mdf_sitf_init(struct device *dev, struct stm32_mdf *mdf)
+> +{
+> +	struct stm32_mdf_sitf *sitf;
+> +	void __iomem *base;
+> +	int ret;
+> +
+> +	for_each_available_child_of_node_scoped(dev_of_node(dev), child) {
+> +		char *name __free(kfree) = NULL;
+
+See cleanup.h and follow all the comments in here on how to do this...
+
+> +
+> +		if (!of_node_name_eq(child, "sitf"))
+> +			continue;
+> +
+> +		name = kasprintf(GFP_KERNEL, "%pOFP", child);
+
+		char *name __free(kfree) = kasprintf();
+
+> +		if (!name)
+> +			return -ENOMEM;
+> +
+> +		sitf = devm_kzalloc(dev, sizeof(*sitf), GFP_KERNEL);
+
+devm_kzalloc_obj()
+
+> +		if (!sitf)
+> +			return -ENOMEM;
+> +		sitf->dev = dev;
+> +		sitf->mdf = mdf;
+> +
+> +		base = devm_of_iomap(dev, child, 0, NULL);
+> +		if (IS_ERR(base))
+> +			return PTR_ERR(base);
+> +
+> +		sitf->regmap = stm32_mdf_sitf_regmap_init(dev, mdf->kclk, base, name);
+> +		if (IS_ERR(sitf->regmap))
+> +			return dev_err_probe(dev, PTR_ERR(sitf->regmap),
+> +					     "Failed to init SITF regmap\n");
+> +
+> +		ret = stm32_mdf_sitf_parse(dev, child, sitf);
+> +		if (ret)
+> +			return ret;
+> +
+> +		ret = stm32_mdf_sitf_register_clk(dev, sitf);
+> +		if (ret)
+> +			return ret;
+> +
+> +		list_add(&sitf->entry, &mdf->sitf_list);
+> +	}
+> +
+> +	return 0;
+> +}
+> diff --git a/drivers/iio/adc/stm32-mdf.h b/drivers/iio/adc/stm32-mdf.h
+> index f870d9c81169..7371e4227875 100644
+> --- a/drivers/iio/adc/stm32-mdf.h
+> +++ b/drivers/iio/adc/stm32-mdf.h
+> @@ -11,6 +11,7 @@
+>  
+>  #include <linux/bitfield.h>
+>  #include <linux/clk.h>
+> +#include <linux/clk-provider.h>
+>  #include <linux/err.h>
+>  #include <linux/regmap.h>
+>  
+> @@ -22,6 +23,9 @@
+>  #define MDF_IPIDR_REG 0xff8
+>  #define MDF_SIDR_REG 0xffc
+>  
+> +/* Registers offsets relative to sitf base address */
+> +#define MDF_SITFCR_REG 0x00 /* 0x80 * x + offset */
+> +
+>  /* Registers offsets relative to filter base address */
+>  #define MDF_BSMXCR_REG 0x00 /* 0x84 * x + offset */
+>  #define MDF_DFLTCR_REG 0x04
+> @@ -180,8 +184,45 @@
+>  #define STM32_MDF_CCK0 "clk_cck0"
+>  #define STM32_MDF_CCK1 "clk_cck1"
+>  
+> +enum stm32_sitf_mode {
+> +	STM32_MDF_MODE_LF_SPI,
+> +	STM32_MDF_MODE_SPI,
+> +	STM32_MDF_MODE_MANCHESTER_R,
+> +	STM32_MDF_MODE_MANCHESTER_F,
+> +	STM32_MDF_MODE_NB,
+> +};
+> +
+> +/*
+I'd make all these kernel doc just for the tools coverage.
+
+> + * struct stm32_mdf_sitf - STM32 MDF serial interface data
+> + * @entry: serial interface list head
+> + * @dev: pointer to parent device
+> + * @regmap: regmap for register read/write
+> + * @mdf: mdf common data pointer
+> + * @node: serial interface node handle
+> + * @mux: serial clock mux hardware
+> + * @sck: sitf clock handle
+> + * @lock: sitf state manegement lock
+> + * @refcnt: sitf usage reference counter
+> + * @id: serial interface index
+> + * @mode: sitf mode
+> + */
+> +struct stm32_mdf_sitf {
+> +	struct list_head entry;
 
 
 
