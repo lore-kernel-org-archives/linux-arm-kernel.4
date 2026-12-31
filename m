@@ -2,103 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AAA260A2611
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 00:54:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4989960A2611
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 00:54:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=x2Hpi258;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RgaeheoH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=w9yjXW+7;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zhPONYve
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=NV1iBn1jNDGMKPqDD3Mc0q81/jzpcEknFwwewvQrcrE=; b=x2Hpi2587CwYV7
-	HOmdMPmE86QtSi/5/WP+9KTeqEEn6EVVKbU0mDoDuHf0hxDsqkqtxPEvcPUhYdyitc8us+qPr8S6x
-	y+3Uj4VgXnylIiHPcOCMAW6xUjNVXXtY/OneUcCR17/uyg3OQgBkDWCexeFY+9Zs7T2eO63+O5ezu
-	Am81MM1h3xCwuWqOLd2mWg2TJpz7AFEjtPFQX6eTnukPxLqmWvE/ij1aYVlj1RHeDZDPQWI0EC+iR
-	N6rY4dniv0ITNvv/T8o4kPS2iRmjmgMT5CU7lWO2R6JMputC9Zgo35iiGJ/8XOB++e3jeZzomOsfn
-	Lb1r+HOcQJJe/6p0bNnw==;
+	List-Owner; bh=+YNilRa+FhA6u9f/vo6GZk5Y4vBCZ+BKcwGGHwoRcl4=; b=w9yjXW+7Wd8ec2
+	+bDEHoL09w8biyOEa2/p5kvSyRZc/w+UdDQBzbubO6a94wDujL+dBpYxtaXUmf3YfpyySfLvDQp7p
+	W/CwGR6h9gLcCztuHqdhWSAU3muOFy0iIfOfVHwaeuoB0bO6gLs2zujWoRyjFeq6zeJjiAZugwUwH
+	3Gem0tX7UNybHD+csLmbLwgyfZOoSgKOb27bppmZmCIVUWUh6kE8Ev6ZpSllaD7ZrAPArwzHIgVLc
+	tWU9Y95d8G58wVa+3weEJzI8I2rV72NYFWbvt5axkDBi3Jw7Ej7A86AHhOSFUtYgQYD59aqWh5LTl
+	b8Prttw1+2r5fEJTZ2oQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj4Qw-00000006iBO-0FLg;
-	Thu, 31 Dec 2026 00:54:22 +0000
-Received: from mail-oi1-x22f.google.com ([2607:f8b0:4864:20::22f])
+	id 1xj4Qv-00000006iAz-3NDE;
+	Thu, 31 Dec 2026 00:54:21 +0000
+Received: from mail-oa1-x2a.google.com ([2001:4860:4864:20::2a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj4Qm-00000006i3A-1jK2
+	id 1xj4Qm-00000006i2b-0Dbd
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 31 Dec 2026 00:54:14 +0000
-Received: by mail-oi1-x22f.google.com with SMTP id 5614622812f47-57ed36fe509so4031278b6e.3
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 30 Dec 2026 16:54:12 -0800 (PST)
+	Thu, 31 Dec 2026 00:54:13 +0000
+Received: by mail-oa1-x2a.google.com with SMTP id 586e51a60fabf-524a2b1737fso3253429fac.2
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 30 Dec 2026 16:54:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798678451; x=1799283251; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NV1iBn1jNDGMKPqDD3Mc0q81/jzpcEknFwwewvQrcrE=;
-        b=RgaeheoHcntaOeLO/OmnU0eEJXrniTyEKC0GREfdvqYsCebNbj8sR3QL57nHx/x8dc
-         VX+duCTQCZXI8pZnqDE2pwp0BV9UKGiuvM6EeF/UAB0xL0Z7MlKEACWDXH8EqMi3ah4F
-         6A51xAaDuKg1LAVs6/PoYE1DZYRPslIbywdHYYVMHaRjjyi61T1Jnw1Rlkf7zDhtZFQ8
-         MehEtbfLcl3EVORpe3KvWjSaXfjQ6gibpn39Pd4v94q2XnVLLf27ZA8EPqT15DSFyY8H
-         vjZgqkcZQ5GTSEXrhf0u/a0IEb4gEKd33iBtwWfp551uwjmC9YONgTKZTgYS8NRsJ4gD
-         aHsQ==
+        bh=+YNilRa+FhA6u9f/vo6GZk5Y4vBCZ+BKcwGGHwoRcl4=;
+        b=zhPONYveYE63pkZYIig5WjC8K50T7aY1ndgRGxjPHTEjQ65DubClh6guMnn0AtAoqh
+         bYXlE5ffe2GIyOmWm1e4nGVaHW1EwZr3Jeyf8iNMFQVd7jUJIcpkMiYuMUZabCQMa5X6
+         DZ9XR07P1BFXNbjQVBbi1oMfKTEUiqvfks0WhYu2VNmJp1+b7svz6OJNf223ys0PKX12
+         y7NVHAjLLyalCEJ6VbEzBtwY/bb3mjQb/LFxjgDw5AbbSqhzvBIBdWowjzxazSNgxmXS
+         D3qLwwkasIOj2tMdxmeowK1AVCGK0WiXjQAgOLVGvbZgkP5xLYHAWimr5A+SE2tAbBWT
+         zAAA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798678451; x=1799283251;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=NV1iBn1jNDGMKPqDD3Mc0q81/jzpcEknFwwewvQrcrE=;
-        b=bZW8eZGMTEZ+/nLFc9Fizj5w2DvhKDW7U0v4bylJsJaX6M2EFD0fErVbvM7uV6nqPO
-         X7OYYY3fXORUc9ifYz78+6h51pzA/SsQJIFHeb9JndjUuOWNapaVbe2BoHt5sTNnXO0V
-         AtBw/cdc1PNR5mu471oLFmzY6DAm9k9gXcZZxHKLRFI8jdqlqTskeI8cdnm5QP0FMbBY
-         vfb4f6mrlB6CeDEJ68tfvTX6Euo/oeYZkZrWIckA0CcCUXPLKh5+WIPf30TjwVANSBLN
-         I4uj4hPisIJ0pH0BI1hIBv7ynk3JW7iWNVvo+iS1PO9zxb0J0YamYNmbQBgpVbkLkoGc
-         tZMg==
-X-Forwarded-Encrypted: i=1; AL+hErG/aRyprbs2WiU9uILYDH/W7qf3CqB5myJrAkV9K2gz+l6S1zQlVc2nsZywRKO8dVwl+VZ4Arf8a0EGFTNZiRBD@lists.infradead.org
-X-Gm-Message-State: AB4q+uEc7PyoAhBUy+gUvsbfjMBsrqlF1G0RdrzjRsGM4efneEv5y3k8
-	J69N+hMAiYf9IqdvlUo37GG7vlh7gnFtouKLDXwlnG9WbTTMf9dCvYpg
-X-Gm-Gg: AZFdTZf4N57TFPucbxvz7GaQVmqe27Euppkybta1HjsmAE+tW901FANaIJO8lRtw+S/
-	ZR27QYDwrfVIIzQpUBCNnNT2CFrqz2lavbo1jQH/XfVPYduAyhzPk1yI6I9+16JNimJ3YKhDnqy
-	k/n9oefBOwiARGGPaDwTH1MGfPtlN04ZawWqo991CQ1HFuiBJB40djamYDBCuYSj6786GDzTdxl
-	hHzpu5KcPbXgq/pYoLu0QR8N7R7Xo6wMOLsrV2kQIMGGhZ97WmHnVQoD0GyA/TGaZEYuUaBvpbl
-	5fdQInur3WzWZ2CED6f1yJXPJDOl1HHUuPiVFVmgqNoBUtl1eogWH/Q28/opp5ceiTPDWgEz/0X
-	mqylYA4EFauDErtuT7NiOqQ0cu12wzfC8fjVRpQ1HDI5on7aTYr8keaNSbngWl27mjn0ydnDV+0
-	s6kak8rY4kC8MpPTIzIpBeAAM5X+GgF+HuzzjJLidC2ZzlDEKcnONn0SuAIvFA4n76r0JlNpPp5
-	bMsWbejjens5nwnfkXjGDMVL46Es02AflGIhmZuZqm/T/CXVVHUAJUSprm9eCvA+M/PDUXYABmz
-	qiagRxWLvyEiUnC5xrmf+02aMGxSiSHDlz6hzJshWKaeeGJqCuVa57Gg046atQW3a2t4f5j/eVI
-	u1x0D7MpX0MxQNpr6kqrIzSNI8ZyUTS8oK3kqUm5CiH1Y5hzMmsAguPeq81ZMvo8tst5OCJ7ApX
-	jgQVy4Ttnz2GymROQWao1EHtts9hzKkBi6WGrOZSkyrckIJf8cohqQWGsAgOvA3txSGMJz5YkN9
-	QE=
-X-Received: by 2002:a05:6808:1902:b0:573:fc:19af with SMTP id 5614622812f47-5899d7b2705mr25101201b6e.14.1798678451584;
-        Wed, 30 Dec 2026 16:54:11 -0800 (PST)
+        bh=+YNilRa+FhA6u9f/vo6GZk5Y4vBCZ+BKcwGGHwoRcl4=;
+        b=Zz/ANL7Lc5aGRKObMhvN0XwC12vFtheB3hApDBzgpylbbPq3YCCJViLC5qrBeqbnpJ
+         mCaernBQt5c/sdjWfsWchPwQy5P5AFDo+SYf7IdLr3fq/2OaZw78XsIKR9Q03THYTgKj
+         PXs9cjyfnzIo6ws0DQvdASD1bbusjzjXHBA9YGCzh9Uc0ubuFIQYbPAUDPD0lAKUsARp
+         2Ts8z1/uJA6c1XbCxEKp+II/CAVBBuVsE0WWwtJYObNRX0NuJDbGVzlgRu0HcPooXIGR
+         GUrRUMRcQhYKZ+X6aNU3im/RbQoPEQIXFnsAIPRwDPDoSlBK2TT4EAcvcu5/hRwfDsWV
+         NdjQ==
+X-Forwarded-Encrypted: i=1; AL+hErGbjnzlCF4UyYGTvXZRcFqAkJpidweMhVju673YILdcx0YX3kZ5yF25BsJkCN9ZVxsA9WhMl/zHoWd/b17lbvCW@lists.infradead.org
+X-Gm-Message-State: AB4q+uHtRkjwmA5ZiOEgVRMfZtaLLdBjAoRVXKDK0+hpEmXk6O4ERcwp
+	Cou6HhzvO+FpE6DkuCs+5sscMqN14/XrGyvneXhQacdKbPCCqFb2RaCs
+X-Gm-Gg: AZFdTZfhbyJVbUBTUpPSnoC3Y3ZjqHvdM163kI89xMeyipW5W4xZBUIX9EUHK0JLCrK
+	19cb9f0E0DOANkATA+FO/ZXaWV9NoUFQyDNY1WrlqIh9TTqAD6hPUFpKlxanBHe818qa7bmrSeR
+	x6uDRCuQj/kc8urIWtiBuSFV38Qe1CfHN0l1gH/s6BdEAZKRum7bapKrRfAKUoSR+fO0r3ggwzC
+	OKMNXROt1pQinmlIIMyrVAPZjuMN007CLDS+Cax5M3hzQk4CWbMVAPFtM+/ptcthqfGlr3nmkC/
+	weVucN6C/1UPnCulIgOv+0FHBogdCYarOk0WfuX1Ug4yQjZP1NZ054/vh1km8hNfsnO1o+meIRh
+	upxAEX5IVnGKykHAZpRMDnWrEHOY8foeXaTw6oINxT6wQrm/ECatp/y4eIJK1C/te/e3YoK8WOr
+	JgWgjsccMNxca2jMNUbv7LwfA3OysqvRYknoiz0bRFsqRbAJBmbkAAzKQeVwmahiH+4bBfzRwCT
+	jhbvg16PCc4YptJnAbIqEPh857LEai+ucc+w/eihqa6/4W2QgUCgwU3orcn43LR32iCi3/M8iDY
+	JqcoJq00TWY+bgTWtSt50ZCNJTTTVQ7pSDZy7rhfpQjAtyuVNyJASAs3Wu5PAVrGplBtcFEG/BS
+	Vll5kep+N0jKdkJ87UoGIE5pvNgVhJORXeoJvmleeh8VBpNSVG1m8JVBQhacV3yv6+h40duIMlt
+	PsH1nou+p0zZA6HoAZgl6nTlHOEwJRLVRwCVVsNXfFpllJ2UjsPSSvqOLiltFdf3W2U08F3HCi4
+	BXv
+X-Received: by 2002:a05:6808:2389:b0:586:9258:74e5 with SMTP id 5614622812f47-5899d8b531amr22801724b6e.56.1798678450835;
+        Wed, 30 Dec 2026 16:54:10 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-587d1da5a05sm22769339b6e.1.2026.12.30.16.54.10
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-587d1da5a05sm22769339b6e.1.2026.12.30.16.54.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 16:54:11 -0800 (PST)
+        Wed, 30 Dec 2026 16:54:10 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Wed, 30 Dec 2026 17:53:34 -0700
-Subject: [PATCH v7 07/25] serial: xilinx_uartps: Do not reset FIFOs after
- an unprepared clock change
+Date: Wed, 30 Dec 2026 17:53:33 -0700
+Subject: [PATCH v7 06/25] clocksource/drivers/cadence-ttc: Pair prescaler
+ writes with their clock change
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-submit-clk-parent-abort-v1-v7-7-6d602ab83f8d@gmail.com>
+Message-Id: <20261230-submit-clk-parent-abort-v1-v7-6-6d602ab83f8d@gmail.com>
 References: <20261230-submit-clk-parent-abort-v1-v7-0-6d602ab83f8d@gmail.com>
 In-Reply-To: <20261230-submit-clk-parent-abort-v1-v7-0-6d602ab83f8d@gmail.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
  Jerome Brunet <jbrunet+clk@baylibre.com>
 Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
  James Hilliard <james.hilliard1@gmail.com>, 
- Michal Simek <michal.simek@amd.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, linux-arm-kernel@lists.infradead.org, 
- linux-serial@vger.kernel.org
+ Thomas Gleixner <tglx@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Michal Simek <michal.simek@amd.com>, linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_165412_537945_D74F6725 
-X-CRM114-Status: GOOD (  14.27  )
+X-CRM114-CacheID: sfid-20261230_165412_145278_9C777D3B 
+X-CRM114-Status: GOOD (  22.34  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -118,81 +117,229 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A veto before the UART disables TX and RX still delivers ABORT to its
-notifier. Resetting the FIFOs then can discard queued characters even
-though neither the port nor its clock changed.
+A veto before the TTC has saved its prescaler can make ABORT overwrite
+the live control register with an earlier value. A rejected nested
+request can also overwrite the value needed by an outstanding change.
 
-Record the change after checking the baud rate, and only reset for an
-abort that matches it. A provider reparent still updates the divisors,
-but does not restart I/O disabled for an enclosing clock change.
+Validate the rate ratio and prescaler using local state. Reject zero
+rates before calculating the ratio. Save the original control register
+and input rate once this notifier has reserved the change. Restore the
+register on ABORT only if that PRE wrote the prescaler.
 
-Fixes: c4b0510cc157 ("tty: xuartps: Dynamically adjust to input frequency changes")
+If another notifier compensates for a faster parent, the resulting
+input rate can differ from the proposal. On a matching POST, use the
+original rate and prescaler to scale to the actual input rate. Restore
+the saved register directly if the input stayed at its old rate.
+
+For a standalone POST after hardware reparenting, scale the live
+prescaler using the old and new rates reported by that notification.
+Ignore a nested POST while an enclosing preparation is outstanding.
+
+Fixes: b3e90722f6f5 ("clocksource/cadence_ttc: Overhaul clocksource frequency adjustment")
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
+Cc: Thomas Gleixner <tglx@kernel.org>
+Cc: Daniel Lezcano <daniel.lezcano@kernel.org>
 Cc: Michal Simek <michal.simek@amd.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Jiri Slaby <jirislaby@kernel.org>
 Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-serial@vger.kernel.org
 ---
- drivers/tty/serial/xilinx_uartps.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ drivers/clocksource/timer-cadence-ttc.c | 144 ++++++++++++++++----------------
+ 1 file changed, 70 insertions(+), 74 deletions(-)
 
-diff --git a/drivers/tty/serial/xilinx_uartps.c b/drivers/tty/serial/xilinx_uartps.c
-index e8c4b1fa7658..723f38d2e6ce 100644
---- a/drivers/tty/serial/xilinx_uartps.c
-+++ b/drivers/tty/serial/xilinx_uartps.c
-@@ -191,6 +191,7 @@ MODULE_PARM_DESC(rx_timeout, "Rx timeout, 1-255");
-  * @pclk:		APB clock
-  * @baud:		Current baud rate
-  * @clk_rate_change_nb:	Notifier block for clock changes
-+ * @clk_guard:		Clock change for which TX and RX were disabled
-  * @quirks:		Flags for RXBS support.
-  * @cts_override:	Modem control state override
-  * @gpiod_rts:		Pointer to the gpio descriptor
-@@ -204,6 +205,7 @@ struct cdns_uart {
- 	struct clk		*pclk;
- 	unsigned int		baud;
- 	struct notifier_block	clk_rate_change_nb;
+diff --git a/drivers/clocksource/timer-cadence-ttc.c b/drivers/clocksource/timer-cadence-ttc.c
+index 3c50d6892849..d8873b598ac4 100644
+--- a/drivers/clocksource/timer-cadence-ttc.c
++++ b/drivers/clocksource/timer-cadence-ttc.c
+@@ -82,8 +82,10 @@ struct ttc_timer {
+ 		container_of(x, struct ttc_timer, clk_rate_change_nb)
+ 
+ struct ttc_timer_clocksource {
 +	struct clk_notifier_guard clk_guard;
- 	u32			quirks;
- 	bool cts_override;
- 	struct gpio_desc	*gpiod_rts;
-@@ -608,6 +610,12 @@ static int cdns_uart_clk_notifier_cb(struct notifier_block *nb,
- 	struct cdns_uart *cdns_uart = to_cdns_uart(nb);
- 	unsigned long flags;
++	unsigned long		old_rate;
++	unsigned long		prescaler_rate;
+ 	u32			scale_clk_ctrl_reg_old;
+-	u32			scale_clk_ctrl_reg_new;
+ 	struct ttc_timer	ttc;
+ 	struct clocksource	cs;
+ };
+@@ -234,6 +236,34 @@ static int ttc_resume(struct clock_event_device *evt)
+ 	return 0;
+ }
  
-+	if (event == ABORT_RATE_CHANGE &&
-+	    !clk_notifier_complete(&cdns_uart->clk_guard, ndata))
-+		return NOTIFY_DONE;
-+	if (event == POST_RATE_CHANGE)
-+		clk_notifier_complete(&cdns_uart->clk_guard, ndata);
++static int ttc_calc_clk_ctrl(unsigned long old_rate, unsigned long new_rate,
++			     u32 ctrl, u32 *new_ctrl)
++{
++	unsigned long low = min(old_rate, new_rate);
++	unsigned long high = max(old_rate, new_rate);
++	unsigned long factor;
++	u32 psv;
 +
- 	port = cdns_uart->port;
- 	if (port->suspended)
- 		return NOTIFY_OK;
-@@ -628,6 +636,9 @@ static int cdns_uart_clk_notifier_cb(struct notifier_block *nb,
++	if (!low)
++		return -EINVAL;
++
++	factor = DIV_ROUND_CLOSEST(high, low);
++	if (!is_power_of_2(factor) || abs_diff(high, factor * low) > MAX_F_ERR)
++		return -EINVAL;
++
++	psv = (ctrl & TTC_CLK_CNTRL_PSV_MASK) >> TTC_CLK_CNTRL_PSV_SHIFT;
++	if (new_rate < old_rate)
++		psv -= ilog2(factor);
++	else
++		psv += ilog2(factor);
++
++	if (psv & ~(TTC_CLK_CNTRL_PSV_MASK >> TTC_CLK_CNTRL_PSV_SHIFT))
++		return -EINVAL;
++
++	*new_ctrl = (ctrl & ~TTC_CLK_CNTRL_PSV_MASK) | (psv << TTC_CLK_CNTRL_PSV_SHIFT);
++	return 0;
++}
++
+ static int ttc_rate_change_clocksource_cb(struct notifier_block *nb,
+ 		unsigned long event, void *data)
+ {
+@@ -241,88 +271,54 @@ static int ttc_rate_change_clocksource_cb(struct notifier_block *nb,
+ 	struct ttc_timer *ttc = to_ttc_timer(nb);
+ 	struct ttc_timer_clocksource *ttccs = container_of(ttc,
+ 			struct ttc_timer_clocksource, ttc);
++	unsigned long rate;
++	u32 ctrl, new_ctrl;
+ 
+ 	switch (event) {
+ 	case PRE_RATE_CHANGE:
+-	{
+-		u32 psv;
+-		unsigned long factor, rate_low, rate_high;
+-
+-		if (ndata->new_rate > ndata->old_rate) {
+-			factor = DIV_ROUND_CLOSEST(ndata->new_rate,
+-					ndata->old_rate);
+-			rate_low = ndata->old_rate;
+-			rate_high = ndata->new_rate;
+-		} else {
+-			factor = DIV_ROUND_CLOSEST(ndata->old_rate,
+-					ndata->new_rate);
+-			rate_low = ndata->new_rate;
+-			rate_high = ndata->old_rate;
+-		}
+-
+-		if (!is_power_of_2(factor))
+-				return NOTIFY_BAD;
+-
+-		if (abs(rate_high - (factor * rate_low)) > MAX_F_ERR)
+-			return NOTIFY_BAD;
+-
+-		factor = __ilog2_u32(factor);
+-
+-		/*
+-		 * store timer clock ctrl register so we can restore it in case
+-		 * of an abort.
+-		 */
+-		ttccs->scale_clk_ctrl_reg_old =
+-			readl_relaxed(ttccs->ttc.base_addr +
+-			TTC_CLK_CNTRL_OFFSET);
+-
+-		psv = (ttccs->scale_clk_ctrl_reg_old &
+-				TTC_CLK_CNTRL_PSV_MASK) >>
+-				TTC_CLK_CNTRL_PSV_SHIFT;
+-		if (ndata->new_rate < ndata->old_rate)
+-			psv -= factor;
+-		else
+-			psv += factor;
+-
+-		/* prescaler within legal range? */
+-		if (psv & ~(TTC_CLK_CNTRL_PSV_MASK >> TTC_CLK_CNTRL_PSV_SHIFT))
++		ctrl = readl_relaxed(ttc->base_addr + TTC_CLK_CNTRL_OFFSET);
++		if (ttc_calc_clk_ctrl(ndata->old_rate, ndata->new_rate, ctrl, &new_ctrl) ||
++		    !clk_notifier_prepare(&ttccs->clk_guard, ndata))
  			return NOTIFY_BAD;
- 		}
  
-+		if (!clk_notifier_prepare(&cdns_uart->clk_guard, ndata))
-+			return NOTIFY_BAD;
+-		ttccs->scale_clk_ctrl_reg_new = ttccs->scale_clk_ctrl_reg_old &
+-			~TTC_CLK_CNTRL_PSV_MASK;
+-		ttccs->scale_clk_ctrl_reg_new |= psv << TTC_CLK_CNTRL_PSV_SHIFT;
+-
+-
+-		/* scale down: adjust divider in post-change notification */
+-		if (ndata->new_rate < ndata->old_rate)
+-			return NOTIFY_DONE;
+-
+-		/* scale up: adjust divider now - before frequency change */
+-		writel_relaxed(ttccs->scale_clk_ctrl_reg_new,
+-			       ttccs->ttc.base_addr + TTC_CLK_CNTRL_OFFSET);
++		ttccs->old_rate = ndata->old_rate;
++		ttccs->scale_clk_ctrl_reg_old = ctrl;
++		ttccs->prescaler_rate = max(ndata->old_rate, ndata->new_rate);
++		/* Increase the divisor before the clock speeds up. */
++		if (ttccs->prescaler_rate != ttccs->old_rate)
++			writel_relaxed(new_ctrl, ttc->base_addr + TTC_CLK_CNTRL_OFFSET);
+ 		break;
+-	}
 +
- 		uart_port_lock_irqsave(cdns_uart->port, &flags);
+ 	case POST_RATE_CHANGE:
+-		/* scale up: pre-change notification did the adjustment */
+-		if (ndata->new_rate > ndata->old_rate)
+-			return NOTIFY_OK;
++		if (clk_notifier_complete(&ttccs->clk_guard, ndata)) {
++			if (ndata->new_rate == ttccs->prescaler_rate)
++				break;
  
- 		/* Disable the TX and RX to set baud rate */
-@@ -652,6 +663,11 @@ static int cdns_uart_clk_notifier_cb(struct notifier_block *nb,
- 
- 		cdns_uart->baud = cdns_uart_set_baud_rate(cdns_uart->port,
- 				cdns_uart->baud);
-+		/* A provider reparent must not restart an enclosing change's I/O. */
-+		if (clk_notifier_is_prepared(&cdns_uart->clk_guard, ndata)) {
-+			uart_port_unlock_irqrestore(cdns_uart->port, flags);
-+			return NOTIFY_OK;
+-		/* scale down: adjust divider now - after frequency change */
+-		writel_relaxed(ttccs->scale_clk_ctrl_reg_new,
+-			       ttccs->ttc.base_addr + TTC_CLK_CNTRL_OFFSET);
+-		break;
++			/* Scale from the original prescaler, not PRE's temporary one. */
++			rate = ttccs->old_rate;
++			ctrl = ttccs->scale_clk_ctrl_reg_old;
++		} else {
++			if (clk_notifier_is_prepared(&ttccs->clk_guard, ndata))
++				return NOTIFY_DONE;
++			/* Hardware reparenting can also send POST without PRE. */
++			rate = ndata->old_rate;
++			ctrl = readl_relaxed(ttc->base_addr + TTC_CLK_CNTRL_OFFSET);
 +		}
- 		fallthrough;
+ 
++		if (ndata->new_rate == rate) {
++			new_ctrl = ctrl;
++		} else if (ttc_calc_clk_ctrl(rate, ndata->new_rate, ctrl, &new_ctrl)) {
++			pr_warn_ratelimited("TTC: cannot compensate for %lu Hz\n", ndata->new_rate);
++			break;
++		}
++		writel_relaxed(new_ctrl, ttc->base_addr + TTC_CLK_CNTRL_OFFSET);
++		break;
  	case ABORT_RATE_CHANGE:
- 		if (!locked)
+-		/* we have to undo the adjustment in case we scale up */
+-		if (ndata->new_rate < ndata->old_rate)
+-			return NOTIFY_OK;
+-
+-		/* restore original register value */
+-		writel_relaxed(ttccs->scale_clk_ctrl_reg_old,
+-			       ttccs->ttc.base_addr + TTC_CLK_CNTRL_OFFSET);
+-		fallthrough;
+-	default:
+-		return NOTIFY_DONE;
++		if (clk_notifier_complete(&ttccs->clk_guard, ndata) &&
++		    ttccs->prescaler_rate != ttccs->old_rate)
++			writel_relaxed(ttccs->scale_clk_ctrl_reg_old,
++				       ttc->base_addr + TTC_CLK_CNTRL_OFFSET);
++		break;
+ 	}
+ 
+ 	return NOTIFY_DONE;
+@@ -339,6 +335,7 @@ static int __init ttc_setup_clocksource(struct clk *clk, void __iomem *base,
+ 		return -ENOMEM;
+ 
+ 	ttccs->ttc.clk = clk;
++	ttccs->ttc.base_addr = base;
+ 
+ 	err = clk_prepare_enable(ttccs->ttc.clk);
+ 	if (err) {
+@@ -357,7 +354,6 @@ static int __init ttc_setup_clocksource(struct clk *clk, void __iomem *base,
+ 	if (err)
+ 		pr_warn("Unable to register clock notifier.\n");
+ 
+-	ttccs->ttc.base_addr = base;
+ 	ttccs->cs.name = "ttc_clocksource";
+ 	ttccs->cs.rating = 200;
+ 	ttccs->cs.read = __ttc_clocksource_read;
 
 -- 
 2.53.0
