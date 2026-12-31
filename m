@@ -2,100 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2596606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 05:52:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCB02606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 05:52:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AeYAeYdn;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AtHTUDY0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SNSqf+4s;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i6rpQsit
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=E9zdtEtEVWw2v3oRtX3qK+RhGuLJTKbwmEXag3vfeTM=; b=AeYAeYdn/n7NCC
-	ud8NYcXxSjs4Dx5u4mnQhSio26RGeVJLfNrL0OZu8aWc+AKXWgFDUrR19xO5YuQNTqqIq7gYwlWTA
-	v5AuiHUPZHHhmuoqi4bWxw9PMALIPxCZX3VaZtjEffbMot50fFMsQ3oohIcAzPwo4Y8d/1/HcyrEi
-	2YdcVq9GdhkCVufWMpZvtV1FnJvBGmu7C4zsQ9fYZin1sVc9EFyEPZRLemBTMp3/icExJ9pjL3+Au
-	A8Kbj6HvLupFuYGLqazoP/Gk+BeyDEVviEz5lJjbxfdbJBewbfWE9ep1AEIUMABcDiTtMU/IBCt9G
-	9NYbbk/YsToBOo5zDMcA==;
+	List-Owner; bh=hJPWJM8GPA20/mCKIxl4dPveIsdZJ2CZYK6MzAiB7zw=; b=SNSqf+4s/Nn/Qg
+	Z7nu1jQnoJXLKLvyT9h45JzshteBCxyrbK+H2wdLQ07VtnXpf1TDsTVbASOteF46XwowoW34h3eSC
+	GjHYomgFiukMavMbC+q+AuPH+ZqZ179VySZ1QvNdLHPnfuex0MYRlnxo3h7JRL6Jo7V4kjju23sli
+	aOyo/M+KT2R9fOGlu2d4wE/B9RJ3UGfmKiDrZaz8C7F7hJy3gmJvFRu9UOl0Elj4AGfM+Y4Cnpks6
+	RAIuWgTuriiTiBGqEGFLbEykUYDQPxznxj1bMB3uaDvOx0tB/5z5DkvSSB03Xsc5RifXwRVPyDhop
+	omqOARFSHEgW74M+vRyQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj95D-00000006vKB-2Nsi;
-	Thu, 31 Dec 2026 05:52:15 +0000
-Received: from mail-pf1-x434.google.com ([2607:f8b0:4864:20::434])
+	id 1xj95j-00000006vVG-3Psr;
+	Thu, 31 Dec 2026 05:52:47 +0000
+Received: from mail-dy1-x1334.google.com ([2607:f8b0:4864:20::1334])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj95A-00000006vIz-2bcE
+	id 1xj95g-00000006vTi-1BJO
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 31 Dec 2026 05:52:13 +0000
-Received: by mail-pf1-x434.google.com with SMTP id d2e1a72fcca58-8eeedbd7ae3so3562725b3a.2
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 30 Dec 2026 21:52:12 -0800 (PST)
+	Thu, 31 Dec 2026 05:52:46 +0000
+Received: by mail-dy1-x1334.google.com with SMTP id 5a478bee46e88-38aa42d64daso13114318eec.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 30 Dec 2026 21:52:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798696332; x=1799301132; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798696363; x=1799301163; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=E9zdtEtEVWw2v3oRtX3qK+RhGuLJTKbwmEXag3vfeTM=;
-        b=AtHTUDY0UJJ4Pk9G6mIzz7EkbVlBjxPmYXraQbFkl8PNdQxpnuwzKVXqWpKLZzvT97
-         E9w6b7sDpPbJPGAOq7JkSx2rB0Rrr9f5n0m+1Gn+iEZxtgpoEEZCkvjQs6AV879xmJUq
-         VTl3deoQjyQsw9/gXqgZFSo0pWZh0dZRhwjZxTO5/Qv9bl3sw/eTJ1ZjVQ2LImAqjP11
-         P9DhviQKZCfDc7aqxznAkNdq+/cBuOZu4s4uTVhMbqG5pCtQX5EOJv/Ux07wb9iQ/wUZ
-         S/VJQeq2x5+T+4WpMiIvcnIMyNt3kzjnij2ieZtw0s/sOb2tjjwDycfAV/1jAHeJ5odt
-         xQNw==
+        bh=hJPWJM8GPA20/mCKIxl4dPveIsdZJ2CZYK6MzAiB7zw=;
+        b=i6rpQsitGdPKy+F4OZJcvhWamHGYM+p/X1UTrMcn0US5aWEruegzZ6J7F+5jd8bBZU
+         M+o71iJkTf6oY4dw6+PQUH9ClW168UixJHwtB8iZJW8tfW+8jqBErpuNZAJcQhhFsdUB
+         q0aF1c9v9hnw8nIBRenuXWKf3d9pe9eSPMMyzugglYNfR9UgEihIHBQbrtLRUs4o0AWF
+         mMEjUMBHIsoArGMxKq3TblVWcRQRIOxonTFu2YzI1jjownWg+s0RHMEBhomnSaUDBi8B
+         +PcBf8gcp5G8Jask5qeyLM4IbdhPbFkC9+wB7bG9XGvOhn5V61qqgakw792rjlbZJp4U
+         dYxg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798696332; x=1799301132;
+        d=1e100.net; s=20260707; t=1798696363; x=1799301163;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=E9zdtEtEVWw2v3oRtX3qK+RhGuLJTKbwmEXag3vfeTM=;
-        b=Ku1aS8tCrOxTQQvA43+bc4JCSqIEyVB9rNCO7+lbdU07wlOewItD0ATbTukTPBh1hI
-         LVmUYBs340Dx/heLO1WrGi8+v/MO8Br9KXzJa2oXfYreF2slzXhcJPIVaJvdabZoUWze
-         RcscMDtSRoQoh7nkzSUScXyFeqH6ZcIbxLDX7FVA6n1NkJ9cFdR5gBhV+ttvkIQDWy30
-         dUCkxpzxDLwUO85eb6pr0mCyEQ6n5dQn7edBA7jaw4x1ArxBfclmN6j7cNdfSPumecCD
-         g0/3mI/DZfYOx9DAeAeqTm7klhJNYp4AWZ0PM8nGSTfwVTxjqsAwdcck0pNb/bDmzA3P
-         GG1Q==
-X-Forwarded-Encrypted: i=1; AL+hErGetQAbRUeP7j2BP0R6GlbGQ1CiM1FORg/64jvNXUzzUDNjo0AlCFQecFUOi6bfGcwCiJ58GKtaOfNX+Zf/If5g@lists.infradead.org
-X-Gm-Message-State: AB4q+uEiJBE94Q9SMhtV8oj3LBMrRNnubpJpq/Qow4HwKmeY9npelEz4
-	MraX2snh9lLryL8VntyCaWDvpw298D0VIjGDtLSCfU8GHarrtjhk9dW+
-X-Gm-Gg: AZFdTZdPMlXlW6/T46SJOjr2SGaKYdciZkOasE0Zfb3Wl8g9SunFUtESzM9yj6Z9RCE
-	oiieA/9/QH6mUfMbSCMegrjAha0t50V4ajHNj802MKJA6GyDKLTqrheNR/WYh/Wf2II/kMik+L2
-	fg2w+c7NUaoEkTtp0+ZLpBHQdG+dQ8zZl33H49jiCAMDCxdFYa0zmH8AGtnIRAP9MuNhgOJrAfQ
-	CjqlTeq2vpKtyCaAa09/Ma1nTo1MZreJSnaoJm6BTPotCcaI14mvn2+ofzFSN93/0nWyg7J33ta
-	MwC4qPOaCVOMC8f0GgCoEy0zYxo4MyvqLsfnXF6xHPqnPOtwgpLh2zu9y6bdOIzAI0+jdHlZDcM
-	b0xYPm53QCi6D8ENtC8P1TTqi8sP11QoYFwqu0c4WD73qUbLqDR904LjfV0ytI0+sdSrlloMsTS
-	kh3FnQ6uPlX2noZNZA7Jopos5g9/xZgSoeRF6spHftC75UX4upm/sBQRyG03cxVUvroBvFfTv3A
-	mjRiCc0iyL4ErUWYMRbStU/4OR2n3nd/Cvf3ml2vZWzCzfqrifXAypEj81szKplxdva8rEqf+CW
-	44b5Odxn/SyvdF1xcR/xkCAOqGLFLzDlYTc=
-X-Received: by 2002:a17:90b:3b52:b0:3b9:ba67:f476 with SMTP id 98e67ed59e1d1-3bbbb7d39ecmr20553832a91.37.1798696331642;
-        Wed, 30 Dec 2026 21:52:11 -0800 (PST)
+        bh=hJPWJM8GPA20/mCKIxl4dPveIsdZJ2CZYK6MzAiB7zw=;
+        b=d0M0JJqJUXxj2gHPzTyZLTJZfUSNyBjN0o8W1hoQb4VwtNoAmS1pTeFg5R//fhvDP/
+         0gV3DpyucujsuYJAo0ReFy0mC7JTun1FrtGjABWYv9dxXDdL+Ov0kLUnJjN3s5Lp37dQ
+         V7Zpm3+kJWDbDOAnvBBvdBbCZsJU5ewKE36HKxEZBri58TM77EH1CgRX9mvIlcmgYjBX
+         HLjudHbDGHlWLMyGFD9TVCXRLF8+5J9iwAUdcdbuaxrX/mUR16uNLszPxSf1T9RSq8zj
+         EEuXvGz6ulKiI3uWfpAOVaq170LcAOz+NlG9iGHic2gtTJCI5mWeoj9zsfQ0tpr68n3+
+         uQ0Q==
+X-Forwarded-Encrypted: i=1; AL+hErHE6XTu/1yYzQeGlWDhyXtQ+5Xd/UPxfFHO+0REVrV0IASHKcyPxw6YpNZaJqor936zvu3jgLgE3aUvlC4Qgda8@lists.infradead.org
+X-Gm-Message-State: AB4q+uH0qUkxR3JnSolkJJXdtM/KpIqLHw2veODG3da4cVykXAE/T9V4
+	FkViZRa5HF3nhH4Dpv3Wp5/twwEk+9HpKuT3t+Tf6OYYc1p7fPDQo5qZ
+X-Gm-Gg: AZFdTZee4f3/XE3XXKRNxVSE4zFUj8Opw4mh0vg6VpIje0XFPblC4sTeKvN3FBMmAbM
+	AKYeXZlAUYjEGNc7+gLIeYrtTVmn6QBySQBxuW1oGjQh8/K+OWaZKQMB2E5esIvrBt/ztW1GGmr
+	rY1JbK5mJeFW3ebBd2avJymhDFuC0x4KUKp8EEbEo01k085bec6elLEiL5hKtR1BMWXKYpta5O4
+	FdOsbBK9SKLm+o/nnexJ6TbG68UyfZ843HjhRXtM2i5mbOlh5K/ePGCQtuePXmhFgDGhcHhltvp
+	IQUUUFyWjq5zvW9DihzAS6z6SKsqHxvZmxXtcLR22p+/kjA2Qv9RWTLiyAcUXtPs04495HnjXh+
+	0tyWg1Ur0+W2vVEA5vn8Ko/WtPL81Mm9kih+NqEH39SgKnIf+oPq5ja1BxVnWITOn3puztAtyKi
+	sQ/UdtbuMqudLh0q2hg4IznbJvBEYdqIgIi3DAH52doXwHo3zHlQpoR+I4ADS3XylMNrT7T6sr7
+	aw5/qHfmaRza5wreW+7xbFZCotf4elFNLpYe9MhtaOBp4xMZlk9qqp7NumWz80iOFnvNSgDeA3o
+	hT6YU9Vu5ycVci2FS9ppIsnq+dpHcIAK3es=
+X-Received: by 2002:a05:7300:dc05:b0:38a:45de:f6d5 with SMTP id 5a478bee46e88-38b182d2085mr38009542eec.7.1798696363276;
+        Wed, 30 Dec 2026 21:52:43 -0800 (PST)
 Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c41db686sm60088254a91.10.2026.12.30.21.52.06
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d267a474csm67565293eec.22.2026.12.30.21.52.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 21:52:10 -0800 (PST)
+        Wed, 30 Dec 2026 21:52:42 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Fan Wu <fanwu01@zju.edu.cn>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	linux-usb@vger.kernel.org,
+To: netdev-bot+sinfo@kernel.org
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	=?UTF-8?q?Andreas=20F=C3=A4rber?= <afaerber@suse.de>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Cristian Ciocaltea <cristian.ciocaltea@gmail.com>,
+	netdev@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-aspeed@lists.ozlabs.org
-Subject: Re: [PATCH] usb: gadget: aspeed-vhub: free IRQ and disable clock outside spinlock on remove
-Date: Thu, 31 Dec 2026 13:52:04 +0800
-Message-ID: <20261231055204.2176875-1-0xbeac@gmail.com>
+	linux-actions@lists.infradead.org
+Subject: Re: [PATCH net] net: ethernet: actions: fix remove drvdata and teardown order
+Date: Thu, 31 Dec 2026 13:52:36 +0800
+Message-ID: <20261231055236.2177185-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-293162@kernel.org>
-References: <20261230175210.1827302-1-0xbeac@gmail.com> <sashiko-outbox-293162@kernel.org>
+In-Reply-To: <179864527800.3287.1547228444116096768@kernel.org>
+References: <20261230153421.1756984-1-0xbeac@gmail.com> <179864527800.3287.1547228444116096768@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_215212_658650_80BA4D64 
-X-CRM114-Status: UNSURE (   7.38  )
+X-CRM114-CacheID: sfid-20261230_215244_347600_094CE463 
+X-CRM114-Status: UNSURE (   7.97  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -118,24 +119,18 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi,
 
-Thanks for the review. The finding is valid:
+This issue was discovered with an experimental static analysis tool we
+are developing and confirmed by manual code review of owl_emac_probe(),
+owl_emac_remove(), and owl_emac_reset_task().
 
-> - [Medium] usb: aspeed-vhub: unclocked MMIO writes in ast_vhub_remove()
->   on probe rollback
+As noted below the '---' line, the patch has not been tested on physical
+Actions Semi Owl hardware; it was compile-tested with W=1 on x86_64
+(0 errors, 0 warnings) and validated in an x86_64 QEMU guest with
+CONFIG_KASAN=y using a DT-overlay harness (reproduced the pre-fix crash
+in owl_emac_remove() and verified 10/10 clean iterations post-fix). I
+will include the discovery details in the commit message if a v2 is
+needed.
 
-Agreed. Calling ast_vhub_remove() when devm_clk_get(),
-clk_prepare_enable(), devm_reset_control_get_optional_shared(), or
-reset_control_deassert() fails would access vHub MMIO registers while
-the clock is gated or the block is held in reset (and could also pass an
-ERR_PTR or an unbalanced clock/reset handle into clk_disable_unprepare()
-or reset_control_assert()).
-
-In v2, I will handle those early clock, reset, IRQ, and EP0 DMA setup
-failures directly in ast_vhub_probe() without calling ast_vhub_remove(),
-and also switch devm_request_irq()/devm_free_irq() to plain
-request_irq()/free_irq() since every subsequent exit path frees the IRQ
-explicitly.
-
-Thanks,
+Regards,
 Yuansheng
 
