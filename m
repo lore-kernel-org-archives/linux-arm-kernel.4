@@ -2,71 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCED7606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 21:41:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64E68606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 21:47:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=frenNvL1;
-	dkim=pass (2048-bit key, unprotected) header.d=c127.dev header.i=@c127.dev header.a=rsa-sha256 header.s=purelymail2 header.b=MIkInq8y;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=iSF0lUaW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RCqma1za;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U06fDfOx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=I3Pok/5Csm4qLKmkEi1thCPvRYJF9TYGPu2cQozWOzc=; b=frenNvL15c6SZA
-	f1tqNwgQJk/WLeT8o80mHiFfoSC3QF1fxf6Vw82GQMilwhehl84PuTDRkbP2c/CeLLbu8l1Z74JoW
-	el2MmXg0/wwCi6tJC/RyGLbeT9LRM0pFSkUVwkGZROURKDNfuaH6HdgpDNcc9BEDxfQCGonVa0mNe
-	STwxAoAnaQrHL24LBPx+LoDgnG+hNLb02b/9itqdRcEl29lZFDmRWFRl6Kiwu84J2qc/9VkHGrk9Z
-	IWaqumovcNCeZ1ay0AyF2WqXsuzT/qNvdB4ttko/WJzwUtqSA4tddYFMdgFiodQB+434Fyei2MwtQ
-	As6gebqdA8UvgG+cx4HQ==;
+	List-Owner; bh=Ak6DNbhhTrK+dbsS0lOaLSpPvmmCf2Cdelt2dTygRfg=; b=RCqma1zaRD90uE
+	Mtb3ESqgaELHCHfDQdmDxc2omv7wP+NdqibV6UK7RbASnJdGKlV0rjkUEoR8RRbZi3aWo5TnuciWW
+	yzJG3a0uwLiOqMaLk2XgDQKqboiC8nZlnya9ZDGRyDQYzbzQnHaeh8SeHzjiOFfpjg6ct/+uoNhuI
+	VfVG7MezVSWwUy79nclLR38pKyZj9NnnSMbAtB+XE+ivTVFOlM+QGp4n2VNk0225j0tTPQxV/AvI5
+	1cZrH4BjBV6kuQQvafShw3GlKQX2Mr4bIMD9YHJBcdeBnSPLjoqLFAkb3Yrbx6XUU7wgVisKw5GLv
+	mY5eGpgT/eDKiqtUyaqw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjNtp-00000000ZCz-2lgT;
-	Thu, 31 Dec 2026 21:41:29 +0000
-Received: from sendmail.purelymail.com ([34.202.193.197])
+	id 1xjNz4-00000000ZTk-0xHW;
+	Thu, 31 Dec 2026 21:46:54 +0000
+Received: from mail-dy1-x132f.google.com ([2607:f8b0:4864:20::132f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjNtm-00000000ZCT-1rk1
+	id 1xjNz1-00000000ZTP-38oq
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 31 Dec 2026 21:41:27 +0000
-DKIM-Signature: a=rsa-sha256; b=MIkInq8y0FwJ5zn6cq+pENJsrRE7RpCx6DgQFypIsrylw95QpmczSseSY1tjk4U05o8TdzkyKAZIS1S7gWJGOQ+4jTCt4qN342gckU7zYs1/AdH+5L9Uov7lHUwygCJV0EjiqNYWey0ZkJxTlAqkljttk9qexDKMAavj7YBgbpXbK0L8eOsSXifcSAFnUaA3bjApiDV3ylI8j4JxmCDK2+4mDeYNJpx37bR3Mo0KJ3nCX8kfWm5nLUge6csCXqTqYNzEyQ8WwVoRlXLObALbuyBzEbV95wr7qvoCCl7Bk65S8+yQ1y/Pz1LFt2Til5YrXT9P8dnkPnvdzHJ/AH5ToQ==; s=purelymail2; c=relaxed/simple; d=c127.dev; v=1; bh=OZJ2K6vK/eyLiS/rqr0RVUkp0nY0cvpQi/HE+gpaaYw=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=iSF0lUaW427STIRbGcSCX9PdzPMz7lc9nOulvR5AEeIQc19qpjmLUt3LkHUvC68tIxPj2gM9GdfZTzNPLa/Ob1YC3ZJSAOYqNuFTru1UUPIdCd2VhmK43NwlmF5KzwA93kFOywZGX+tb5Yhv9i86KQOcpXcfGnOfEoZpoqy/60roREeUS7HId5wJDj1grUqE0WvLp5ao5SlPlYJUBwvHXbDPFL4JHppXiRk7QFP6GmolRkIkOMCqN/psAPCBpqLST59HTJrNpMiwhP9s6oJnDcqzFwb7sfnmH1lw7UQFkIJoBi2ijY6OkTDj+GdQ6NyMP2+gih/dfnJ3D+hR8Jw/kg==; s=purelymail2; c=relaxed/simple; d=purelymail.com; v=1; bh=OZJ2K6vK/eyLiS/rqr0RVUkp0nY0cvpQi/HE+gpaaYw=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 1017243:43747:null:purelymail
-X-Pm-Original-To: linux-arm-kernel@lists.infradead.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 2037728403;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Thu, 31 Dec 2026 21:40:42 +0000 (UTC)
-From: Johan Alvarado <contact@c127.dev>
-To: charjenkins@tesla.com,
-	maxime.chevallier@bootlin.com
-Cc: contact@c127.dev,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com,
-	sashal@kernel.org,
-	bjorn@kernel.org,
-	ansuelsmth@gmail.com,
-	muhammad.nazim.amirul.nazle.asmade@altera.com,
-	netdev@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH] net: stmmac: skip end-of-burst TX IC while the TX timer is pending
-Date: Thu, 31 Dec 2026 16:40:33 -0500
-Message-ID: <20261231214038.2141232-1-contact@c127.dev>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <azMj_XBWnBpxETun@LUSHFWLN903JX.teslamotors.com>
-References: <20261222-stmmac_burst-v1-1-c247e3500dd2@tesla.com> <4667e6e5-410f-42d3-bd69-99060647f0ee@bootlin.com> <azMj_XBWnBpxETun@LUSHFWLN903JX.teslamotors.com>
+	Thu, 31 Dec 2026 21:46:53 +0000
+Received: by mail-dy1-x132f.google.com with SMTP id 5a478bee46e88-387486ad5abso15981125eec.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 31 Dec 2026 13:46:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798753611; x=1799358411; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ak6DNbhhTrK+dbsS0lOaLSpPvmmCf2Cdelt2dTygRfg=;
+        b=U06fDfOxMJ4CEtZkC3P1lrFfPXx1sbLWQmgn6Q/x5rG59Sf68JtQJ3XmHBh5uUxZcA
+         zJJcrtO3b6avvLjibt9Hv3PaG7JxqRaE3Lo+RGd32HjO9qzaQqzw8AVGicuuaQFLaJub
+         AQ8b97+hsm0SvojeqUzW5OUYVKrfWdVwjz0VXLjIde5wpLv/POkX45ENG5FCDzv5e+Ll
+         EkT3XS3xDBJj9FIvhZXF4j1ornLlOIJSitwVAYI4fjDI1j7pYKcKnEtQT8XyBEkii7Yw
+         B+Rr/N4gx/q9QsfKodnSSQELZoprT6CadeoAwnrATXc1g/8Y3pZvOh2wc3HfDyWj5tLO
+         k+sg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798753611; x=1799358411;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ak6DNbhhTrK+dbsS0lOaLSpPvmmCf2Cdelt2dTygRfg=;
+        b=G31VPCn2QkV1ZzVgF37xPUGzp1l3/keTaennqDsUMbOh8izv5T22vQskLjeHVgQSRz
+         R9LLYdOxVfoITg3npqcW1jxPXR+SlF8pEBZqFn6BQBqlTlBWFY6yZc39G3Ajd+4poeSP
+         IZlhGMFqLcO9caMpOAS6lhxBuJBBTFs5srExXKmIbWAzG1gZpwaD6KrTF//PBhaxbKR+
+         TqQbgV1WKQthPPmhzV0Ggn+05M2ZYDz1JQDet5mRcbGnvH3XXfXRyJy04c76inZDyUEL
+         bFc6YOZUanyefK7tTtSCLWc2yl94e7symDYegSiqyMOcjpaapM7GLRzcoR0KEVZF/i+R
+         XoTA==
+X-Forwarded-Encrypted: i=1; AL+hErFaJzIF+vLTAzrXAQyXisXqwWikiZF6bf1DsPdMMKIdMCBLA/HKI2Ccg9PVMhkBGhC5cE2AlobxEKDpvkQC/yHZ@lists.infradead.org
+X-Gm-Message-State: AB4q+uF76/DClfZjLrLc/SlMFbOfVl8BvYARKGQOIjepmSfShnGmAqMf
+	J2iReNguyiluDjzTt+DvjPUBUIwBqq2hmt92bLji5ND6zIYkdYa6Bmgv
+X-Gm-Gg: AZFdTZfyuh9THW63FhxE3RjQzDWCbuOBxtjyQDJdONDJJr+d0FOZ16X3KZZsF13SNAF
+	DVKSTNIDltNY9cofH0gcz+F847IPXCiDIiDGHwi7/aU1uj/gfm35Dv6S2FpngV5ZQ7CvcT5k69W
+	Z5z2+70rOvoq1BIv/Roo29woMDuTq8oXu+U5nPC2l24E0Fl/BIV6+qJ0yj7Bb4Y+EQ8Y8TUG3iK
+	XBvWkHmJhm/f0j9q9TyUPU8fdC10DzKdCKccIH7nqS/zGBBYNgcx4Vw4C1Mg8xfzyLvzRthrbi7
+	3pU0fZhrcweAJltVxvGqfYQVhpEghiHaNkAmdPhDhuLYpDazX6h2B4OZjmx0as2Ns4g/AP961ye
+	Rl2LLZIA12BLZ6RT//8OSNy9UfdRqcc2XT5+/bdnCcUWzry2I9NWEkHIM8ra9/kCwTsVbBsE6NO
+	IpiLED+MFEF7qIHPoRulhDkm+8wDa+ML+bvkB7/yUvbM/CHSH5mMtUrUX22QI9qtFJXanxX1DeN
+	IOH3FqK7OdZ3pQyppttKUCOrw+zZUjLWMjLw4W7qHGorTzE2XO3Hp+znp4d1Y5Y4Mf3cVtKg2H9
+	f6BXAh5se5P+pQpypxvu3kJXWOQ96MYm0wQ=
+X-Received: by 2002:a05:7301:6448:b0:376:b957:bfb with SMTP id 5a478bee46e88-38b277e8cacmr45612362eec.17.1798753610565;
+        Thu, 31 Dec 2026 13:46:50 -0800 (PST)
+Received: from dell ([82.117.226.23])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d075e9350sm78443785eec.23.2026.12.31.13.46.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 13:46:50 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Inki Dae <inki.dae@samsung.com>,
+	Seung-Woo Kim <sw0312.kim@samsung.com>,
+	Kyungmin Park <kyungmin.park@samsung.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>
+Cc: Alim Akhtar <alim.akhtar@samsung.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org
+Subject: Re: [PATCH] drm/exynos: fix G2D teardown after component master removal
+Date: Fri,  1 Jan 2027 05:46:43 +0800
+Message-ID: <20261231214643.3341823-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261231202931.3226161-1-0xbeac@gmail.com>
+References: <20261231202931.3226161-1-0xbeac@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_134126_583582_6609F366 
-X-CRM114-Status: GOOD (  18.46  )
+X-CRM114-CacheID: sfid-20261231_134651_789025_0F69BD64 
+X-CRM114-Status: UNSURE (   5.75  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -78,69 +108,22 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Charlie, Maxime,
+Hi,
 
-On Tue, Dec 29, 2026 at 03:07:44AM +0000, Charlie Jenkins wrote:
-> On Wed, Dec 23, 2026 at 11:53:20AM +0100, Maxime Chevallier wrote:
-> > I haven't tested BBR with this series though, but it'd make sense to lower
-> > the default timer to 1ms alongside this change.
->
-> Yes the 1ms default seems reasonable alongside this patch. I don't appear to
-> get the BBR slowdown on my hardware (Tesla FSD SoC) so if you can test it that
-> would be great.
+Please drop this patch. As noted in review, moving DMA unregistration
+and cmdlist/runqueue teardown breaks component rebind and introduces
+ordering bugs that need a separate rework.
 
-I tested it on the board from d21a374995df, an Orange Pi 5 Pro (RK3588S,
-YT6801 with dwmac-motorcomm, 1 Gbit/s).
+Sorry for the noise.
 
-With the default tx-usecs of 5000 the slowdown is back. One BBR flow at
-25 ms RTT sends 17 Mbit/s with the patch and 800 Mbit/s without it. On a
-real 20 ms path it is 14 against 389 Mbit/s. (3 runs each, on an earlier
-test build than the table below.) The timer started by one burst is
-still queued after its IC has cleaned the ring, and the next burst waits
-for that timer. With 8 BBR flows or with TSO off there is no loss at
-25 ms.
-
-1000 us is much better, and 500 us is better than 1000 us for BBR:
-
-                               without        with the patch
-  tx-usecs                        5000    1000     500     250
-  BBR, 0.4 ms RTT, Mbit/s          868     836     850     836
-  BBR, 5 ms RTT, Mbit/s            856     796     870     853
-  BBR, 25 ms RTT, Mbit/s           771     752     769     769
-  BBR, 5 ms RTT, wakeups/s        1691    1343    2161    3826
-  TCP 1-byte request/response/s   3321    3274    3168    2981
-  UDP 64-byte 47 kpps, wakeups/s 20935    2890    4655    6867
-  UDP 1472-byte, 8K sndbuf, kpps  67.2    11.3    19.1    36.5
-
-These are medians of 6 to 8 runs for BBR, 8 to 18 for request/response
-and 3 to 5 for UDP. Wakeups are TX interrupts plus txtimer expiries.
-Over all my BBR runs at these RTTs, the patch loses 5.3% at 1000 us (36
-runs, 95% interval 4.3% to 6.1%) and 1.1% at 500 us (44 runs, -0.1% to
-2.2%).
-
-Could you use 500 us as the default in the next version? It keeps most
-of the UDP saving. 250 us is no better for bulk TCP and has a lower
-request/response rate. A sender with a small buffer sleeps until the
-timer expires, which is the drop in the last row.
-
-I tested this only on the YT6801, I have no other stmmac hardware.
-
-The sender is iperf3 on the board. The kernel is 7.3.6 with an unposted
-v3 of my YT6801 series [1], and the IC condition of the patch is behind
-a module parameter. The TX interrupt moderation of the YT6801 was set to
-0. At the mainline 200 us, the 47 kpps test has about 3700 wakeups/s
-without the patch. The 0.4 ms RTT is a plain LAN, the other two add
-netem delay to the received ACKs.
-
-[1] https://lore.kernel.org/netdev/20261208173011.28240-1-contact@c127.dev/
-
-Best regards,
-Johan
+Regards,
+Yuansheng
 
