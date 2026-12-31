@@ -2,105 +2,110 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D79E606A685
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 08:49:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D586606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 09:10:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=k6/DkROp;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZIEPvpmB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IYEdQ7sz;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aHF+lt84
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=R7KJcHWtbRUkD5aMwpHtECanzfLxI2LkJq1jnlExOyg=; b=k6/DkROp82SXeLDApSiXl5di+I
-	C5c8HRTYyZhg+24Va6vAAeVY5a2A5BzbVTTyxJpdIdhgbG/9ZyN8pzBIsi82rgtQfMGq1kPuUrRts
-	TlgY38ndxmHteaDq1EMY2f6KmLm2lD18UKS55WXBYpM8qnTL/YHn9TjY2N9+WQN4HXyj12D0ly4Yp
-	maXRs7nK+Wa/OIjiuQpah94P3QtjvJb4ZsONPhIdNpXypuMImmrPr+B/qrscpFpnADNE37p2lKwV3
-	6pHk+6Wcpp8ljHtEo6KKAeyTTkMwRQWGeiIgdGFqMYmZpGFzzXcN8zA80kLN/XDjb5eURSVSWK2SO
-	MmcE/g8w==;
+	bh=dmShS457zT5KBZwe8Uq5z5tA7zT6mCrmG7HrKk1Ryvg=; b=IYEdQ7sz/6H3VZYZ1GLp97m1je
+	9TRv8Gv+J3a++PKjYEpQOchZIAUBC+80wQdhRfsAfEMKrjiAV7KAF3u+Du7ztSjLEIE4hQEjXo0ou
+	cjREOSPcKSkcK65cSWqF/rRgll49/+xCo0bYOm3F11IYRDbDczytKD7bUcxyfzSMoOGVesp927JPz
+	x2q0ZUDtkOdcGzzhL9kTAr4+WsGMEeolo/8ykdF7Fhsa8eMvjOOenlGsli/iM+b11zv7P682kIX69
+	gO9yW0sWczUKoYDJ0HuAt4ab9CjPgVNZRhN2vqdJKrbB799MmktxdTV6QFt+OdORwx77M4qsk+JlL
+	0VWQA18w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjBqM-000000074Wu-1psi;
-	Thu, 31 Dec 2026 08:49:07 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xjCAZ-000000075ym-1Kto;
+	Thu, 31 Dec 2026 09:09:59 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjBpx-000000074NS-13i3
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 31 Dec 2026 08:48:41 +0000
+	id 1xjCAX-000000075yK-1NLj;
+	Thu, 31 Dec 2026 09:09:57 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B17A661146;
-	Thu, 31 Dec 2026 08:48:40 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id B63BE42B88;
+	Thu, 31 Dec 2026 09:09:56 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798706920;
-	b=l2TjN5VYRYJm304bV3GPjukuczoPFQ7hjCzlTSbYTVNWRZlR9Efickd9eCh0mhS/AZGa
-	 c8trc1OYmrAQ4R3UJtiOlrABNH443/ekYHByPQpbZLAArbemcRx/3lBm59FA6m8qsdnxC
-	 dIFYrJDThndCK9OaLBDyDaHTFtVhfpfHo9MVD5P47m1K2f9EIEiujwApNFMwlvHt78Pss
-	 l/ACukeRD+Iv7GCBhF88AXurTSWtouOcdV4VrGQPFKWQgn+QXnQbaqNt/9rkPMgB+EHsr
-	 S5WASNOm4WNvJ9/RIQXPMw/wL3Ax78lVGN+9NVa3ZytSVjVNWJ/z2hoDdo+vmCNKtkQ==
+	t=1798708196;
+	b=oEctGc498jb850o2zXwyqD0mMGar8yKvxNOI3xi+EsKGqoFVmv2D2/ps2Rj82tleT7aK
+	 3F5qvZaUMV804bCG+T466vxnZ1l7mIrIPaTCV6JJKNL6kw/199rP7HQemMaOWQbKD/Uyx
+	 kdEUxV59N1VMVWMgyQBRWiDUIi81rTVin+u9A64kllDGQME81/n5dNZxl6tDFpdEDIf79
+	 VseUKZoK2Ap6pQQiFMWFieOfzaycryY+ElGL5taj2lYsS222oEnXMCbcizZ6t7S7QzxVv
+	 WPQ01Lux5Sk2da/bUtSf0r7OvoZpuI8mzbJRKKAKOeeXgNDwqQphC07ZT+KZND02ApQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798706920;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=R7KJcHWtbRUkD5aMwpHtECanzfLxI2LkJq1jnlExOyg=;
-	b=1+dR5QAa/IdRkJtvUi/Sh3EOAbTdI9RLSO9KK8vleVGpZ5errF6GbNOgBQ9TN7E4luS/
-	 k0PakXK87r2h302MvYj0DeGRvs8lcprmRyZBToudbMdYC8BN6Zl3DIapdtgLdJ/TCxaIC
-	 UxGbV8gYN7a0dV2cONL92kS5pWRtAK4gp77O89F4fmaPD11v8vUJpPp4BXAeFr1NJsMCl
-	 VR+YPRz8rtsPZybXgGf9epFlWE889BzmZnPKZiGDmM3D37T6XWRK4BuJvCv0v8ZOjhewj
-	 83fN6F/FZGCMt0wF3XDS5r0VI0H4S4gZcUehxphAyoDmiST8zdb9IXCJh3aW6gHzH6Q==
+	c=relaxed/relaxed; t=1798708196;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=dmShS457zT5KBZwe8Uq5z5tA7zT6mCrmG7HrKk1Ryvg=;
+	b=xGXq0AG/8cETSH0n6T3AJOkaK7TMCM+GD1OAyo+SPq2TfFHvzIGpk0N2U0nyFrKqw7pm
+	 ZkmY3+gTl1uHBUMu2mMpmaCE2oivhUu8mCnptRCGKZTE8t7faGS5RGCUrD9gwQ268hc8Z
+	 IlzW5SDi1inwQUEN/KU+sqQAF48RjE3m12TV5h46Fb07fmZTfKimHIZUnw9zbaDvAAoY2
+	 qEm6lyVVy9//TJBSTVQacs85XjSjrrTypXlxdBXcDIX6omUU2rfp4CJt3IqxItTymtui2
+	 j/FGUw3ejNOGFeKzJLI6qC2dLanpcRP6HZGrerS6e0VHzwrsA3Wh4Tu9Lyz7iVoMj3g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 29C1A1F000DD;
-	Thu, 31 Dec 2026 08:48:39 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1BFC91F000DB;
+	Thu, 31 Dec 2026 09:09:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798706920;
-	bh=R7KJcHWtbRUkD5aMwpHtECanzfLxI2LkJq1jnlExOyg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZIEPvpmBpblzYl0eu7KK7XoD6WQtCxyeykD8/I++7BpoWVwZOx3xqeB38flcus4jI
-	 gAd0vZZfpHujm18aJbLwsmMeDRO2qrwx06RUxGLe/LnWUxmoigpUux0zW4KSsCoKRf
-	 bqUQQSxrZyh4L0I1MPPIHV+LClX9a98X4V9Y4GHCaPBQ+Jt2J/e5dFwbNHQ2Cpmgs3
-	 pHIBv+ZwD7UUaPSZB8b/XjukSMBsYhS5d1hpAi6MBc7X9XcsvIzfWCtWIueKJHnXYv
-	 uJ5gXS4Rez3zBuPFzCJwehndwCaKLigDomMzMjvi2rsJN83yPQ4lhdr0A1xTNsQdFq
-	 CFo5I6hYkADdg==
+	s=k20260515; t=1798708196;
+	bh=dmShS457zT5KBZwe8Uq5z5tA7zT6mCrmG7HrKk1Ryvg=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=aHF+lt8478Nht4/JGK+Tgd/e/m5BPlkp9OclK99W2a5VOqdCzXeTwxbV3WyQltrVp
+	 qRc3AakMRhT36MJlw19gShA8KPyuhCtd3MpZS0M0h7azeu520eaJqVHIDAnTqtUlDC
+	 jb8nrIP1EJe/jTVXPzJT4d/Cc2dDQtA0t2Y3iqdo2A4dAWrzXUHQjiQ7KNhh8acRB1
+	 TaeqrZsIqKcwmV8/OYbpMRRAZhalCaSJIGDz4wy5ekjDc+iLxIWScKBruK05f+4bOA
+	 8r35EKCaZFOzdfhdAWxD2BiH5rPboWg334fGH51m+saRt1638F7Nne79Keh2RUNu1z
+	 +C4I/qRTYhmeQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A941D58DF8;
-	Thu, 31 Dec 2026 08:48:38 +0000 (UTC)
-From: Long Zhao via B4 Relay <devnull+longzhao.ambarella.com@kernel.org>
-Date: Thu, 31 Dec 2026 16:48:29 +0800
-Subject: [PATCH 2/3] pinctrl: ambarella: add SDIO IOMUX support for CV75
+	by lkml.kernel.org (Postfix) with ESMTP id 706B958E08;
+	Thu, 31 Dec 2026 09:09:55 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Subject: [PATCH net 0/2] net: dsa: mt7530: two fixes for the TBF offload
+Date: Thu, 31 Dec 2026 09:09:52 +0000
+Message-Id: <20261231-mt7530-tbf-net-v1-0-782ad4fb1fc8@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-b4-cv75-mmc-pinctrl-v1-2-0584847679f4@ambarella.com>
-References: <20261231-b4-cv75-mmc-pinctrl-v1-0-0584847679f4@ambarella.com>
-In-Reply-To: <20261231-b4-cv75-mmc-pinctrl-v1-0-0584847679f4@ambarella.com>
-To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, soc@lists.linux.dev, 
- Long Zhao <longzhao@ambarella.com>, Long Zhao <zl020895@163.com>, 
- linux-kernel@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798706916; l=7048;
- i=longzhao@ambarella.com; s=20260730; h=from:subject:message-id;
- bh=f85ig168R0C2fGsB8uZLna2ZQ0t49VPVhBUbIAPhTIQ=;
- b=8AaCJt0Ti7+p29UZMi/oBfF8NmLvpqffwUBP6reSuDDq0yisjuE7PZp8g7IR6dgwwC65oTIfN
- vhZOgFKkOtLCkyoHDsNgeSLO/3CsYrT5LDeKm+iXH4Cg8PUbRhE5JzS
-X-Developer-Key: i=longzhao@ambarella.com; a=ed25519;
- pk=/xGhPTOX0/eYsyTWzyjjgAIW1Z/YD+IlnOnvcdRozow=
-X-Endpoint-Received: by B4 Relay for longzhao@ambarella.com/20260730 with
- auth_id=903
-X-Original-From: Long Zhao <longzhao@ambarella.com>
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM2wrCMBBEf6Xss4u5YCP+ivQhSTc2glGyqwil/
+ 25i32aGM2cFppqJ4TKsUOmTOT9LK/owQFx8uRHmuXUwyozaWI0PcSerUELCQoLeuTQqd7bKEbT
+ Tq1LK37/wCg2AaR/5He4Upas6FjwThupLXPoUqIUji6/SzbBtP6iLHEGZAAAA
+X-Change-ID: 20261231-mt7530-tbf-net-a77f6078307e
+To: "Chester A. Unal" <chester.a.unal@arinc9.com>, 
+ Daniel Golle <daniel@makrotopia.org>, Andrew Lunn <andrew@lunn.ch>, 
+ Vladimir Oltean <olteanv@gmail.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Russell King <linux@armlinux.org.uk>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Gleb Pesin <dormancygrace@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798708194; l=1158;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=O2bBEaBoGWKNNZkINd1wVt8vG67Pis77TqUb2S16Zw4=;
+ b=kmDiyKiNGtATyEHur/lbJLk/8X/ndIwabOwcLGWXhB5SzyNXr4tP8jom9dXOGW7UD6DbJHAn3
+ ZDQ2o+p0JnYBx+NvmnM82jOrb5UBxUb0rUU2riMvtlDN0qjOE9755KF
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,234 +115,48 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: longzhao@ambarella.com
+Reply-To: dormancygrace@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Long Zhao <longzhao@ambarella.com>
+Two fixes for the TBF qdisc offload of the MT7530 family, both found
+on a ZBT-Z8102AX (MT7981B with MT7531AE).
 
-CV75 routes the SD/MMC pins through a dedicated SDIO IOMUX block
-instead of the main IOMUX block. The layout is the same three
-bit-planes per bank plus a commit register, but the block is
-write-only, so its content cannot be read back.
+Patch 1: on MT7531 the token bucket mode is selected by another bit
+than on MT7530, and without it a port is limited to about 13 Mbit/s
+whatever the configured rate is.
 
-Keep a shadow of the block and update it on every mux change. Pins
-that fall into an SDIO IOMUX range are written there, everything else
-still goes to the main block, and the commit register of whichever
-block was touched is pulsed.
+Patch 2: replacing the qdisc by one with another handle removed the
+limit that the new qdisc had just programmed.
 
-Signed-off-by: Long Zhao <longzhao@ambarella.com>
+Both were tested on that board on net/main, with and without the
+patches; the numbers are in the changelogs. MT7988 is changed by
+patch 1 on the strength of the vendor switch utility alone. No other
+switch of the family was at hand.
+
+Claude (Fable 5.2) assisted with the analysis and the changelogs.
+
 ---
- drivers/pinctrl/pinctrl-ambarella-cv75.c |  6 +++
- drivers/pinctrl/pinctrl-ambarella.c      | 88 +++++++++++++++++++++++++++-----
- drivers/pinctrl/pinctrl-ambarella.h      |  7 +++
- 3 files changed, 87 insertions(+), 14 deletions(-)
+Gleb Pesin (2):
+      net: dsa: mt7530: select the token bucket mode on MT7531
+      net: dsa: mt7530: keep the rate limit of a replaced TBF qdisc
 
-diff --git a/drivers/pinctrl/pinctrl-ambarella-cv75.c b/drivers/pinctrl/pinctrl-ambarella-cv75.c
-index eb25fd94ece8..44c9af2b06ad 100644
---- a/drivers/pinctrl/pinctrl-ambarella-cv75.c
-+++ b/drivers/pinctrl/pinctrl-ambarella-cv75.c
-@@ -561,6 +561,10 @@ static const struct pinfunction cv75_pin_functions[] = {
- 	CV75_FUNCTION(hsync1),
- };
- 
-+static const struct amb_pin_range cv75_sdio_iomux_ranges[] = {
-+	{ .start = 0, .end = 17 },
-+};
-+
- const struct amb_pinctrl_data ambarella_cv75_pinctrl_data = {
- 	.groups = cv75_pin_groups,
- 	.functions = cv75_pin_functions,
-@@ -568,6 +572,8 @@ const struct amb_pinctrl_data ambarella_cv75_pinctrl_data = {
- 	.nfunctions = ARRAY_SIZE(cv75_pin_functions),
- 	.nr_banks = 3,
- 	.npins = 96,
-+	.sdio_iomux_ranges = cv75_sdio_iomux_ranges,
-+	.sdio_iomux_nranges = ARRAY_SIZE(cv75_sdio_iomux_ranges),
- 	.ds0 = {
- 		0x314, 0x320, 0x32c,
- 	},
-diff --git a/drivers/pinctrl/pinctrl-ambarella.c b/drivers/pinctrl/pinctrl-ambarella.c
-index 75d3cc2c6fdf..3c3dc483633a 100644
---- a/drivers/pinctrl/pinctrl-ambarella.c
-+++ b/drivers/pinctrl/pinctrl-ambarella.c
-@@ -41,6 +41,8 @@
- struct amb_pinctrl {
- 	struct pinctrl_desc desc;
- 	void __iomem *iomux_base;
-+	void __iomem *sdio_iomux_base;
-+	u32 sdio_iomux_shadow[AMBA_MAX_BANKS][3];
- 	struct regmap *ds_regmap;
- 	struct regmap *pull_regmap;
- 	const struct amb_pinctrl_data *data;
-@@ -60,25 +62,68 @@ static const struct pinctrl_ops amb_pctrl_ops = {
- 	.dt_free_map		= pinconf_generic_dt_free_map,
- };
- 
--static void amb_iomux_commit(struct amb_pinctrl *ipc)
-+static void amb_iomux_commit(void __iomem *base)
- {
--	writel(0x1, ipc->iomux_base + IOMUX_CTRL_SET);
--	writel(0x0, ipc->iomux_base + IOMUX_CTRL_SET);
-+	writel(0x1, base + IOMUX_CTRL_SET);
-+	writel(0x0, base + IOMUX_CTRL_SET);
- }
- 
--static void amb_pinmux_set_altfunc(struct amb_pinctrl *ipc, u32 bank,
--				   u32 offset, u32 altfunc)
-+static bool amb_sdio_iomux_pin(const struct amb_pinctrl *ipc, unsigned int pin)
- {
-+	const struct amb_pinctrl_data *data = ipc->data;
-+
-+	if (!ipc->sdio_iomux_base)
-+		return false;
-+
-+	for (unsigned int i = 0; i < data->sdio_iomux_nranges; i++) {
-+		const struct amb_pin_range *range = &data->sdio_iomux_ranges[i];
-+
-+		if (pin >= range->start && pin <= range->end)
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
-+/*
-+ * Returns true when the pin lives in the SDIO IOMUX block, so the caller
-+ * knows which block to commit.
-+ */
-+static bool amb_pinmux_set_altfunc(struct amb_pinctrl *ipc, unsigned int pin,
-+				   u32 altfunc)
-+{
-+	unsigned int bank = PINID_TO_BANK(pin);
-+	unsigned int offset = PINID_TO_OFFSET(pin);
-+	void __iomem *base;
-+	bool sdio;
-+
- 	if (bank >= ipc->data->nr_banks)
--		return;
-+		return false;
-+
-+	sdio = amb_sdio_iomux_pin(ipc, pin);
-+	base = sdio ? ipc->sdio_iomux_base : ipc->iomux_base;
- 
- 	for (unsigned int i = 0; i < 3; i++) {
- 		unsigned long data;
- 
--		data = readl_relaxed(ipc->iomux_base + IOMUX_REG(bank, i));
-+		/*
-+		 * The SDIO IOMUX block is write-only, so its content is
-+		 * tracked in a shadow. The main block can be read back.
-+		 */
-+		if (sdio)
-+			data = ipc->sdio_iomux_shadow[bank][i];
-+		else
-+			data = readl_relaxed(base + IOMUX_REG(bank, i));
-+
- 		__assign_bit(offset, &data, altfunc & BIT(i));
--		writel_relaxed(data, ipc->iomux_base + IOMUX_REG(bank, i));
-+
-+		if (sdio)
-+			ipc->sdio_iomux_shadow[bank][i] = (u32)data;
-+
-+		writel_relaxed(data, base + IOMUX_REG(bank, i));
- 	}
-+
-+	return sdio;
- }
- 
- static int amb_pinmux_set_mux(struct pinctrl_dev *pctldev,
-@@ -86,8 +131,10 @@ static int amb_pinmux_set_mux(struct pinctrl_dev *pctldev,
- {
- 	struct amb_pinctrl *ipc = pinctrl_dev_get_drvdata(pctldev);
- 	struct group_desc *grp;
--	const u8 *alts;
-+	bool need_main = false;
-+	bool need_sdio = false;
- 	unsigned long flags;
-+	const u8 *alts;
- 
- 	(void)selector;
- 
-@@ -101,10 +148,15 @@ static int amb_pinmux_set_mux(struct pinctrl_dev *pctldev,
- 	for (unsigned int i = 0; i < grp->grp.npins; i++) {
- 		unsigned int pin = grp->grp.pins[i];
- 
--		amb_pinmux_set_altfunc(ipc, PINID_TO_BANK(pin),
--				       PINID_TO_OFFSET(pin), alts[i]);
-+		if (amb_pinmux_set_altfunc(ipc, pin, alts[i]))
-+			need_sdio = true;
-+		else
-+			need_main = true;
- 	}
--	amb_iomux_commit(ipc);
-+	if (need_main)
-+		amb_iomux_commit(ipc->iomux_base);
-+	if (need_sdio)
-+		amb_iomux_commit(ipc->sdio_iomux_base);
- 	spin_unlock_irqrestore(&ipc->lock, flags);
- 
- 	return 0;
-@@ -124,8 +176,10 @@ static int amb_pinmux_gpio_request_enable(struct pinctrl_dev *pctldev,
- 		return -EINVAL;
- 
- 	spin_lock_irqsave(&ipc->lock, flags);
--	amb_pinmux_set_altfunc(ipc, PINID_TO_BANK(pin), PINID_TO_OFFSET(pin), 0);
--	amb_iomux_commit(ipc);
-+	if (amb_pinmux_set_altfunc(ipc, pin, 0))
-+		amb_iomux_commit(ipc->sdio_iomux_base);
-+	else
-+		amb_iomux_commit(ipc->iomux_base);
- 	spin_unlock_irqrestore(&ipc->lock, flags);
- 
- 	return 0;
-@@ -481,6 +535,12 @@ static int amb_pinctrl_probe(struct platform_device *pdev)
- 	if (IS_ERR(ipc->iomux_base))
- 		return PTR_ERR(ipc->iomux_base);
- 
-+	if (platform_get_resource(pdev, IORESOURCE_MEM, 1)) {
-+		ipc->sdio_iomux_base = devm_platform_ioremap_resource(pdev, 1);
-+		if (IS_ERR(ipc->sdio_iomux_base))
-+			return PTR_ERR(ipc->sdio_iomux_base);
-+	}
-+
- 	ipc->ds_regmap = syscon_regmap_lookup_by_phandle(dev_of_node(dev),
- 					"ambarella,drive-strength-syscon");
- 	if (IS_ERR(ipc->ds_regmap))
-diff --git a/drivers/pinctrl/pinctrl-ambarella.h b/drivers/pinctrl/pinctrl-ambarella.h
-index 37e9c420662c..893255cbd9f4 100644
---- a/drivers/pinctrl/pinctrl-ambarella.h
-+++ b/drivers/pinctrl/pinctrl-ambarella.h
-@@ -20,13 +20,20 @@ struct amb_pinmux_group {
- 	const u8 *alts;
- };
- 
-+struct amb_pin_range {
-+	unsigned int start;
-+	unsigned int end;
-+};
-+
- struct amb_pinctrl_data {
- 	const struct amb_pinmux_group *groups;
- 	const struct pinfunction *functions;
-+	const struct amb_pin_range *sdio_iomux_ranges;
- 	unsigned int ngroups;
- 	unsigned int nfunctions;
- 	unsigned int nr_banks;
- 	unsigned int npins;
-+	unsigned int sdio_iomux_nranges;
- 	unsigned int ds0[AMBA_MAX_BANKS];
- 	unsigned int ds1[AMBA_MAX_BANKS];
- 	unsigned int ds2[AMBA_MAX_BANKS];
+ drivers/net/dsa/mt7530.c | 10 ++++++++++
+ drivers/net/dsa/mt7530.h |  4 ++++
+ 2 files changed, 14 insertions(+)
+---
+base-commit: 32e1a480465c3651c2afcf064910df15726ba5c6
+change-id: 20261231-mt7530-tbf-net-a77f6078307e
 
--- 
-2.34.1
+Best regards,
+--  
+Gleb Pesin <dormancygrace@gmail.com>
 
 
 
