@@ -2,81 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3E3C606A684
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 18:42:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4683606A683
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 18:52:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TOjTQTuq;
-	dkim=pass (2048-bit key) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=cjkF/65T
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QUoSJQLK;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mL3JK+HK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=mhKmGJyIUrckzrwf0Y59Zg1auXOTJRUBBvmv9I5Y3w4=; b=TOjTQTuqZnLPeo
-	We8WUEYgaBWI/I6A1ZOkZUcm7o4HiILU8G2qvKtK1/UP0u608pwX5Q7WdSuc2mIwM+3D/UPb7B3db
-	uLYg2ryPBECdz0Kdlr3BqV7ijl0YSITHCQw6ZSaXnvr5w3os1Rm3OVRCIn/LIySBjChvMQT5sGwLy
-	xTFch4XL2E+z2U2o870bXTtlX+4QKu6/jfDkUgypst6jcX4uUWujdjZd29IFUSF0IJrANrR7FwqXo
-	WN3U6xdjXUIJk210qU2Dk8nwM07o5to2rC1fNecdJ/CuKannbx08S0SeLMojUXPIeaSld3lFbjAxS
-	VlspCPXP8Hm7/Y+Pe0QA==;
+	List-Owner; bh=OSDH33r+uV9gf+L/FEM+OV12Fi/RH+JIwFJszPqYHaQ=; b=QUoSJQLKjVuca9
+	nztdyYrgAbbKlSqLNQP8WN1B3asTvnLXmcIAhAZwR+azbd4S6J7H0nDOoQAzxIvSx4SJQbTMZWKwV
+	NJceOdPchRqM637oMKCbtAv15P/A3Po4dwZwFWxZFQyv536hFLWjJ6ly+R07TjDmykmUY0XtdJ2Zx
+	whXIr96wPxYTCtSauRTANGcteQ1KjvvfhXg0+TCe2oUAb1MAb/QBKlOI/hAkPTcQxXF7jQQk6VJNZ
+	SsAyGWMkIuE7Ptk8Zfmm5mcAiTjgBG4B6VEMHcZ5+iaa14UerWiK4saaxqO9gB8Pc60zLusWwJALo
+	ENcpUKEQa8/Cqrt/5Dow==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjL6Y-00000000Pzt-3iHv;
-	Thu, 31 Dec 2026 18:42:26 +0000
-Received: from mx3.wp.pl ([212.77.101.10])
+	id 1xjLGQ-00000000QMW-3y5U;
+	Thu, 31 Dec 2026 18:52:38 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjL6V-00000000Pz8-36uS
+	id 1xjLGQ-00000000QMK-0Gdn
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 31 Dec 2026 18:42:25 +0000
-Received: (wp-smtpd smtp.wp.pl 46394 invoked from network); 31 Dec 2026 19:42:21 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
-          t=1798742541; bh=mhKmGJyIUrckzrwf0Y59Zg1auXOTJRUBBvmv9I5Y3w4=;
-          h=Subject:To:Cc:From;
-          b=cjkF/65TAzFRzM7C+Vuuj3SzYk21xeCNp6N7rYkmRFnejUWVJ5/g/3b73XKzzBbOR
-           NV/6ls8AuVEcYsFWu4OidYXp//w+QbBaya9XcPkqoossm2oV6LAzRLqyN/MDFxSzq2
-           JAOh+CRVHvl/AQE9Unl+SYegpyElo6/RMAbatklRsUcJEFT2T3ObqnPdJ13JKGGD7H
-           +1aCYwArPo6jHcIqKQ7XRgcM9+n6NwWKLt9MDQCnD5qXoBdCzmpKlqFQpLJoQ6W0ZB
-           z0VUnsIMO+vhG6gi2zSIUWbusbQuHPAx4jgKxnWdGAKZshRxdi27gbunZdaoolf8c9
-           e7XKtabU3NpgA==
-Received: from [192.168.3.224] (83.5.234.122.ipv4.supernova.orange.pl [83.5.234.122])
-          (envelope-sender <olek2@wp.pl>)
-          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP; 31 Dec 2026 19:42:21 +0100
-Message-ID: <7f29441d-8aa5-46a1-b18a-3d1e1ed9621f@wp.pl>
-Date: Thu, 31 Dec 2026 19:42:19 +0100
+	Thu, 31 Dec 2026 18:52:38 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 3379743B59;
+	Thu, 31 Dec 2026 18:52:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9D111F000C4;
+	Thu, 31 Dec 2026 18:52:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798743157;
+	bh=OSDH33r+uV9gf+L/FEM+OV12Fi/RH+JIwFJszPqYHaQ=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=mL3JK+HKcsbnMhS+GRS173fKuX3qXNtMV6J2oqiNMF6T129gkymMG0K8ctqIlASO/
+	 jO+vWsze2anN752a+s7Ho2hP2/Q9IHIFjM2nFYuKR+Qs9bd+kaOFsBQMX2qO3FWsu3
+	 zVrQQrPYIoXWUK+OSfymhpTTBoGAveEE3Auot5g3YxP97BqHd0qQRXqddCMF0wdXGF
+	 EyDljLE6mjFEerSrAREAGhGwsDB3koIhaSZsHIGM0ApRazNv/wt5GFA3hM2HntFAPB
+	 ZOgSS2v5WSWBWa68ScsKzwnIhwqg3gq86VEzPKPrLo7e2971lqmjsKPui15L1hHkK7
+	 jK8aO9HpyDfhQ==
+Date: Thu, 31 Dec 2026 18:52:21 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Olivier Moysan <olivier.moysan@foss.st.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, Stephen Boyd
+ <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet
+ <jbrunet+clk@baylibre.com>, Philipp Zabel <p.zabel@pengutronix.de>, Sumit
+ Semwal <sumit.semwal@linaro.org>, Christian =?UTF-8?B?S8O2bmln?=
+ <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, Arnaud
+ Pouliquen <arnaud.pouliquen@foss.st.com>, "Liam Girdwood"
+ <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, "Jaroslav Kysela"
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ <linux-iio@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+ <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+ <linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>,
+ <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <linaro-mm-sig@lists.linaro.org>, <linux-sound@vger.kernel.org>
+Subject: Re: [PATCH v3 02/12] iio: adc: stm32-mdf: add core registration
+Message-ID: <20261231185221.62291b3b@jic23-hlaptop>
+In-Reply-To: <20261215-upstream_mdf_v2-v3-2-62589170d6fd@foss.st.com>
+References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
+	<20261215-upstream_mdf_v2-v3-2-62589170d6fd@foss.st.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] Revert "net: phy: mediatek: enable interrupts on
- AN7581"
-To: Xiaozhong Zhou <oss@qwerdf.com>, Daniel Golle <daniel@makrotopia.org>,
- Qingfang Deng <dqfext@gmail.com>, SkyLake Huang
- <SkyLake.Huang@mediatek.com>, Andrew Lunn <andrew@lunn.ch>,
- Heiner Kallweit <hkallweit1@gmail.com>, Russell King
- <linux@armlinux.org.uk>, "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Simon Horman <horms@kernel.org>,
- Benjamin Larsson <benjamin.larsson@genexis.eu>,
- "Chester A . Unal" <chester.a.unal@arinc9.com>,
- Christian Marangi <ansuelsmth@gmail.com>,
- Lorenzo Bianconi <lorenzo@kernel.org>
-References: <20261229071713.226007-1-oss@qwerdf.com>
-Content-Language: en-US
-From: Aleksander Jan Bajkowski <olek2@wp.pl>
-In-Reply-To: <20261229071713.226007-1-oss@qwerdf.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-WP-MailID: a074e374ccf4d887c0b4f4081b2894cf
-X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
-X-WP-SPAM: NO 000000A [YYMk]                               
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_104223_942858_1DE9879C 
-X-CRM114-Status: GOOD (  23.61  )
-X-Spam-Score: -1.9 (-)
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -87,123 +83,285 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Xiaozhong,
+On Tue, 15 Dec 2026 18:38:07 +0100
+Olivier Moysan <olivier.moysan@foss.st.com> wrote:
 
-Internal PHY interrupts definitely work on the Gemtek W1700k
-(Airoha AN7581). Maybe there's something wrong with your setup?
+> The STM32 multifunction digital filter (MDF) shares its register bank,
+> kernel clock and power resources between serial interfaces and digital
+> filters. Add a core driver to manage these common resources on STM32MP2.
+> 
+> Check the number of filter actually supported from identification
+> registers.
+> 
+> Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
+Seems like this is going to remain in flux whilst dt bindings settle down.
+So just a quick review for stuff that jumped out at me.
 
-On 12/29/26 08:17, Xiaozhong Zhou wrote:
-> This reverts commit 2e229771543b2b20e1fe29da00df80c917469449.
->
-> That commit enabled interrupt handling on MTK_GPHY_ID_AN7581 assuming
-> internal switch PHY interrupts behave like MT7988. Unlike AN7581,
-> sibling PHYs EN7528 and AN7583 in mtk-ge-soc.c remain on polling.
->
-> Discovered in real use on a Nokia XG-040G-MD (Airoha AN7581) running
-> an OpenWrt-based Linux 7.4 kernel (with unmodified mtk-ge-soc.c and
-> unmodified mt7530 IRQ handling) and an out-of-tree OpenWrt device tree
-> declaring "airoha,en7581-switch" with interrupt-controller per
-> Documentation/devicetree/bindings/net/dsa/mediatek,mt7530.yaml
-> (mt7530-mmio with REGMAP_IRQ, GIC_SPI 31 / GICv3 INTID 63,
-> IRQ_TYPE_LEVEL_HIGH). Observed with the external lan1 PHY admin-down,
-> link-change interrupts on the internal gigabit ports (lan2-lan4) stall:
-> after link-down the interface retains carrier=1, and after link-up
-> (with the link partner at 1000Mb/s Full) the port stays stuck in
-> NO-CARRIER with 100% packet loss.
->
-> Reproducer and register observations on lan3 (gsw_phy3, interrupts =
-> <3>) with lan1 admin-down:
-> - Bring lan3 link down or up while monitoring /proc/interrupts and
->    /sys/class/net/lan3/carrier: GICv3 INTID 63 does not increment and
->    carrier does not update.
-> - MT7530_SYS_INT_EN (0x7008) reads 0x0000001c. MT7530_SYS_INT_STS
->    (0x700c) persistently reads 0x00080000 at idle (bit 19, masked in
->    0x7008 and unmapped in mt7530_irqs[]) and becomes 0x00080008 when
->    port bit 3 latches during a lan3 link change.
-> - An explicit W1C write of 0x00080000 to 0x700c leaves bit 19 stuck at
->    0x00080000 and does not prevent subsequent link-flap stalls.
-> - Reading port registers outside the 0x7000 system-control block
->    (MT7530_PMSR_P(), MT753X_PMCR_P(), MT7530_PCR_P()) does not wake
->    GICv3 INTID 63, whereas a single 32-bit CPU read of MT7530_SYS_CTRL
->    (0x7000), MT7530_SYS_INT_EN (0x7008), or MT7530_SYS_INT_STS (0x700c)
->    immediately delivers GICv3 INTID 63 and updates carrier (on 0x700c
->    the read returns 0x00080008 before regmap_irq_thread() clears bit 3
->    back to 0x00080000). That immediate delivery also rules out misrouted
->    GIC_SPI 31 wiring or inverted IRQ polarity in DT.
->
-> Because MT7531_PHY_IAC (0x701c) sits in the same 0x7000 system-control
-> register block, periodic MDIO polling of another active external PHY on
-> the switch MDIO bus may mask this stall during casual testing, though
-> that interaction was not directly A/B tested.
->
-> Reverting in mtk-ge-soc.c is preferred over skipping mt7530_setup_irq()
-> for ID_EN7581 because existing device trees declare interrupt-controller
-> on the switch and per-PHY interrupts,
+Thanks,
 
-That’s not true. OpenWRT doesn’t have any PHY interrupts defined in
-an7581.dtsi.
->   which would cause
-> fwnode_mdiobus_phy_device_register() to hit -EPROBE_DEFER without an
-> irq_domain; mt7530.c also cannot suppress it via bus->irq[] because
-> fwnode_mdiobus_phy_device_register() overwrites phy->irq from the
-> per-PHY DT interrupts property. Since MTK_GPHY_ID_AN7581 is an
-> AN7581-internal PHY whose removed callbacks only defer IRQ management
-> to the parent switch IRQ controller, cleanly reverting it avoids adding
-> a new mt7530 quirk for a regression fix and lets phylib fall back to
-> PHY_POLL in phy_probe() (matching EN7528 and AN7583) while keeping
-> device trees intact until the switch IRQ delivery issue is understood.
->
-> Hardware validation on Nokia XG-040G-MD (same Linux 7.4 kernel) verified
-> PHY_POLL operation by removing the gsw_phy2-4 interrupts properties in
-> DT: lan2-lan4 attach with irq=POLL, GICv3 INTID 63 stays at 0, and lan3
-> recovers automatically across 3/3 consecutive link-down/link-up cycles
-> with 0% packet loss and unchanged load average (0.00). Dropping
-> .config_intr and .handle_interrupt produces the same runtime PHY_POLL
-> state: fwnode_irq_get() maps the virq, then
-> phy_probe()/phy_attach_direct() overrides phydev->irq to PHY_POLL
-> without calling phy_request_interrupt() or unmasking MT7530_SYS_INT_EN.
-> This driver-level revert itself has not been separately boot-tested on
-> the device.
->
-> Fixes: 2e229771543b ("net: phy: mediatek: enable interrupts on AN7581")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Xiaozhong Zhou <oss@qwerdf.com>
-> ---
-> Notes:
-> - Coordination with net-next: Christian Marangi's pending v8 series
->    splitting Airoha PHYs into drivers/net/phy/mediatek/airoha-ge-soc.c
->    currently copies .config_intr and .handle_interrupt onto
->    AIROHA_GPHY_ID_AN7581; Cc'ing Christian so v9 does not re-introduce
->    them.
->
->   drivers/net/phy/mediatek/mtk-ge-soc.c | 2 --
->   1 file changed, 2 deletions(-)
->
-> diff --git a/drivers/net/phy/mediatek/mtk-ge-soc.c b/drivers/net/phy/mediatek/mtk-ge-soc.c
-> index 026ac20d..35d5a495 100644
-> --- a/drivers/net/phy/mediatek/mtk-ge-soc.c
-> +++ b/drivers/net/phy/mediatek/mtk-ge-soc.c
-> @@ -1572,8 +1572,6 @@ static struct phy_driver mtk_socphy_driver[] = {
->   	{
->   		PHY_ID_MATCH_EXACT(MTK_GPHY_ID_AN7581),
->   		.name		= "Airoha AN7581 PHY",
-> -		.config_intr	= genphy_no_config_intr,
-> -		.handle_interrupt = genphy_handle_interrupt_no_ack,
->   		.probe		= an7581_phy_probe,
->   		.led_blink_set	= mt798x_phy_led_blink_set,
->   		.led_brightness_set = mt798x_phy_led_brightness_set,
+Jonathan
 
+> diff --git a/drivers/iio/adc/stm32-mdf-core.c b/drivers/iio/adc/stm32-mdf-core.c
+> new file mode 100644
+> index 000000000000..3a66a86f0aef
+> --- /dev/null
+> +++ b/drivers/iio/adc/stm32-mdf-core.c
 
-Best regards,
-Aleksander
+> +#include <linux/types.h>
+
+> +
+> +/*
+
+Smells like kernel doc so why not
+/** ?
+
+Then the scripts will shout at you if you is documenting something new.
+
+> + * struct stm32_mdf_priv - STM32 MDF private data
+> + * @mdf: mdf common data
+> + * @dev: MDF core device
+> + * @regmap: regmap for register read/write
+> + * @kclk: mdf kernel clock handle
+> + * @kclk_rate_hz: kernel clock rate at probe, in Hz
+> + * @n_active_ch: number of active channels
+> + * @state_lock: serialize channel startup and shutdown
+> + * @lock: lock to manage common resources
+> + */
+> +struct stm32_mdf_priv {
+> +	struct stm32_mdf mdf;
+> +	struct device *dev;
+> +	struct regmap *regmap;
+> +	struct clk *kclk;
+> +	unsigned long kclk_rate_hz;
+> +	int n_active_ch;
+> +	struct mutex state_lock; /* Protect channel startup and shutdown */
+> +	spinlock_t lock; /* Manage common resources race conditions */
+> +};
+
+> +/**
+> + * stm32_mdf_core_start_mdf() - Start the MDF clock generator
+> + * @mdf: MDF instance
+> + *
+> + * Enable the MDF clocks on first active channel. The kernel clock rate is made exclusive while
+> + * channels are active.
+> + *
+> + * Return: 0 on success, or a negative error code on failure.
+> + */
+> +int stm32_mdf_core_start_mdf(struct stm32_mdf *mdf)
+> +{
+> +	struct stm32_mdf_priv *priv = to_stm32_mdf_priv(mdf);
+> +	struct device *dev = priv->dev;
+> +	unsigned int val;
+> +	int ret;
+> +
+> +	guard(mutex)(&priv->state_lock);
+
+See cleanup.h. Mixing stuff form there with gotos is not a good plan.
+This is probably fine in practice, but Linus has made it very clear he
+considers mixing the two to be bad practice.  In this case, just do
+it the old fashioned way.
+
+> +	if (++priv->n_active_ch == 1) {
+> +		ret = pm_runtime_resume_and_get(dev);
+> +		if (ret < 0)
+> +			goto err;
+> +
+> +		/* Enable PROCDIV and CCKDIV clock dividers */
+> +		ret = regmap_set_bits(priv->regmap, MDF_CKGCR_REG, MDF_CKG_CKGDEN);
+> +		if (ret < 0)
+> +			goto pm_put;
+> +
+> +		/* Read the live CKGACTIVE bit without changing the cached configuration. */
+> +		ret = regmap_read_bypassed(priv->regmap, MDF_CKGCR_REG, &val);
+> +		if (ret)
+> +			goto disable_ckg;
+> +		if (!(val & MDF_CKG_ACTIVE)) {
+> +			ret = -EINVAL;
+> +			dev_err(dev, "MDF clock not active\n");
+> +			goto disable_ckg;
+> +		}
+> +
+> +		ret = clk_rate_exclusive_get(priv->kclk);
+> +		if (ret)
+> +			goto disable_ckg;
+> +	}
+> +
+> +	return 0;
+> +
+> +disable_ckg:
+> +	regmap_clear_bits(priv->regmap, MDF_CKGCR_REG, MDF_CKG_CKGDEN);
+> +pm_put:
+> +	pm_runtime_put_sync(dev);
+> +err:
+> +	priv->n_active_ch--;
+> +
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_core_start_mdf, "stm32-mdf-adc");
+
+> +static int stm32_mdf_core_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct stm32_mdf_priv *priv;
+> +	void __iomem *base;
+> +	int ret;
+> +
+> +	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
+
+devm_kzalloc_obj() is now used tree wide for this sort of thing.
+
+> +	if (!priv)
+> +		return -ENOMEM;
+> +	priv->dev = dev;
+> +	mutex_init(&priv->state_lock);
+
+devm_mutex_init() appropriate?  Small gain in debugging but if it is easy to
+do it's a nice to have.
+
+> +	spin_lock_init(&priv->lock);
+> +
+> +	base = devm_platform_ioremap_resource(pdev, 0);
+> +	if (IS_ERR(base))
+> +		return PTR_ERR(base);
+> +
+> +	priv->kclk = devm_clk_get(dev, NULL);
+> +	if (IS_ERR(priv->kclk))
+> +		return dev_err_probe(dev, PTR_ERR(priv->kclk), "Failed to get kernel clock\n");
+> +	priv->mdf.kclk = priv->kclk;
+
+Perhaps a comment to justify the two copies?
+
+> +
+> +	ret = stm32_mdf_core_reset(dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	priv->regmap = stm32_mdf_regmap_init(dev, priv->kclk, base, &stm32_mdf_regmap_cfg);
+> +	if (IS_ERR(priv->regmap))
+> +		return dev_err_probe(dev, PTR_ERR(priv->regmap), "Regmap init error\n");
+> +
+> +	ret = stm32_mdf_core_identification(pdev, priv);
+> +	if (ret)
+> +		return ret;
+> +
+> +	priv->kclk_rate_hz = clk_get_rate(priv->kclk);
+> +
+> +	INIT_LIST_HEAD(&priv->mdf.filter_list);
+> +
+> +	platform_set_drvdata(pdev, &priv->mdf);
+> +
+> +	pm_runtime_get_noresume(dev);
+
+Why do we need this? If we exit with device set_active() and no reference held
+I think the core turns us off anyway (it definitely does when autosuspend is
+in use, but I think it was more general last time I checked).
+
+Is it just so we can balance with the calls in remove, or do we need
+an elevated reference count for some reason?  Could something else trigger
+a suspend otherwise?
+
+> +	pm_runtime_set_active(dev);
+> +	pm_runtime_enable(dev);
+> +
+> +	ret = of_platform_populate(dev_of_node(dev), NULL, NULL, dev);
+> +	if (ret)
+> +		goto pm_put;
+> +
+> +	pm_runtime_put(dev);
+> +
+> +	return 0;
+> +
+> +pm_put:
+> +	pm_runtime_disable(dev);
+> +	pm_runtime_set_suspended(dev);
+> +	pm_runtime_put_noidle(dev);
+> +
+> +	return ret;
+> +}
+> +
+> +static void stm32_mdf_core_remove(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +
+> +	pm_runtime_get_sync(dev);
+> +	of_platform_depopulate(dev);
+> +	pm_runtime_disable(dev);
+> +	pm_runtime_set_suspended(dev);
+
+I'm curious that we claim it's suspended, but nothing in here current
+turns anything off.  Maybe that's in later patches?  
+
+> +	pm_runtime_put_noidle(dev);
+> +}
+> +
+> +static int stm32_mdf_core_suspend(struct device *dev)
+> +{
+> +	struct stm32_mdf *mdf = dev_get_drvdata(dev);
+> +	struct stm32_mdf_priv *priv = to_stm32_mdf_priv(mdf);
+> +	int ret;
+> +
+> +	ret = pm_runtime_force_suspend(dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = pinctrl_pm_select_sleep_state(dev);
+
+Could we do this after the regcache calls?
+if possible I'd prefer to see the suspend and resume being mirror images
+of each other.  Until that cache_only() in theory writes can still occur
+and I have no idea if that is safe in sleep state.  So I'd kind of
+expect flipping to cache only to be before this anyway. 
+
+> +	if (ret) {
+> +		pm_runtime_force_resume(dev);
+> +		return ret;
+> +	}
+> +
+> +	regcache_cache_only(priv->regmap, true);
+> +	regcache_mark_dirty(priv->regmap);
+> +
+> +	/* Leave the clock prepared for the lifetime of the core regmap. */
+> +	return 0;
+> +}
+> +
+> +static int stm32_mdf_core_resume(struct device *dev)
+> +{
+> +	struct stm32_mdf *mdf = dev_get_drvdata(dev);
+> +	struct stm32_mdf_priv *priv = to_stm32_mdf_priv(mdf);
+> +	int ret;
+> +
+> +	ret = pinctrl_pm_select_default_state(dev);
+> +	if (ret) {
+> +		dev_err(dev, "Failed to set pins default state: %d\n", ret);
+> +		goto out_runtime;
+> +	}
+> +
+> +	regcache_cache_only(priv->regmap, false);
+> +	ret = regcache_sync(priv->regmap);
+> +	if (ret) {
+> +		dev_err(dev, "Failed to sync cache: %d\n", ret);
+> +		goto err_cache;
+> +	}
+> +
+> +	return pm_runtime_force_resume(dev);
+> +
+> +err_cache:
+> +	regcache_cache_only(priv->regmap, true);
+> +	regcache_mark_dirty(priv->regmap);
+> +	pinctrl_pm_select_sleep_state(dev);
+> +out_runtime:
+> +	pm_runtime_force_resume(dev);
+> +
+> +	return ret;
+> +}
+
 
 
