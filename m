@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE4C0606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 20:30:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29FA8606A684
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 20:31:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cm0Z+QGb;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VmszBZhH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2ZIHkGTW;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dOOY63sE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,90 +14,87 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=bTulQGjbd+77HTUYxf2z6cLA7LLj3jv743KyZ74H8VA=; b=cm0Z+QGbaoABKpYP0kSNNTifVn
-	1lgb7UKJ+muTFLIDF/l4w5+rmHrViAklgpv9llMcLY1B5G2Rs86A0lX390A85VxaQmSYBDe+EoAU9
-	WdkOmEWLwvAZP1iJPDNRT/5NpM9LYdAUQ3fwU62d0OXuufB2mBMCpL/XtYeuQG2/ViacC0z2rPg61
-	QJdMluk2obfLoWFkrjzUdkZT3f14Nci5x3sXdqLspuse4myrNhQl8UOBQUK3DF6bIpeAAF7MJqq3N
-	RXLO6onexSgaEwA9hF4EPUq5BwcR2Le8IJMvWgoiPQgTb+il+kniue5YDZFcLsGm0/yIxtfE4Mn0v
-	9zk+z3TA==;
+	bh=/hXhXwVYAiJb/Nvy1K9gGgdK42kXIQtb+tmvvU8rJSI=; b=2ZIHkGTWfpN96drQo7TdxwFSW6
+	BAVxcMAst1emqLyhIzSBj1IAcH42TOW07jfvFf0BMa4rGhT2aCXFhtqG51MMYOd8RFZeSmDAhUpT1
+	vLwTNPNGaQW33/ZfWlHAQnV3Cpdlli+zd7j+prJ/Pl4XVkLgiC2o4WPPl3bHc2/mEoCojZ24iuTEu
+	LIsInqPUxDtnOeS51BJ/KAq3HoXbwlFRiRABGnlSoa1ciLIe6ESkUv1jcyaEMAG5oqPe185pQ+oNf
+	WZEkjyKLFeoWdiNxgphycziq17zJjvBwMwCOwnbkUYFzT6b4C79ODt40fHJQhRUk/WyWK0nwTa56b
+	LUtD55VA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjMn1-00000000VXG-3jMI;
-	Thu, 31 Dec 2026 20:30:23 +0000
+	id 1xjMnt-00000000VgQ-0PkC;
+	Thu, 31 Dec 2026 20:31:17 +0000
 Received: from mail-dy1-x1336.google.com ([2607:f8b0:4864:20::1336])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjMmz-00000000VWP-3X5Y
+	id 1xjMnq-00000000Vg2-3ZlI
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 31 Dec 2026 20:30:23 +0000
-Received: by mail-dy1-x1336.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso15354098eec.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 31 Dec 2026 12:30:21 -0800 (PST)
+	Thu, 31 Dec 2026 20:31:15 +0000
+Received: by mail-dy1-x1336.google.com with SMTP id 5a478bee46e88-38a3a7cb097so15640102eec.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 31 Dec 2026 12:31:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798749021; x=1799353821; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798749074; x=1799353874; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bTulQGjbd+77HTUYxf2z6cLA7LLj3jv743KyZ74H8VA=;
-        b=VmszBZhHVKZGXAtGFE9JSrqkAKV6SCq+TwS09S+3xQEwbRySnB4b0R2SDp8EYMDv8V
-         mRPT7DRVZZD3bZMPD/zllSWP19jzGKbN4aqj8rRsXtl9ypBekMASisE18ExQtPTkXmw0
-         jRnz4Yg+Lum2c5TQVQq+Y4MhQRXjdtMn2r8GEyj13NqsWTyRFRyvbwrU1eFiv/5ywYto
-         gBiNQk17xpYlggDRDyODLtTCciZGisVPKbewL8Atuj3Qmx7CMG0WhmkBO5hOmOqpyxY+
-         d5MNmRNbNsr0rzMOqxxxtYbHdFLWR8+xq/aSHcoQZDfkqxQWi7QR/wa3EJWO+VfC6Y+O
-         lRNA==
+        bh=/hXhXwVYAiJb/Nvy1K9gGgdK42kXIQtb+tmvvU8rJSI=;
+        b=dOOY63sE5kECUU+KYFGWf+qcOKwvD5e2mDrFO27Mt0TZo7UzLDMbHGymTtOK0IdLAk
+         0JL1W9k8GacM7wCHA+YsiiYBLEq+nHv8ve73FBJXl4JbnK7wfwZM8ckUrkljeFDzD9Yj
+         Tdy50+vtIu+z3f+91kBXs+jFnkZcPsuP1jYB6oe00vbgRrGQO9Mzws+mBd7VjCPxEN7o
+         BIL7Lfz8ZN78wBMbWLIBLus3zXeN7lBVitZE90ynE4MAyczXtuo3jNW3tQjo17Fk3AFE
+         3b0UrKOSuH/NkPr4OEPbQ+82XdsFpO8dh1/jCtBXgkWfI3ssFbxPriwSL7Gm/HC2rcPF
+         fKfQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798749021; x=1799353821;
+        d=1e100.net; s=20260707; t=1798749074; x=1799353874;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bTulQGjbd+77HTUYxf2z6cLA7LLj3jv743KyZ74H8VA=;
-        b=FNwTRl2LwfS77+D2lGfVkrWfunfEREq6aOrY3aXNIe9fO1J9ZnMkh9uqVFHTZntcl5
-         3FIJwVjbmIE5kWbhQYYAQibOsfjxTmQuEPzxIv9Giol4okzBLBp+8Ldr/ruofwmk8XrE
-         nndRckpPyaLQE7iZ+DlKKsmVk6hn/ulb4ivmvrGH3JnjtgBiM5OMXDSguy/+NHx4Q2z3
-         2vK0i7/t5vc/NHbqskcCboc3pwEa6yXvDpbidkK+oYIE119ynhpU3KQZB7f84YRrbUvN
-         8uaLsZoOeLrW3Q3y6zj+epLYuYzKMpe0OYUfXoimh9HF67kZ3Ne3RxghMvuMnaalNnjL
-         q0jg==
-X-Forwarded-Encrypted: i=1; AL+hErGaaf6wAePndRPRBIH/AJlw7fGwChHGfU16YfC7GUI4VkYr34tpGcNblNpvo/flMHXUhFaL5O31s2Uf5B+FsblG@lists.infradead.org
-X-Gm-Message-State: AB4q+uEDJ+p8m+EapDicDLt2TJ4pVNoGKec/O3aElenc0xEsUIgduXvQ
-	HnBZ/Olm0ofBuP3SjrIorPGrlvtGXAXjUFA0EF/YxnxAjSNSegISL0sU
-X-Gm-Gg: AZFdTZfZC3lGb2red2fy1lMeQbqmISsGkR6Z5SlpzhvB9xGFhv5ShYezLarpsfIWDIw
-	VkG8p4SMf6ZyCyBtFszTkg5KLiXAI8WYSUvDDKNtK0O8rHqQQ6FPq111Au5L4CBJ55anUgSWIwM
-	UwhLKmrr0VvbjIEanzMzXZqSoypqxvJAfYsLytAdbiEnDLbbCvq6Jywr6FrvOLlHshaerggvJzl
-	12JEUN7FL9cmCZInAMSJE2VQtZBmtE4x9kjLW46+50XfphE2UvR7XM7kpJ1N8HP4Px47h8ueON5
-	1CS5hmam9+HjA89yZmw2OkbZ/ksLYyRN3LEiWcJe909yfj8lDFXsyxlxUbIBxOujkwU3tL//rRV
-	J98iopdy08R3pcVEQCk2fonXQCnErjcGSkRyDvPzz1totChKWCHsjblpVt7I424wTEyMFDfTLeY
-	zxSXrT7GrXNoNBVYUSNE+O8TbItjrEaymV3l/q5uf9D437jN/I/UnznZ3gfeNTsPbogYDxt6pfX
-	BJI9RPTGDBeP3CQBuMyJOZ6s/i9v2TZ9B6lfX7TidNkAACHsBE0FdUr1PZYVaLKsopL8JFdGPs2
-	1wbTfe6u7ySmSvK0acTl6utFTU1ewGBMZQQ=
-X-Received: by 2002:a05:7300:3084:b0:386:b3e6:e741 with SMTP id 5a478bee46e88-38b27906c26mr45630242eec.26.1798749020792;
-        Thu, 31 Dec 2026 12:30:20 -0800 (PST)
+        bh=/hXhXwVYAiJb/Nvy1K9gGgdK42kXIQtb+tmvvU8rJSI=;
+        b=ec+W4VlzEKEDM3McfmZcHML60//pHbEcOzfDeQWYKoooJjISCk9TODLFX/7YJKxrhK
+         CKv9mUPptx7X3mK5e2u0Lwx/qR58+aasYXn/eNxqoMJqUGjQPxv1ggphRT9S+BIy/V1P
+         ho56sX08isEPSVv2sJFrrXN2dw8B36fZyVBSTCDFl96sMoUwn3vgDOjf5TRHWF/eTBQC
+         Q6YS9Y+V3cSjpnNHWYvXbAzN1P8PO6/tqzVFvqrnaAQGVtUQ/yzK9Ph/kuwF6XPXou+m
+         GN6//0dHiRJIdjSTupgEamJANx9GqUz7kcYAzAh0sW7oLeRU/SIb4A1swhhg+KcLDGU4
+         2STg==
+X-Forwarded-Encrypted: i=1; AL+hErE6NmJ+LPxBgR0DfyJX1aZFogXmBlhZnS/SyZXa9J38qeOkJCOiI+fzB/PUnAYkMaN0uaR5F+9zBplM/wNSab14@lists.infradead.org
+X-Gm-Message-State: AB4q+uFXv3eFFceB/cYfcQ21moKc8ZJd0c8t93HX5IaQKLK4wIJ3HPO4
+	y4sfCBkrP/+kfdBdXRbVFleKJ+L8I2bzhMN3xGYLKv8l2cdUdftHo6/j
+X-Gm-Gg: AZFdTZc8hGsdqNufbucs08tOHbwO/keoWQi3G9c13zvQNwn2HhFUPZ+z4jftLE0rJsD
+	u/Bj6qQJJNuYI+NS6RUFTZ01rsWjyBS5eAA/LMwy4oUp2mXoG+d3rPAcYptlib+Bd6otUG/O7aQ
+	7g5kkAabJUYCSSCMyL8M1hppMo7qPK9d1UkEGH7RBjCQM+3dwmW8HQAfqomFlfKGmvUgkcL+wE/
+	481m7DRdaGA9UtNO9tHR9LzbQqNHK6TIa2kHSgSbKb0xWSw5E4N6/wCYS9ysQHFw/1CIJQjmzsg
+	0QdR0w9BKM+ya+wriE1/dyN3qHms6AmfTa4UX7mYRyLBp3HM72n/ljxx6LAIHMHmg7Mgwvum//1
+	+OJzSjwuqbToiL2BRTAXyoYw31WaYAb4jKLrc2llW54TjUq3qmGxk3F/Nk5nRBIqzJuYcbua/V3
+	zwSeptf0PTpqiyW39s5iRX2aK+KGPl4cwpT4Kmx3iBz8Ef1JrUxdQho6dGnuNSuvaH/wobKWlK3
+	F9oWXKNDNLC1Kh+wI0/h2iG/HZhXhq0QPD6GNKHgC3k+97cd/gBUuD5pzNzikejHfvVwZ9Q/ls9
+	otYQYLTtOxyDBLsni28zJ4MuKpmTkhDq73U=
+X-Received: by 2002:a05:701a:cbe2:10b0:144:fdf0:9d91 with SMTP id a92af1059eb24-1c9b8c27c9bmr28893673c88.24.1798749073977;
+        Thu, 31 Dec 2026 12:31:13 -0800 (PST)
 Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d047cd103sm95710841eec.0.2026.12.31.12.30.15
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160d18635sm106770349c88.15.2026.12.31.12.31.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 12:30:20 -0800 (PST)
+        Thu, 31 Dec 2026 12:31:13 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
-To: Marek Vasut <marex@denx.de>,
-	Stefan Agner <stefan@agner.ch>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
+To: Inki Dae <inki.dae@samsung.com>,
+	Seung-Woo Kim <sw0312.kim@samsung.com>,
+	Kyungmin Park <kyungmin.park@samsung.com>,
 	David Airlie <airlied@gmail.com>,
 	Simona Vetter <simona@ffwll.ch>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>
+Cc: Alim Akhtar <alim.akhtar@samsung.com>,
 	dri-devel@lists.freedesktop.org,
-	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] drm/lcdif: free the IRQ before dropping the DRM device
-Date: Fri,  1 Jan 2027 04:30:13 +0800
-Message-ID: <20261231203013.3227143-1-0xbeac@gmail.com>
+Subject: [PATCH] drm/exynos: hdmi: free the IRQ before cancelling hotplug_work
+Date: Fri,  1 Jan 2027 04:31:07 +0800
+Message-ID: <20261231203107.3228185-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_123021_884634_0E38758D 
-X-CRM114-Status: UNSURE (   9.59  )
+X-CRM114-CacheID: sfid-20261231_123114_889578_040D6874 
+X-CRM114-Status: UNSURE (   9.34  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -118,33 +115,32 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-lcdif_load() registers its interrupt with devm_request_irq() on the DRM
-device, but lcdif_unload() only clears drm->dev_private and lcdif_remove()
-drops the last DRM device reference with drm_dev_put().  The IRQ handler
-therefore remains registered until devres teardown and can run with a
-freed drm_device after remove returns.
+hdmi_remove() cancels hotplug_work but leaves the devm HPD IRQ
+registered until devres teardown.  The IRQ handler can requeue
+hotplug_work after the cancellation, so the delayed work runs after the
+hdmi_context has been freed.
 
-Release the IRQ explicitly in lcdif_unload() before clearing dev_private.
+Free the IRQ before cancelling hotplug_work.
 
-Fixes: 9db35bb349a0 ("drm: lcdif: Add support for i.MX8MP LCDIF variant")
+Fixes: 724fd140d568 ("drm/exynos: Debounce HDMI hotplug interrupts")
 Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
- drivers/gpu/drm/mxsfb/lcdif_drv.c | 2 ++
+ drivers/gpu/drm/exynos/exynos_hdmi.c | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/drivers/gpu/drm/mxsfb/lcdif_drv.c b/drivers/gpu/drm/mxsfb/lcdif_drv.c
-index 2be5a76..4457dbc 100644
---- a/drivers/gpu/drm/mxsfb/lcdif_drv.c
-+++ b/drivers/gpu/drm/mxsfb/lcdif_drv.c
-@@ -222,6 +222,8 @@ static void lcdif_unload(struct drm_device *drm)
+diff --git a/drivers/gpu/drm/exynos/exynos_hdmi.c b/drivers/gpu/drm/exynos/exynos_hdmi.c
+index 4cf92f2..70a4f2e 100644
+--- a/drivers/gpu/drm/exynos/exynos_hdmi.c
++++ b/drivers/gpu/drm/exynos/exynos_hdmi.c
+@@ -2091,6 +2091,8 @@ static void hdmi_remove(struct platform_device *pdev)
+ {
+ 	struct hdmi_context *hdata = platform_get_drvdata(pdev);
  
- 	drm_kms_helper_poll_fini(drm);
++	if (hdata->irq > 0)
++		devm_free_irq(&pdev->dev, hdata->irq, hdata);
+ 	cancel_delayed_work_sync(&hdata->hotplug_work);
  
-+	devm_free_irq(drm->dev, lcdif->irq, drm);
-+
- 	pm_runtime_put_sync(drm->dev);
- 	pm_runtime_disable(drm->dev);
- 
+ 	component_del(&pdev->dev, &hdmi_component_ops);
 base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
 -- 
 2.53.0
