@@ -2,76 +2,104 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F666606A683
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 09:48:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BEDE606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 10:03:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CfdvbKVG;
-	dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=jOSd4RwE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u2gebyrS;
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=cDwH/otQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=BvTSSjckTosrPdTYFH/EwTwR/GZ7VwM4dPFE8+xYk5s=; b=CfdvbKVGI6qGLy
-	al3C6kuwqkQa4ivVDD2E6tm9RvwVowNjrb397tiYkaEemNm4iYwxm+jJ1hwlm3F057JUEV2KEV2xI
-	8hdRPOL+Mhjo07PNsT2yFU0QTfmSmqVQU8K79MwOl31mtGVGvAU0IrFl83c21OkIwH+xye9Ka9+2A
-	QIxTrVP6KIBWq1MuaNHMyiaslOB78TUXWF3/uy1HiWe45rpG+na3laIbhTLk4Cg2WknZ4SuqVs7nm
-	vXNgtRrnGPie9b0gvQ8q96gf18s65hJh5kTmywomDBj8LZGkBpg2YIXMUpJnhf+WjIuEEnew/tw83
-	fxIzgkR50aQOmsQ3Y46A==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=xgls1Bzrn6RDLa9advsz9Yq5ZVGmd7YOKuL+tMkhn6A=; b=u2gebyrSq06G3XeI5O6UUPTlH3
+	CYTGKKDb0F9OUFdMe1dKlKdTuw/80IGmeron3uGmxDfPUZQUmozQ+Wv9qpcHd1D0OLufFj9C9gkV1
+	S29ugbGGsQaxbf6XdMnq7SzvDiog7FfF/YN7EF92GjU8cF5JYbE3sSqdc+Y2mP+KYDnNAZp90ce4P
+	3m579SnP+UfJUIZVJp7MkG35Jq8i5oXPvEiPRQAAJ0f5+bku4a2FRw7+gVYSdZ+rdoo/UQWYxVMCU
+	RKaDmf/cYktdh6We4oYgbdojkNgj70UKnFYwCZw1cSfhqQUudsK81hxgMSE1ypfX8i73K7xT/Zmzb
+	juv4C/8A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjClQ-000000079VO-3Hux;
-	Thu, 31 Dec 2026 09:48:04 +0000
-Received: from smtpcmd13147.aruba.it ([62.149.156.147])
+	id 1xjD0N-00000007Ahp-2zhz;
+	Thu, 31 Dec 2026 10:03:31 +0000
+Received: from st-2005f-snip6-7.eps.apple.com ([2a01:b747:3001:202::3a] helo=outbound.st.icloud.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjCl4-000000079IC-2SdW
+	id 1xjD0L-00000007AhC-1TME
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 31 Dec 2026 09:47:47 +0000
-Received: from localhost.localdomain ([87.2.175.133])
-	by Aruba SMTP with ESMTPSA
-	id jCl0xwck0ct6mjCl1xe4ru; Thu, 31 Dec 2026 10:47:39 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
-	t=1798710459; bh=ctFKOzGvsf/xGV0x+y/uS4RkksYSlH02wKLkwFHwKgQ=;
-	h=From:To:Subject:Date:MIME-Version;
-	b=jOSd4RwEdwHPEApxzDtFJg78JsDytAGbDL2Rcf9uLPx9TIZ0M3QuB7umNdswIm6px
-	 HBMDVkufVUIM8LrbD/Fo+YkBdp/5LiBHraDS79FDI2Hz5jYGmBpcM6PfXEKU5HZwns
-	 9S5l7DQZpesFeeCb+kCNdHO6ALmewh5PEjDNFtglouDItovyNND0nhrY8XGPKpO/AP
-	 bVT+KXEEXhAwckeg38Ersu4RJokDM+wVq3A9vIWBgsxrcqdW99H4kDsDflEB5QxxtY
-	 NNZbunD8I0z0DlsjWh2LMwWBmnTt0oaxTu584PENvWt0z/1Z7k3dC2gS+So+9djDYI
-	 ejmeRXWg8PugA==
-From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-To: Heiko Stuebner <heiko@sntech.de>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: Elaine Zhang <zhangqing@rock-chips.com>,
-	Finley Xiao <finley.xiao@rock-chips.com>,
-	Jagan Teki <jagan@amarulasolutions.com>,
-	linux-clk@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
+	Thu, 31 Dec 2026 10:03:30 +0000
+Received: from outbound.st.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-1a-100-percent-4 (Postfix) with ESMTPS id 457DF1800567;
+	Thu, 31 Dec 2026 10:03:22 +0000 (UTC)
+X-ICL-RepId: 01a2cb8d-de9e-7e40-a30a-24cc06aa2735
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798711406; x=1830247406; bh=xgls1Bzrn6RDLa9advsz9Yq5ZVGmd7YOKuL+tMkhn6A=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=cDwH/otQhtN5ZCAF9p90PLEXzTd0HndHWc7ySjHCQsX6swH/XmHBgBG65NSVpqXYy+jJJANAbC/9nwbrPZgmgE73lBKLNcTC79wCid0RcvcDiW/YOrqa3/FoIxFsFO+ETqqC3wckPRIlNPPmDELAjIZebIzAfdp0xw3qNAep6SmEXaxWBE6RBWEPREMf2UseE/Ocw66eAFcfWwc9TeP2VBNHOPgUG2reNykwKYfzjl1OySZW7bqszdXto+IPUegxVo0QO86XQpOf+3yCGtXLwQU2UpU6BHNxp/YHkJArY4IxJqLpv4PfcdGLlVpyZ7ApfopeklFkm1rDDMZpi6z/LQ==
+Received: from localhost.localdomain (unknown [17.156.216.30])
+	by p00-icloudmta-asmtp-us-east-1a-100-percent-4 (Postfix) with ESMTPSA id B5A04180023A;
+	Thu, 31 Dec 2026 10:03:19 +0000 (UTC)
+From: Yating Zhou <tingsyscl@icloud.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Matthias Kaehlcke <mka@chromium.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Wei Xu <xuwei5@hisilicon.com>
+Cc: Michal Simek <michal.simek@amd.com>,
+	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
+	linux-usb@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	Giulio Benetti <giulio.benetti@benettiengineering.com>
-Subject: [PATCH v2 3/3] clk: rockchip: px30: limit the input rate of the fractional dividers
-Date: Thu, 31 Dec 2026 10:47:37 +0100
-Message-ID: <20261231094737.1916649-4-giulio.benetti@benettiengineering.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261231094737.1916649-1-giulio.benetti@benettiengineering.com>
-References: <20261231094737.1916649-1-giulio.benetti@benettiengineering.com>
+	Yating Zhou <tingsyscl@icloud.com>
+Subject: [PATCH 0/7] usb: support HiKey960 USB hub, HS switch, and Type-C VBUS
+Date: Thu, 31 Dec 2026 02:03:06 -0800
+Message-ID: <20261231100313.16933-1-tingsyscl@icloud.com>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfNK0+0r5KSKxARbeNDhlSw2EKir5QOo8rFFRw6P+wCV2QmvOgrLuNgaTdv0nhb/R7cYxS5pO5IiMwfqcyb+770Ar67wvFLc+8q3LSIfhkR4M1etp/Nu+
- ccsAN5WBzsukCxTsIuHOu8r90gIFcuA9m3Io/9xPwS4nFfOQ1j6vFK4F6mj9AHBguuOtz0r9Z1p4jHIVIMQ2C4Uy8RyTKURTGZqNE9enWbjOlMJ4adXn1Neo
- pFVG8tasw4ZwJPrKXjgJncyrq3/OXSqhhh92HDuyoIEqwKH8A2XDfSpI2HPFX6/9FDE3S7qcfK9liy+GA8Yl/D1Kzpj6KmjvZuWnBA7Pt5xtGCAgAuGnR9Tt
- h++V7BsOwlg3vPs9JpZOZfBs1Q8lH6cvJXea3pmOeVpmUHFyTd9wDujUjsjMGNJarUC9HIjsGFwa9HPVViD4VSUJI8a+qlqssHseOCoi101um5lf8CVdi1p9
- jNPYDtbxObmTaH4Kf7c6/+x+0n1hinpGXGX3PlemaAbUOaRkVsS8iuC0bs92pauv6H6tfYxqyjIdEfqRxYihXGgZavG+PC8XI1xbQ29UyBduW2aImJqPe8S1
- FzjBGd7hKjTx0NyLWlBCsV2h6RK49EAfSjRylpmElhXYyOckxfCbIlfQKr3g4O91HEXi6WUwsEqdNRFpWTOLAnYe
+X-Proofpoint-GUID: irJD0VrfcttJiqQ0WXCSALdXzpq_3ies
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAzOSBTYWx0ZWRfXxoSqlZlXoj9w
+ BnffKC4ElXAazGqm7auI+C0S1Amya8LE6tZvY2fJrjo2lLLz0+SmGeS0PttEG9i/MPu2SEomu13
+ hfMjfy+VzfiUuknbeINTe9knIgGa0Fs=
+X-Authority-Info-Out: v=2.4 cv=LMfz05W9 c=1 sm=1 tr=0 ts=6b36286c
+ cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
+ a=0u88_lx4zrEA:10 a=VkNPw1HP01LnGYTKEx00:22 a=EYaFdmsEC1CjpenOt5ir:22
+ a=DQNyVv6Damu5ko3fWwIu:22 a=nYnzan7ut0zmmFjXVcYA:9
+X-Proofpoint-ORIG-GUID: irJD0VrfcttJiqQ0WXCSALdXzpq_3ies
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAzOSBTYWx0ZWRfX8a+rY1vnrYbq
+ 5f4pudcB/SZobE0Q5JVfhLUEdv/AYkx4XEMn0M7AErr1HDq9F7GKUdV9ni6Pi1axG8qA7NLRJJQ
+ c28QisVYog1CnxxmMnJS864UDqZ95Z8fIQoIBZkk7rBL6zQY8F0qJj31RbVGcMDEV7fXv74BAZk
+ qskEVqc8fp5JsnbnHh1+B100AS3Tpyz20xVRUFT2WWAiVKIDVZat3On4xmTkmZWQZg9oWVRC+DL
+ 4tXZxscoCgcK8emp77cB0IpiWxdRSl/CuxA35uSrM0fVHCGzCXRMn86poTAD1fmGCs7lWq8EXlb
+ 06MOctvrSjLNll982itS9vYHB771G5NOkzi367GBMLLiQS2z88TIqzU2Jhol/8=
+X-JNJ: AAAAAAABe0Mm9TX+t02Tx68rYOraXQMtweMlwSFtMmxrKtkoaz+62LHLz3hoQO/Vi6MvHw
+ wWg+GJYiuHvdnR+116ec1p67xdB0Gv1+H4GMcTq3bKBe33grdUupECSIj0ACcYm7iEf85S
+ NZ1dhDgPc3jGjJvLFlOExCCVnGPsGB0k+nfU0+ML6/17NyHTeokjwYz0Bu7uubc5IJo0M0
+ HDI1jlGs4iy65knZkI+xkOkLabWPVN02kALFBgNhPC/p+pjXtG4scCKzhtDNuIR5Zh2vxJ
+ +KPlNDLFrruJqM3Y61VVT9H5EEvNUVSiuLFikU/wlZ12qmCxyanklMUYYR4FgV2EJUfbED
+ b/RP7OBn8IDkatFIdiyb5BKJSdNGaGsL347I3xA8BNLhRNBVS0zLF6Snuq5SEfJelW5voQ
+ iMROcbMd6cNlklx7wWY3yd7bttTRdSUl0E+ZOK297/ktZZGYtV3bcKjXACXRw1lcrkW+nV
+ VzNJSz7cTitjnDiLNhNZuxPVcpipcPDqjXaVLCXp5I4nAcIlWBz3t1rQ7oUyq4FU/oAlII
+ rxmcxUi3IvBf4c3zY78MkbouFrWJIWE1zR/3UuEsPLnnWtx5yoION0XrYU8G2cQ055A+im
+ hHoVgHVNvi5OWdEdNOVpG+7FKFxM30DmfqlSckIFodilWn90b/6A30GSeSL85Pd8Euad0I
+ g05+RHT2xbIk4kpcYzSU2yujvdS+YuRf/YVnhrNNm1+412ZKAjHfDJkZMwHIht+nLxz2gQ
+ isj17bXByscqSLoiehlWccStvjcOorcmfqEaYuxD8CKqPep4xiKP4pmTRRS+nKl8iS3i9G
+ VEFfPjkI1hA8kj8I/Ckx0R/0K7+ouEBwzZLjiiWQadOVHi9Ogot5qDU5RxS1oPatz8Xx8P
+ XM6fDrp/i8n/9eoxuMlz00/pDV99CmQUjk5ezPtpAdFh9ckDMAN3URa8FcX4tZzATzBOr6
+ RaBnmhExbVGWDXVJmEmP40dL1a/XScVU481UnQIa/zgkg+ApkIoiEYE+IVNQi/yHdNZ/Fs
+ eNXeSrviBUc2/yUnnIZVZ/IFdJhuTihqSPGoInK3YO8K9CPvuSdVDFK07mtiYR13cp97/7
+ QeTK8QUbCRCErtNgN0AcqVQpm93oqOa/5AlYuFOtDfr2l1z5UssN1JPSnl6/ggsv/9r8sJ
+ rrtQKjtn5APBU22qo757u6EifrI5fvbPpDj7q9hgUJjSVqsULM+NReVm+gV6AslApYj7QB
+ KvIaClCeutnl4Vx2FW4AIDlIRCp6updJ4JsSmxcyKzIjjex6IhICTrBxmMfdwpjoeOEw0r
+ Ggc6lrSihp21+peeyPag/cnNIDf/pUUA4UzPBFtMwRV8Z4FLEXdpY=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_014743_339062_6FB2631B 
-X-CRM114-Status: GOOD (  10.73  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261231_020329_457656_A37AEB21 
+X-CRM114-Status: GOOD (  11.95  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,186 +110,77 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On a PX30 Mini EVB the Bluetooth controller on uart1 does not answer at
-1.5 Mbaud. The 24 MHz uart clock is made by the fractional divider as
-1200 MHz / 50. The same 24 MHz made as 48 MHz / 2 works, so the divider
-does not work with 1200 MHz at its input.
+HiKey960 connects its single DWC3 controller through three discrete board
+components (HiKey960 rev A schematics, sheets 17-18):
 
-Limit the input of the PDM, I2S and UART fractional dividers to 600 MHz,
-the value Rockchip used for this SoC. Leave out the display ones, as
-Rockchip did, and the RTC one, which is fed by the 24 MHz crystal.
+  1. U1701 (HPA00615DRVR): Type-C 5V VBUS switch enabled by
+     GPIO_202_VBUS_TYPEC, feeding J1701 and RT1711H VBUS.
+  2. U1702 (onsemi FSUSB30): 2:1 USB 2.0 High-Speed D+/D- analog switch
+     controlled by GPIO_206_USBSW_SEL (0 = Type-C J1701 HSD1, 1 = onboard
+     USB5734 hub HSD2). SuperSpeed lanes go directly to USB5734.
+  3. U1803 (Microchip USB5734): 4-port USB 3.0/2.0 hub powered by U1802
+     (3.3V LDO, GPIO_046_HUB_VDD33_EN) and U1801 (always-on 1.2V LDO).
 
-With this, Bluetooth works at all the tested speeds from 115200 to 3000000
-baud, and I2S1 playback runs at 44.1 and 48 kHz.
+The legacy out-of-tree "hisilicon,usbhub" driver (hisi_hikey_usb.c) was
+removed in commit 9bcb5dbf0d02 because it combined these three separate
+devices into a single synthetic DT node without an upstream binding.
 
-Link: https://lore.kernel.org/r/20201014022812.6733-2-zhangqing@rock-chips.com
-Fixes: 243229b11121 ("clk: rockchip: add clock controller for px30")
-Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
----
- drivers/clk/rockchip/clk-px30.c | 45 +++++++++++++++++----------------
- 1 file changed, 23 insertions(+), 22 deletions(-)
+This series replaces it by describing the actual hardware using standard
+subsystems:
 
-diff --git a/drivers/clk/rockchip/clk-px30.c b/drivers/clk/rockchip/clk-px30.c
-index 1ce76bc149f8..fedfd2c16344 100644
---- a/drivers/clk/rockchip/clk-px30.c
-+++ b/drivers/clk/rockchip/clk-px30.c
-@@ -13,6 +13,7 @@
- #include "clk.h"
- 
- #define PX30_GRF_SOC_STATUS0		0x480
-+#define PX30_FRAC_MAX_PRATE		600000000
- 
- enum px30_plls {
- 	apll, dpll, cpll, npll, apll_b_h, apll_b_l,
-@@ -589,20 +590,20 @@ static struct rockchip_clk_branch px30_clk_branches[] __initdata = {
- 	COMPOSITE(0, "clk_pdm_src", mux_gpll_xin24m_npll_p, 0,
- 			PX30_CLKSEL_CON(26), 8, 2, MFLAGS, 0, 7, DFLAGS,
- 			PX30_CLKGATE_CON(9), 9, GFLAGS),
--	COMPOSITE_FRACMUX(0, "clk_pdm_frac", "clk_pdm_src", CLK_SET_RATE_PARENT,
-+	COMPOSITE_FRACMUX_LIMIT(0, "clk_pdm_frac", "clk_pdm_src", CLK_SET_RATE_PARENT,
- 			PX30_CLKSEL_CON(27), 0,
- 			PX30_CLKGATE_CON(9), 10, GFLAGS,
--			&px30_pdm_fracmux),
-+			&px30_pdm_fracmux, PX30_FRAC_MAX_PRATE),
- 	GATE(SCLK_PDM, "clk_pdm", "clk_pdm_mux", CLK_SET_RATE_PARENT,
- 			PX30_CLKGATE_CON(9), 11, GFLAGS),
- 
- 	COMPOSITE(0, "clk_i2s0_tx_src", mux_gpll_npll_p, 0,
- 			PX30_CLKSEL_CON(28), 8, 1, MFLAGS, 0, 7, DFLAGS,
- 			PX30_CLKGATE_CON(9), 12, GFLAGS),
--	COMPOSITE_FRACMUX(0, "clk_i2s0_tx_frac", "clk_i2s0_tx_src", CLK_SET_RATE_PARENT,
-+	COMPOSITE_FRACMUX_LIMIT(0, "clk_i2s0_tx_frac", "clk_i2s0_tx_src", CLK_SET_RATE_PARENT,
- 			PX30_CLKSEL_CON(29), 0,
- 			PX30_CLKGATE_CON(9), 13, GFLAGS,
--			&px30_i2s0_tx_fracmux),
-+			&px30_i2s0_tx_fracmux, PX30_FRAC_MAX_PRATE),
- 	COMPOSITE_NODIV(SCLK_I2S0_TX, "clk_i2s0_tx", mux_i2s0_tx_rx_p, CLK_SET_RATE_PARENT,
- 			PX30_CLKSEL_CON(28), 12, 1, MFLAGS,
- 			PX30_CLKGATE_CON(9), 14, GFLAGS),
-@@ -615,10 +616,10 @@ static struct rockchip_clk_branch px30_clk_branches[] __initdata = {
- 	COMPOSITE(0, "clk_i2s0_rx_src", mux_gpll_npll_p, 0,
- 			PX30_CLKSEL_CON(58), 8, 1, MFLAGS, 0, 7, DFLAGS,
- 			PX30_CLKGATE_CON(17), 0, GFLAGS),
--	COMPOSITE_FRACMUX(0, "clk_i2s0_rx_frac", "clk_i2s0_rx_src", CLK_SET_RATE_PARENT,
-+	COMPOSITE_FRACMUX_LIMIT(0, "clk_i2s0_rx_frac", "clk_i2s0_rx_src", CLK_SET_RATE_PARENT,
- 			PX30_CLKSEL_CON(59), 0,
- 			PX30_CLKGATE_CON(17), 1, GFLAGS,
--			&px30_i2s0_rx_fracmux),
-+			&px30_i2s0_rx_fracmux, PX30_FRAC_MAX_PRATE),
- 	COMPOSITE_NODIV(SCLK_I2S0_RX, "clk_i2s0_rx", mux_i2s0_rx_tx_p, CLK_SET_RATE_PARENT,
- 			PX30_CLKSEL_CON(58), 12, 1, MFLAGS,
- 			PX30_CLKGATE_CON(17), 2, GFLAGS),
-@@ -631,10 +632,10 @@ static struct rockchip_clk_branch px30_clk_branches[] __initdata = {
- 	COMPOSITE(0, "clk_i2s1_src", mux_gpll_npll_p, 0,
- 			PX30_CLKSEL_CON(30), 8, 1, MFLAGS, 0, 7, DFLAGS,
- 			PX30_CLKGATE_CON(10), 0, GFLAGS),
--	COMPOSITE_FRACMUX(0, "clk_i2s1_frac", "clk_i2s1_src", CLK_SET_RATE_PARENT,
-+	COMPOSITE_FRACMUX_LIMIT(0, "clk_i2s1_frac", "clk_i2s1_src", CLK_SET_RATE_PARENT,
- 			PX30_CLKSEL_CON(31), 0,
- 			PX30_CLKGATE_CON(10), 1, GFLAGS,
--			&px30_i2s1_fracmux),
-+			&px30_i2s1_fracmux, PX30_FRAC_MAX_PRATE),
- 	GATE(SCLK_I2S1, "clk_i2s1", "clk_i2s1_mux", CLK_SET_RATE_PARENT,
- 			PX30_CLKGATE_CON(10), 2, GFLAGS),
- 	COMPOSITE_NODIV(0, "clk_i2s1_out_pre", mux_i2s1_out_p, 0,
-@@ -646,10 +647,10 @@ static struct rockchip_clk_branch px30_clk_branches[] __initdata = {
- 	COMPOSITE(0, "clk_i2s2_src", mux_gpll_npll_p, 0,
- 			PX30_CLKSEL_CON(32), 8, 1, MFLAGS, 0, 7, DFLAGS,
- 			PX30_CLKGATE_CON(10), 4, GFLAGS),
--	COMPOSITE_FRACMUX(0, "clk_i2s2_frac", "clk_i2s2_src", CLK_SET_RATE_PARENT,
-+	COMPOSITE_FRACMUX_LIMIT(0, "clk_i2s2_frac", "clk_i2s2_src", CLK_SET_RATE_PARENT,
- 			PX30_CLKSEL_CON(33), 0,
- 			PX30_CLKGATE_CON(10), 5, GFLAGS,
--			&px30_i2s2_fracmux),
-+			&px30_i2s2_fracmux, PX30_FRAC_MAX_PRATE),
- 	GATE(SCLK_I2S2, "clk_i2s2", "clk_i2s2_mux", CLK_SET_RATE_PARENT,
- 			PX30_CLKGATE_CON(10), 6, GFLAGS),
- 	COMPOSITE_NODIV(0, "clk_i2s2_out_pre", mux_i2s2_out_p, 0,
-@@ -664,10 +665,10 @@ static struct rockchip_clk_branch px30_clk_branches[] __initdata = {
- 	COMPOSITE_NOMUX_HALFDIV(0, "clk_uart1_np5", "clk_uart1_src", 0,
- 			PX30_CLKSEL_CON(35), 0, 5, DFLAGS,
- 			PX30_CLKGATE_CON(10), 13, GFLAGS),
--	COMPOSITE_FRACMUX(0, "clk_uart1_frac", "clk_uart1_src", CLK_SET_RATE_PARENT,
-+	COMPOSITE_FRACMUX_LIMIT(0, "clk_uart1_frac", "clk_uart1_src", CLK_SET_RATE_PARENT,
- 			PX30_CLKSEL_CON(36), 0,
- 			PX30_CLKGATE_CON(10), 14, GFLAGS,
--			&px30_uart1_fracmux),
-+			&px30_uart1_fracmux, PX30_FRAC_MAX_PRATE),
- 	GATE(SCLK_UART1, "clk_uart1", "clk_uart1_mux", CLK_SET_RATE_PARENT,
- 			PX30_CLKGATE_CON(10), 15, GFLAGS),
- 
-@@ -677,10 +678,10 @@ static struct rockchip_clk_branch px30_clk_branches[] __initdata = {
- 	COMPOSITE_NOMUX_HALFDIV(0, "clk_uart2_np5", "clk_uart2_src", 0,
- 			PX30_CLKSEL_CON(38), 0, 5, DFLAGS,
- 			PX30_CLKGATE_CON(11), 1, GFLAGS),
--	COMPOSITE_FRACMUX(0, "clk_uart2_frac", "clk_uart2_src", CLK_SET_RATE_PARENT,
-+	COMPOSITE_FRACMUX_LIMIT(0, "clk_uart2_frac", "clk_uart2_src", CLK_SET_RATE_PARENT,
- 			PX30_CLKSEL_CON(39), 0,
- 			PX30_CLKGATE_CON(11), 2, GFLAGS,
--			&px30_uart2_fracmux),
-+			&px30_uart2_fracmux, PX30_FRAC_MAX_PRATE),
- 	GATE(SCLK_UART2, "clk_uart2", "clk_uart2_mux", CLK_SET_RATE_PARENT,
- 			PX30_CLKGATE_CON(11), 3, GFLAGS),
- 
-@@ -690,10 +691,10 @@ static struct rockchip_clk_branch px30_clk_branches[] __initdata = {
- 	COMPOSITE_NOMUX_HALFDIV(0, "clk_uart3_np5", "clk_uart3_src", 0,
- 			PX30_CLKSEL_CON(41), 0, 5, DFLAGS,
- 			PX30_CLKGATE_CON(11), 5, GFLAGS),
--	COMPOSITE_FRACMUX(0, "clk_uart3_frac", "clk_uart3_src", CLK_SET_RATE_PARENT,
-+	COMPOSITE_FRACMUX_LIMIT(0, "clk_uart3_frac", "clk_uart3_src", CLK_SET_RATE_PARENT,
- 			PX30_CLKSEL_CON(42), 0,
- 			PX30_CLKGATE_CON(11), 6, GFLAGS,
--			&px30_uart3_fracmux),
-+			&px30_uart3_fracmux, PX30_FRAC_MAX_PRATE),
- 	GATE(SCLK_UART3, "clk_uart3", "clk_uart3_mux", CLK_SET_RATE_PARENT,
- 			PX30_CLKGATE_CON(11), 7, GFLAGS),
- 
-@@ -703,10 +704,10 @@ static struct rockchip_clk_branch px30_clk_branches[] __initdata = {
- 	COMPOSITE_NOMUX_HALFDIV(0, "clk_uart4_np5", "clk_uart4_src", 0,
- 			PX30_CLKSEL_CON(44), 0, 5, DFLAGS,
- 			PX30_CLKGATE_CON(11), 9, GFLAGS),
--	COMPOSITE_FRACMUX(0, "clk_uart4_frac", "clk_uart4_src", CLK_SET_RATE_PARENT,
-+	COMPOSITE_FRACMUX_LIMIT(0, "clk_uart4_frac", "clk_uart4_src", CLK_SET_RATE_PARENT,
- 			PX30_CLKSEL_CON(45), 0,
- 			PX30_CLKGATE_CON(11), 10, GFLAGS,
--			&px30_uart4_fracmux),
-+			&px30_uart4_fracmux, PX30_FRAC_MAX_PRATE),
- 	GATE(SCLK_UART4, "clk_uart4", "clk_uart4_mux", CLK_SET_RATE_PARENT,
- 			PX30_CLKGATE_CON(11), 11, GFLAGS),
- 
-@@ -716,10 +717,10 @@ static struct rockchip_clk_branch px30_clk_branches[] __initdata = {
- 	COMPOSITE_NOMUX_HALFDIV(0, "clk_uart5_np5", "clk_uart5_src", 0,
- 			PX30_CLKSEL_CON(47), 0, 5, DFLAGS,
- 			PX30_CLKGATE_CON(11), 13, GFLAGS),
--	COMPOSITE_FRACMUX(0, "clk_uart5_frac", "clk_uart5_src", CLK_SET_RATE_PARENT,
-+	COMPOSITE_FRACMUX_LIMIT(0, "clk_uart5_frac", "clk_uart5_src", CLK_SET_RATE_PARENT,
- 			PX30_CLKSEL_CON(48), 0,
- 			PX30_CLKGATE_CON(11), 14, GFLAGS,
--			&px30_uart5_fracmux),
-+			&px30_uart5_fracmux, PX30_FRAC_MAX_PRATE),
- 	GATE(SCLK_UART5, "clk_uart5", "clk_uart5_mux", CLK_SET_RATE_PARENT,
- 			PX30_CLKGATE_CON(11), 15, GFLAGS),
- 
-@@ -938,10 +939,10 @@ static struct rockchip_clk_branch px30_clk_pmu_branches[] __initdata = {
- 	COMPOSITE_NOMUX_HALFDIV(0, "clk_uart0_np5", "clk_uart0_pmu_src", 0,
- 			PX30_PMU_CLKSEL_CON(4), 0, 5, DFLAGS,
- 			PX30_PMU_CLKGATE_CON(1), 1, GFLAGS),
--	COMPOSITE_FRACMUX(0, "clk_uart0_frac", "clk_uart0_pmu_src", CLK_SET_RATE_PARENT,
-+	COMPOSITE_FRACMUX_LIMIT(0, "clk_uart0_frac", "clk_uart0_pmu_src", CLK_SET_RATE_PARENT,
- 			PX30_PMU_CLKSEL_CON(5), 0,
- 			PX30_PMU_CLKGATE_CON(1), 2, GFLAGS,
--			&px30_uart0_pmu_fracmux),
-+			&px30_uart0_pmu_fracmux, PX30_FRAC_MAX_PRATE),
- 	GATE(SCLK_UART0_PMU, "clk_uart0_pmu", "clk_uart0_pmu_mux", CLK_SET_RATE_PARENT,
- 			PX30_PMU_CLKGATE_CON(1), 3, GFLAGS),
- 
+  - Patch 1 limits dwc3_setup_role_switch() to populate only a direct
+    "connector" child node so onboard-usb-dev can manage hardwired peer
+    hubs under a dual-role dwc3 controller.
+  - Patches 2-3 add Microchip USB5734 (0424:2734 / 0424:5734) support to
+    microchip,usb5744.yaml and onboard_usb_dev.
+  - Patches 4-5 add a DT binding and generic synchronous usb_role_switch
+    relay driver for GPIO-controlled 2:1 USB 2.0 HS switches.
+  - Patches 6-7 wire the regulators, USB5734 hub, FSUSB30 switch, and
+    RT1711H vbus-supply in hi3660-hikey960.dts and enable the switch
+    driver in arm64 defconfig.
+
+Tested on my HiKey960 running Linux 7.4:
+  - Both USB 2.0 (0424:2734) and USB 3.0 (0424:5734) hubs enumerate and
+    bind to a single onboard-usb-dev platform device, with downstream USB
+    Ethernet (asix) working.
+  - Role switches via sysfs (none -> device -> none and none -> host ->
+    none) switch GPIO_206 cleanly, power USB5734 off in device mode and
+    back on in host/none mode, and re-enumerate downstream devices with
+    no kernel warnings.
+  - Verified with checkpatch.pl --strict, dt_binding_check, CHECK_DTBS=y
+    on hi3660-hikey960.dtb, and W=1 compilation.
+
+Yating Zhou (7):
+  usb: dwc3: drd: only populate connector child node
+  dt-bindings: usb: microchip,usb5744: add USB5734
+  usb: misc: onboard_usb_dev: add Microchip USB5734 support
+  dt-bindings: usb: add GPIO-controlled 2:1 USB HS switch
+  usb: roles: add GPIO-controlled 2:1 USB HS switch driver
+  arm64: dts: hisilicon: hi3660-hikey960: add USB hub and HS switch
+  arm64: defconfig: enable USB_ROLES_GPIO_HS_SWITCH
+
+ .../bindings/usb/gpio-usb-hs-switch.yaml      | 122 +++++++++++
+ .../bindings/usb/microchip,usb5744.yaml       |  17 +-
+ .../boot/dts/hisilicon/hi3660-hikey960.dts    |  98 +++++++--
+ arch/arm64/configs/defconfig                  |   1 +
+ drivers/usb/dwc3/drd.c                        |  41 +++-
+ drivers/usb/misc/onboard_usb_dev.c            |   2 +
+ drivers/usb/misc/onboard_usb_dev.h            |  10 +
+ drivers/usb/roles/Kconfig                     |  12 ++
+ drivers/usb/roles/Makefile                    |   1 +
+ drivers/usb/roles/gpio-usb-hs-switch.c        | 204 ++++++++++++++++++
+ 10 files changed, 476 insertions(+), 32 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/usb/gpio-usb-hs-switch.yaml
+ create mode 100644 drivers/usb/roles/gpio-usb-hs-switch.c
+
 -- 
 2.47.3
 
