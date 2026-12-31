@@ -2,104 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 701CE606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 14:59:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1BF0606A684
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 15:41:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E51I7QYg;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z8eiZmc4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OWk8onaP;
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=NwWKqxId
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=w2v0MDgq4No8dsIUZNIepU72K6+KdKZRff9DEFp1lNI=; b=E51I7QYgvgc9GzmME/SP6C5Yxj
-	6nyMwg7eBDptd8i4hHCxlWY7LejqNtsiwUDcu/NPmXaGqnvi53GDqU3oXv5NaCKLUCAWAfSVmTNKk
-	NoYCZ94PC38caEon4gQzNsaz+nbEVimqkowIh0zbZa7ENb9miEH00VhKDUbkx2ijFOeq4jcm2LeRh
-	xMAvNvRW8Du4PkJGfbQ8QsqvBiRZNn2n29z7jTBPWCiE8e6IZG4lxefFO902plB0JiNvGyzlGr5Nn
-	SbK19uUvIKg2FMpl5kOZL9JzCS2/8YIpafjusLxiZ1wxIoiu136M5m7GRMrRV9BvXxBFLBPU0vFwo
-	0VbUqsQA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=k2c1mL9l7nRRrjIgRnQeGBaIG70UyLBqCpnOz27hsJE=; b=OWk8onaPTADl25
+	en/68qfiXLdgQTgPyQ4eRq3Tzr/0lvNxgDFLsieAKQDCiZ36ir+AT4ltZQWfMpTMI8GR++lCvh/UZ
+	6CYfXSZeU7dXEGn2CEg31hFWGqfsm8qjjFvZ8Qsm6Ej8hJXB6L56dCnnhdvdSFGI8xiUzcgIcaeOX
+	H+0Ub4Coc0i1JcmCh++5q+LJPZa6fswABf7VMsbOqX937JpRvW/RBrwhFQAaR4rlvfTaSwWvDIYzk
+	UoOLspJTfCpObNv9FEq/dneDq+ddcDyMcnDrD09b0f7ZAH7B9fDgRhh6BMdHvNmJIsg8ddAZzHUai
+	c1Bye6+MFeaw51CygaLw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjHch-00000000EEm-2xdH;
-	Thu, 31 Dec 2026 14:59:23 +0000
-Received: from mgamail.intel.com ([192.198.163.4])
+	id 1xjIHd-00000000G40-23OR;
+	Thu, 31 Dec 2026 15:41:41 +0000
+Received: from mail.andi.de1.cc ([2a02:c205:3004:2154::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjHce-00000000EEC-1dI4
+	id 1xjIHa-00000000G3Y-3CZ0
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 31 Dec 2026 14:59:22 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798729160; x=1830265160;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=bZrFhteVtuEbH5dTzm5JztCbujXvJ7qb/FLEBqsoFiM=;
-  b=Z8eiZmc47u967t/XRoYxMnbLEablM/+ipd1J8J4SxAYx4zBZuGfosPBa
-   HnDfF9cTauiYsm/da0aQynvITzx5SW1Zxiw/w0iPx+qdySy3pt9LRzATB
-   l9DDDUb70kaLCTcV+hSvgA7O7bHp2vt3z3RwMgLqalT6XFTtwyhtUyMvW
-   xWKlpUFidJFoir89RV6nJ1yhxoGh8f2LB3loePf54rS5haPGhBn8oa2OT
-   d7QOxzM0y10v5bP7L5luMXEgIvWvye6j4EdQuKM/9kwmpesScXHZu1uPT
-   T0RsHqcHnPL8Gg9fAgppcqql+thHvuvyMpisXFoBKemhVru62RjKsBlJV
-   g==;
-X-CSE-ConnectionGUID: JN72Y2hnTkGPqKgxTuVjKA==
-X-CSE-MsgGUID: jchDt0eWTQqP7gXXgL9/Jw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="2382244"
-X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="2382244"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 06:59:19 -0800
-X-CSE-ConnectionGUID: cY4Ri3EjS1WsVeCHe9Y8/A==
-X-CSE-MsgGUID: 1KLe09YfSg6qGtTDn/DYTA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="18732094"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by orviesa009.jf.intel.com with ESMTP; 31 Dec 2026 06:59:13 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjHcV-000000000UB-0DIz;
-	Thu, 31 Dec 2026 14:59:11 +0000
-Date: Thu, 31 Dec 2026 15:59:09 +0100
-From: kernel test robot <lkp@intel.com>
-To: Hongyu Xie <xiehongyu1@kylinos.cn>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>, Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>, Juergen Gross <jgross@suse.com>,
-	Tony Luck <tony.luck@intel.com>,
-	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Tejun Heo <tj@kernel.org>, linux-arm-kernel@lists.infradead.org,
-	linux-watchdog@vger.kernel.org, kvmarm@lists.linux.dev
-Subject: Re: [PATCH v5 2/7] arm64: paravirt: implement
- kvm_check_and_clear_guest_paused() via PV_TIME_ST
-Message-ID: <20261231155006.QnW7BTvK-lkp@intel.com>
-References: <20261231073111.22366-3-xiehongyu1@kylinos.cn>
+	Thu, 31 Dec 2026 15:41:40 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=k2c1mL9l7nRRrjIgRnQeGBaIG70UyLBqCpnOz27hsJE=; t=1798731698; x=1799941298; 
+	b=NwWKqxIdkjcjPlLpJEa3YAnV1LUNGhB1q/jm3WfHcQd3N1DsE/YXn7LhzWfve6s6EoDjNwYdh16
+	FlzbT8+QwWuK4GD84g6M9g5WlWeRKmau/FOw6M7WHvbRWneDr5FV3dm9kEfqiI7gjKgze02jT4/NT
+	OjsSgNxWOy9I4NXUn9qZxYaPjXVkjJJWnAyjEB608bbTqil0NDnq7Dm5nqzzGjbllc9EEcSwzmcJR
+	EmMeq18a+AF+Fc655b7lomf6HwQFUsC7fGv3oYEOOn784GONNyapW36CQy4S9rHvCR0MWImzfIUQX
+	viZcqolGyCywKRUmV2jRYqAQD01Vg3R5xT8w==;
+Date: Thu, 31 Dec 2026 16:41:06 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, Jessica Zhang
+ <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, Simona Vetter
+ <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann
+ <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
+ <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Andrzej Hajda
+ <andrzej.hajda@intel.com>, Robert Foss <rfoss@kernel.org>, Laurent Pinchart
+ <Laurent.pinchart@ideasonboard.com>, Jonas Karlman <jonas@kwiboo.se>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>, Luca Ceresoli
+ <luca.ceresoli@bootlin.com>, Marek Vasut <marex@denx.de>, Aaro Koskinen
+ <aaro.koskinen@iki.fi>, Kevin Hilman <khilman@baylibre.com>, Roger Quadros
+ <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, hns@goldelico.com,
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-omap@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 01/11] dt-bindings: display: panel: Add panel for
+ Epson Moverio BT-200
+Message-ID: <20261231164106.3834a9ca@kemnade.info>
+In-Reply-To: <39d05f3b-1954-4a32-beda-38bf04841e67@kernel.org>
+References: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
+	<20261228-b2-panel-via-bridge-v2-1-d33db8c0c0b5@kemnade.info>
+	<20261229-hairy-blue-seagull-af8556@quoll>
+	<20261229104013.1f715b7b@kemnade.info>
+	<39d05f3b-1954-4a32-beda-38bf04841e67@kernel.org>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261231073111.22366-3-xiehongyu1@kylinos.cn>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_065920_468387_9FFE4C94 
-X-CRM114-Status: GOOD (  11.94  )
-X-Spam-Score: -3.7 (---)
+X-CRM114-CacheID: sfid-20261231_074138_832558_5DD02732 
+X-CRM114-Status: GOOD (  21.65  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,57 +83,54 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Hongyu,
+On Tue, 29 Dec 2026 14:01:00 +0100
+Krzysztof Kozlowski <krzk@kernel.org> wrote:
 
-kernel test robot noticed the following build warnings:
+> On 29/12/2026 10:40, Andreas Kemnade wrote:
+> > On Tue, 29 Dec 2026 09:23:38 +0100
+> > Krzysztof Kozlowski <krzk@kernel.org> wrote:
+> >   
+> >> On Mon, Dec 28, 2026 at 12:09:54PM +0100, Andreas Kemnade wrote:  
+> >>> The Epson Moverio BT200 has two DPI panels with SPI control
+> >>> input in its glasses. The chip is unknown and not feasible to
+> >>> non-destructively find out more, so just add a more generic
+> >>> compatible.
+> >>>
+> >>> Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
+> >>> ---
+> >>>  .../bindings/display/panel/epson,panel-bt200.yaml  | 52 ++++++++++++++++++++++
+> >>>  1 file changed, 52 insertions(+)
+> >>>     
+> >>
+> >> Feedback from Sashiko looks reasonable and I do not see it being
+> >> responded to. Dropping from DT Patchwork.
+> >>  
+> > What do you expect? A new patch series within hours? A mail "I will change it"
+> > within hours? I will send mails if I think something is questionable. and
+> > include changes done in the cover letter?  
+> 
+> Sorry, it was just a template answer, of which indeed the "do not see
+> ... " is not applicable. Goal was just to let you know the status in DT
+> patchwork.
+> 
+Looking at MAINTAINERS, I see you are not only DT Maintainer, but also
+for reset-gpio: So regarding shared gpio usage here, my plan was to defer
+that problem (drop patch 9( and after
+https://lore.kernel.org/lkml/eb0dd38d-b3b4-4131-bf40-7045c8b447c2@gmail.com/
+is in, make reset-gpio use gpiolb of quirks (not needed for my usecase but
+for backwards compatible with broken DT, see
+4d6d0a4639a335df10598e6a4373299bc3f167c0) and convert the bridge driver to
+use a reset controller rather than direct GPIO to avoid any side effects
+of enabling HAVE_SHARED_GPIOS. Do you agree with that idea?
 
-[auto build test WARNING on ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Hongyu-Xie/watchdog-add-touch-budget-limit-to-detect-touch_nmi_watchdog-livelocks/20261231-153105
-base:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-patch link:    https://lore.kernel.org/r/20261231073111.22366-3-xiehongyu1%40kylinos.cn
-patch subject: [PATCH v5 2/7] arm64: paravirt: implement kvm_check_and_clear_guest_paused() via PV_TIME_ST
-config: arm64-defconfig (https://download.01.org/0day-ci/archive/20261231/20261231155006.QnW7BTvK-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261231/20261231155006.QnW7BTvK-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261231155006.QnW7BTvK-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
->> arch/arm64/kernel/paravirt.c:481:23: warning: 'arm64_pv_steal_check_pause' defined but not used [-Wunused-function]
-     481 | VISIBLE_IF_KUNIT bool arm64_pv_steal_check_pause(u64 now_steal, u64 now_mono,
-         |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~
-
-
-vim +/arm64_pv_steal_check_pause +481 arch/arm64/kernel/paravirt.c
-
-   480	
- > 481	VISIBLE_IF_KUNIT bool arm64_pv_steal_check_pause(u64 now_steal, u64 now_mono,
-   482							 u64 *last_steal,
-   483							 u64 *last_mono,
-   484							 u64 *accum_ns,
-   485							 bool *inited, u64 thresh_ns)
-   486	{
-   487		return __arm64_pv_steal_eval_pause(now_steal, now_mono, last_steal,
-   488						   last_mono, accum_ns, inited,
-   489						   thresh_ns, NULL);
-   490	}
-   491	EXPORT_SYMBOL_IF_KUNIT(arm64_pv_steal_check_pause);
-   492	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Regards,
+Andreas
 
