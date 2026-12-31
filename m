@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4229A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 778E6606A684
 	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 19:04:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wxU2leEU;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hg8qZvbS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qf+eST50;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0HclLBY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=EJYjILYoqpZrVsiOZ1q2ZF1WCNFTDn90or+Q8yJ/A4Y=; b=wxU2leEUmiaI4cGjv6O2RfEhKM
-	vGp5OTtv9YQVHK4NoW/BdSGE20M6fVZWhQdXz7a7tCmEk47kHy7hZdxL9s90wiyuK1SgAhOVwI9eW
-	kknJFryE6iPVjNJ/WoNDUo6oU9DdwQyxnHDhOXiSpH55jz36+3zCFH/n4ZMfKTskndBoKl6E62i6g
-	F6jyHXLxI03Nsv67k2NNsnbdl6wV/w3sc3YVfYtReFrg70dIMN3F4VqF/LqKJNk43J37ynJxH6ycE
-	pXUw8zjnAVGo4dktT73GGhMmX8z4F7QoXDw3XYZuETuOomwZFFThuVMkKuxXgr9gn2/t68w03N7ed
-	7lX0nnEQ==;
+	bh=vt9R5d30iKZnMSIqdG2/xBOAQ6ObiogCEqzf6stC310=; b=qf+eST50PbqxIOGdlZ7yLza5LP
+	RCHbNuerOr5zcsUQIHs4KLDr0uBiFA8tl8pOXRbSAFTjWzmQhS3j4xRJcsDAHGa2jrZ0T8/x4r8GA
+	TL7TxUYlMJTJA5unxoxYhkOrwWhCF/Dy8+Ykm9GpxHBnicG68nXUaiGumCpv5XYh9XhTKIDG1eo36
+	ZtuFo8nSLJZJDh3/UZxZgJ3R4mR1KfI8FviStHBHYkZqDud5u8J/JIvBu+yf4CFcdXCiQKB2DKty9
+	Ut+kdwxzFxRY2owVYWBJpx4k0QjziXqlsn9WLZWzs4/3TAB5c06Av11+Ef2HIxWpWcTVJtooZh/lo
+	5e6vanKg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjLRt-00000000RRt-0Xki;
+	id 1xjLRt-00000000RSP-1OQi;
 	Thu, 31 Dec 2026 19:04:29 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjLRj-00000000RNO-0agW;
+	id 1xjLRj-00000000RNP-1DrF;
 	Thu, 31 Dec 2026 19:04:19 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 84192611B7;
+	by sea.source.kernel.org (Postfix) with ESMTP id C23F841526;
 	Thu, 31 Dec 2026 19:04:18 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798743858;
-	b=EqKBZ0iJVdZdUnX6bzL3XIjaLtj8bf09jN3XNs3SZFEJobpYwGAjPtcOgluDNxApM/kr
-	 UT47riteehG1qXUO1mUNdlcqdD1VP30JmmMO6vmaLHXgWt5/VzsEBcPOtG/OzSF5F2QXA
-	 ZIvCqnqnl4135UvOrr2C2fyhm5f5N3OqE+1UzN/aNwg8zrGMYujWu43ANbHWZsZ8vyM78
-	 +v6HAuaiTZpoTclz4JL9j4z+h9AGXlezWCaIqiJVXQ49/ejo8xT6aanv7qoJ1wudOFz9x
-	 ZtfabY08LCNJux9yts4XXk0yQ4G7p1dCYEhOdPYPuHFOK4UTmJGLAgOUnSXGHSyBFJQ==
+	b=KLv0+26uPnqMzvAX6IUFNrY2n47zCYQCK8HHsfe/GVfpz9puwtLsp3adABeHXNi8i45T
+	 Bu2ChW6gA9ZrHzACt0mM8afbK4dlqB1bFm/3mwkQ9eRuR1W3rEXql2AVZaabRbDyP9b3h
+	 ffZU+qz1Kerd32vmyWETsHVBUfIKBi3F/taHaNeFTQV8YEhq4AeYQ5CB6C4WpvmvKOvJv
+	 zCyrjzowewFWSkEPFMFzKQhfRJlAk4oqVbQ7FRSmDuTZF/7waL/e/wOESZs7NiNj8hnAs
+	 hZ3Maf1KDxxxt69DVeC6R+ljvUGeCJ/frt2ud6HgzTsZeGQOQKvtdBDpQ9z6zoBOyYQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798743858;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=EJYjILYoqpZrVsiOZ1q2ZF1WCNFTDn90or+Q8yJ/A4Y=;
-	b=wLBl9Vr9gv4rxFqGHHWufD2o7bE7wL6qGFMTYAaKmIp4WFS62c8/sOIj78249qoXvB/n
-	 oKlI1JxMDaaAVaxfpvRWXGW9U7obvHEL5mkicZhN+1mZcnbI7HEpZcdLw6UfI9crw7Tuf
-	 ZAQ9LjUoyatYWz3y/ASMZ5kZ2ZGon3GplNwt6dC6WTH0S7XvE6jvRRiMKH7edvZwwaOE6
-	 87Op3FS9lfo9Kz7UwttZlNGU24YlMFOHsbQ4Lqov9pzvBh22Ts6eY89mc6vJgr4DuWfJA
-	 g2m8/iHCnF/MF0LXqfOlgVD+8cR/x+eu3Pc70/GJl2b3wMW6t2Ghlah+T0GUybMh8Tg==
+	bh=vt9R5d30iKZnMSIqdG2/xBOAQ6ObiogCEqzf6stC310=;
+	b=Tl2OyVapF24y03Gjx3FXlDh0+9FknWu6Px7gZEMPWuPE8B9g5i5FTb8qJBkc82lvsvZP
+	 yRwvWKxGqOByMJNAV2C1RKmXfk09aIqeUxww72UKftNtob13nc/+u2lcoZvASEnaRlNge
+	 /wM8z5GX9WDntyzyXHHQntbCOgkXzIL2SR1y1rgEbQN5zvkMFqz0OO3xEgM8W1lztQiz2
+	 JCoIzVt3xHvBAiiXhAHwHNfpUhw85WC8sG8vXxURbswwqZeDjoGWDD2/9ul2FI5F4DwIg
+	 a1fE5WAqMTU7sXygYAO8XSKbcMRkVaVbsziecr8/w1O9PMkWQ2XbcUATIBS08m9u04w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 78D701F000CA;
-	Thu, 31 Dec 2026 19:04:17 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0E6061F000D3;
+	Thu, 31 Dec 2026 19:04:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798743858;
-	bh=EJYjILYoqpZrVsiOZ1q2ZF1WCNFTDn90or+Q8yJ/A4Y=;
+	bh=vt9R5d30iKZnMSIqdG2/xBOAQ6ObiogCEqzf6stC310=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Hg8qZvbSWsGosxYr4IUj0ExaizNUQJgbSoWeB2Dpp9MM/3w72WuBSDhrkuUCagZK0
-	 ZCEuYnN205sQAlA/wCDjm8R9YiLQj4fWjtIX5992W7Pp8sf4FROii7RWbI+f1weie2
-	 CdumDVSk2E42Ey0VVEZp8IlVH6eXTtckqr5Xd1TnBmlWrpPWWTrlWLlL4IcPU0OyQQ
-	 ji0cziHPHPkKEMhF2iT+XrULVXRQrZBJfqcJ98eoY0qMTCs/v0a+wFkFJ4RQWE0ajn
-	 8ea5rdwqU6i3nposTgUTCwR92fmvgcQv1bltuci3CoXuFs3Z8BXJI/F4tFjQXt1t3O
-	 VLyCVUq848CHQ==
+	b=N0HclLBYxdIiaSSJwx7Bix0nGSqA8dWXvgv9fKQwmxSJhgmE7jL6p6B5/PBYEgJSW
+	 IyvtD5qk0IrWDGxdLvnMDLAuhyN2eO7a+GYu95VW/F1s0cHhQRbTKHOZ+bnj1sOZhV
+	 f/bBDZ/v553gGHGpCnf76ilinE0YaG3jNpbG9VDRZex++ST+4d//G6oEUxg0DxfCWn
+	 lryeGE+YyPYZDwDyrcqr0uJ9FXX7jUpVjFxQ3ASzPc3MqtN9Y7CcgzMCpfeqQrmwv/
+	 60Ra9Ov9IlTBS0UXPbAW+1e8QT/wUVbtsIMkcfSs+pGLGEJTBLNLb5ucsRHg00BJpV
+	 l3RNKUt2bwkAA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0521954E4A;
+	by lkml.kernel.org (Postfix) with ESMTP id 8D74D54E5B;
 	Thu, 31 Dec 2026 19:04:17 +0000 (UTC)
 From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Thu, 31 Dec 2026 19:04:14 +0000
-Subject: [PATCH net 1/3] net: ethernet: mtk_eth_soc: remove offloaded flows
- when their block is unbound
+Date: Thu, 31 Dec 2026 19:04:16 +0000
+Subject: [PATCH net 3/3] net: ethernet: mtk_eth_soc: do not copy ib1 from
+ an unbound FOE entry
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-mtk-ppe-flow-fixes-v1-1-4db1d50e6e8e@gmail.com>
+Message-Id: <20261231-mtk-ppe-flow-fixes-v1-3-4db1d50e6e8e@gmail.com>
 References: <20261231-mtk-ppe-flow-fixes-v1-0-4db1d50e6e8e@gmail.com>
 In-Reply-To: <20261231-mtk-ppe-flow-fixes-v1-0-4db1d50e6e8e@gmail.com>
 To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
@@ -93,11 +93,11 @@ Cc: Matthias Brugger <matthias.bgg@gmail.com>,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-mediatek@lists.infradead.org, Gleb Pesin <dormancygrace@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798743855; l=9212;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798743855; l=2568;
  i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=8F+zvNriAjrc5RXn0NqhUfQBjPHgrXB6wp+Xi++F8SQ=;
- b=Z+q1xstXQ8cLrE1ERbmdFO4wDTEYIKlHMOfHRAXuyYWak394KOyehGRszbQTUero6HteHKrnm
- sBqHKoU3a5zDx+giRk03YXo5prNOrUJs0NsER1YL9aSF/hHdUJGB6Z9
+ bh=cl28LIWMEXRwkdiXu5Sego/2/j1Rv4AWqqavTM3rNEc=;
+ b=+1nv1eF3ffWl6i4m8kDVdO0sYrFUskuOPM7ZGmhzsYANDZPlCoYX3N7fPdpe3XK1/wKCSlpvO
+ glP2pp//lmWBQQODwqj/LG4jBph3mxqR8hcjpzJxkgCTrtJ0SqT+ZeH
 X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
  pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
 X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
@@ -125,254 +125,60 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Gleb Pesin <dormancygrace@gmail.com>
 
-When a netfilter flowtable with hardware offload is deleted, or the
-ruleset is flushed, the flow block is unbound from the device before
-the flows are torn down. Once the callback is gone the driver is never
-asked to destroy them, so the PPE keeps forwarding the flows from its
-own table and the entries stay in the driver's cookie table.
+mtk_flow_entry_update() refreshes the driver's copy of ib1 from the
+hardware entry whenever the tuple still matches. When the PPE ages a
+flow out it clears the bind state but leaves the tuple in place, so the
+driver's copy gets a state other than BIND while entry->hash still
+points at the slot.
 
-The cookie is the address of the flow tuple, which the allocator hands
-out again. A new flow that gets the cookie of a stale entry is rejected
-with -EEXIST and stays on the software path.
+If the same flow shows up again while netfilter still has it,
+__mtk_ppe_check_skb() finds the entry and commits that copy, writing an
+unbound entry to the hardware. This repeats for every packet the PPE
+reports, and the flow stays on the software path until netfilter drops
+it.
 
-On a Zbtlink Z8102AX (MT7981) with a TCP stream running, deleting the
-flowtable leaves 4 bound entries in the PPE. After re-creating the
-flowtable repeatedly under 16 bidirectional flows, 20 to 32 entries
-remain bound with no flowtable present and the cookie table holds 146
-to 172 entries. New flows are then rejected: 32 of 57 in one round and
-427 of 427 in another, and a WAN to LAN TCP stream on a gigabit link
-drops from 934 to 172 Mbit/s. The same is seen on MT7620 with an
-out-of-tree PPE port of this driver.
+Treat an entry that is no longer bound like one whose tuple changed:
+forget the slot and keep the driver's ib1, so that the next commit
+binds the flow again.
 
-Give each block callback its own private data, record it in the flows
-it installs, and remove those flows when the last reference to the
-callback is dropped. Mark the private data dead under the offload mutex
-first, because the callback stays on the block's list until the core
-removes it and could otherwise add a flow after the purge.
+On a Zbtlink Z8102AX (MT7981), a 300 Mbit/s UDP stream that is stopped
+for longer than the PPE UDP age and started again with the same ports
+ran at 225 and 261 Mbit/s in two runs and lost 24% and 12% of the
+datagrams; a trace of the first run shows a commit with state 0 every
+100 ms. With the change the second stream is bound by a single commit
+and ran at 299 and 300 Mbit/s with 0.26% and 0.11% loss.
 
-The flows are unlinked in a single walk and freed afterwards: releasing
-the WED reference can sleep, and stopping the walk after a removal
-makes it skip entries that share a bucket.
+The same is seen on a WE826-T2 (MT7620A) with an out-of-tree port of the
+PPE code to that SoC: four of four restarted 90 Mbit/s streams were not
+bound and lost 20 to 21% of the datagrams, and with the change four of
+four were bound and lost none.
 
-With the change no bound entries and no cookie entries are left in any
-of the above tests, no new flow is left without a hardware rule because
-of a stale cookie and the stream stays at 934 Mbit/s. Flows that
-netfilter tries to offload right after the unbind, when there is no
-callback any more, still stay in software (27 in one run). lockdep and
-kmemleak report nothing new.
+This change was written with Claude (claude-fable-5-2).
 
-Flows added through the WED path have no block of their own and are
-left alone. If a flowtable keeps some of this driver's devices and
-drops the one whose callback installed the flows, those flows are
-removed too and fall back to software.
-
-This change was written with Claude (claude-fable-5-2) and tested on
-the boards named above.
-
-Fixes: 502e84e2382d ("net: ethernet: mtk_eth_soc: add flow offloading support")
+Fixes: c4f033d9e03e ("net: ethernet: mtk_eth_soc: rework hardware flow table management")
 Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 ---
- drivers/net/ethernet/mediatek/mtk_ppe.h         |   2 +
- drivers/net/ethernet/mediatek/mtk_ppe_offload.c | 113 ++++++++++++++++++++++--
- 2 files changed, 107 insertions(+), 8 deletions(-)
+ drivers/net/ethernet/mediatek/mtk_ppe.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/mediatek/mtk_ppe.h b/drivers/net/ethernet/mediatek/mtk_ppe.h
-index ba85e39a155b..423660d17d74 100644
---- a/drivers/net/ethernet/mediatek/mtk_ppe.h
-+++ b/drivers/net/ethernet/mediatek/mtk_ppe.h
-@@ -305,6 +305,8 @@ struct mtk_flow_entry {
- 	};
- 	struct rhash_head node;
- 	unsigned long cookie;
-+	const void *owner;
-+	struct hlist_node purge_node;
- };
+diff --git a/drivers/net/ethernet/mediatek/mtk_ppe.c b/drivers/net/ethernet/mediatek/mtk_ppe.c
+index 1519ab498052..2c4600106940 100644
+--- a/drivers/net/ethernet/mediatek/mtk_ppe.c
++++ b/drivers/net/ethernet/mediatek/mtk_ppe.c
+@@ -602,7 +602,12 @@ mtk_flow_entry_update(struct mtk_ppe *ppe, struct mtk_flow_entry *entry)
  
- struct mtk_mib_entry {
-diff --git a/drivers/net/ethernet/mediatek/mtk_ppe_offload.c b/drivers/net/ethernet/mediatek/mtk_ppe_offload.c
-index 816fd1cfdc1e..a947c354a75f 100644
---- a/drivers/net/ethernet/mediatek/mtk_ppe_offload.c
-+++ b/drivers/net/ethernet/mediatek/mtk_ppe_offload.c
-@@ -274,7 +274,7 @@ mtk_flow_is_valid_idev(const struct mtk_eth *eth, const struct net_device *idev)
- 
- static int
- mtk_flow_offload_replace(struct mtk_eth *eth, struct flow_cls_offload *f,
--			 int ppe_index)
-+			 int ppe_index, const void *owner)
- {
- 	struct flow_rule *rule = flow_cls_offload_flow_rule(f);
- 	struct net_device *idev = NULL, *odev = NULL;
-@@ -505,6 +505,7 @@ mtk_flow_offload_replace(struct mtk_eth *eth, struct flow_cls_offload *f,
- 	memcpy(&entry->data, &foe, sizeof(entry->data));
- 	entry->wed_index = wed_index;
- 	entry->ppe_index = ppe_index;
-+	entry->owner = owner;
- 
- 	err = mtk_foe_entry_commit(eth->ppe[entry->ppe_index], entry);
- 	if (err < 0)
-@@ -583,15 +584,32 @@ mtk_flow_offload_stats(struct mtk_eth *eth, struct flow_cls_offload *f)
- 
- static DEFINE_MUTEX(mtk_flow_offload_mutex);
- 
--int mtk_flow_offload_cmd(struct mtk_eth *eth, struct flow_cls_offload *cls,
--			 int ppe_index)
-+/* One per flow block callback, so that the flows a block installed can be
-+ * found when the block goes away. @dead is protected by
-+ * mtk_flow_offload_mutex.
-+ */
-+struct mtk_flow_block_priv {
-+	struct net_device *dev;
-+	bool dead;
-+};
-+
-+static int __mtk_flow_offload_cmd(struct mtk_eth *eth,
-+				  struct flow_cls_offload *cls, int ppe_index,
-+				  const struct mtk_flow_block_priv *owner)
- {
- 	int err;
- 
- 	mutex_lock(&mtk_flow_offload_mutex);
- 	switch (cls->command) {
- 	case FLOW_CLS_REPLACE:
--		err = mtk_flow_offload_replace(eth, cls, ppe_index);
-+		/* The callback stays on the block's list for a moment after
-+		 * its flows were purged. Do not let it add new ones.
-+		 */
-+		if (owner && owner->dead) {
-+			err = -ENODEV;
-+			break;
-+		}
-+		err = mtk_flow_offload_replace(eth, cls, ppe_index, owner);
- 		break;
- 	case FLOW_CLS_DESTROY:
- 		err = mtk_flow_offload_destroy(eth, cls);
-@@ -608,11 +626,80 @@ int mtk_flow_offload_cmd(struct mtk_eth *eth, struct flow_cls_offload *cls,
- 	return err;
- }
- 
-+int mtk_flow_offload_cmd(struct mtk_eth *eth, struct flow_cls_offload *cls,
-+			 int ppe_index)
-+{
-+	return __mtk_flow_offload_cmd(eth, cls, ppe_index, NULL);
-+}
-+
-+static void mtk_flow_block_release(void *cb_priv)
-+{
-+	kfree(cb_priv);
-+}
-+
-+/* The core stops calling a block callback when it is unbound. Flows that are
-+ * still offloaded at that point never get a FLOW_CLS_DESTROY, so remove them
-+ * here. Otherwise the hardware keeps forwarding them and a new flow that
-+ * reuses the cookie is rejected.
-+ */
-+static void mtk_flow_block_purge(struct mtk_eth *eth,
-+				 struct mtk_flow_block_priv *owner)
-+{
-+	struct mtk_flow_entry *entry;
-+	struct rhashtable_iter iter;
-+	struct hlist_node *tmp;
-+	HLIST_HEAD(purge);
-+	bool removed;
-+
-+	mutex_lock(&mtk_flow_offload_mutex);
-+	owner->dead = true;
-+
-+	/* Unlink the flows in an uninterrupted walk. Stopping the walk after
-+	 * a removal makes it skip entries of the same bucket. Dropping the
-+	 * WED reference can sleep, so free them after the walk. A walk can
-+	 * miss entries while the table is being resized, so repeat it until
-+	 * it finds nothing. Nothing is added meanwhile: the mutex is held.
+ 	hwe = mtk_foe_get_entry(ppe, entry->hash);
+ 	memcpy(&foe, hwe, ppe->eth->soc->foe_entry_size);
+-	if (!mtk_flow_entry_match(ppe->eth, entry, &foe)) {
++	/* The hardware unbinds an entry that aged out but keeps its tuple.
++	 * Taking ib1 from such an entry would make the next commit write an
++	 * unbound entry.
 +	 */
-+	do {
-+		removed = false;
-+		rhashtable_walk_enter(&eth->flow_table, &iter);
-+		rhashtable_walk_start(&iter);
-+		while ((entry = rhashtable_walk_next(&iter))) {
-+			if (IS_ERR(entry)) {
-+				if (PTR_ERR(entry) == -EAGAIN)
-+					continue;
-+				break;
-+			}
-+			if (entry->owner != owner)
-+				continue;
-+
-+			if (rhashtable_remove_fast(&eth->flow_table,
-+						   &entry->node,
-+						   mtk_flow_ht_params))
-+				continue;
-+
-+			hlist_add_head(&entry->purge_node, &purge);
-+			removed = true;
-+		}
-+		rhashtable_walk_stop(&iter);
-+		rhashtable_walk_exit(&iter);
-+	} while (removed);
-+
-+	hlist_for_each_entry_safe(entry, tmp, &purge, purge_node) {
-+		mtk_foe_entry_clear(eth->ppe[entry->ppe_index], entry);
-+		if (entry->wed_index >= 0)
-+			mtk_wed_flow_remove(entry->wed_index);
-+		kfree(entry);
-+	}
-+	mutex_unlock(&mtk_flow_offload_mutex);
-+}
-+
- static int
- mtk_eth_setup_tc_block_cb(enum tc_setup_type type, void *type_data, void *cb_priv)
- {
-+	struct mtk_flow_block_priv *priv = cb_priv;
- 	struct flow_cls_offload *cls = type_data;
--	struct net_device *dev = cb_priv;
-+	struct net_device *dev = priv->dev;
- 	struct mtk_mac *mac;
- 	struct mtk_eth *eth;
- 
-@@ -625,7 +712,7 @@ mtk_eth_setup_tc_block_cb(enum tc_setup_type type, void *type_data, void *cb_pri
- 	if (type != TC_SETUP_CLSFLOWER)
- 		return -EOPNOTSUPP;
- 
--	return mtk_flow_offload_cmd(eth, cls, 0);
-+	return __mtk_flow_offload_cmd(eth, cls, 0, priv);
- }
- 
- static int
-@@ -634,6 +721,7 @@ mtk_eth_setup_tc_block(struct net_device *dev, struct flow_block_offload *f)
- 	struct mtk_mac *mac = netdev_priv(dev);
- 	struct mtk_eth *eth = mac->hw;
- 	static LIST_HEAD(block_cb_list);
-+	struct mtk_flow_block_priv *priv;
- 	struct flow_block_cb *block_cb;
- 	flow_setup_cb_t *cb;
- 
-@@ -653,9 +741,17 @@ mtk_eth_setup_tc_block(struct net_device *dev, struct flow_block_offload *f)
- 			flow_block_cb_incref(block_cb);
- 			return 0;
- 		}
--		block_cb = flow_block_cb_alloc(cb, dev, dev, NULL);
--		if (IS_ERR(block_cb))
-+		priv = kzalloc_obj(*priv);
-+		if (!priv)
-+			return -ENOMEM;
-+
-+		priv->dev = dev;
-+		block_cb = flow_block_cb_alloc(cb, dev, priv,
-+					       mtk_flow_block_release);
-+		if (IS_ERR(block_cb)) {
-+			kfree(priv);
- 			return PTR_ERR(block_cb);
-+		}
- 
- 		flow_block_cb_incref(block_cb);
- 		flow_block_cb_add(block_cb, f);
-@@ -667,6 +763,7 @@ mtk_eth_setup_tc_block(struct net_device *dev, struct flow_block_offload *f)
- 			return -ENOENT;
- 
- 		if (!flow_block_cb_decref(block_cb)) {
-+			mtk_flow_block_purge(eth, block_cb->cb_priv);
- 			flow_block_cb_remove(block_cb, f);
- 			list_del(&block_cb->driver_list);
- 		}
++	if (!mtk_flow_entry_match(ppe->eth, entry, &foe) ||
++	    FIELD_GET(MTK_FOE_IB1_STATE, foe.ib1) != MTK_FOE_STATE_BIND) {
+ 		entry->hash = 0xffff;
+ 		goto out;
+ 	}
 
 -- 
 2.53.0
