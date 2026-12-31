@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DA71606A683
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 10:23:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4B14606A685
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 10:34:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Di/ROeFr;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aG07srGs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IDupJYW8;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWYuNZ/z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,55 +14,54 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=/B6v1BmGJUQgIzIDR+YaJiLAM9iJJ5aDLXG/iSjKDrU=; b=Di/ROeFrlhlz0eDJ9aI/WFqW8k
-	7Gj//4rUgBEi61qQvU+OT9XsNjoAn4Qr39VmIcIkjz6hyhs5GpLpitZZ4If/JpbBLNzLh+gNlV7uX
-	VmmaTKMIQBI976i9wCh/GmtjcL//y5LJHPqN939raAvZmMYQ3eYHf40v5uJ11tB8VxRdh45d9sEN7
-	OlAYQh68OJ01AQTP5I4n8VuNg090eQkZRjcQMkT69lfkSrnZ3aEIdgiTXYvdzrUYVdcdgw07A0vhd
-	jF4cIOkxnMAltHMAvZQV+yrp/MwAyl4k/vHJG0tCn6ioyyo1V7iZ6k3UpGSD48yokeQL7zuchQE7E
-	y7BUgfKQ==;
+	bh=tjQue3lWg/IftJNeU3JmZfwEXQk9bDJ+ciJj/Hs5sKg=; b=IDupJYW8Vxu22FJRxgBR6mC8YG
+	9pAL/INyWsdC21PCW6ZxEIbq7j9mSRG4kB8fFxeYX3uIZajv9PZdIcjMKhJeIh4aLChL40OZnEtQC
+	+nut8E8NvUGkvUs36Do+fAZxWwutuh/FLDgvLKtx413G6NSlQPz4aIJeXbFg2bawAwFoBaoDG6T80
+	oQ1/QwVQRoIJA/WjkkGs/t1/whxQWZtV4I02uBo5olkNXDigl34fGbapVqKjFEWToIlvEpveeIv2V
+	ScOjEByuQU9q5kHYMRxqRQcigu3cxhwT+9tT3pt4hUUj+JRbEuuNoPtO0pIaPny5NvXzHnvQGnKtD
+	qpqplGhg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjDJT-00000007CeF-0nD2;
-	Thu, 31 Dec 2026 10:23:15 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xjDUW-00000007EiP-2j2Z;
+	Thu, 31 Dec 2026 10:34:40 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjDJS-00000007Ce2-12gs;
-	Thu, 31 Dec 2026 10:23:14 +0000
+	id 1xjDUV-00000007EZd-19N1;
+	Thu, 31 Dec 2026 10:34:39 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7A0F260DFF;
-	Thu, 31 Dec 2026 10:23:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80CC71F000DA;
-	Thu, 31 Dec 2026 10:23:12 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id CA179434D3;
+	Thu, 31 Dec 2026 10:34:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B10961F000DB;
+	Thu, 31 Dec 2026 10:34:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798712593;
-	bh=/B6v1BmGJUQgIzIDR+YaJiLAM9iJJ5aDLXG/iSjKDrU=;
+	s=k20260515; t=1798713277;
+	bh=tjQue3lWg/IftJNeU3JmZfwEXQk9bDJ+ciJj/Hs5sKg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aG07srGswGi5h3EvFllyul8owLTH8ZFOODb98O4OtYzHPMpcxGgDV0g26Mxdc1wSo
-	 y2TEaM1sG0WvSPPOx+SlCLUS5u83np0VgiYzwaOPj2xy+nufXtUEYg/tcJKlJdrbqY
-	 2P615/gjoAANvCdIvyNCBQwC1nYKYbH2CVKn5TtDruYPaXa+PWRkewtU4Dw2161vIn
-	 M8RH2E45fstXr4ITaHDmJ3VaaKrjTvO745Rt03QurV6f9KpgqdULkj4+e2vqF+S6qp
-	 7IEuR9ruP7YTfbFHDi0Svve2CerpsIY2zQmftB5kIsgWX8GhodCosrshHRnwikimx1
-	 fZWv+cvLgz+pA==
-Date: Thu, 31 Dec 2026 11:23:09 +0100
+	b=WWYuNZ/zq/9LVFG0m/k3id6BUMa/ckYkdSx6b03btRnOQPR0NFPFZzOCo7Dvc2JeI
+	 heIlp0bPwJASiYkfE6GNSdkZyot83Ctr62tzy6CDGCE3b01d/srE4skd1S5o2OMqC5
+	 OlOBgd8o6kORT6opiaDY4mpYAmeJhTX2GyLuqmBv9MBJ2utdcaye/Sx27DC6Wd3wt/
+	 95CbiyEHTcgmUJolVPtm/jchBEpFm4TGOKiq88FGYmn+rmXLdvIUMf1kOD+U/jXu0P
+	 c5nIkEEtps6wHqjuo6oOsUEcnSNaRSDRpAuUD7HOce+f8i0hqTFZsOs+nCSa+vFR3X
+	 cHNzvdWOXT0iw==
+Date: Thu, 31 Dec 2026 11:34:34 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-Cc: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, ChiYuan Huang <cy_huang@richtek.com>, 
-	Andy Shevchenko <andy.shevchenko@gmail.com>, ChiaEn Wu <chiaen_wu@richtek.com>, mfd@lists.linux.dev, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH 2/2] mfd: mt6370: Register the indicator only when
- described
-Message-ID: <20261231-fanatic-chowchow-of-perfection-de5ded@quoll>
-References: <cover.1798619643.git.erik.inkinen@erikinkinen.fi>
- <ac4f5ac471bff33a6f91b9b4ac86dd1ff454a8a9.1798619643.git.erik.inkinen@erikinkinen.fi>
+To: Jiaxing Hu <gahing@gahingwoo.com>
+Cc: devicetree@vger.kernel.org, iommu@lists.linux.dev, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Heiko Stuebner <heiko@sntech.de>, linux-kernel@vger.kernel.org, Will Deacon <will@kernel.org>, 
+	"Joerg Roedel (AMD)" <joro@8bytes.org>, linux-arm-kernel@lists.infradead.org, Igor Velkov <iav@iav.lv>, 
+	linux-rockchip@lists.infradead.org, Conor Dooley <conor+dt@kernel.org>, 
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>, Detlev Casanova <detlev.casanova@collabora.com>, 
+	Robin Murphy <robin.murphy@arm.com>, linux-media@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: iommu: rockchip: allow a third clock on
+ the RK3576
+Message-ID: <20261231-great-steel-kangaroo-bf05b2@quoll>
+References: <20261230043030.3150867-1-gahing@gahingwoo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <ac4f5ac471bff33a6f91b9b4ac86dd1ff454a8a9.1798619643.git.erik.inkinen@erikinkinen.fi>
+In-Reply-To: <20261230043030.3150867-1-gahing@gahingwoo.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,51 +75,34 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 30, 2026 at 10:44:39AM +0200, Erik Inkinen wrote:
-> The MFD core still creates a platform device when it cannot find a
-> matching child node. On the Volla Phone and Volla Phone X, which have
-> no indicator LEDs, this causes the MT6370 RGB driver to probe with
-> zero LED outputs and fail with -EINVAL at boot.
-> 
-> Register the indicator separately when an available child matches
-> "mediatek,mt6370-indicator". Keep the independent flashlight in the
-> common cell array so the camera flash remains available on both phones.
-> 
-> Fixes: b2adf788e603 ("mfd: mt6370: Add MediaTek MT6370 support")
-> Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-> ---
->  drivers/mfd/mt6370.c | 25 +++++++++++++++++++------
->  1 file changed, 19 insertions(+), 6 deletions(-)
-> 
-> diff --git a/drivers/mfd/mt6370.c b/drivers/mfd/mt6370.c
-> index a7e5808b98ab..1f14d29d6323 100644
-> --- a/drivers/mfd/mt6370.c
-> +++ b/drivers/mfd/mt6370.c
-> @@ -12,6 +12,7 @@
->  #include <linux/kernel.h>
->  #include <linux/mfd/core.h>
->  #include <linux/module.h>
-> +#include <linux/of.h>
->  #include <linux/regmap.h>
->  
->  #include "mt6370.h"
-> @@ -137,13 +138,14 @@ static const struct mfd_cell mt6370_devices[] = {
->  		    NULL, NULL, 0, 0, "mediatek,mt6370-charger"),
->  	MFD_CELL_OF("mt6370-flashlight",
->  		    NULL, NULL, 0, 0, "mediatek,mt6370-flashlight"),
-> -	MFD_CELL_OF("mt6370-indicator",
-> -		    NULL, NULL, 0, 0, "mediatek,mt6370-indicator"),
 
-This looks wrong, you should create all platform devices for entire
-device. If your LED driver fails for some reason, that needs fixing, not
-MFD.
+On Wed, 30 Dec 2026 17:30:29 +1300, Jiaxing Hu wrote:
+> The IOMMU of the RK3576 video decoder needs a second bus clock,
+> ACLK_RKVDEC_ROOT_BAK. The other IOMMUs with this compatible have two
+> clocks, so make the third one optional.
+> 
+> Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
+> ---
+> The binding patch for the RK3576 NPU MMU, reviewed but not applied yet,
+> touches the same lines:
+> https://lore.kernel.org/all/20261222041731.2543354-1-gahing@gahingwoo.com/
+> I will rebase whichever of the two is applied later.
+> 
+>  .../bindings/iommu/rockchip,iommu.yaml         | 18 ++++++++++++++++++
+>  1 file changed, 18 insertions(+)
+> 
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 
 
