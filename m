@@ -2,48 +2,50 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A19F606A6BA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90D93606A6AD
 	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 23:56:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=krhtg/mH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xxj4CoHu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=DdDiZauIY19ZsPIpD7IUtn3k9i8dFU0ZjvtaIjZ4+JI=; b=krhtg/mHiWPp6t
-	M0aRTeELn6PgihiLQ2DqZu28aQ+PuZ9FqO/HZg1g21UvKBosBOAwE4uixY7egfYVhOBJi4tUCVIbo
-	nh2eq6VVjQ4FMca0vdDKkzwnBDB3nzc+xranGbKpO6sOr8pjFJvngiNocF2+uORRQl8AyGkcRghCs
-	fvmxhPR6AJd8A8guTnb9l946A5vY2m5aMeghgEIyiV1Jf0Elx47Q/3FHuBtT0fKy2tfMpvxfOudWt
-	Rdlk0K3Et8uwPudRq3kPTPgH2KlOHuAPjzvKD4v4jOy/qHBmPRXthhym2L7iQOTgIO5DUioj8W3vf
-	ynRSV3foP+4gk+mJLcVg==;
+	List-Owner; bh=tba4c+oFi1d26vo8OeA9RAcYaIuiDjRGDV+Q1ZXik7g=; b=xxj4CoHuNQ9Zho
+	nQHSB6tfkWBtnfje9ivxkKnGUwBC3rXmttjBLYwQ0f4q+rF6SA1xnJMDb/UuYIFrO9/L3gLdgLu59
+	6OEzI7qJfF6NUSl+WEyvIUzX3a5GSJ5qQK7HOX8kFg3YB1d/ehHrL1mBCY//VZwb2FTC4GMuuPr40
+	2tg7HNZwjhkFHoZjPy1WVY7ltjoDu1f0u8Xy7kI5KvLmJbgV3Ups7t2a0D0aiAe2KQFF9rF/VEvMJ
+	bWX7McAMC+e1bRIfDG2JZtAZBxf0iIrKZfElaACvOLQtAENSu9zTXzSOG0vLu9RbeQ6h5b+HVk44U
+	MGKCYq6a44dhG75U2AJw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjQ08-00000000gm0-1eM5;
+	id 1xjQ08-00000000gnE-3dgs;
 	Thu, 31 Dec 2026 23:56:08 +0000
 Received: from mail.erikinkinen.fi ([172.234.120.78])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjPzz-00000000gbq-35bp;
+	id 1xjPzz-00000000gbx-3rO5;
 	Thu, 31 Dec 2026 23:56:04 +0000
 Received: from toolbx (91-152-59-168.elisa-laajakaista.fi [91.152.59.168])
-	by mail.erikinkinen.fi (Postfix) with ESMTPSA id D1C5C2022B;
-	Thu, 31 Dec 2026 23:55:57 +0000 (UTC)
+	by mail.erikinkinen.fi (Postfix) with ESMTPSA id 09B2A20231;
+	Thu, 31 Dec 2026 23:55:58 +0000 (UTC)
 From: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>
 Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Conor Dooley <conor+dt@kernel.org>,
 	Igor Belwon <igor.belwon@mentallysanemainliners.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Matthias Brugger <matthias.bgg@gmail.com>,
-	Sean Wang <sean.wang@mediatek.com>,
+	Rob Herring <robh@kernel.org>,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH 1/6] dt-bindings: arm: mediatek: Add Volla Phone Plinius
-Date: Fri,  1 Jan 2027 01:55:44 +0200
-Message-ID: <20261231-mt6878-initial-v1-1-6f23e4566dd1@erikinkinen.fi>
+	linux-mediatek@lists.infradead.org,
+	linux-serial@vger.kernel.org
+Subject: [PATCH 2/6] dt-bindings: serial: mediatek: Add MT6878 UART
+Date: Fri,  1 Jan 2027 01:55:45 +0200
+Message-ID: <20261231-mt6878-initial-v1-2-6f23e4566dd1@erikinkinen.fi>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261231-mt6878-initial-v1-0-6f23e4566dd1@erikinkinen.fi>
 References: <20261231-mt6878-initial-v1-0-6f23e4566dd1@erikinkinen.fi>
@@ -51,8 +53,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_155600_231952_74C99701 
-X-CRM114-Status: UNSURE (   7.68  )
+X-CRM114-CacheID: sfid-20261231_155600_209344_396546F4 
+X-CRM114-Status: UNSURE (   7.94  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -73,27 +75,24 @@ X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Volla Phone Plinius and the Gigaset GS6 share the same ODM design.
-List both models before the MT6878 SoC compatible.
+Document the MT6878 UART with the MT6577 fallback so the existing 8250
+driver can handle its baud rate generator and register layout.
 
 Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
 ---
- Documentation/devicetree/bindings/arm/mediatek.yaml | 4 ++++
- 1 file changed, 4 insertions(+)
+ Documentation/devicetree/bindings/serial/mediatek,uart.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/devicetree/bindings/arm/mediatek.yaml b/Documentation/devicetree/bindings/arm/mediatek.yaml
-index 26f096587631..0c9735b092b7 100644
---- a/Documentation/devicetree/bindings/arm/mediatek.yaml
-+++ b/Documentation/devicetree/bindings/arm/mediatek.yaml
-@@ -72,6 +72,10 @@ properties:
-               - archermind,mt6797-x20-dev
-               - mediatek,mt6797-evb
-           - const: mediatek,mt6797
-+      - items:
-+          - const: volla,ansuz
-+          - const: gigaset,gs6
-+          - const: mediatek,mt6878
-       - items:
-           - enum:
-               - bananapi,bpi-r64
+diff --git a/Documentation/devicetree/bindings/serial/mediatek,uart.yaml b/Documentation/devicetree/bindings/serial/mediatek,uart.yaml
+index 25d093ae8eaa..6d8ca5abc113 100644
+--- a/Documentation/devicetree/bindings/serial/mediatek,uart.yaml
++++ b/Documentation/devicetree/bindings/serial/mediatek,uart.yaml
+@@ -35,6 +35,7 @@ properties:
+               - mediatek,mt6795-uart
+               - mediatek,mt6797-uart
+               - mediatek,mt6833-uart
++              - mediatek,mt6878-uart
+               - mediatek,mt6893-uart
+               - mediatek,mt6895-uart
+               - mediatek,mt7622-uart
 
