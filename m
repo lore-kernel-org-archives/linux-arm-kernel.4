@@ -2,48 +2,48 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87D6A606A687
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 19:42:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69ACA606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 19:50:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wOROkxa8;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nKXCO4Gz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xA90wWUp;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AV+mHG+R
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
 	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=xkCwbvWIHRSQkDoQUIaeBxQzA2h8hhkgNnDsNjezmg0=; b=wOROkxa81vzhLr
-	O1qHEpv8/GG3UrFavwfZzfY/nV43iDdBB+u/t47wxC8rrU8jMgj9J9KTyeFprOs6zJBokr0RGfvL9
-	itOBVA29KoORz12MQrWeFfmYrzPSOpOFE465NVaMdOEU5iTP6bxDKl1OxZ0NbLgfKtvknWKH/ty1B
-	Hbt3MtZbWOnNJEuMntKCrNBcLApLRB4cvRUwIsU2hRKRex4CcMUho8rZ92hdEovNteeGkFEFC3qYT
-	4pCCXGnjYikIoa2KQod5xlob+VFWzU/lYxdfG8nA+wjMDxJMi7qLMgB67RiCD8GYLQJJ7fimgwFR5
-	TLx78AnT3qapROyJwXDw==;
+	List-Owner; bh=/h7z2YXVTYdyKcfooRqGjT439ze25awQ8/bIBXb765k=; b=xA90wWUpC/8TGi
+	EK9lzT/s9ZptXR0j5imuspIppVxwZxjiWExl8UkxhH5Rg+kZRT8vyH+i1z1BH8uIRBkn+aGl9prbN
+	qF//6O3TG3nRSJ35l77syNmrrqPdzc/M3Er7f8CdBnIlIcHgAMxg/LspQhGb1yX7aZaXwzqjt8hOR
+	9qAp6qy5PrWIpHA50HM8X7f8kib0Y3Sy8YcgUA06AW/LUGz1DfLjDkDcOwBM4BnlqXhT+3EXynWwP
+	+CrfXXCaPUHVqnwLYtlVx2dglmauCH565IsrEkHgZXMrlH0FZqRh60O/f82DiAdrLHgQwMll+QHms
+	ssvOFvbNx0tRMCzCZQuQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjM2F-00000000SvO-0RKp;
-	Thu, 31 Dec 2026 19:42:03 +0000
+	id 1xjMAO-00000000TBv-09XB;
+	Thu, 31 Dec 2026 19:50:28 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjM2D-00000000SvI-4BPQ
+	id 1xjMAM-00000000TBp-2Dil
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 31 Dec 2026 19:42:02 +0000
+	Thu, 31 Dec 2026 19:50:26 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4EA85436BD;
-	Thu, 31 Dec 2026 19:42:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19D261F000C4;
-	Thu, 31 Dec 2026 19:41:50 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D2F0B414F7;
+	Thu, 31 Dec 2026 19:50:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFAEB1F000D0;
+	Thu, 31 Dec 2026 19:50:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798746121;
-	bh=xkCwbvWIHRSQkDoQUIaeBxQzA2h8hhkgNnDsNjezmg0=;
+	s=k20260515; t=1798746625;
+	bh=/h7z2YXVTYdyKcfooRqGjT439ze25awQ8/bIBXb765k=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=nKXCO4GzAG3+EeNdcIpmV/VJXVARAicvjoFmpDal6mbyDgpvrLnGGCebvEQRPAdtD
-	 p+0JKxTzPp0JLDni/XBO0Gsgz4Sh9CugnlOtAuyxAOrKA26/az/8VXqu+7vcX2ag1C
-	 hQFHXzdVCzGvKuygCfsiw2tsY1AOg5TzimElaVxvVkNv3lifJoixaYdAYFDDqDv6DP
-	 RYQbHiqntbUemouqMBnexnHIGJZLrDE1J/yLyynBqu0QNr9Yg2LG4hDBWTxNBq4t5K
-	 IRcBRc84ZgwFiNEl5AA4BCGzq1Zr+SWY0wawMrT9YnTBz5EU3fnGq1qwHwKTCJECAC
-	 +egW+Ae0G9ABw==
-Date: Thu, 31 Dec 2026 19:41:45 +0000
+	b=AV+mHG+RrPtrdog9gWIsC82Os5rEYLwI7gvkis7cu/BP7CWCyWtV2JhuJBPOcY6tk
+	 e98mRl09M+DWqxr53r689/fA8gY0ei4bMRXQJIGTtu1xdir+wICI1OkdyBQ3kpVnV0
+	 s5fWf/UVw2dkWPOUmTbmwBOZcW4lLqi3Bg8XJqasVcV1iob0QnBngtsUQc6kwY9a+U
+	 B1aaNsXUwyXUDoThANd3pcEwKwaYhGNoITobv9fI0cudCPrQM2ozlixi/gthausulE
+	 vkgCGKLlieuM1LYJdXQnAzKwDprrHsVUDNdDOktQ1cKlQhr9bjzRPumYuxMBMJgSHk
+	 85kxsYvIl/FqQ==
+Date: Thu, 31 Dec 2026 19:50:10 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Olivier Moysan <olivier.moysan@foss.st.com>
 Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
@@ -63,12 +63,12 @@ Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
  <linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>,
  <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
  <linaro-mm-sig@lists.linaro.org>, <linux-sound@vger.kernel.org>
-Subject: Re: [PATCH v3 07/12] iio: adc: stm32-mdf: add direct iio conversion
- support
-Message-ID: <20261231194145.394c6356@jic23-hlaptop>
-In-Reply-To: <20261215-upstream_mdf_v2-v3-7-62589170d6fd@foss.st.com>
+Subject: Re: [PATCH v3 08/12] iio: adc: stm32-mdf: add dma buffered
+ acquisition support
+Message-ID: <20261231195010.73d232cd@jic23-hlaptop>
+In-Reply-To: <20261215-upstream_mdf_v2-v3-8-62589170d6fd@foss.st.com>
 References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
-	<20261215-upstream_mdf_v2-v3-7-62589170d6fd@foss.st.com>
+	<20261215-upstream_mdf_v2-v3-8-62589170d6fd@foss.st.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -92,406 +92,109 @@ X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 15 Dec 2026 18:38:12 +0100
+On Tue, 15 Dec 2026 18:38:13 +0100
 Olivier Moysan <olivier.moysan@foss.st.com> wrote:
 
-> Add single-conversion acquisition and the IIO accessors for raw samples,
-> scale, offset, sampling frequency and channel labels. Obtain analog scale
-> and offset information from the associated IIO backend.
+> Add optional cyclic DMA acquisition with buffer enable and disable
+> operations. Push completed DMA scans to the IIO buffer or deliver periods
+> to a registered consumer callback.
 > 
-> Coordinate the MDF core, serial interface and digital filters when starting
-> and stopping conversions.
+> Add the buffer watermark callback to size a cyclic DMA buffer with two
+> periods. Limit the requested watermark to the available buffer capacity
+> and reject invalid scan sizes.
 > 
-> Initialize channel and analog IIO backends.
+> Set up analog IIO buffers when DMA is available, retaining direct-only
+> operation without DMA. Keep internal TRGO triggering for synchronized
+> and interleaved acquisition.
+> 
+> Stop active buffers during system suspend and restore their configuration
+> and acquisition on resume. External timer trigger support follows in a
+> separate commit.
 > 
 > Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
-There is a bit too much churn due to rewriting stuff from earlier in the series.
-See how much you can reduce that for the next version.
-
-A 4000+ line series is a huge commitment for anyone to review in detail
-so be as nice to reviewers as possible.  I'd also encourage you to help
-out with other IIO reviews when time allows as that will help encourage
-others to look at your code.
-
-Thanks
-
-Jonathan
-
-> ---
->  drivers/iio/adc/stm32-mdf-adc.c | 749 +++++++++++++++++++++++++++++++++++++---
->  1 file changed, 694 insertions(+), 55 deletions(-)
-> 
-> diff --git a/drivers/iio/adc/stm32-mdf-adc.c b/drivers/iio/adc/stm32-mdf-adc.c
-> index f4435856de1a..75da6742e705 100644
-> --- a/drivers/iio/adc/stm32-mdf-adc.c
-> +++ b/drivers/iio/adc/stm32-mdf-adc.c
+A couple of quick comments as I'm running out time for 2026 ;)
 
 > +
-> +static bool stm32_mdf_adc_is_sync_master(struct device *dev)
-> +{
-> +	device_for_each_child_node_scoped(dev->parent, child) {
-> +		struct fwnode_handle *ref;
-> +		bool match;
-> +
-> +		ref = fwnode_find_reference(child, "st,sync", 0);
-
-Use a __free for this.
-
-> +		if (IS_ERR(ref))
-> +			continue;
-> +
-> +		match = ref == dev_fwnode(dev);
-> +		fwnode_handle_put(ref);
-> +		if (match)
-> +			return true;
-> +	}
-> +
-> +	return false;
-> +}
-
->  
->  static int stm32_mdf_adc_apply_filters_config(struct stm32_mdf_adc *adc, unsigned int scale)
-> @@ -338,19 +454,17 @@ static int stm32_mdf_adc_apply_filters_config(struct stm32_mdf_adc *adc, unsigne
->  	/* Apply conf from filter0 to interleaved filters if any */
->  	if (MDF_IS_FILTER0(adc) && adc->mdf->nb_interleave) {
->  		list_for_each_entry(adc_inter, &adc->mdf->filter_list, entry) {
-> -			if (MDF_IS_INTERLEAVED_FILT_NOT_0(adc_inter)) {
-If this was needed before and isn't any more, then do it as
-			if (!MDF_IS...)
-				continue;
-
-and reduced the churn here.
-
-> -				adc_inter->datsrc = adc->datsrc;
-> -				adc_inter->cicmode = adc->cicmode;
-> -				adc_inter->decim_cic = adc->decim_cic;
-> -				adc_inter->nbdis = adc->nbdis;
-> -				adc_inter->hpf_cutoff = adc->hpf_cutoff;
-> -				adc_inter->rsflt_bypass = adc->rsflt_bypass;
-> -
-> -				ret = stm32_mdf_adc_apply_filters_config(adc_inter, scale);
-> -				if (ret)
-> -					return ret;
-> -				cnt++;
-> -			}
-> +			adc_inter->datsrc = adc->datsrc;
-> +			adc_inter->cicmode = adc->cicmode;
-> +			adc_inter->decim_cic = adc->decim_cic;
-> +			adc_inter->nbdis = adc->nbdis;
-> +			adc_inter->hpf_cutoff = adc->hpf_cutoff;
-> +			adc_inter->rsflt_bypass = adc->rsflt_bypass;
-> +
-> +			ret = stm32_mdf_adc_apply_filters_config(adc_inter, scale);
-> +			if (ret)
-> +				return ret;
-> +			cnt++;
->  		}
->  		if (cnt != adc->mdf->nb_interleave - 1) {
->  			dev_err(adc->dev, "Interleaved filter number [%d] / expected [%d]\n", cnt,
-
-> +
-> +static int stm32_mdf_adc_chan_init(struct iio_dev *indio_dev, struct iio_chan_spec *channels)
-> +{
-> +	struct fwnode_handle *child;
-> +	int chan_idx = 0, ret;
-> +
-> +	device_for_each_child_node(indio_dev->dev.parent, child) {
-> +		/* Skip the child nodes with a compatible. (e.g. DAI node for audio) */
-> +		if (fwnode_property_present(child, "compatible"))
-> +			continue;
-> +
-> +		ret = stm32_mdf_adc_chan_init_one(indio_dev, child, &channels[chan_idx], chan_idx);
-> +		if (ret < 0) {
-> +			fwnode_handle_put(child);
-Use  device_for_each_child_node_scoped.
-
-> +			return dev_err_probe(indio_dev->dev.parent, ret,
-> +					     "Channels [%d] init failed\n", chan_idx);
-> +		}
-> +
-> +		chan_idx++;
-> +	}
-> +
-> +	return chan_idx;
-> +}
-
-> +static int stm32_mdf_adc_write_raw(struct iio_dev *indio_dev, struct iio_chan_spec const *chan,
-> +				   int val, int val2, long mask)
+> +static int stm32_mdf_adc_predisable(struct iio_dev *indio_dev)
 > +{
 > +	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
-> +	unsigned long old_rate;
-> +	int ret = 0;
+> +	int i = 0;
 > +
-> +	if (mask != IIO_CHAN_INFO_SAMP_FREQ || val <= 0 || val2)
-> +		return -EINVAL;
+> +	stm32_mdf_adc_stop_conv(indio_dev);
 > +
-> +	IIO_DEV_ACQUIRE_DIRECT_MODE(indio_dev, claim);
-> +	if (IIO_DEV_ACQUIRE_FAILED(claim))
-> +		return -EBUSY;
+> +	stm32_mdf_adc_dma_stop(indio_dev);
 > +
-> +	old_rate = adc->requested_sample_freq;
-> +	/* Set requested_sample_freq right now, as used by mdf_adc_set_samp_freq() */
-
-Could you just pass it in as an additional parameter and avoid the whole value
-being updated before it necessarily gets written? Will probably simplify the
-code here.
-
-
-> +	adc->requested_sample_freq = val;
+> +	regmap_clear_bits(adc->regmap, MDF_DFLTIER_REG,
+> +			  MDF_DFLTIER_DOVRIE_MASK | MDF_DFLTIER_SATIE_MASK);
 > +
-> +	if (adc->dev_data->type == STM32_MDF_IIO) {
-> +		ret = stm32_mdf_core_lock_kclk_rate(adc->mdf);
+> +	stm32_mdf_adc_stop_mdf(indio_dev);
+> +
+> +	while (i < indio_dev->num_channels && adc->channels[i].backend) {
+> +		iio_backend_disable(adc->channels[i].backend);
+> +		i++;
 
-If this pattern ends up turning up a lot, might be worth wrapping it up
-in an ACQUIRE()
+Smells more like a for loop with early exit.  Brings i to local scope.
 
-> +		if (!ret) {
-> +			ret = mdf_adc_set_samp_freq(indio_dev);
-> +			stm32_mdf_core_unlock_kclk_rate(adc->mdf);
-> +		}
+	for (int i = 0; i < indio_dev->num_channels; i++) {
+		if (!adc->channels[i].backend)
+			break;
+
+Same applies in other locations.
+
 > +	}
 > +
-> +	if (ret)
-> +		adc->requested_sample_freq = old_rate;
+> +	return 0;
+> +}
+
+> @@ -1499,10 +1805,64 @@ static void stm32_mdf_adc_remove(struct platform_device *pdev)
+>  	}
+>  }
+>  
+> +static int stm32_mdf_adc_suspend(struct device *dev)
+> +{
+> +	struct iio_dev *indio_dev = dev_get_drvdata(dev);
+> +	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
+> +	int ret = 0;
+> +
+> +	if (iio_buffer_enabled(indio_dev))
+> +		ret = stm32_mdf_adc_predisable(indio_dev);
+> +
+> +	regcache_cache_only(adc->regmap, true);
+> +	regcache_mark_dirty(adc->regmap);
 > +
 > +	return ret;
 > +}
 > +
-> +static int stm32_mdf_adc_read_raw(struct iio_dev *indio_dev, struct iio_chan_spec const *chan,
-> +				  int *val, int *val2, long mask)
+> +static int stm32_mdf_adc_resume(struct device *dev)
 > +{
+> +	struct iio_dev *indio_dev = dev_get_drvdata(dev);
 > +	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
-> +	int idx = chan->scan_index;
-> +	int max = BIT(STM32_MDF_DATA_RES - 1) - 1;
-> +	int dflt_max = READ_ONCE(adc->dflt_max);
-> +	int scale, offset;
 > +	int ret;
 > +
-> +	switch (mask) {
-> +	case IIO_CHAN_INFO_RAW: {
-> +		IIO_DEV_ACQUIRE_DIRECT_MODE(indio_dev, claim);
-> +		if (IIO_DEV_ACQUIRE_FAILED(claim))
-> +			return -EBUSY;
-> +
-> +		if (adc->channels[idx].backend) {
-> +			ret = iio_backend_enable(adc->channels[idx].backend);
-> +			if (ret)
-> +				return ret;
-> +		}
-> +
-> +		ret = stm32_mdf_adc_single_conv(indio_dev, chan, val);
-> +
-> +		if (adc->channels[idx].backend)
-> +			iio_backend_disable(adc->channels[idx].backend);
-> +
-> +		return ret ? ret : IIO_VAL_INT;
-Either
-		if (ret)
-			return ret;
+> +	regcache_cache_only(adc->regmap, false);
+> +	ret = regcache_sync(adc->regmap);
 
-		return IIO_VAL_INT;
-or
-		return ret ?: IIO_VAL_INT;
+This stuff feels independent of dma buffered support.
+perhaps introduce it earlier.
 
-> +	}
-> +	case IIO_CHAN_INFO_SAMP_FREQ:
-> +		*val = READ_ONCE(adc->sample_freq);
-> +		if (!*val)
-> +			return -EAGAIN;
 > +
-> +		return IIO_VAL_INT;
-> +
-> +	case IIO_CHAN_INFO_SCALE:
-> +		/*
-> +		 * Vconv = (raw + offset) * scale.
-> +		 * (For direct reads, raw value already includes the right shift).
-> +		 * scale = Vref * k / 2^res (denominator is managed through FRACTIONAL_LOG2 type)
-> +		 * k correspond to the ratio between max resolution and actual filter maximum
-> +		 * k = max / dflt_max
-> +		 * max = 2^(res - 1) - 1
-> +		 * max_dflt = D^N * gain_lin * gain_rsflt
-> +		 * scale = Vref * max / dflt_max
-> +		 */
-> +		if (adc->channels[idx].backend) {
-> +			if (!dflt_max)
-> +				return -EAGAIN;
-> +
-> +			ret = iio_backend_read_scale(adc->channels[idx].backend, chan, &scale,
-> +						     NULL);
-> +			if (ret < 0)
-> +				return ret;
-> +
-> +			*val = div_u64((u64)scale * max, dflt_max);
-> +
-> +			*val2 = chan->scan_type.realbits;
-> +			if (chan->differential)
-> +				*val *= 2;
-> +		} else {
-> +			return -EPERM;
-Even with the comment above, I don't understand this.  If backend isn't there
-and we can't provide a scale, then don't expose the interface. 
-If you aren't exposing it, add a note here  /* Unreachable */
-or similar.
+> +	if (!ret && iio_buffer_enabled(indio_dev)) {
+This might make sense in later patches but for now
 
-> +		}
-> +
-> +		return IIO_VAL_FRACTIONAL_LOG2;
-> +
-> +	case IIO_CHAN_INFO_OFFSET:
-> +		if (adc->channels[idx].backend) {
-> +			if (!chan->differential && !dflt_max)
-> +				return -EAGAIN;
-> +
-> +			ret = iio_backend_read_offset(adc->channels[idx].backend, chan, &offset,
-> +						      NULL);
-> +			if (ret < 0)
-> +				return ret;
-> +
-> +			*val = offset;
-> +			if (!chan->differential)
-> +				*val += dflt_max;
-> +		} else {
-> +			return -EPERM;
-> +		}
-> +
-> +		return IIO_VAL_INT;
+	if (ret)
+		return ret;
+
+	if (iio_buffer_enabled()...
+
+> +		/* Issue TRGO once all filters have resumed and are armed */
+> +		adc->resume_trgo = true;
+> +		ret = stm32_mdf_adc_postenable(indio_dev);
+> +		if (ret)
+> +			adc->resume_trgo = false;
 > +	}
 > +
-> +	return -EINVAL;
+> +	return ret;
 > +}
 
-> +
-> +static int stm32_mdf_adc_init(struct device *dev, struct iio_dev *indio_dev)
-> +{
-> +	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
-> +	struct iio_chan_spec *ch = NULL;
-> +	struct fwnode_handle *child;
-> +	unsigned int num_ch = 0;
-> +	int ret;
-> +
-> +	device_for_each_child_node(dev, child) {
-> +		if (!fwnode_property_present(child, "compatible"))
-> +			num_ch++;
-> +	}
-> +
-> +	if (num_ch) {
-
-How is a zero channel device useful?  Why not just fail the probe?
-
-
-> +		/* Filter0 may have several channels in interleaved mode */
-> +		if (num_ch > 1) {
-> +			if (!MDF_IS_FILTER0(adc)) {
-> +				dev_err(dev, "Too many channels for filter [%d]\n", adc->fl_id);
-> +				return -EINVAL;
-> +			} else if (num_ch != adc->mdf->nb_interleave) {
-> +				dev_err(dev, "Unexpected channels number for filter0: [%d]\n",
-> +					num_ch);
-> +				return -EINVAL;
-> +			}
-> +		}
-> +
-> +		ch = devm_kcalloc(dev, num_ch, sizeof(*ch), GFP_KERNEL);
-
-devm_kzalloc_obj();
-
-> +		if (!ch)
-> +			return -ENOMEM;
-> +
-> +		adc->channels = devm_kcalloc(dev, num_ch, sizeof(*adc->channels), GFP_KERNEL);
-
-devm_kzalloc_objs()
-
-> +		if (!adc->channels)
-> +			return -ENOMEM;
-> +
-> +		ret = stm32_mdf_adc_chan_init(indio_dev, ch);
-> +		if (ret < 0)
-> +			return dev_err_probe(dev, ret, "Channels init failed\n");
-> +		num_ch = ret;
-> +	}
-> +
-> +	indio_dev->num_channels = num_ch;
-> +	indio_dev->channels = ch;
-> +
-> +	init_completion(&adc->completion);
-> +
-> +	return 0;
-> +}
-> +static const struct of_device_id stm32_mdf_adc_match[] = {
-> +	{
-> +		.compatible = "st,stm32mp25-mdf-adc",
-> +		.data = &stm32h7_mdf_adc_data,
-> +	},
-> +	{}
-
-	{ }
-
-> +};
-> +MODULE_DEVICE_TABLE(of, stm32_mdf_adc_match);
-> +
->  static int stm32_mdf_get_sitf(struct device *dev, struct stm32_mdf_adc *adc,
->  			      struct fwnode_handle *sitf_node)
->  {
-> @@ -697,9 +1316,7 @@ static int stm32_mdf_get_filters_config(struct device *dev, struct stm32_mdf_adc
->  
->  static int stm32_mdf_adc_parse_properties(struct device *dev, struct stm32_mdf_adc *adc)
->  {
-> -	struct stm32_mdf_adc *adcm;
->  	struct fwnode_handle *sitf_node;
-> -	struct fwnode_handle *filt_node;
->  	struct fwnode_reference_args args;
->  	int ret, stream, buf_size = 1;
->  	u32 idx, bsmx, val;
-> @@ -720,24 +1337,12 @@ static int stm32_mdf_adc_parse_properties(struct device *dev, struct stm32_mdf_a
->  		dev_err(dev, "Wrong filter index [%d]\n", adc->fl_id);
->  		return -EINVAL;
->  	}
-> -	adc->node = dev_fwnode(dev);
-> -
-> -	if (device_property_present(dev, "st,sync")) {
-> -		filt_node = fwnode_find_reference(dev_fwnode(dev), "st,sync", 0);
-> -		if (IS_ERR(filt_node)) {
-> -			dev_err(dev, "Failed to get filter sync handle %ld\n", PTR_ERR(filt_node));
-> -			return PTR_ERR(filt_node);
-> -		}
-> -		adc->synced = true;
->  
-> -		adcm = stm32_mdf_get_filter_by_handle(adc->mdf, filt_node);
-> -		fwnode_handle_put(filt_node);
-> -		if (!adcm)
-> -			return dev_err_probe(dev, -EPROBE_DEFER, "Failed to get filter synchro\n");
-> +	adc->synced = device_property_present(dev, "st,sync");
->  
-> -		/* The Synchronized master filter is the TRGO trigger source */
-> -		adcm->trgo = true;
-> -	}
-> +	/* The Synchronized master filter is the TRGO trigger source */
-> +	if (stm32_mdf_adc_is_sync_master(dev))
-> +		adc->trgo = true;
-I'm not liking seeing signficant refactors of code that was only added in this series.
-
-Have another go at pushing stuff back to the earlier patches to minimise churn.
-You may end up with pointless look abstractions. If they are really weird put some
-comments in that you remove later. /* TODO, make this work... */ or similar.
-
->  
->  	if (device_property_present(dev, "st,delay")) {
->  		ret = device_property_read_u32(dev, "st,delay", &val);
-> @@ -801,25 +1406,21 @@ static int stm32_mdf_adc_parse_properties(struct device *dev, struct stm32_mdf_a
->  	adc->datsrc = STM32_MDF_DATSRC_BSMX;
->  
->  	/* Configure BSMXCR */
-> -	ret = regmap_update_bits(adc->regmap, MDF_BSMXCR_REG, MDF_BSMXCR_BSSEL_MASK,
-> -				 FIELD_PREP(MDF_BSMXCR_BSSEL_MASK, bsmx));
-> -	if (ret)
-> -		return ret;
-> -
-> -	list_add(&adc->entry, &adc->mdf->filter_list);
-> -
-> -	return 0;
-> +	return regmap_update_bits(adc->regmap, MDF_BSMXCR_REG, MDF_BSMXCR_BSSEL_MASK,
-> +				  FIELD_PREP(MDF_BSMXCR_BSSEL_MASK, bsmx));
->  }
 
 
