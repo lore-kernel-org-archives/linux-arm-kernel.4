@@ -2,92 +2,92 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6ECC606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 17:43:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93D01606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 17:44:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dIs5dclR;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ENmXL5Au
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=p2xvyOvp;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MLqjSof9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:Date:Subject:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ZGA1boMpqP0NaClrTcbssstQvXzve+ebzKLcrAi0GhY=; b=dIs5dclR08c+AyCrhlGQQrBMmQ
-	FRKONjL6Pq8Om6LvfP9+wPYYBeWRG/haU7+LU3++zEkEtq0+AUEUMxWwJDFQF1K1S562xPaMwyFWO
-	1tpJJSKRwSqtZWibJxPRamO11JuuAQh+1lSSXbBfQR2pNifQQ6R0vE/+a0pH8/V01wd1/l8pJ/OLD
-	iII2uBi6sYNj00F5gGlHilhguxL4svqFbpwHgcrK4K1x+Pwwi3vkjww89+zrtrMKoYveaIaSsUVhw
-	AuYZK8qKQQHO51H6q8yf7A9LiS7Qh5nNl2BfSTP8bljAL9UVjAbeomBZAe9HpYpe3QBUJn7+uHoK1
-	i/etfFsA==;
+	bh=UF4KhMns+Hzwb7s74sexCf7P7So4qGW4vAq9ukqjHFI=; b=p2xvyOvpmHCJu+yQCEihgMfPT8
+	rq0HUT5Me9Leec5R39kuCPnzSIvBzT7Q1gi5z+VHOMP6sszik2n09/19fzpa2utVHShP9Jh4emHLI
+	Lf06kOQLphiqaq4MLhakfZKaYqspVYfqK1bSXRQwPTodf6y8NqrP5gweXXCtxbHydwcEqSSvBmhKG
+	0iBSNt5XKmzthFJhbZyZDG5z+JFv3D8B3IFGLfZZU25RlZx4nFeWbs3xMt9gnJCCX+Vb8I8h3+43C
+	uGRDiFEBIqT23N/2b5w5AQ8QoCKZevVfAzFerUPUc810IrbpQi22akKvlcz58NgvqzkEsUqrYr/JN
+	QmYIIHBg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjKBl-00000000MOg-1H7h;
-	Thu, 31 Dec 2026 17:43:45 +0000
-Received: from mail-wr1-x429.google.com ([2a00:1450:4864:20::429])
+	id 1xjKCD-00000000MVf-2DTa;
+	Thu, 31 Dec 2026 17:44:13 +0000
+Received: from mail-dl1-x122a.google.com ([2607:f8b0:4864:20::122a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjKBi-00000000MNi-1V33
+	id 1xjKCB-00000000MUl-19Vs
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 31 Dec 2026 17:43:44 +0000
-Received: by mail-wr1-x429.google.com with SMTP id ffacd0b85a97d-4ef23c94113so4881093f8f.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 31 Dec 2026 09:43:41 -0800 (PST)
+	Thu, 31 Dec 2026 17:44:12 +0000
+Received: by mail-dl1-x122a.google.com with SMTP id a92af1059eb24-1a2761c69fbso16559045c88.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 31 Dec 2026 09:44:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798739020; x=1799343820; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZGA1boMpqP0NaClrTcbssstQvXzve+ebzKLcrAi0GhY=;
-        b=ENmXL5AuLGnQXOSxSgNaqV4M6qiGXhiLGjKCCPZC8hHGQCj5k2j7qhgQNjrnrSpbGc
-         6HV+JY3pHBfoK3ig9E8HHezfXBN562NtfmIFa8cQ8RX1igz5NnUE3q4WZMCBpUN4XTcK
-         eAtqf2CdMdCUaFaJtPm2G8ik0+LUYX6fLqs+Bxk5jcGIYsfjwLdh+QMKgt2Gq1NmiLcY
-         pdYjmRwAgR+wRltosNdny9ikZxQ1IUNQHT5TuxM8k+VqzlkAhsFHTwZXuC+yLLp3as0g
-         NIE9Z30V5xOpUZbk71s52a5cxrubJh8cieHVDlQbtViBu+DXUSsWwaDMvpIermmMe8NQ
-         c7nQ==
+        d=gmail.com; s=20260707; t=1798739050; x=1799343850; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UF4KhMns+Hzwb7s74sexCf7P7So4qGW4vAq9ukqjHFI=;
+        b=MLqjSof9zv9Seh/dZuhGF1qIRPSTE80QXiXl6KibaT4vj70DqbwQOL2kwekwNR3Gm4
+         17DC50pTjx5rME4t9V7TVwrtgfnaPU1axMy8GWzDj3qtH8bbRm769wAm2pGM8Jh9gbRU
+         yPELHEDlZMVhiDOgUCLiKaPTHW02dW32MPPiavg/GU1yIml32wdcELKJyo8d8IGy9vUd
+         BjJdkt4NEp9Uc2iguaNt4Cl4Zg2j+Os8cWt4RfR5btUUcxJL+7+lxnhi619RycDOwzOi
+         PL9RO4dOjJe8TSglesHghdFGVasTkmGdlU8/PF+4LVOSALFih9LR0wxw55Ha2sBkZi53
+         04Gg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798739020; x=1799343820;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ZGA1boMpqP0NaClrTcbssstQvXzve+ebzKLcrAi0GhY=;
-        b=hV/Tpobf0e8VG20vNJSqqiUwJi0PfY4xuy6hECBR2qF9NEVhtJYMmfYDUP9zaujjM0
-         t3EvqyBN+SLhLhxqLwTyC3JLV45VUMJUL3tQOHkxzQzbfwuTngHzyxp0k3eZdVHb8uqN
-         wv+cMTCRPlFcR2+gxI0mnZtg2HHJjVI6WuHPoIuo2zAoqxRJHDvXwVJFJ1mDZ93gG09j
-         PwlLsZgPaa7DOpriwn91+Veh8oAH7l3hGBtOGfG5gineKlGmbYgy4wJuVS5WNXTi7Rgs
-         fVBKGZ6vhH7qvqrk7QegpIal3BZ+gsuOoupNv2cSgz+W/JrA+w96UPgtjfKJPqSiPSRV
-         h6OA==
-X-Forwarded-Encrypted: i=1; AL+hErE14mlK5ekuFAoNRupgnsMTu9BoNoA3Qy8q3JKyL0Az8EWVlXWj1sjh2ptNgA/lWHruFdQNrqMlcn1uXZ6krr+X@lists.infradead.org
-X-Gm-Message-State: AB4q+uF/egpcLmvW6tFpxS+p284ianAEqAboLOo5DGu0/ffosxVR3UW6
-	80DaPlGvxx3tF+DcOQSTXdPfowoNDvW5aRDXUMmkgiidAbLqLWj+llssMRniapesB64=
-X-Gm-Gg: AZFdTZfa+h1KAGHgg0+eaFkF7OWUmamCBOtt4Jp+RGULbYdz/ZZWirOxVUPXXfkU77I
-	ccaA4a0Mgigy7/nVy4slx5x4iHxIop0rXZ//8UPifJcJjIQVcMtkKPgjYMsUE7yGxsyTez8n5EQ
-	D3eMFnqPdyTxEuFpxl7SxyqIXYGm8lwdCF2DqdZCSEXKMybICgzhxwDlpQsvmi+HCZYxdh/cV2r
-	tyFH0Z37ZDNjkI7Pm9DwipZHd9yVoP1b17ySyq+f9195pUO+usGukdJGl6W+RhP/sJgjmjFtvYl
-	Wfvxeb4ACY2S7mQUA6NIXZj6CcZ/ndVBSL6Q1Pr9SuvfANZ8ehnP2/kGliC0lnf+2rKLGy1C66Z
-	sz7Q/zDjC5lB142CNOuq08SGFlU2aIXFH193gKp8LpW8Mm3qz9Qra55A3EQ2yW7kVJsr93w5f57
-	VeGgCjn8pZ2LduHOId4LbsaV7xkgsSKI8UvwPp+EHCccNSoIEWtygvaZDQMTJKzlGzy4VaweX54
-	rIKQkrEafKF4Ubl6IijNkSJ72jPu/8c+ZTKW47d7d5zsZGFZsabVczq7Lqs4PwzHDlqV08FPGYF
-	a9PIzqFt1EDcP+w+hj2GEzlku80BRe/J4YmHFhzO+I7Z5ivyQW9IAuxuSlFhTquA9zFXSFYunPo
-	JnyOLVKADZYTdiujXle8=
-X-Received: by 2002:a05:600c:1d04:b0:4bf:41d3:7491 with SMTP id 5b1f17b1804b1-4bf41d37500mr122799675e9.11.1798739020417;
-        Thu, 31 Dec 2026 09:43:40 -0800 (PST)
-Received: from DESKTOP-OSK5VOE ([2a01:e0a:d10:7e20:200c:fdec:fc4d:f3db])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf4a7bb2dcsm13669065e9.2.2026.12.31.09.43.39
+        d=1e100.net; s=20260707; t=1798739050; x=1799343850;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UF4KhMns+Hzwb7s74sexCf7P7So4qGW4vAq9ukqjHFI=;
+        b=MSVL+x4U4QBQe0o1A7IYfwl+Ciyl2Jwg/rVIVHw35iRWeFP1auPr8bVt9JIq9hK/Ay
+         QXOZju7pZIO7fFfcEIptLrU43YNY1xKQTwOFN0UgnhJF4A2lFvxP1wVRd0d/ZeE7HAX5
+         faS5UGm0mgxut0VhdrtkNWNphyl7JibFOnf/o9Fb6N9z1sJrb3/8jyys22Updc91adiO
+         hIUSUUwMIoWonn1mwnR2PbJ/00+XkHAxxoY+2y/TQc3cctfoQY8C7sVkuiEiKTjVUG5y
+         7ICKnBZ2UkLgQyNSLqTopr1o/sTo1y6lIzivPtsRIJ58l64pV3hxhxJc+l5I2LzoXR/t
+         OYJg==
+X-Gm-Message-State: AB4q+uGjM1vfKXiZyECZZdvUybCARp/UqYGEB1t7ve7OalXo4UJaT2sk
+	sv3otqKQOVw9rIHi0fEblg34uU9lHyS8sC6DwSw8kN7d0F8jtec68eh8O0P+uQ==
+X-Gm-Gg: AZFdTZeD7HAKKRBGvLEa47ECOB8nVuABAFdCAi+IdpG9ThBZb1z1N9ecBq8BtQb7v+q
+	BXXtwbHGx+V3nle+L7cd2Wf4hJgRUCDk1PWE8xNFKml8JVBQB/QAU+40+bDeDUGF1CLCpfv7TE2
+	HqxOO2tSp8vCZ1GK1P5kky4W+rAqGPHl4n9c7JjlBq1I1JyoJ6Zsi6TBjcR2BWoDnD9GEQbmnFN
+	OMRPCOjI23o1Sf1hdBIcMiwKoGEY/fQZd9sbhUbnppQM8Xsf/7qy1PhSFX5bQzYEDPYPkZWHw7l
+	mU6XsmO5427bFFWSo/aAQo/MK2OsQ2HK3Tfb7x5ZEDCbM8CnwlSl04Yl95UtB7/L+1zxXXsowgy
+	p827ojL874RqPhYNcR6MEVQFTQE0a6e9X93GqG2yFFOxWp4FCSzo/OORg3ufPddBQdXtC/6QFX9
+	ZgdtjOlJT6iKe5jrnGTzOpA8TxlV9sPiQ0XmIXL2DtmKfX/HL61uzidx1KLafdArqtsikvH4pWN
+	pf6Mwk06DBzzDRYLoe/MECVOsG5IMLE/jx3U2dZhK6xW0PObENJAV40rqDQLjque4JYqvkK6f/w
+	kLzMwksU7u8RigxelPrqpoWhK/Hsx2Jdw1F/4N8P5oA38n8dtqPzVWrYWC2rSgwSUnHbuNIiQqM
+	=
+X-Received: by 2002:a05:701a:814d:10b0:1b6:2b65:a574 with SMTP id a92af1059eb24-1c9b7bc8367mr30311654c88.19.1798739049903;
+        Thu, 31 Dec 2026 09:44:09 -0800 (PST)
+Received: from gentoo ([49.204.144.207])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm114372040c88.0.2026.12.31.09.44.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 09:43:40 -0800 (PST)
-From: =?UTF-8?q?St=C3=A9phane=20ANCELOT?= <sancelot88@gmail.com>
-To: linux-media@vger.kernel.org
-Subject: [PATCH] media: meson: vdec: keep the IRQ off while a session is torn down
-Date: Thu, 31 Dec 2026 18:43:19 +0100
-Message-ID: <20261231174319.1579-1-sancelot88@gmail.com>
-X-Mailer: git-send-email 2.53.0.windows.1
+        Thu, 31 Dec 2026 09:44:09 -0800 (PST)
+From: Shreesh Adiga <16567adigashreesh@gmail.com>
+To: Eric Biggers <ebiggers@kernel.org>,
+	Ard Biesheuvel <ardb@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org,
+	linux-crypto@vger.kernel.org
+Subject: [PATCH v2] lib/crc: arm64: Replace rev64+ext with tbl for reversing bytes
+Date: Thu, 31 Dec 2026 23:14:04 +0530
+Message-ID: <20261231174404.1332456-1-16567adigashreesh@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_094342_425427_B4AF68E1 
-X-CRM114-Status: GOOD (  22.65  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261231_094411_313238_0B055983 
+X-CRM114-Status: GOOD (  11.38  )
+X-Spam-Score: -1.4 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -97,142 +97,176 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Cc: neil.armstrong@linaro.org, nicolas.dufresne@collabora.com, martin.blumenstingl@googlemail.com, khilman@baylibre.com, linux-staging@lists.linux.dev, christianshewitt@gmail.com, linux-kernel@vger.kernel.org, doruk@0sec.ai, gregkh@linuxfoundation.org, linux-amlogic@lists.infradead.org, mchehab@kernel.org, sancelot88@gmail.com, linux-arm-kernel@lists.infradead.org, jbrunet@baylibre.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,FROM_STARTS_WITH_NUMS,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-vdec_poweroff() waits for 50 ms without an IRQ, then the codec and its
-buffers are freed. Nothing stops an IRQ from coming after that wait. Its
-thread then works on a codec that is being freed: it can take a CAPTURE
-buffer after the last drain and read sess->priv once it is NULL. With an
-HEVC stream stopped right after a seek:
+Load the bswap_mask vector with contents [0xf, 0xe, ... 1, 0] and use
+tbl with bswap_mask like x86 does with pshufb for reversing the bytes
+of a vector to perform equivalent of rev64+ext.
 
-  videobuf2_common: driver bug: stop_streaming operation is leaving buffer 6 in active state
-  Unable to handle kernel read from unreadable memory at virtual address 0000000000000490
+This improves performance for 4kB input size and observed around 15-20%
+speedup on Cortex-X925, X4, A720 cores using userspace benchmark
+for the same logic.
 
-0x490 is the offset of a list head in the private data of the codec.
+Tested for correctness using KUnit for AArch64 using QEMU for both p64
+and p8 code paths.
 
-Disable the IRQ after the wait, which also waits for a running thread, and
-enable it again once there is no session. An IRQ raised in between is
-delivered at that point: ignore it when there is no session.
-
-The bug was found by a player stress test on a X96 Mini (Amlogic S905W).
-The analysis, the patch and this text were written with an AI assistant
-(Claude Code).
-
-Fixes: 3e7f51bd9607 ("media: meson: add v4l2 m2m video decoder driver")
-Signed-off-by: Stéphane ANCELOT <sancelot88@gmail.com>
+Signed-off-by: Shreesh Adiga <16567adigashreesh@gmail.com>
 ---
+Changes in v2:
+ Use dedicated storage for bswap_mask instead of deriving it from
+ byteshift_table and place it infront of byteshift_table.
 
-Notes:
-    The oops was seen once, after about 30 min of a stress run, on 6.12.122 with
-    local meson-vdec patches: seek fixes and the HEVC codec, which is not in
-    mainline. The teardown and the IRQ handlers are the same in mainline, and
-    the VP9 codec uses its private data in the IRQ thread in the same way, but I
-    have not seen this oops with a mainline codec.
-    
-    With the same change on 6.12.122, 92 HEVC streams (1080p and 2160p) stopped
-    0 to 600 ms after a seek gave no oops. An added message showed that an IRQ
-    was ignored for lack of a session 2 times. I did not reproduce the oops with
-    this test before the change.
-    
-    On mainline (f69035c81d74), it was only built, for arm64 with W=1 and no
-    warning. It was not run there.
-    
-    Patch 04/19 of Anand Moon's series covers the same race, but calls
-    synchronize_irq() before vdec_poweroff(), so an IRQ can still come after it:
-    https://lore.kernel.org/linux-media/20260713120840.17427-5-linux.amoon@gmail.com/
-    This patch is independent of that series, and small enough to go in first.
-    Anand, feel free to take it into your series instead.
+ lib/crc/arm64/crc-t10dif-core.S | 61 ++++++++++++++++-----------------
+ 1 file changed, 30 insertions(+), 31 deletions(-)
 
- drivers/staging/media/meson/vdec/vdec.c | 16 ++++++++++++++++
- drivers/staging/media/meson/vdec/vdec.h |  2 ++
- 2 files changed, 18 insertions(+)
-
-diff --git a/drivers/staging/media/meson/vdec/vdec.c b/drivers/staging/media/meson/vdec/vdec.c
-index c7c755ea9..1e0c71d4e 100644
---- a/drivers/staging/media/meson/vdec/vdec.c
-+++ b/drivers/staging/media/meson/vdec/vdec.c
-@@ -119,6 +119,13 @@ static void vdec_poweroff(struct amvdec_session *sess)
+diff --git a/lib/crc/arm64/crc-t10dif-core.S b/lib/crc/arm64/crc-t10dif-core.S
+index 878c1c50d0c6..b5a477d58f59 100644
+--- a/lib/crc/arm64/crc-t10dif-core.S
++++ b/lib/crc/arm64/crc-t10dif-core.S
+@@ -74,6 +74,7 @@
+ 	init_crc	.req	w0
+ 	buf		.req	x1
+ 	len		.req	x2
++	byteshift_ptr	.req	x4
+ 	fold_consts_ptr	.req	x5
  
- 	sess->should_stop = 1;
- 	vdec_wait_inactive(sess);
+ 	fold_consts	.req	v10
+@@ -86,6 +87,7 @@
+ 	t8		.req	v22
+ 
+ 	perm		.req	v27
++	bswap_mask	.req	v28
+ 
+ 	.macro		pmull16x64_p64, a16, b64, c64
+ 	pmull2		\c64\().1q, \a16\().2d, \b64\().2d
+@@ -181,13 +183,11 @@ SYM_FUNC_END(__pmull_p8_16x64)
+ 
+ 	pmull16x64_\p	fold_consts, \reg1, v8
+ 
+-	rev64		v11.16b, v11.16b
+-	rev64		v12.16b, v12.16b
++	tbl		v11.16b, {v11.16b}, bswap_mask.16b
+ 
+ 	pmull16x64_\p	fold_consts, \reg2, v9
+ 
+-	ext		v11.16b, v11.16b, v11.16b, #8
+-	ext		v12.16b, v12.16b, v12.16b, #8
++	tbl		v12.16b, {v12.16b}, bswap_mask.16b
+ 
+ 	eor		\reg1\().16b, \reg1\().16b, v8.16b
+ 	eor		\reg2\().16b, \reg2\().16b, v9.16b
+@@ -207,6 +207,11 @@ SYM_FUNC_END(__pmull_p8_16x64)
+ 
+ 	.macro		crc_t10dif_pmull, p
+ 
++	adr_l		byteshift_ptr, .Lbyteshift_table
++	// Load bswap_mask reg with .Lbswap_mask contents, which immediately
++	// precedes .Lbyteshift_table.
++	ldr		q28, [byteshift_ptr, #-16]
 +
-+	/*
-+	 * An IRQ can still come. Its thread would run on what is freed from
-+	 * here on: wait for it, and keep the IRQ off until there is no session.
-+	 */
-+	disable_irq(sess->core->vdec_irq);
+ 	// For sizes less than 256 bytes, we can't fold 128 bytes at a time.
+ 	cmp		len, #256
+ 	b.lt		.Lless_than_256_bytes_\@
+@@ -220,22 +225,14 @@ SYM_FUNC_END(__pmull_p8_16x64)
+ 	ldp		q4, q5, [buf, #0x40]
+ 	ldp		q6, q7, [buf, #0x60]
+ 	add		buf, buf, #0x80
+-	rev64		v0.16b, v0.16b
+-	rev64		v1.16b, v1.16b
+-	rev64		v2.16b, v2.16b
+-	rev64		v3.16b, v3.16b
+-	rev64		v4.16b, v4.16b
+-	rev64		v5.16b, v5.16b
+-	rev64		v6.16b, v6.16b
+-	rev64		v7.16b, v7.16b
+-	ext		v0.16b, v0.16b, v0.16b, #8
+-	ext		v1.16b, v1.16b, v1.16b, #8
+-	ext		v2.16b, v2.16b, v2.16b, #8
+-	ext		v3.16b, v3.16b, v3.16b, #8
+-	ext		v4.16b, v4.16b, v4.16b, #8
+-	ext		v5.16b, v5.16b, v5.16b, #8
+-	ext		v6.16b, v6.16b, v6.16b, #8
+-	ext		v7.16b, v7.16b, v7.16b, #8
++	tbl		v0.16b, {v0.16b}, bswap_mask.16b
++	tbl		v1.16b, {v1.16b}, bswap_mask.16b
++	tbl		v2.16b, {v2.16b}, bswap_mask.16b
++	tbl		v3.16b, {v3.16b}, bswap_mask.16b
++	tbl		v4.16b, {v4.16b}, bswap_mask.16b
++	tbl		v5.16b, {v5.16b}, bswap_mask.16b
++	tbl		v6.16b, {v6.16b}, bswap_mask.16b
++	tbl		v7.16b, {v7.16b}, bswap_mask.16b
+ 
+ 	// XOR the first 16 data *bits* with the initial CRC value.
+ 	movi		v8.16b, #0
+@@ -288,8 +285,7 @@ SYM_FUNC_END(__pmull_p8_16x64)
+ 	pmull16x64_\p	fold_consts, v7, v8
+ 	eor		v7.16b, v7.16b, v8.16b
+ 	ldr		q0, [buf], #16
+-	rev64		v0.16b, v0.16b
+-	ext		v0.16b, v0.16b, v0.16b, #8
++	tbl		v0.16b, {v0.16b}, bswap_mask.16b
+ 	eor		v7.16b, v7.16b, v0.16b
+ 	subs		len, len, #16
+ 	b.ge		.Lfold_16_bytes_loop_\@
+@@ -310,13 +306,11 @@ SYM_FUNC_END(__pmull_p8_16x64)
+ 	// v0 = last 16 original data bytes
+ 	add		buf, buf, len
+ 	ldr		q0, [buf, #-16]
+-	rev64		v0.16b, v0.16b
+-	ext		v0.16b, v0.16b, v0.16b, #8
++	tbl		v0.16b, {v0.16b}, bswap_mask.16b
+ 
+ 	// v1 = high order part of second chunk: v7 left-shifted by 'len' bytes.
+-	adr_l		x4, .Lbyteshift_table + 16
+-	sub		x4, x4, len
+-	ld1		{v2.16b}, [x4]
++	sub		byteshift_ptr, byteshift_ptr, len
++	ldr		q2, [byteshift_ptr, #16]
+ 	tbl		v1.16b, {v7.16b}, v2.16b
+ 
+ 	// v3 = first chunk: v7 right-shifted by '16-len' bytes.
+@@ -343,8 +337,7 @@ SYM_FUNC_END(__pmull_p8_16x64)
+ 
+ 	// Load the first 16 data bytes.
+ 	ldr		q7, [buf], #0x10
+-	rev64		v7.16b, v7.16b
+-	ext		v7.16b, v7.16b, v7.16b, #8
++	tbl		v7.16b, {v7.16b}, bswap_mask.16b
+ 
+ 	// XOR the first 16 data *bits* with the initial CRC value.
+ 	movi		v0.16b, #0
+@@ -381,8 +374,7 @@ SYM_FUNC_START(crc_t10dif_pmull_p8)
+ 
+ 	crc_t10dif_pmull p8
+ 
+-	rev64		v7.16b, v7.16b
+-	ext		v7.16b, v7.16b, v7.16b, #8
++	tbl		v7.16b, {v7.16b}, bswap_mask.16b
+ 	str		q7, [x3]
+ 
+ 	frame_pop
+@@ -449,6 +441,13 @@ SYM_FUNC_END(crc_t10dif_pmull_p64)
+ 	.quad		0xf65a57f81d33a48a	// floor(x^80 / G(x)) - x^64
+ 	.quad		0x8bb7000000000000	// (G(x) - x^16) * x^48
+ 
++// bswap_mask = {0xf, 0xe, ... 0x1, 0x0}, the tbl indices for reversing
++// the bytes within a vector. It is loaded relative to .Lbyteshift_table,
++// so it must immediately precede .Lbyteshift_table.
++.Lbswap_mask:
++	.byte		 0xf,  0xe,  0xd,  0xc,  0xb,  0xa,  0x9,  0x8
++	.byte		 0x7,  0x6,  0x5,  0x4,  0x3,  0x2,  0x1,  0x0
 +
- 	if (codec_ops->drain)
- 		codec_ops->drain(sess);
- 
-@@ -417,6 +424,7 @@ static void vdec_stop_streaming(struct vb2_queue *q)
- 		sess->priv = NULL;
- 		core->cur_sess = NULL;
- 		sess->status = STATUS_STOPPED;
-+		enable_irq(core->vdec_irq);
- 	}
- 
- 	if (q->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
-@@ -953,6 +961,10 @@ static irqreturn_t vdec_isr(int irq, void *data)
- 	struct amvdec_core *core = data;
- 	struct amvdec_session *sess = core->cur_sess;
- 
-+	/* Raised while the decoder was being stopped */
-+	if (!sess)
-+		return IRQ_HANDLED;
-+
- 	sess->last_irq_jiffies = get_jiffies_64();
- 
- 	return sess->fmt_out->codec_ops->isr(sess);
-@@ -963,6 +975,9 @@ static irqreturn_t vdec_threaded_isr(int irq, void *data)
- 	struct amvdec_core *core = data;
- 	struct amvdec_session *sess = core->cur_sess;
- 
-+	if (!sess)
-+		return IRQ_HANDLED;
-+
- 	return sess->fmt_out->codec_ops->threaded_isr(sess);
- }
- 
-@@ -1048,6 +1063,7 @@ static int vdec_probe(struct platform_device *pdev)
- 	irq = platform_get_irq_byname(pdev, "vdec");
- 	if (irq < 0)
- 		return irq;
-+	core->vdec_irq = irq;
- 
- 	ret = devm_request_threaded_irq(core->dev, irq, vdec_isr,
- 					vdec_threaded_isr, IRQF_ONESHOT,
-diff --git a/drivers/staging/media/meson/vdec/vdec.h b/drivers/staging/media/meson/vdec/vdec.h
-index 7a5d8e871..0a00e7572 100644
---- a/drivers/staging/media/meson/vdec/vdec.h
-+++ b/drivers/staging/media/meson/vdec/vdec.h
-@@ -66,6 +66,7 @@ struct amvdec_session;
-  * @v4l2_dev: v4l2 device
-  * @cur_sess: current decoding session
-  * @lock: video device lock
-+ * @vdec_irq: decoder interrupt, off while a session is torn down
-  */
- struct amvdec_core {
- 	void __iomem *dos_base;
-@@ -91,6 +92,7 @@ struct amvdec_core {
- 
- 	struct amvdec_session *cur_sess;
- 	struct mutex lock;
-+	int vdec_irq;
- };
- 
- /**
-
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+ // For 1 <= len <= 15, the 16-byte vector beginning at &byteshift_table[16 -
+ // len] is the index vector to shift left by 'len' bytes, and its bitwise
+ // NOT is the index vector to shift right by '16 - len' bytes.
 -- 
-2.43.0
+2.56.1
 
 
