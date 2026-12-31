@@ -2,72 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02F14606A683
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 17:57:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96CD5606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 18:12:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DkqDHGTs;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oSHOoK7c
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ys79a/Gx;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QeKOQd7L
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From
-	:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=JBQrP2fS3mXH3eozE39613qHWNPUf1NRKSgyfMWLuag=; b=DkqDHGTsd0Gepc
-	2gcopZtn3lFfwA9kzmiRJ2uH0dZC5Tv3lYuO5/GZZvwn9SdyykjCtJj74LIJly7soVue/p2NvrARy
-	KICCKciehosFc5g6BL/t9O+/ZSJrLbJPVZ7R2TF1tHfMCjXmlMC2LwEqMNHMa7YfQGGA/kOms8EyZ
-	vvZQVlp4eZFC+wIoUnpoB1JEGFzw8NSn///1k/ZnHDzz9N+eRh4tgsZyE0FGkyUq+zcHqcMzhlz73
-	HwxHu2Bk5fJZXELZg52p7NX0BFbwW3yvBC4HbrCx7Tp5UEshT2C5IbiDWy7blQcMSbcIM8CqLnjUs
-	GkdVbNE/lTja699W0qwg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Date:Message-Id:
+	References:In-Reply-To:From:Subject:Reply-To:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=sy6nOprNicoROcs9kuu5q8kLujo8IsKYL772vXT2Hr8=; b=ys79a/GxSpmu1R/G0I1b/wpAuK
+	fzeN2QnEdVCBD1ECjX2vzpYQqAkEjKVGyNiL6zWUK0YmO718cTdZAUOJXwyKjc3bUkBzSVuHA2ARq
+	GLelDMvwQp2N2LXvk5EnRfEPoWzm4qI3G8g0J7Rae/ndGz9gLwnhD+dflW9Ab5I4ofcZA4zOtmxyV
+	ddXFn+iZdPcTtz/PN/VereP9UpmNwNu+/kJKNVfI/0ZfK8NCz26VsY4is0kHsfn+OD2Gw3VPLna2I
+	A3JdSjvuo60gHlwjBHC6Y6K+OeOYCRbJcIPw0rG9cKbROZMkssstgLE7qrh65vssXsyES1A8BNZil
+	7G3I9PHA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjKOW-00000000NqI-3Jfo;
-	Thu, 31 Dec 2026 17:56:56 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjKOT-00000000Nov-1gzR
+	id 1xjKdZ-00000000Oq2-0gKn;
+	Thu, 31 Dec 2026 18:12:29 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
+	id 1xjKdY-00000000Opv-0yG7
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 31 Dec 2026 17:56:54 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D2F7E497;
-	Thu, 31 Dec 2026 09:56:49 -0800 (PST)
-Received: from [10.211.55.3] (unknown [10.57.83.112])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 1001F3F85F;
-	Thu, 31 Dec 2026 09:56:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798739812; bh=DGZ59LOPbDj2ZlI4Y7K5W1TpH94FzjCjenMsqrSIiqc=;
-	h=Date:Subject:To:References:From:In-Reply-To:From;
-	b=oSHOoK7cqiBec0ptRGj1zUKFk/YWWZGfstyN+oGotam6VQX75vVf+i6XJVqS96hgw
-	 HOCM+YPqfFB9NQMMi2mrNw88cFuy40kjpHl3QZQeXYoZvZfXYSI5kgRv2pg6SIYTgO
-	 m7D3OceYNMF5G4AoLp7+jn8j88ukKyFySHoFdvb8=
-Message-ID: <208429ec-eb8e-4c01-9bc5-249f4eef04be@arm.com>
-Date: Thu, 31 Dec 2026 17:56:46 +0000
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Thunderbird Daily
-Subject: Re: [RFC PATCH v2 4/6] arm,x86,fs/resctrl: Make MBM event
- transactions architecture specific
-To: Jinjie Ruan <ruanjinjie@huawei.com>, james.morse@arm.com,
- reinette.chatre@intel.com, fenghuay@nvidia.com, catalin.marinas@arm.com,
- will@kernel.org, mark.rutland@arm.com, corbet@lwn.net,
- skhan@linuxfoundation.org, rdunlap@infradead.org, tony.luck@intel.com,
- Dave.Martin@arm.com, babu.moger@amd.com, fustini@kernel.org,
- tglx@kernel.org, mingo@redhat.com, bp@alien8.de,
- dave.hansen@linux.intel.com, hpa@zytor.com, gshan@redhat.com,
- tan.shaopeng@jp.fujitsu.com, jic23@kernel.org, x86@kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261225091534.2823633-1-ruanjinjie@huawei.com>
- <20261225091534.2823633-5-ruanjinjie@huawei.com>
-Content-Language: en-US
-From: Ben Horgan <ben.horgan@arm.com>
-In-Reply-To: <20261225091534.2823633-5-ruanjinjie@huawei.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_095653_526212_2C1BE61F 
-X-CRM114-Status: GOOD (  27.34  )
-X-Spam-Score: -4.4 (----)
+	Thu, 31 Dec 2026 18:12:28 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 6004C60CFA;
+	Thu, 31 Dec 2026 18:12:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1870B1F000CA;
+	Thu, 31 Dec 2026 18:12:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798740747;
+	bh=sy6nOprNicoROcs9kuu5q8kLujo8IsKYL772vXT2Hr8=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=QeKOQd7LD6Z0aaf8jyf9+Tb/Esyzpwxy5aLiOWaZ0C1WVrNFXF3hyC/ff4fpNT0+T
+	 BB1FyYqctgPZHgzm743UxNTjUmP3BtvsQMjc2Qp56N/JOlzk/zZcEUK5/PANq8mogR
+	 ZxUDC9fKYSFpOO0sa0tNi9pxCnG47JSkDFFL2sU3Jr0lwOpZGhroUBMFFIhgXcloBj
+	 mtzeicXec+lSzYPomPh+xTu6+jwJ3zEL8newoQvUjjIu/GAL74LuWasESSLMMOsk3S
+	 shfLHIDSsKlPIziccUqigl3pQ/vPEvQj6mORCLski1CIZd/ezLKfBcNp+rxLvLJgu9
+	 JYbqeCD0S33EQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3FAF380820F;
+	Thu, 31 Dec 2026 18:12:26 +0000 (UTC)
+Subject: Re: [GIT PULL] Mailbox changes for v7.5
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <CABb+yY1t0BJa9OHo767XM3gegKfR9y6dj4jtcrZmHwt5_Lk64w@mail.gmail.com>
+References: <CABb+yY1t0BJa9OHo767XM3gegKfR9y6dj4jtcrZmHwt5_Lk64w@mail.gmail.com>
+X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
+X-PR-Tracked-Message-Id: <CABb+yY1t0BJa9OHo767XM3gegKfR9y6dj4jtcrZmHwt5_Lk64w@mail.gmail.com>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/jassibrar/mailbox.git tags/mailbox-v7.5
+X-PR-Tracked-Commit-Id: 378d1cd62e071d086eec9aa9a0a480d432861fcd
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: cf86e7a73ca92a2cb389b52d8234bac1f68aebf6
+Message-Id: <179874074572.4127815.10202724716261283762.pr-tracker-bot@kernel.org>
+Date: Thu, 31 Dec 2026 18:12:25 +0000
+To: Jassi Brar <jassisinghbrar@gmail.com>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, linux-arm-kernel <linux-arm-kernel@lists.infradead.org>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,210 +72,24 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Hi Jinjie,
+The pull request you sent on Wed, 30 Dec 2026 15:18:37 -0500:
 
-On 25/12/2026 09:15, Jinjie Ruan wrote:
-> The event_filter file shows and accepts the memory transactions that an
-> MBM event can track.
-> 
-> The table of transaction names and bits is defined in fs/resctrl and
-> describes x86 transactions. On MPAM, event_filter exposes these x86
-> names even though the filter implemented by MSMON_CFG_MBWU_FLT.RWBW
-> selects reads, writes, or both, and an architecture with a different
-> filter cannot expose its own options.
-> 
-> Move the table behind resctrl_arch_mbm_transactions(), keep the existing
-> transactions on x86, and provide an empty implementation on arm64.
+> git://git.kernel.org/pub/scm/linux/kernel/git/jassibrar/mailbox.git tags/mailbox-v7.5
 
-This looks to be a resctrl abi break to me. Even though the names aren't ideal I think we have to live with them. There
-is a previous discussion [1].
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/cf86e7a73ca92a2cb389b52d8234bac1f68aebf6
 
-[1] https://lore.kernel.org/lkml/e2eb67c5-13c6-4b9e-8ee8-794c24b61632@intel.com/
+Thank you!
 
-Thanks,
-
-Ben
-
-> 
-> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> ---
->  arch/x86/kernel/cpu/resctrl/monitor.c | 18 +++++++++++++++
->  drivers/resctrl/mpam_resctrl.c        |  7 ++++++
->  fs/resctrl/monitor.c                  | 33 ++++++++-------------------
->  include/linux/resctrl.h               | 21 +++++++++++++++++
->  include/linux/resctrl_types.h         |  3 ---
->  5 files changed, 55 insertions(+), 27 deletions(-)
-> 
-> diff --git a/arch/x86/kernel/cpu/resctrl/monitor.c b/arch/x86/kernel/cpu/resctrl/monitor.c
-> index 62f2abf3c1c4..48fe2a25f3dd 100644
-> --- a/arch/x86/kernel/cpu/resctrl/monitor.c
-> +++ b/arch/x86/kernel/cpu/resctrl/monitor.c
-> @@ -617,3 +617,21 @@ void resctrl_arch_mbm_cntr_assign_set_one(struct rdt_resource *r)
->  
->  	resctrl_abmc_set_one_amd(&hw_res->mbm_cntr_assign_enabled);
->  }
-> +
-> +/* Decoded values for each type of memory transaction. */
-> +static const struct resctrl_mbm_transaction mbm_transactions[] = {
-> +	{"local_reads", READS_TO_LOCAL_MEM},
-> +	{"remote_reads", READS_TO_REMOTE_MEM},
-> +	{"local_non_temporal_writes", NON_TEMP_WRITE_TO_LOCAL_MEM},
-> +	{"remote_non_temporal_writes", NON_TEMP_WRITE_TO_REMOTE_MEM},
-> +	{"local_reads_slow_memory", READS_TO_LOCAL_S_MEM},
-> +	{"remote_reads_slow_memory", READS_TO_REMOTE_S_MEM},
-> +	{"dirty_victim_writes_all", DIRTY_VICTIMS_TO_ALL_MEM},
-> +};
-> +
-> +const struct resctrl_mbm_transaction *
-> +resctrl_arch_mbm_transactions(unsigned int *num)
-> +{
-> +	*num = ARRAY_SIZE(mbm_transactions);
-> +	return mbm_transactions;
-> +}
-> diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
-> index a2ccd25c6727..6c00ebd86abb 100644
-> --- a/drivers/resctrl/mpam_resctrl.c
-> +++ b/drivers/resctrl/mpam_resctrl.c
-> @@ -48,6 +48,13 @@ static struct mpam_resctrl_res mpam_resctrl_controls[RDT_NUM_RESOURCES];
->  #define MPAM_MAX_EVENT QOS_L3_MBM_TOTAL_EVENT_ID
->  static struct mpam_resctrl_mon mpam_resctrl_counters[MPAM_MAX_EVENT + 1];
->  
-> +const struct resctrl_mbm_transaction *
-> +resctrl_arch_mbm_transactions(unsigned int *num)
-> +{
-> +	*num = 0;
-> +	return NULL;
-> +}
-> +
->  #define for_each_mpam_resctrl_mon(mon, eventid)					\
->  	for (eventid = QOS_FIRST_EVENT, mon = &mpam_resctrl_counters[eventid];	\
->  	     eventid <= MPAM_MAX_EVENT;						\
-> diff --git a/fs/resctrl/monitor.c b/fs/resctrl/monitor.c
-> index 2b5615bf488a..4cffcaf8384a 100644
-> --- a/fs/resctrl/monitor.c
-> +++ b/fs/resctrl/monitor.c
-> @@ -1079,31 +1079,11 @@ u32 resctrl_get_mon_evt_cfg(enum resctrl_event_id evtid)
->  	return mon_event_all[evtid].evt_cfg;
->  }
->  
-> -/**
-> - * struct mbm_transaction - Memory transaction an MBM event can be configured with.
-> - * @name:	Name of memory transaction (read, write ...).
-> - * @val:	The bit (eg. READS_TO_LOCAL_MEM or READS_TO_REMOTE_MEM) used to
-> - *		represent the memory transaction within an event's configuration.
-> - */
-> -struct mbm_transaction {
-> -	char	name[32];
-> -	u32	val;
-> -};
-> -
-> -/* Decoded values for each type of memory transaction. */
-> -static struct mbm_transaction mbm_transactions[NUM_MBM_TRANSACTIONS] = {
-> -	{"local_reads", READS_TO_LOCAL_MEM},
-> -	{"remote_reads", READS_TO_REMOTE_MEM},
-> -	{"local_non_temporal_writes", NON_TEMP_WRITE_TO_LOCAL_MEM},
-> -	{"remote_non_temporal_writes", NON_TEMP_WRITE_TO_REMOTE_MEM},
-> -	{"local_reads_slow_memory", READS_TO_LOCAL_S_MEM},
-> -	{"remote_reads_slow_memory", READS_TO_REMOTE_S_MEM},
-> -	{"dirty_victim_writes_all", DIRTY_VICTIMS_TO_ALL_MEM},
-> -};
-> -
->  int event_filter_show(struct kernfs_open_file *of, struct seq_file *seq, void *v)
->  {
-> +	const struct resctrl_mbm_transaction *mbm_transactions;
->  	struct mon_evt *mevt = rdt_kn_parent_priv(of->kn);
-> +	unsigned int num_mbm_transactions;
->  	struct rdt_resource *r;
->  	bool sep = false;
->  	int ret = 0, i;
-> @@ -1119,7 +1099,8 @@ int event_filter_show(struct kernfs_open_file *of, struct seq_file *seq, void *v
->  		goto out_unlock;
->  	}
->  
-> -	for (i = 0; i < NUM_MBM_TRANSACTIONS; i++) {
-> +	mbm_transactions = resctrl_arch_mbm_transactions(&num_mbm_transactions);
-> +	for (i = 0; i < num_mbm_transactions; i++) {
->  		if (mevt->evt_cfg & mbm_transactions[i].val) {
->  			if (sep)
->  				seq_putc(seq, ',');
-> @@ -1388,11 +1369,15 @@ void rdtgroup_unassign_cntrs(struct rdtgroup *rdtgrp)
->  
->  static int resctrl_parse_mem_transactions(char *tok, u32 *val)
->  {
-> +	const struct resctrl_mbm_transaction *mbm_transactions;
-> +	unsigned int num_mbm_transactions;
->  	u32 temp_val = 0;
->  	char *evt_str;
->  	bool found;
->  	int i;
->  
-> +	mbm_transactions = resctrl_arch_mbm_transactions(&num_mbm_transactions);
-> +
->  next_config:
->  	if (!tok || tok[0] == '\0') {
->  		if (!temp_val) {
-> @@ -1406,7 +1391,7 @@ static int resctrl_parse_mem_transactions(char *tok, u32 *val)
->  	/* Start processing the strings for each memory transaction type */
->  	evt_str = strim(strsep(&tok, ","));
->  	found = false;
-> -	for (i = 0; i < NUM_MBM_TRANSACTIONS; i++) {
-> +	for (i = 0; i < num_mbm_transactions; i++) {
->  		if (!strcmp(mbm_transactions[i].name, evt_str)) {
->  			temp_val |= mbm_transactions[i].val;
->  			found = true;
-> diff --git a/include/linux/resctrl.h b/include/linux/resctrl.h
-> index b6b4519a5190..eb911b2629c6 100644
-> --- a/include/linux/resctrl.h
-> +++ b/include/linux/resctrl.h
-> @@ -419,6 +419,27 @@ bool resctrl_is_mon_event_enabled(enum resctrl_event_id eventid);
->  
->  bool resctrl_arch_is_evt_configurable(enum resctrl_event_id evt);
->  
-> +/**
-> + * struct resctrl_mbm_transaction - Memory transaction an MBM event can be
-> + *				    configured with.
-> + * @name:	Name of the memory transaction.
-> + * @val:	Bit representing the memory transaction in an event's
-> + *		configuration.
-> + */
-> +struct resctrl_mbm_transaction {
-> +	const char *name;
-> +	u32 val;
-> +};
-> +
-> +/**
-> + * resctrl_arch_mbm_transactions() - Get the supported MBM transactions.
-> + * @num:	Set to the number of supported MBM transactions.
-> + *
-> + * Return: Array of the memory transactions supported by the architecture.
-> + */
-> +const struct resctrl_mbm_transaction *
-> +resctrl_arch_mbm_transactions(unsigned int *num);
-> +
->  static inline bool resctrl_is_mbm_event(enum resctrl_event_id eventid)
->  {
->  	return (eventid >= QOS_L3_MBM_TOTAL_EVENT_ID &&
-> diff --git a/include/linux/resctrl_types.h b/include/linux/resctrl_types.h
-> index e2e2cf3d9ff6..7af37aa00d0c 100644
-> --- a/include/linux/resctrl_types.h
-> +++ b/include/linux/resctrl_types.h
-> @@ -34,9 +34,6 @@
->  /* Max event bits supported */
->  #define MAX_EVT_CONFIG_BITS		GENMASK(6, 0)
->  
-> -/* Number of memory transactions that an MBM event can be configured with */
-> -#define NUM_MBM_TRANSACTIONS		7
-> -
->  /* Event IDs */
->  enum resctrl_event_id {
->  	/* Must match value of first event below */
-
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
 
