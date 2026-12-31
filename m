@@ -2,73 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4683606A683
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 18:52:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 098E8606A689
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 19:00:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QUoSJQLK;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mL3JK+HK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h1niRd7C;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgnyfEx0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
 	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=OSDH33r+uV9gf+L/FEM+OV12Fi/RH+JIwFJszPqYHaQ=; b=QUoSJQLKjVuca9
-	nztdyYrgAbbKlSqLNQP8WN1B3asTvnLXmcIAhAZwR+azbd4S6J7H0nDOoQAzxIvSx4SJQbTMZWKwV
-	NJceOdPchRqM637oMKCbtAv15P/A3Po4dwZwFWxZFQyv536hFLWjJ6ly+R07TjDmykmUY0XtdJ2Zx
-	whXIr96wPxYTCtSauRTANGcteQ1KjvvfhXg0+TCe2oUAb1MAb/QBKlOI/hAkPTcQxXF7jQQk6VJNZ
-	SsAyGWMkIuE7Ptk8Zfmm5mcAiTjgBG4B6VEMHcZ5+iaa14UerWiK4saaxqO9gB8Pc60zLusWwJALo
-	ENcpUKEQa8/Cqrt/5Dow==;
+	List-Owner; bh=QOjg/xM/y636RyIevPtZz3n8mgotrJf1IsbW2EdP+OM=; b=h1niRd7CCT3yDT
+	uXGIP3JLvTi/Y4TuWRmbI2f0hdUDfu61Gjezzj57Ku2Lq8za5fKyXUA3AzY1jBYjCYyjDkbgjui8m
+	dwI7sgq5/qsxAiqzBr5OXUdSrintuh8plcTGd/KELGfffFuabg9qAdUj7zc4CP6YuF3oGm1vB62m/
+	yMs13F/tWfq/p5mN/YpNzLrID1xHjJ04uDvb2iOT77xA/v2m8/CZpHor+g2iv5gkeGTGmh9ZjBpPL
+	HT+nKqf9+r6EplodqQnq8AOee4/8lfKiLwIFqohiW8mJma0jPYQTxyrCDbQX3iK/9WTG0/drbG0xZ
+	Ut1Xe9joF0NuuGsKGWfw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjLGQ-00000000QMW-3y5U;
-	Thu, 31 Dec 2026 18:52:38 +0000
+	id 1xjLNy-00000000R6Q-2ZIG;
+	Thu, 31 Dec 2026 19:00:26 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjLGQ-00000000QMK-0Gdn
+	id 1xjLNx-00000000R68-1wh4
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 31 Dec 2026 18:52:38 +0000
+	Thu, 31 Dec 2026 19:00:25 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3379743B59;
-	Thu, 31 Dec 2026 18:52:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9D111F000C4;
-	Thu, 31 Dec 2026 18:52:26 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id BB2BC40789;
+	Thu, 31 Dec 2026 19:00:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26BE61F000CA;
+	Thu, 31 Dec 2026 19:00:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798743157;
-	bh=OSDH33r+uV9gf+L/FEM+OV12Fi/RH+JIwFJszPqYHaQ=;
+	s=k20260515; t=1798743624;
+	bh=QOjg/xM/y636RyIevPtZz3n8mgotrJf1IsbW2EdP+OM=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=mL3JK+HKcsbnMhS+GRS173fKuX3qXNtMV6J2oqiNMF6T129gkymMG0K8ctqIlASO/
-	 jO+vWsze2anN752a+s7Ho2hP2/Q9IHIFjM2nFYuKR+Qs9bd+kaOFsBQMX2qO3FWsu3
-	 zVrQQrPYIoXWUK+OSfymhpTTBoGAveEE3Auot5g3YxP97BqHd0qQRXqddCMF0wdXGF
-	 EyDljLE6mjFEerSrAREAGhGwsDB3koIhaSZsHIGM0ApRazNv/wt5GFA3hM2HntFAPB
-	 ZOgSS2v5WSWBWa68ScsKzwnIhwqg3gq86VEzPKPrLo7e2971lqmjsKPui15L1hHkK7
-	 jK8aO9HpyDfhQ==
-Date: Thu, 31 Dec 2026 18:52:21 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Olivier Moysan <olivier.moysan@foss.st.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>, Stephen Boyd
- <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet
- <jbrunet+clk@baylibre.com>, Philipp Zabel <p.zabel@pengutronix.de>, Sumit
- Semwal <sumit.semwal@linaro.org>, Christian =?UTF-8?B?S8O2bmln?=
- <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, Arnaud
- Pouliquen <arnaud.pouliquen@foss.st.com>, "Liam Girdwood"
- <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, "Jaroslav Kysela"
- <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- <linux-iio@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
- <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
- <linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>,
- <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
- <linaro-mm-sig@lists.linaro.org>, <linux-sound@vger.kernel.org>
-Subject: Re: [PATCH v3 02/12] iio: adc: stm32-mdf: add core registration
-Message-ID: <20261231185221.62291b3b@jic23-hlaptop>
-In-Reply-To: <20261215-upstream_mdf_v2-v3-2-62589170d6fd@foss.st.com>
-References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
-	<20261215-upstream_mdf_v2-v3-2-62589170d6fd@foss.st.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	b=DgnyfEx01NUjLJXdi6kTOzC0sG1kfaDFxpbMJmJOpT4/XRU5mPIz0bSwrQwgbDg8q
+	 FiFxQH5S7s9uswNAzXq57Utw3Lsj/soGUGsHzv3XyN+9SDmdsQAGmaGLoHnT83xzqf
+	 9T27V7Ijor5lPFEE0mTUg0xbnA82IRrLgV5lh2+8zsebNveshuhHvH4GikQmqXfu/5
+	 ahWnzC8gYTXeV/ToqfTg53cHrujXoMmlYpIOXpChRL6uU1urLx1NN7CtcxUI09NhgM
+	 usi9OcUokPmPdtnPSiF+sCtBWF2jcGgsvEpcqwAeJND+I3kv0yXzc3rZVvH/jYa+gv
+	 y2ERDUQoPvx2g==
+Date: Thu, 31 Dec 2026 11:00:23 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Conley Lee <conleylee@foxmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec
+ <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, Rob
+ Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor
+ Dooley <conor+dt@kernel.org>, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+ devicetree@vger.kernel.org, Corentin Labbe <clabbe.montjoie@gmail.com>
+Subject: Re: [PATCH] net: sun4i-emac: add TX DMA support
+Message-ID: <20261231110023.06772667@kernel.org>
+In-Reply-To: <tencent_32965FD37C812A1B82C7C4BB70816129C706@qq.com>
+References: <tencent_32965FD37C812A1B82C7C4BB70816129C706@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
@@ -83,285 +72,19 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 15 Dec 2026 18:38:07 +0100
-Olivier Moysan <olivier.moysan@foss.st.com> wrote:
+On Tue, 29 Dec 2026 18:32:07 +0800 Conley Lee wrote:
+> Add TX DMA support to the Allwinner sun4i EMAC driver and enable the
+> RX/TX dedicated DMA channels in the sun4i-a10 device tree.
 
-> The STM32 multifunction digital filter (MDF) shares its register bank,
-> kernel clock and power resources between serial interfaces and digital
-> filters. Add a core driver to manage these common resources on STM32MP2.
-> 
-> Check the number of filter actually supported from identification
-> registers.
-> 
-> Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
-Seems like this is going to remain in flux whilst dt bindings settle down.
-So just a quick review for stuff that jumped out at me.
-
-Thanks,
-
-Jonathan
-
-> diff --git a/drivers/iio/adc/stm32-mdf-core.c b/drivers/iio/adc/stm32-mdf-core.c
-> new file mode 100644
-> index 000000000000..3a66a86f0aef
-> --- /dev/null
-> +++ b/drivers/iio/adc/stm32-mdf-core.c
-
-> +#include <linux/types.h>
-
-> +
-> +/*
-
-Smells like kernel doc so why not
-/** ?
-
-Then the scripts will shout at you if you is documenting something new.
-
-> + * struct stm32_mdf_priv - STM32 MDF private data
-> + * @mdf: mdf common data
-> + * @dev: MDF core device
-> + * @regmap: regmap for register read/write
-> + * @kclk: mdf kernel clock handle
-> + * @kclk_rate_hz: kernel clock rate at probe, in Hz
-> + * @n_active_ch: number of active channels
-> + * @state_lock: serialize channel startup and shutdown
-> + * @lock: lock to manage common resources
-> + */
-> +struct stm32_mdf_priv {
-> +	struct stm32_mdf mdf;
-> +	struct device *dev;
-> +	struct regmap *regmap;
-> +	struct clk *kclk;
-> +	unsigned long kclk_rate_hz;
-> +	int n_active_ch;
-> +	struct mutex state_lock; /* Protect channel startup and shutdown */
-> +	spinlock_t lock; /* Manage common resources race conditions */
-> +};
-
-> +/**
-> + * stm32_mdf_core_start_mdf() - Start the MDF clock generator
-> + * @mdf: MDF instance
-> + *
-> + * Enable the MDF clocks on first active channel. The kernel clock rate is made exclusive while
-> + * channels are active.
-> + *
-> + * Return: 0 on success, or a negative error code on failure.
-> + */
-> +int stm32_mdf_core_start_mdf(struct stm32_mdf *mdf)
-> +{
-> +	struct stm32_mdf_priv *priv = to_stm32_mdf_priv(mdf);
-> +	struct device *dev = priv->dev;
-> +	unsigned int val;
-> +	int ret;
-> +
-> +	guard(mutex)(&priv->state_lock);
-
-See cleanup.h. Mixing stuff form there with gotos is not a good plan.
-This is probably fine in practice, but Linus has made it very clear he
-considers mixing the two to be bad practice.  In this case, just do
-it the old fashioned way.
-
-> +	if (++priv->n_active_ch == 1) {
-> +		ret = pm_runtime_resume_and_get(dev);
-> +		if (ret < 0)
-> +			goto err;
-> +
-> +		/* Enable PROCDIV and CCKDIV clock dividers */
-> +		ret = regmap_set_bits(priv->regmap, MDF_CKGCR_REG, MDF_CKG_CKGDEN);
-> +		if (ret < 0)
-> +			goto pm_put;
-> +
-> +		/* Read the live CKGACTIVE bit without changing the cached configuration. */
-> +		ret = regmap_read_bypassed(priv->regmap, MDF_CKGCR_REG, &val);
-> +		if (ret)
-> +			goto disable_ckg;
-> +		if (!(val & MDF_CKG_ACTIVE)) {
-> +			ret = -EINVAL;
-> +			dev_err(dev, "MDF clock not active\n");
-> +			goto disable_ckg;
-> +		}
-> +
-> +		ret = clk_rate_exclusive_get(priv->kclk);
-> +		if (ret)
-> +			goto disable_ckg;
-> +	}
-> +
-> +	return 0;
-> +
-> +disable_ckg:
-> +	regmap_clear_bits(priv->regmap, MDF_CKGCR_REG, MDF_CKG_CKGDEN);
-> +pm_put:
-> +	pm_runtime_put_sync(dev);
-> +err:
-> +	priv->n_active_ch--;
-> +
-> +	return ret;
-> +}
-> +EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_core_start_mdf, "stm32-mdf-adc");
-
-> +static int stm32_mdf_core_probe(struct platform_device *pdev)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +	struct stm32_mdf_priv *priv;
-> +	void __iomem *base;
-> +	int ret;
-> +
-> +	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
-
-devm_kzalloc_obj() is now used tree wide for this sort of thing.
-
-> +	if (!priv)
-> +		return -ENOMEM;
-> +	priv->dev = dev;
-> +	mutex_init(&priv->state_lock);
-
-devm_mutex_init() appropriate?  Small gain in debugging but if it is easy to
-do it's a nice to have.
-
-> +	spin_lock_init(&priv->lock);
-> +
-> +	base = devm_platform_ioremap_resource(pdev, 0);
-> +	if (IS_ERR(base))
-> +		return PTR_ERR(base);
-> +
-> +	priv->kclk = devm_clk_get(dev, NULL);
-> +	if (IS_ERR(priv->kclk))
-> +		return dev_err_probe(dev, PTR_ERR(priv->kclk), "Failed to get kernel clock\n");
-> +	priv->mdf.kclk = priv->kclk;
-
-Perhaps a comment to justify the two copies?
-
-> +
-> +	ret = stm32_mdf_core_reset(dev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	priv->regmap = stm32_mdf_regmap_init(dev, priv->kclk, base, &stm32_mdf_regmap_cfg);
-> +	if (IS_ERR(priv->regmap))
-> +		return dev_err_probe(dev, PTR_ERR(priv->regmap), "Regmap init error\n");
-> +
-> +	ret = stm32_mdf_core_identification(pdev, priv);
-> +	if (ret)
-> +		return ret;
-> +
-> +	priv->kclk_rate_hz = clk_get_rate(priv->kclk);
-> +
-> +	INIT_LIST_HEAD(&priv->mdf.filter_list);
-> +
-> +	platform_set_drvdata(pdev, &priv->mdf);
-> +
-> +	pm_runtime_get_noresume(dev);
-
-Why do we need this? If we exit with device set_active() and no reference held
-I think the core turns us off anyway (it definitely does when autosuspend is
-in use, but I think it was more general last time I checked).
-
-Is it just so we can balance with the calls in remove, or do we need
-an elevated reference count for some reason?  Could something else trigger
-a suspend otherwise?
-
-> +	pm_runtime_set_active(dev);
-> +	pm_runtime_enable(dev);
-> +
-> +	ret = of_platform_populate(dev_of_node(dev), NULL, NULL, dev);
-> +	if (ret)
-> +		goto pm_put;
-> +
-> +	pm_runtime_put(dev);
-> +
-> +	return 0;
-> +
-> +pm_put:
-> +	pm_runtime_disable(dev);
-> +	pm_runtime_set_suspended(dev);
-> +	pm_runtime_put_noidle(dev);
-> +
-> +	return ret;
-> +}
-> +
-> +static void stm32_mdf_core_remove(struct platform_device *pdev)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +
-> +	pm_runtime_get_sync(dev);
-> +	of_platform_depopulate(dev);
-> +	pm_runtime_disable(dev);
-> +	pm_runtime_set_suspended(dev);
-
-I'm curious that we claim it's suspended, but nothing in here current
-turns anything off.  Maybe that's in later patches?  
-
-> +	pm_runtime_put_noidle(dev);
-> +}
-> +
-> +static int stm32_mdf_core_suspend(struct device *dev)
-> +{
-> +	struct stm32_mdf *mdf = dev_get_drvdata(dev);
-> +	struct stm32_mdf_priv *priv = to_stm32_mdf_priv(mdf);
-> +	int ret;
-> +
-> +	ret = pm_runtime_force_suspend(dev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = pinctrl_pm_select_sleep_state(dev);
-
-Could we do this after the regcache calls?
-if possible I'd prefer to see the suspend and resume being mirror images
-of each other.  Until that cache_only() in theory writes can still occur
-and I have no idea if that is safe in sleep state.  So I'd kind of
-expect flipping to cache only to be before this anyway. 
-
-> +	if (ret) {
-> +		pm_runtime_force_resume(dev);
-> +		return ret;
-> +	}
-> +
-> +	regcache_cache_only(priv->regmap, true);
-> +	regcache_mark_dirty(priv->regmap);
-> +
-> +	/* Leave the clock prepared for the lifetime of the core regmap. */
-> +	return 0;
-> +}
-> +
-> +static int stm32_mdf_core_resume(struct device *dev)
-> +{
-> +	struct stm32_mdf *mdf = dev_get_drvdata(dev);
-> +	struct stm32_mdf_priv *priv = to_stm32_mdf_priv(mdf);
-> +	int ret;
-> +
-> +	ret = pinctrl_pm_select_default_state(dev);
-> +	if (ret) {
-> +		dev_err(dev, "Failed to set pins default state: %d\n", ret);
-> +		goto out_runtime;
-> +	}
-> +
-> +	regcache_cache_only(priv->regmap, false);
-> +	ret = regcache_sync(priv->regmap);
-> +	if (ret) {
-> +		dev_err(dev, "Failed to sync cache: %d\n", ret);
-> +		goto err_cache;
-> +	}
-> +
-> +	return pm_runtime_force_resume(dev);
-> +
-> +err_cache:
-> +	regcache_cache_only(priv->regmap, true);
-> +	regcache_mark_dirty(priv->regmap);
-> +	pinctrl_pm_select_sleep_state(dev);
-> +out_runtime:
-> +	pm_runtime_force_resume(dev);
-> +
-> +	return ret;
-> +}
-
-
+net-next is closed. And this submission needs to be chopped up into 
+multiple patches. Please do that and try again in ~a week.
+-- 
+pw-bot: defer
 
