@@ -2,109 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09113606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 09:10:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B5DB606A6AD
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 09:12:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=N+PuTmvJ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dNHN/fsr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YFaejpfK;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Xj4Ijeu2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=7+1n6gaOT3PQxVQcOBBgmca8QDeG9k9LjpQAvxtHUwU=; b=N+PuTmvJdPSYNgR+etA9FhO5K/
-	yvYU5VvntgBBclv/+BHcoSphhywtCcMZqlBsYvOTQXS3PAu/1z1v1HYf42LW9m5gOPOylAJbkloT6
-	u1YmEgp452i+zJ26iYZSM40tr43wx7QxOfA3mm3OjMXBzXLVnqzBLohoPGIYbYi21o3tLir8kOsr0
-	C8mC5YmOpvCHLVNCNTz2MWDj6aynoa7Iq0DzI+o9//EDO4hX1a8t/7D5rft1sR+9g5YyLj/JSv4RC
-	o0Dj6b98j0aTcpUQk70MDy7CDsi9lBTAuR+NJ/9sTfUUGNQet5aZbYj4H740duXgXxpeosfVR4RDg
-	tP6Fo9EA==;
+	bh=ZabCYEWHUsQ7QKXaR6GEsbJobL2dMyrRJy5CcJn3rEw=; b=YFaejpfKp5XeCdZLPE1YoWK54Q
+	Pc/8vPpM1a5G3htuIPxbwKMCOWMbKF6FuspAsQasBhSTPS/P9j93jclRPRo0Z7k4Ks9xC1usWb7Y2
+	KrQeZrLLTxQS82Y/Hbd0cljHl9qDZDWrChyNf/aXSGWHO2VJZFyzwqWMtsHcuNxry6vHe+YGDyW3l
+	pkxaHrweko3HKWmrtN5FRUXUIbh6mJ0aS2lyH2+RSJDQbUSGe2tQ8jkoQxYtVhoM/dNB4YxX/2Uif
+	cYdQjYLn/XgBNo9nc5HwFYYAX1pSUq65ikTYg2hV0TheVGBBnvpZ7QvLH3hPPuahH/kyQK06Q+RPw
+	5ZtOnfCg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjCAi-0000000763P-30F4;
-	Thu, 31 Dec 2026 09:10:08 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xjCCR-000000076LZ-4AaK;
+	Thu, 31 Dec 2026 09:11:55 +0000
+Received: from [213.167.242.64] (helo=perceval.ideasonboard.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjCAY-000000075yL-0OoO;
-	Thu, 31 Dec 2026 09:09:58 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1C4A06128C;
-	Thu, 31 Dec 2026 09:09:57 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798708196;
-	b=PDdvyKiuqPUefAYKZkS3l5/tyhoD/yRpKDS1H+6xk4sQlRASwaCfTb6P+zncf+/U+CwB
-	 Vzuxj6izmE2ZMAVSzUm6sqp1qYFT+hNDrjV1m4okzJ9I78qo0fPnGU8SsKinVr0A6/2dG
-	 vTaAtlPRAQ8e/N+Ed/cm5vaHWXhhVHkzDVKZP79rNqn0G+s4crAlVJDA1hmnbqGERj4Vm
-	 MMDE4vw6nJcZsmw8MfTRfH8OE2z//F5Ah+KC/4vLQoAGjHS2ne8OFChs1f5iTXo/INnof
-	 Ka1G1/W9jkv1sjxSLAMibiUe5UhP5OACMWZEkz2iB2CKSKE4ei2n58nzzUCtpEzQmQw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798708196;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7+1n6gaOT3PQxVQcOBBgmca8QDeG9k9LjpQAvxtHUwU=;
-	b=OTCtEVfKCsCbN7/Lz8pkqlOuNMq6uX2Kmw0HVQIY8coJ/bmQGCAoxLSCPkAolRPEXBaJ
-	 C3/S+kDhDd010do4hLxpQ8JBKPAA9Yzl1EdKer1wlltas/iRsZjihTjSlJniFJBsFa9L0
-	 89/ag0UriVN5fr7HAaotE47CPH+NdvVM1oCGTY5nADpjgrUzLAijpuaJIox8KiGE8Fuk4
-	 vR8GZ8ZmJeXyKiVTYVppuZtETEnLkXysxwqooWQCJy+cf3/W2WpM9TY2d9o+6PhdFUnyf
-	 PbwAvFBhu1ZUfA4BcWrHgCoKdYGgArQl3MUSdQN0K8QVQwcR92Z1ahLROZyj3jt/Cfw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4363F1F000DC;
-	Thu, 31 Dec 2026 09:09:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798708196;
-	bh=7+1n6gaOT3PQxVQcOBBgmca8QDeG9k9LjpQAvxtHUwU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dNHN/fsri7NCOXpXEq/Caq02hTeLVWVWV5K+oFFf4tY4s1bmqD8DTaEIwAae7SAL2
-	 ynpt85GbKphyn8U3U9fulRVaN7S9Ray59izaGmURC768aQZUeAeELIR+SmP+UQSw9v
-	 HjfEPKah9F5Gpho6119Ttbg8VBWmji1LqDJ8Hm2tGkJcsKbaYxs9LrWcU8sy7SmxFs
-	 2JrC7KkPrD3TUYuBJwZ01YOttSw/WxhHdtD24EBKp0oQTFXKIrrhJYWYahcPWq+KD0
-	 aQuCgj+BZIPJHsDyepyrzsaOAa8Vi90vUEZXeU6DSbbwPTY5l1e6IW9sYOxP4vpVdd
-	 Xt0tqx5IidU6w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C1F9358E04;
-	Thu, 31 Dec 2026 09:09:55 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Thu, 31 Dec 2026 09:09:53 +0000
-Subject: [PATCH net 1/2] net: dsa: mt7530: select the token bucket mode on
- MT7531
+	id 1xjCCP-000000076Kt-3hE8;
+	Thu, 31 Dec 2026 09:11:55 +0000
+Received: from ideasonboard.com (unknown [93.65.100.155])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 0262A593;
+	Thu, 31 Dec 2026 10:08:40 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1798708121;
+	bh=KC88Zaslc6NRtQJtOsYUxXiISUvzQ/nzlf7D9PrFzRk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Xj4Ijeu27/PCDo37LpGkvLKvXasK1X740xtQbGHAX3BxFGTvj6OhQV3lJ56z7Umwt
+	 7ZLJZrgiEDcaNZ6DelcF1aayFzmZgge2GYMj9X8W6TyaL1+P9UvndMabsnB7O9VLI5
+	 tTHQgz/a6KxA4DFghVCXdeu+cgvH5PdE+F34LgFE=
+Date: Thu, 31 Dec 2026 10:11:38 +0100
+From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+To: Daniel Scally <dan.scally@ideasonboard.com>
+Cc: Tomasz Figa <tfiga@chromium.org>, 
+	Marek Szyprowski <m.szyprowski@samsung.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Dafna Hirschfeld <dafna@fastmail.com>, Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+	Heiko Stuebner <heiko@sntech.de>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 03/16] media: v4l2-async: Add devlinks between
+ notifier and async subdevices
+Message-ID: <azYVYe8Lnp_2vGx7@zed>
+References: <20261217-rkisp1-suspend-and-resume-v2-0-bcabd822c335@ideasonboard.com>
+ <20261217-rkisp1-suspend-and-resume-v2-3-bcabd822c335@ideasonboard.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-mt7530-tbf-net-v1-1-782ad4fb1fc8@gmail.com>
-References: <20261231-mt7530-tbf-net-v1-0-782ad4fb1fc8@gmail.com>
-In-Reply-To: <20261231-mt7530-tbf-net-v1-0-782ad4fb1fc8@gmail.com>
-To: "Chester A. Unal" <chester.a.unal@arinc9.com>, 
- Daniel Golle <daniel@makrotopia.org>, Andrew Lunn <andrew@lunn.ch>, 
- Vladimir Oltean <olteanv@gmail.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Russell King <linux@armlinux.org.uk>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Gleb Pesin <dormancygrace@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798708194; l=3200;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=ojJ2reQa0bx2SP1N7QJ2e0gW3Z4ELPdZU9UvDU3I3sc=;
- b=MG9vNEprVOaKNBEtpM8AmDfyK+cwCV2RUSflB7BcRMtX7AYMYWzYsnrBy5FLJFeQV7+NDI7BG
- b9Xp4xrYAyrDLBlwyu2ahuorBvkbWIX05f8wUD8dVkv8sv/I8YJHM+1
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261217-rkisp1-suspend-and-resume-v2-3-bcabd822c335@ideasonboard.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261231_011154_102827_ECF19BB5 
+X-CRM114-Status: GOOD (  39.90  )
+X-Spam-Score: -1.3 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,93 +70,220 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: dormancygrace@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+Hi Dan
 
-The TBF offload programs the egress rate limit register with the
-token bucket mode bit of MT7530, bit 7. MT7531 selects the mode with
-bit 14, and without it the port shapes to a rate that does not depend
-on the configured one.
+On Thu, Dec 17, 2026 at 09:41:27PM +0000, Daniel Scally wrote:
+> When we suspend devices with a live stream running the ordering of
+> the Power Management .suspend() and .resume() callbacks is important.
+> We expect that the 'main' driver will stop the stream in its own
+> .suspend() and restart it in .resume(), which means that it needs to
+> be first to stop and last to start to ensure that the other devices
+> in the pipeline are fully available when those callbacks run.
+>
 
-Set bit 14 instead of bit 7 on MT7531 and on the switch of MT7988.
-The MediaTek switch utility builds the value this way for both.
+Am I correct that you envision a system suspend/resume cycle to go
+through a chaining of enable/disable_streams() calls from the "main"
+driver down to the leaves (the sensor in this case).
 
-Tested on a ZBT-Z8102AX (MT7981B with MT7531AE) with iperf3 through
-lan1 at 1 Gbit/s, on net/main with and without this patch.
-UDP is 1400 byte datagrams offered at 600 Mbit/s, rates in Mbit/s:
+In other words, we don't expect each driver in the pipeline to
+register its own system suspend/resume handler but rather only the
+"main" driver to do that and a suspend/resume it triggers a call chain
+of disable/enable_streams respectively ?
 
-             before                    after
-  tbf rate   register     TCP    UDP   register     TCP    UDP
-  none       0x00000000   578    596   0x00000000   650    595
-  50mbit     0x061a828f   13.4   13.7  0x061ac20f   46.7   47.7
-  100mbit    0x0c35828f   13.4   13.7  0x0c35c20f   93.5   95.4
-  deleted    0x0000078f   582          0x0000470f   622
+If that's the case then I see why it is convenient: you don't need to
+convert any other driver in the pipeline as long as all of them
+correctly runtime suspend/resume in their disable/enable_streams
+callbacks.
 
-The TCP rate without a limit is bound by the CPU and varies between
-runs. More rates were measured with the patch on top of 52ea7895c5:
+if that's the case, and you only have the "main" driver that registers
+a system suspend/resume handler, and the pipeline streamoff/streamon
+is handled by chaining disable/enable_streams calls, what do you need
+a device link for ?
 
-  tbf rate   register     TCP    UDP
-  1mbit      0x001fc70f   0.94   0.96
-  20mbit     0x0271c20f   18.9   19.1
-  500mbit    0x3d09c20f   471    476
+> To facilitate this, add device links between the async subdevices and
+> their associated notifier immediately before calling .complete(). The
+> new V4L2_DEVICE_FL_IS_CONSUMER flag is checked, and in that case the
+> consumer and supplier of the device link are reversed.
+>
+> Signed-off-by: Daniel Scally <dan.scally@ideasonboard.com>
+> ---
+> Changes in v2:
+>
+> 	- Corrected the parameter to the recursive function call in
+> 	  v4l2_async_nf_remove_device_links()
+> 	- Don't try to create links where the supplier and consumer
+> 	  device are the same
+> 	- Added DL_FLAG_STATELESS and DL_FLAG_PM_RUNTIME
 
-The rates are those of the payload. With the headers, the FCS, the
-preamble and the inter-frame gap, 100mbit comes to about 99.8 Mbit/s
-on the wire, both for 1400 byte and for 158 byte datagrams.
+As media devices such as csi-2 receivers and sensors that compose the
+media pipeline do not need special actions for system suspend/resume we
+only handle their runtime suspend/resume states.
 
-MT7988 is changed on the strength of the vendor utility alone and was
-not run. The value written on MT7530, MT7621, EN7581, AN7583 and
-EN7528 stays as it was; none of these was run either.
+Given that we expect runtime suspend/resume of the peripheral to
+happen in disable/enable_streams, and the main driver propagate those
+calls along the pipeline at system suspend/resume time, what do you
+DL_FLAG_PM_RUNTIME for ?
 
-Claude (Fable 5.2) assisted with the analysis and the changelog.
-
-Fixes: 2e570cd187e3 ("net: dsa: mt7530: Add TBF qdisc offload support")
-Cc: Lorenzo Bianconi <lorenzo@kernel.org>
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
----
- drivers/net/dsa/mt7530.c | 3 +++
- drivers/net/dsa/mt7530.h | 2 ++
- 2 files changed, 5 insertions(+)
-
-diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
-index 75a5fbfe2ca2..07c4751566d9 100644
---- a/drivers/net/dsa/mt7530.c
-+++ b/drivers/net/dsa/mt7530.c
-@@ -3358,6 +3358,9 @@ static int mt753x_tc_setup_qdisc_tbf(struct dsa_switch *ds, int port,
- 		      FIELD_PREP(ERLCR_EXP_MASK, tick) |
- 		      ERLCR_TBF_MODE_MASK |
- 		      FIELD_PREP(ERLCR_MANT_MASK, 0xf);
-+		/* MT7531 selects the token bucket with another bit. */
-+		if (priv->id == ID_MT7531 || priv->id == ID_MT7988)
-+			val ^= ERLCR_TBF_MODE_MASK | MT7531_ERLCR_TBF_MODE;
- 		regmap_write(priv->regmap, MT753X_ERLCR_P(port), val);
- 		break;
- 	}
-diff --git a/drivers/net/dsa/mt7530.h b/drivers/net/dsa/mt7530.h
-index 2bbbe617b52e..fd87a15e216a 100644
---- a/drivers/net/dsa/mt7530.h
-+++ b/drivers/net/dsa/mt7530.h
-@@ -260,6 +260,8 @@ enum mt7530_vlan_egress_attr {
- #define MT753X_ERLCR_P(x)		(0x1040 + ((x) * 0x100))
- #define  ERLCR_CIR_MASK			GENMASK(31, 16)
- #define  ERLCR_EN_MASK			BIT(15)
-+/* Token bucket mode of MT7531 and of the MT7988 switch */
-+#define  MT7531_ERLCR_TBF_MODE		BIT(14)
- #define  ERLCR_EXP_MASK			GENMASK(11, 8)
- #define  ERLCR_TBF_MODE_MASK		BIT(7)
- #define  ERLCR_MANT_MASK		GENMASK(6, 0)
-
--- 
-2.53.0
-
-
+> ---
+>  drivers/media/v4l2-core/v4l2-async.c | 112 +++++++++++++++++++++++++++++++++++
+>  1 file changed, 112 insertions(+)
+>
+> diff --git a/drivers/media/v4l2-core/v4l2-async.c b/drivers/media/v4l2-core/v4l2-async.c
+> index 460bf3dbbb88264fa63e3808d323d26861c873f5..96ff9603b823aa2627a77158f5d503d36b8f9337 100644
+> --- a/drivers/media/v4l2-core/v4l2-async.c
+> +++ b/drivers/media/v4l2-core/v4l2-async.c
+> @@ -273,6 +273,112 @@ v4l2_async_nf_can_complete(struct v4l2_async_notifier *notifier)
+>  	return true;
+>  }
+>
+> +static void v4l2_async_nf_remove_device_links(struct v4l2_async_notifier *notifier)
+> +{
+> +	struct v4l2_async_connection *asc;
+> +
+> +	list_for_each_entry(asc, &notifier->done_list, asc_entry) {
+> +		struct v4l2_async_notifier *subdev_notifier =
+> +			v4l2_async_find_subdev_notifier(asc->sd);
+> +		struct device *consumer, *supplier;
+> +		struct v4l2_device *v4l2_dev;
+> +
+> +		v4l2_dev = v4l2_async_nf_find_v4l2_dev(notifier);
+> +
+> +		if (v4l2_dev->flags & V4L2_DEVICE_FL_IS_CONSUMER) {
+> +			consumer = asc->sd->dev;
+> +			supplier = notifier_dev(notifier);
+> +		} else {
+> +			consumer = notifier_dev(notifier);
+> +			supplier = asc->sd->dev;
+> +		}
+> +
+> +		device_link_remove(consumer, supplier);
+> +
+> +		if (subdev_notifier)
+> +			v4l2_async_nf_remove_device_links(subdev_notifier);
+> +	}
+> +}
+> +
+> +static int __v4l2_async_nf_create_device_links(struct v4l2_async_notifier *notifier)
+> +{
+> +	struct v4l2_async_connection *asc;
+> +	struct device_link *link;
+> +	int ret;
+> +
+> +	list_for_each_entry(asc, &notifier->done_list, asc_entry) {
+> +		struct v4l2_async_notifier *subdev_notifier =
+> +			v4l2_async_find_subdev_notifier(asc->sd);
+> +		struct device *consumer, *supplier;
+> +		struct v4l2_device *v4l2_dev;
+> +
+> +		if (asc->match.type != V4L2_ASYNC_MATCH_TYPE_FWNODE)
+> +			continue;
+> +
+> +		/*
+> +		 * The following two checks shouldn't be possible, but better
+> +		 * safe than oopsing.
+> +		 */
+> +		if (!asc->sd) {
+> +			dev_err(notifier_dev(notifier),
+> +				"async connection with null sd\n");
+> +			return -EINVAL;
+> +		}
+> +
+> +		if (!asc->sd->dev) {
+> +			dev_err(notifier_dev(notifier),
+> +				"async connection with null device\n");
+> +			return -EINVAL;
+> +		}
+> +
+> +		v4l2_dev = v4l2_async_nf_find_v4l2_dev(notifier);
+> +
+> +		if (v4l2_dev->flags & V4L2_DEVICE_FL_IS_CONSUMER) {
+> +			consumer = asc->sd->dev;
+> +			supplier = notifier_dev(notifier);
+> +		} else {
+> +			consumer = notifier_dev(notifier);
+> +			supplier = asc->sd->dev;
+> +		}
+> +
+> +		/* An odd situation, but one observed in the wild */
+> +		if (consumer == supplier)
+> +			continue;
+> +
+> +		link = device_link_add(consumer, supplier,
+> +				       DL_FLAG_STATELESS | DL_FLAG_PM_RUNTIME);
+> +		if (!link)
+> +			return -EINVAL;
+> +
+> +		if (subdev_notifier) {
+> +			ret = __v4l2_async_nf_create_device_links(subdev_notifier);
+> +			if (ret) {
+> +				device_link_del(link);
+> +				return ret;
+> +			}
+> +		}
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +static int v4l2_async_nf_create_device_links(struct v4l2_async_notifier *notifier)
+> +{
+> +	int ret;
+> +
+> +	if (!notifier->v4l2_dev) {
+> +		dev_err(notifier_dev(notifier),
+> +			"v4l2-async: tried to create devlinks for sub-notifier\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	ret = __v4l2_async_nf_create_device_links(notifier);
+> +	if (ret)
+> +		v4l2_async_nf_remove_device_links(notifier);
+> +
+> +	return ret;
+> +}
+> +
+>  /*
+>   * Complete the master notifier if possible. This is done when all async
+>   * sub-devices have been bound; v4l2_device is also available then.
+> @@ -281,6 +387,7 @@ static int
+>  v4l2_async_nf_try_complete(struct v4l2_async_notifier *notifier)
+>  {
+>  	struct v4l2_async_notifier *__notifier = notifier;
+> +	int ret;
+>
+>  	/* Quick check whether there are still more sub-devices here. */
+>  	if (!list_empty(&notifier->waiting_list))
+> @@ -305,6 +412,10 @@ v4l2_async_nf_try_complete(struct v4l2_async_notifier *notifier)
+>  	if (!v4l2_async_nf_can_complete(notifier))
+>  		return 0;
+>
+> +	ret = v4l2_async_nf_create_device_links(notifier);
+> +	if (ret)
+> +		return ret;
+> +
+>  	dev_dbg(notifier_dev(__notifier), "v4l2-async: complete\n");
+>
+>  	return v4l2_async_nf_call_complete(notifier);
+> @@ -494,6 +605,7 @@ v4l2_async_nf_unbind_all_subdevs(struct v4l2_async_notifier *notifier)
+>  		if (subdev_notifier)
+>  			v4l2_async_nf_unbind_all_subdevs(subdev_notifier);
+>
+> +		device_link_remove(notifier_dev(notifier), asc->sd->dev);
+>  		v4l2_async_unbind_subdev_one(notifier, asc);
+>  	}
+>
+>
+> --
+> 2.43.0
+>
+>
 
