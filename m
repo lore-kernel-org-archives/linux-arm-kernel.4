@@ -2,104 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BEDE606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 10:03:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C51606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 10:03:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u2gebyrS;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=cDwH/otQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u94CQLMq;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Up8ra8O9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=xgls1Bzrn6RDLa9advsz9Yq5ZVGmd7YOKuL+tMkhn6A=; b=u2gebyrSq06G3XeI5O6UUPTlH3
-	CYTGKKDb0F9OUFdMe1dKlKdTuw/80IGmeron3uGmxDfPUZQUmozQ+Wv9qpcHd1D0OLufFj9C9gkV1
-	S29ugbGGsQaxbf6XdMnq7SzvDiog7FfF/YN7EF92GjU8cF5JYbE3sSqdc+Y2mP+KYDnNAZp90ce4P
-	3m579SnP+UfJUIZVJp7MkG35Jq8i5oXPvEiPRQAAJ0f5+bku4a2FRw7+gVYSdZ+rdoo/UQWYxVMCU
-	RKaDmf/cYktdh6We4oYgbdojkNgj70UKnFYwCZw1cSfhqQUudsK81hxgMSE1ypfX8i73K7xT/Zmzb
-	juv4C/8A==;
+	bh=whIZnf206Q4FhlR7IQxp64m60KbsUY3W+73adkzZtJ8=; b=u94CQLMq7v7A5oq36HkKloVt/a
+	9BBiNbOqfujs9C6BREPnew5MpKmOxe4DoJjrsmlJhBu4jZ9EkFiUeE4dOVk/FMu3CdCVoa5Z8MRFg
+	iRU3T2t+rvAdxePLXXyi+IaHfFWzlQz/VK9Zpc3u2ApEq0B4cwymD++rUoPnRQTVeI8WNmxSxceYx
+	nUjHu6aZmR33audR97Va8mN6YRf4qzuJb6i13F5zUUVsdqRxxquV6se0JWjwUaOL7KU2vxKHGs5rK
+	k0Ug9yp2W+aTEfRRbraeXSrAUqya3SdygLFbqX/L54v6L4LpJSLUVYC2hMD3E5iEKu7Kb+fX+F9DC
+	f7suDDxw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjD0N-00000007Ahp-2zhz;
-	Thu, 31 Dec 2026 10:03:31 +0000
-Received: from st-2005f-snip6-7.eps.apple.com ([2a01:b747:3001:202::3a] helo=outbound.st.icloud.com)
+	id 1xjD0V-00000007Ajj-3OYA;
+	Thu, 31 Dec 2026 10:03:39 +0000
+Received: from [213.167.242.64] (helo=perceval.ideasonboard.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjD0L-00000007AhC-1TME
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 31 Dec 2026 10:03:30 +0000
-Received: from outbound.st.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-1a-100-percent-4 (Postfix) with ESMTPS id 457DF1800567;
-	Thu, 31 Dec 2026 10:03:22 +0000 (UTC)
-X-ICL-RepId: 01a2cb8d-de9e-7e40-a30a-24cc06aa2735
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798711406; x=1830247406; bh=xgls1Bzrn6RDLa9advsz9Yq5ZVGmd7YOKuL+tMkhn6A=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=cDwH/otQhtN5ZCAF9p90PLEXzTd0HndHWc7ySjHCQsX6swH/XmHBgBG65NSVpqXYy+jJJANAbC/9nwbrPZgmgE73lBKLNcTC79wCid0RcvcDiW/YOrqa3/FoIxFsFO+ETqqC3wckPRIlNPPmDELAjIZebIzAfdp0xw3qNAep6SmEXaxWBE6RBWEPREMf2UseE/Ocw66eAFcfWwc9TeP2VBNHOPgUG2reNykwKYfzjl1OySZW7bqszdXto+IPUegxVo0QO86XQpOf+3yCGtXLwQU2UpU6BHNxp/YHkJArY4IxJqLpv4PfcdGLlVpyZ7ApfopeklFkm1rDDMZpi6z/LQ==
-Received: from localhost.localdomain (unknown [17.156.216.30])
-	by p00-icloudmta-asmtp-us-east-1a-100-percent-4 (Postfix) with ESMTPSA id B5A04180023A;
-	Thu, 31 Dec 2026 10:03:19 +0000 (UTC)
-From: Yating Zhou <tingsyscl@icloud.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Matthias Kaehlcke <mka@chromium.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Wei Xu <xuwei5@hisilicon.com>
-Cc: Michal Simek <michal.simek@amd.com>,
-	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
-	linux-usb@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Yating Zhou <tingsyscl@icloud.com>
-Subject: [PATCH 0/7] usb: support HiKey960 USB hub, HS switch, and Type-C VBUS
-Date: Thu, 31 Dec 2026 02:03:06 -0800
-Message-ID: <20261231100313.16933-1-tingsyscl@icloud.com>
-X-Mailer: git-send-email 2.54.0
+	id 1xjD0O-00000007Ah9-1wvL;
+	Thu, 31 Dec 2026 10:03:33 +0000
+Received: from ideasonboard.com (unknown [93.65.100.155])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id E32ED593;
+	Thu, 31 Dec 2026 11:00:19 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1798711220;
+	bh=i/eluf/659WboDZKtu+7oSwZ1jkaXnq+HPT1O1OW2Dw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Up8ra8O9Hxc5vG887jOaixZeq/NRxvNWm6giOzt4fmq/VwEHBPLZQqlS26ncg2Jxh
+	 2Fjx0//Z6fWo4ii2sGD2p3bzsaJcPB0W3aeBlUbQYWCiTHqIK5qvfm1BJ9k2U5SAib
+	 I3ctALxf8M9exnN+R4G58zT801Ec4fZ5QCvevURQ=
+Date: Thu, 31 Dec 2026 11:03:17 +0100
+From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+To: Daniel Scally <dan.scally@ideasonboard.com>
+Cc: Jacopo Mondi <jacopo.mondi+renesas@ideasonboard.com>, 
+	Jai Luthra <jai.luthra+renesas@ideasonboard.com>, 
+	Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
+	Jacopo Mondi <jacopo.mondi@ideasonboard.com>, Keke Li <keke.li@amlogic.com>, 
+	Dafna Hirschfeld <dafna@fastmail.com>, Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+	Heiko Stuebner <heiko@sntech.de>, linux-media@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+	linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 2/7] media: v4l2-isp: Hold v4l2-isp data in central
+ struct
+Message-ID: <azYnVy4h32Qd6l6q@zed>
+References: <20261218-v4l2-isp-resume-v2-0-f0b5fb6c22ca@ideasonboard.com>
+ <20261218-v4l2-isp-resume-v2-2-f0b5fb6c22ca@ideasonboard.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: irJD0VrfcttJiqQ0WXCSALdXzpq_3ies
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAzOSBTYWx0ZWRfXxoSqlZlXoj9w
- BnffKC4ElXAazGqm7auI+C0S1Amya8LE6tZvY2fJrjo2lLLz0+SmGeS0PttEG9i/MPu2SEomu13
- hfMjfy+VzfiUuknbeINTe9knIgGa0Fs=
-X-Authority-Info-Out: v=2.4 cv=LMfz05W9 c=1 sm=1 tr=0 ts=6b36286c
- cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
- a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
- a=0u88_lx4zrEA:10 a=VkNPw1HP01LnGYTKEx00:22 a=EYaFdmsEC1CjpenOt5ir:22
- a=DQNyVv6Damu5ko3fWwIu:22 a=nYnzan7ut0zmmFjXVcYA:9
-X-Proofpoint-ORIG-GUID: irJD0VrfcttJiqQ0WXCSALdXzpq_3ies
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAzOSBTYWx0ZWRfX8a+rY1vnrYbq
- 5f4pudcB/SZobE0Q5JVfhLUEdv/AYkx4XEMn0M7AErr1HDq9F7GKUdV9ni6Pi1axG8qA7NLRJJQ
- c28QisVYog1CnxxmMnJS864UDqZ95Z8fIQoIBZkk7rBL6zQY8F0qJj31RbVGcMDEV7fXv74BAZk
- qskEVqc8fp5JsnbnHh1+B100AS3Tpyz20xVRUFT2WWAiVKIDVZat3On4xmTkmZWQZg9oWVRC+DL
- 4tXZxscoCgcK8emp77cB0IpiWxdRSl/CuxA35uSrM0fVHCGzCXRMn86poTAD1fmGCs7lWq8EXlb
- 06MOctvrSjLNll982itS9vYHB771G5NOkzi367GBMLLiQS2z88TIqzU2Jhol/8=
-X-JNJ: AAAAAAABe0Mm9TX+t02Tx68rYOraXQMtweMlwSFtMmxrKtkoaz+62LHLz3hoQO/Vi6MvHw
- wWg+GJYiuHvdnR+116ec1p67xdB0Gv1+H4GMcTq3bKBe33grdUupECSIj0ACcYm7iEf85S
- NZ1dhDgPc3jGjJvLFlOExCCVnGPsGB0k+nfU0+ML6/17NyHTeokjwYz0Bu7uubc5IJo0M0
- HDI1jlGs4iy65knZkI+xkOkLabWPVN02kALFBgNhPC/p+pjXtG4scCKzhtDNuIR5Zh2vxJ
- +KPlNDLFrruJqM3Y61VVT9H5EEvNUVSiuLFikU/wlZ12qmCxyanklMUYYR4FgV2EJUfbED
- b/RP7OBn8IDkatFIdiyb5BKJSdNGaGsL347I3xA8BNLhRNBVS0zLF6Snuq5SEfJelW5voQ
- iMROcbMd6cNlklx7wWY3yd7bttTRdSUl0E+ZOK297/ktZZGYtV3bcKjXACXRw1lcrkW+nV
- VzNJSz7cTitjnDiLNhNZuxPVcpipcPDqjXaVLCXp5I4nAcIlWBz3t1rQ7oUyq4FU/oAlII
- rxmcxUi3IvBf4c3zY78MkbouFrWJIWE1zR/3UuEsPLnnWtx5yoION0XrYU8G2cQ055A+im
- hHoVgHVNvi5OWdEdNOVpG+7FKFxM30DmfqlSckIFodilWn90b/6A30GSeSL85Pd8Euad0I
- g05+RHT2xbIk4kpcYzSU2yujvdS+YuRf/YVnhrNNm1+412ZKAjHfDJkZMwHIht+nLxz2gQ
- isj17bXByscqSLoiehlWccStvjcOorcmfqEaYuxD8CKqPep4xiKP4pmTRRS+nKl8iS3i9G
- VEFfPjkI1hA8kj8I/Ckx0R/0K7+ouEBwzZLjiiWQadOVHi9Ogot5qDU5RxS1oPatz8Xx8P
- XM6fDrp/i8n/9eoxuMlz00/pDV99CmQUjk5ezPtpAdFh9ckDMAN3URa8FcX4tZzATzBOr6
- RaBnmhExbVGWDXVJmEmP40dL1a/XScVU481UnQIa/zgkg+ApkIoiEYE+IVNQi/yHdNZ/Fs
- eNXeSrviBUc2/yUnnIZVZ/IFdJhuTihqSPGoInK3YO8K9CPvuSdVDFK07mtiYR13cp97/7
- QeTK8QUbCRCErtNgN0AcqVQpm93oqOa/5AlYuFOtDfr2l1z5UssN1JPSnl6/ggsv/9r8sJ
- rrtQKjtn5APBU22qo757u6EifrI5fvbPpDj7q9hgUJjSVqsULM+NReVm+gV6AslApYj7QB
- KvIaClCeutnl4Vx2FW4AIDlIRCp6updJ4JsSmxcyKzIjjex6IhICTrBxmMfdwpjoeOEw0r
- Ggc6lrSihp21+peeyPag/cnNIDf/pUUA4UzPBFtMwRV8Z4FLEXdpY=
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261218-v4l2-isp-resume-v2-2-f0b5fb6c22ca@ideasonboard.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_020329_457656_A37AEB21 
-X-CRM114-Status: GOOD (  11.95  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261231_020332_658626_47F623CC 
+X-CRM114-Status: GOOD (  39.91  )
+X-Spam-Score: -1.3 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,78 +73,204 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-HiKey960 connects its single DWC3 controller through three discrete board
-components (HiKey960 rev A schematics, sheets 17-18):
+Hi Dan
 
-  1. U1701 (HPA00615DRVR): Type-C 5V VBUS switch enabled by
-     GPIO_202_VBUS_TYPEC, feeding J1701 and RT1711H VBUS.
-  2. U1702 (onsemi FSUSB30): 2:1 USB 2.0 High-Speed D+/D- analog switch
-     controlled by GPIO_206_USBSW_SEL (0 = Type-C J1701 HSD1, 1 = onboard
-     USB5734 hub HSD2). SuperSpeed lanes go directly to USB5734.
-  3. U1803 (Microchip USB5734): 4-port USB 3.0/2.0 hub powered by U1802
-     (3.3V LDO, GPIO_046_HUB_VDD33_EN) and U1801 (always-on 1.2V LDO).
+On Fri, Dec 18, 2026 at 09:26:19AM +0000, Daniel Scally wrote:
+> Hold v4l2-isp related data in a new struct v4l2_isp to facilitate the
+> easier use of driver-defined data in v4l2-isp itself. Provide a
+> function to validate the driver's definition of data to make sure that
+> we have everything that we need.
+>
+> Signed-off-by: Daniel Scally <dan.scally@ideasonboard.com>
+> ---
+> Changes in v2:
+>
+>         - None
+> ---
+>  drivers/media/v4l2-core/v4l2-isp.c | 41 ++++++++++++++++++++
+>  include/media/v4l2-isp.h           | 79 ++++++++++++++++++++++++++++----------
+>  2 files changed, 99 insertions(+), 21 deletions(-)
+>
+> diff --git a/drivers/media/v4l2-core/v4l2-isp.c b/drivers/media/v4l2-core/v4l2-isp.c
+> index 8e6c2ef326aaa63e00332bcdac8ebdf6da059f44..a979c0690d19d9956a45657561b510546b3aa8c2 100644
+> --- a/drivers/media/v4l2-core/v4l2-isp.c
+> +++ b/drivers/media/v4l2-core/v4l2-isp.c
+> @@ -13,6 +13,47 @@
+>
+>  #include <media/videobuf2-core.h>
+>
+> +int v4l2_isp_validate(struct v4l2_isp *isp)
 
-The legacy out-of-tree "hisilicon,usbhub" driver (hisi_hikey_usb.c) was
-removed in commit 9bcb5dbf0d02 because it combined these three separate
-devices into a single synthetic DT node without an upstream binding.
+This might seem like name nitpicking, but I would call this
+v4l2_isp_init() and, looking at the rest of the patches, also
+allocate the "reset" buffer at init time, which also gives a good
+use of "dev" and max_size
 
-This series replaces it by describing the actual hardware using standard
-subsystems:
+> +{
+> +	/* We require a device pointer for debugging purposes */
+> +	if (!isp->dev)
+> +		return -EINVAL;
+> +
+> +	/*
+> +	 * We need to know how big the data member of the params buffer can get
+> +	 */
 
-  - Patch 1 limits dwc3_setup_role_switch() to populate only a direct
-    "connector" child node so onboard-usb-dev can manage hardwired peer
-    hubs under a dual-role dwc3 controller.
-  - Patches 2-3 add Microchip USB5734 (0424:2734 / 0424:5734) support to
-    microchip,usb5744.yaml and onboard_usb_dev.
-  - Patches 4-5 add a DT binding and generic synchronous usb_role_switch
-    relay driver for GPIO-controlled 2:1 USB 2.0 HS switches.
-  - Patches 6-7 wire the regulators, USB5734 hub, FSUSB30 switch, and
-    RT1711H vbus-supply in hi3660-hikey960.dts and enable the switch
-    driver in arm64 defconfig.
+All these comments seems a bit redundant
 
-Tested on my HiKey960 running Linux 7.4:
-  - Both USB 2.0 (0424:2734) and USB 3.0 (0424:5734) hubs enumerate and
-    bind to a single onboard-usb-dev platform device, with downstream USB
-    Ethernet (asix) working.
-  - Role switches via sysfs (none -> device -> none and none -> host ->
-    none) switch GPIO_206 cleanly, power USB5734 off in device mode and
-    back on in host/none mode, and re-enumerate downstream devices with
-    no kernel warnings.
-  - Verified with checkpatch.pl --strict, dt_binding_check, CHECK_DTBS=y
-    on hi3660-hikey960.dtb, and W=1 compilation.
+> +	if (!isp->params.max_size) {
+> +		dev_err(isp->dev, "Missing parameters buffer size data\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	/* We need to know how many block types there are */
+> +	if (!isp->params.num_block_types) {
+> +		dev_err(isp->dev, "Missing number of block types\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	/* We need a pointer to some &struct v4l2_isp_params_block_type_info */
+> +	if (!isp->params.types_info) {
+> +		dev_err(isp->dev, "Missing block types info pointer\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	/*
+> +	 * A block type with a size of zero is inherently invalid, so let's
+> +	 * catch that early.
+> +	 */
+> +	for (unsigned int i = 0; i < isp->params.num_block_types; i++) {
+> +		if (!isp->params.types_info[i].size) {
+> +			dev_err(isp->dev, "Found block type info with 0 size\n");
+> +			return -EINVAL;
+> +		}
+> +	}
+> +
+> +	return 0;
+> +}
+> +EXPORT_SYMBOL_GPL(v4l2_isp_validate);
+> +
+>  int v4l2_isp_params_validate_buffer_size(struct device *dev,
+>  					 struct vb2_buffer *vb,
+>  					 size_t max_size)
+> diff --git a/include/media/v4l2-isp.h b/include/media/v4l2-isp.h
+> index 7a54cf98c79af7a621fdc1f7098690ec7ccaa267..dc3e612ef79ea510ec1535f483fc16c6ec3d4569 100644
+> --- a/include/media/v4l2-isp.h
+> +++ b/include/media/v4l2-isp.h
+> @@ -31,27 +31,6 @@ struct vb2_buffer;
+>  #define v4l2_isp_buffer_size(max_size)			\
+>  	(offsetof(struct v4l2_isp_buffer, data) + (max_size))
+>
+> -/**
+> - * v4l2_isp_params_validate_buffer_size - Validate a V4L2 ISP buffer sizes
+> - * @dev: the driver's device pointer
+> - * @vb: the videobuf2 buffer
+> - * @max_size: the maximum allowed buffer size
+> - *
+> - * This function performs validation of the size of a V4L2 ISP parameters buffer
+> - * before the driver can access the actual data buffer content.
+> - *
+> - * After the sizes validation, drivers should copy the buffer content to a
+> - * kernel-only memory area to prevent userspace from modifying it,
+> - * before completing validation using v4l2_isp_params_validate_buffer().
+> - *
+> - * The @vb buffer as received from the vb2 .buf_prepare() operation is checked
+> - * against @max_size and it's validated to be large enough to accommodate at
+> - * least one ISP configuration block.
+> - */
+> -int v4l2_isp_params_validate_buffer_size(struct device *dev,
+> -					 struct vb2_buffer *vb,
+> -					 size_t max_size);
+> -
+>  /**
+>   * struct v4l2_isp_params_block_type_info - V4L2 ISP params per-block-type info
+>   * @size: the block type expected size
+> @@ -73,6 +52,64 @@ struct v4l2_isp_params_block_type_info {
+>  			      const struct v4l2_isp_block_header *block);
+>  };
+>
+> +/**
+> + * struct v4l2_isp - V4L2 ISP processing structure
+> + * @dev: pointer to the &struct device associated with the ISP
+> + * @params: sub-struct holding data related to the V4L2 ISP parameters
+> + * @params.types_info: pointer to array of params block information structs
+> + * @params.num_block_types: number of possible params block types
+> + * @params.max_size: maximum size in bytes of the data member of
+> + *		     &struct v4l2_isp_params_buffer
+> + *
+> + * The V4L2 ISP framework is designed to ease validation of parameter and
+> + * statistic buffers queued to ISP device drivers. This struct holds references
+> + * to driver-defined information designed to facilitate easy validation in a
+> + * central source file. The intention is for an instance of the struct to be
+> + * embedded within a driver specific struct and populated before validation and
+> + * use through the v4l2-isp framework.o
 
-Yating Zhou (7):
-  usb: dwc3: drd: only populate connector child node
-  dt-bindings: usb: microchip,usb5744: add USB5734
-  usb: misc: onboard_usb_dev: add Microchip USB5734 support
-  dt-bindings: usb: add GPIO-controlled 2:1 USB HS switch
-  usb: roles: add GPIO-controlled 2:1 USB HS switch driver
-  arm64: dts: hisilicon: hi3660-hikey960: add USB hub and HS switch
-  arm64: defconfig: enable USB_ROLES_GPIO_HS_SWITCH
+If you like the init proposal, I would make the framework initialize
+the fields with the passed in parameters
 
- .../bindings/usb/gpio-usb-hs-switch.yaml      | 122 +++++++++++
- .../bindings/usb/microchip,usb5744.yaml       |  17 +-
- .../boot/dts/hisilicon/hi3660-hikey960.dts    |  98 +++++++--
- arch/arm64/configs/defconfig                  |   1 +
- drivers/usb/dwc3/drd.c                        |  41 +++-
- drivers/usb/misc/onboard_usb_dev.c            |   2 +
- drivers/usb/misc/onboard_usb_dev.h            |  10 +
- drivers/usb/roles/Kconfig                     |  12 ++
- drivers/usb/roles/Makefile                    |   1 +
- drivers/usb/roles/gpio-usb-hs-switch.c        | 204 ++++++++++++++++++
- 10 files changed, 476 insertions(+), 32 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/usb/gpio-usb-hs-switch.yaml
- create mode 100644 drivers/usb/roles/gpio-usb-hs-switch.c
+> + */
+> +struct v4l2_isp {
+> +	struct device *dev;
+> +
+> +	struct {
+> +		const struct v4l2_isp_params_block_type_info *types_info;
+> +		size_t num_block_types;
+> +		size_t max_size;
+> +	} params;
+> +};
+> +
+> +/**
+> + * v4l2_isp_validate - Set up a &struct v4l2_isp properly
+> + * @isp: pointer to the &struct v4l2_isp to initialise
+> + *
+> + * This function validates that the members of @isp have been populated with
+> + * information sufficient to allow it to be used with the v4l2-isp framework.
 
--- 
-2.47.3
+I think in kAPI documentation the most relevant part is describing
+when a function is meant to be called.
 
+> + *
+> + * @return int
+
+What int ? :)
+
+> + */
+> +int v4l2_isp_validate(struct v4l2_isp *isp);
+> +
+> +/**
+> + * v4l2_isp_params_validate_buffer_size - Validate a V4L2 ISP buffer sizes
+> + * @dev: the driver's device pointer
+> + * @vb: the videobuf2 buffer
+> + * @max_size: the maximum allowed buffer size
+> + *
+> + * This function performs validation of the size of a V4L2 ISP parameters buffer
+> + * before the driver can access the actual data buffer content.
+> + *
+> + * After the sizes validation, drivers should copy the buffer content to a
+> + * kernel-only memory area to prevent userspace from modifying it,
+> + * before completing validation using v4l2_isp_params_validate_buffer().
+> + *
+> + * The @vb buffer as received from the vb2 .buf_prepare() operation is checked
+> + * against @max_size and it's validated to be large enough to accommodate at
+> + * least one ISP configuration block.
+> + */
+> +int v4l2_isp_params_validate_buffer_size(struct device *dev,
+> +					 struct vb2_buffer *vb,
+> +					 size_t max_size);
+> +
+>  /**
+>   * v4l2_isp_params_validate_buffer - Validate a V4L2 ISP parameters buffer
+>   * @dev: the driver's device pointer
+>
+> --
+> 2.43.0
+>
+>
 
