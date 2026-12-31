@@ -2,66 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96CD5606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 18:12:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11A50606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 18:13:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ys79a/Gx;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QeKOQd7L
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yyzQ2aG+;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Qehythg9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Date:Message-Id:
-	References:In-Reply-To:From:Subject:Reply-To:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=sy6nOprNicoROcs9kuu5q8kLujo8IsKYL772vXT2Hr8=; b=ys79a/GxSpmu1R/G0I1b/wpAuK
-	fzeN2QnEdVCBD1ECjX2vzpYQqAkEjKVGyNiL6zWUK0YmO718cTdZAUOJXwyKjc3bUkBzSVuHA2ARq
-	GLelDMvwQp2N2LXvk5EnRfEPoWzm4qI3G8g0J7Rae/ndGz9gLwnhD+dflW9Ab5I4ofcZA4zOtmxyV
-	ddXFn+iZdPcTtz/PN/VereP9UpmNwNu+/kJKNVfI/0ZfK8NCz26VsY4is0kHsfn+OD2Gw3VPLna2I
-	A3JdSjvuo60gHlwjBHC6Y6K+OeOYCRbJcIPw0rG9cKbROZMkssstgLE7qrh65vssXsyES1A8BNZil
-	7G3I9PHA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=PIsyU0kvVJrprhbX+d0LRN38zXZc1e+ocDKZopxTQ04=; b=yyzQ2aG+XrlBk1
+	0nKiDoT9iK9195xHDRs7fD1DtwqxyBkmxGBBMDJhU9GKTW+uiqvvol/cep3XPqq4B+uaOuCVSvTsd
+	jO0MCWYbKSPRS/hDge7E7dzpnRxLqDUBCzktDYlBfPntO6rrySYVXgZiTvltg3LtOT3FOsQdrb66O
+	mllNXiDIPo1rAlxBiRV7HhmvttjsIvDv83CNn2b7Osbtq5y6yiXFTCBKZormy/GH7e/5A2L3qKrjN
+	fbtSd7RwRJdKPDTmkEpepE7O9LulcjKSqjlv8cqla/CrGrtNNtwpg5VKHWbg02/rv4vSO9stExT6g
+	qOx9mJxKFWFTXZFV6t9w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjKdZ-00000000Oq2-0gKn;
-	Thu, 31 Dec 2026 18:12:29 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xjKeQ-00000000Our-1DPP;
+	Thu, 31 Dec 2026 18:13:22 +0000
+Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjKdY-00000000Opv-0yG7
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 31 Dec 2026 18:12:28 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6004C60CFA;
-	Thu, 31 Dec 2026 18:12:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1870B1F000CA;
-	Thu, 31 Dec 2026 18:12:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798740747;
-	bh=sy6nOprNicoROcs9kuu5q8kLujo8IsKYL772vXT2Hr8=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=QeKOQd7LD6Z0aaf8jyf9+Tb/Esyzpwxy5aLiOWaZ0C1WVrNFXF3hyC/ff4fpNT0+T
-	 BB1FyYqctgPZHgzm743UxNTjUmP3BtvsQMjc2Qp56N/JOlzk/zZcEUK5/PANq8mogR
-	 ZxUDC9fKYSFpOO0sa0tNi9pxCnG47JSkDFFL2sU3Jr0lwOpZGhroUBMFFIhgXcloBj
-	 mtzeicXec+lSzYPomPh+xTu6+jwJ3zEL8newoQvUjjIu/GAL74LuWasESSLMMOsk3S
-	 shfLHIDSsKlPIziccUqigl3pQ/vPEvQj6mORCLski1CIZd/ezLKfBcNp+rxLvLJgu9
-	 JYbqeCD0S33EQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3FAF380820F;
-	Thu, 31 Dec 2026 18:12:26 +0000 (UTC)
-Subject: Re: [GIT PULL] Mailbox changes for v7.5
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <CABb+yY1t0BJa9OHo767XM3gegKfR9y6dj4jtcrZmHwt5_Lk64w@mail.gmail.com>
-References: <CABb+yY1t0BJa9OHo767XM3gegKfR9y6dj4jtcrZmHwt5_Lk64w@mail.gmail.com>
-X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <CABb+yY1t0BJa9OHo767XM3gegKfR9y6dj4jtcrZmHwt5_Lk64w@mail.gmail.com>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/jassibrar/mailbox.git tags/mailbox-v7.5
-X-PR-Tracked-Commit-Id: 378d1cd62e071d086eec9aa9a0a480d432861fcd
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: cf86e7a73ca92a2cb389b52d8234bac1f68aebf6
-Message-Id: <179874074572.4127815.10202724716261283762.pr-tracker-bot@kernel.org>
-Date: Thu, 31 Dec 2026 18:12:25 +0000
-To: Jassi Brar <jassisinghbrar@gmail.com>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, linux-arm-kernel <linux-arm-kernel@lists.infradead.org>
+	id 1xjKeN-00000000OuS-2pf1;
+	Thu, 31 Dec 2026 18:13:21 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1798740796;
+	bh=0Z2PZbO5Hi136g8Z5yjGssFqRRXL5eIuR1AyMVR0+uo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Qehythg9vsYcJJoFIRDLikk4Xbz1Vng3Z6qxo2wDEIYGRb87s4VcHt4MJtpgYQ+nz
+	 hy4Z0ee7hRJBI1+EX9506heNyTWxxS5zViU1ayPV+IX4MsrOWxlAEhaTxVkcunBRrq
+	 Bpd32AxszmLYNIqOho4fohQMdsznu4kfBfA2WFsOhwtNHkBQs00hUDL7/ZJiLqHaH6
+	 dMokVGi2Jx9Owvp9Yaf4hW3IvVab8HDdDu8x5LKELr51uoWB+zaaEMFOjYtrfeFO/i
+	 rwRLTH5HqWwWtc5/1guVE3hYXvyEqB0nl+YVfL4y/nL4+2dOu5tSvILpNpAIfDEcjK
+	 rYl5WwKleklUA==
+Received: from [100.64.0.241] (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519MLKEM768)
+	(No client certificate requested)
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 7A47A17E082A;
+	Thu, 31 Dec 2026 19:13:15 +0100 (CET)
+Message-ID: <2463a2ef-f736-4614-a3cb-ae7a898a5a2a@collabora.com>
+Date: Thu, 31 Dec 2026 20:13:15 +0200
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 16/27] drm/rockchip: dw_hdmi_qp: Wire up FRL operating
+ mode
+To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+Cc: Helge Deller <deller@gmx.de>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Andrzej Hajda <andrzej.hajda@intel.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Sandy Huang <hjc@rock-chips.com>,
+ Heiko Stuebner <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
+ kernel@collabora.com, linux-fbdev@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
+References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
+ <20261223-hdmi21-frl-v1-16-ec4c74878c2e@collabora.com>
+ <20261226080411.59917-1-pavone.lawyer@gmail.com>
+Content-Language: en-US
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+In-Reply-To: <20261226080411.59917-1-pavone.lawyer@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261231_101319_895244_91BC5088 
+X-CRM114-Status: GOOD (  19.08  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,24 +87,60 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-The pull request you sent on Wed, 30 Dec 2026 15:18:37 -0500:
+On 12/26/26 10:04 AM, Francesco Saverio Pavone wrote:
+> Hi Cristian,
+> 
+> On 2026-12-23, Cristian Ciocaltea wrote:
+>> +	if (conn_state->hdmi.frl_rate_per_lane) {
+>> +		s->frl_enabled = true;
+>> +		mode = PHY_HDMI_MODE_FRL;
+> 
+> On a ROCK 5B+ with an LG C1, sway going from 2560x1440@120 (TMDS) to
+> 3840x2160@120 (FRL) failed every time I tried:
+> 
+>   FRL LTS:3 timed out
+>   POST_BUF_EMPTY irq err at vp0
+> 
+> I tested your branch of 12 December, not v1, but this function is the
+> same in both.
+> 
+> wlroots tests a mode with DRM_MODE_ATOMIC_TEST_ONLY before it commits
+> it. The test switches the PHY to FRL and updates hdmi->tmds_char_rate,
+> but frl_enabled is set in a state that is thrown away. The real commit
+> then finds the same rate, takes the early return above this hunk, and
+> keeps the old frl_enabled. So the frl-enable GPIO stayed off, and
+> ACLK_VOP stayed at 500 MHz.
+> 
+> What works for me is to fill in the CRTC state on every check, only call
+> phy_validate() there, and move phy_set_mode_ext() and phy_configure() to
+> atomic_mode_set(). 
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/jassibrar/mailbox.git tags/mailbox-v7.5
+This was actually one of the items on my TODO list, so I guess it's time to
+raise its priority :)
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/cf86e7a73ca92a2cb389b52d8234bac1f68aebf6
+In TMDS-only mode, this doesn't seem to cause visible issues in practice - the
+PHY keeps the config cached by the test commit, so the real commit still ends up
+with the right rate.  Hence, I'd rather handle this as part of the series to
+avoid adding new dependencies.
 
-Thank you!
+> With that, the same switch trains at 10 Gbps on 4
+> lanes and runs at 120 Hz:
+> 
+> https://github.com/beryllium-org/linux-beryllium/commit/49cdc635ea37
+> 
+> It needs a small fix in the PHY driver, where validate() ignores
+> submode. I'll send that one separately.
 
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+I've seen the patch, LGTM.  I'll provide a formal review/test as soon as I
+integrate all the required changes.
+
+Cristian
 
