@@ -2,110 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ED56606A683
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 06:41:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75C62606A698
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 07:31:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fBW68EOA;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Erhh0aq8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J6x4N8ZA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=HxktEtYlnjvssJkD/XISmVbe011jouEK7cz9IxYUfZk=; b=fBW68EOAuyaf1mgopBYR6uXpBs
-	5qsKtgwRmqH+X5wOjEIxkxi18SWpNdIhBO3FCil4XJJTmgK3gPi9Pl8c889Mv3g92hkFta9C2Kx5R
-	RlNQPLq3qTf/d32F6PrX40JitauRgLhgWeqju1ZmGUvZa5GzpeYPKOp4narmdpBAmXIbB9GXaBzS9
-	o/ancM1NPCymNS61P7Hqg8emgWuB6J9KG/QmnDSPWX5oIhGUt99T7YXzQa0GvMWJkvcgRWmYpbQ66
-	eyOZZd7LdJFBR7LjP7jCdS6bI1pNpiIy7MqYb19VxdHYWYLRXOcO0z9pipYMDe7sC2EIeudK5c9im
-	xIMp6Vrw==;
+	bh=EieZCqlB4QVDAlTB7HmYDCppEQqEIgQQop8Y05M9bIY=; b=J6x4N8ZA7l4dcOqjns/v8w8bgS
+	bnj7spaOnVFiAmnJRBFOnMyzEEUeWeKgQLmjzZydN8V9DeTyAsO/xgxQXWU8/n24snY+rJ1NYaC2f
+	jI9B08moDGSydnF9aeXMIK0YOIaFPkor002rthvnTItUJQBtBFGkicr/kGPnBE+8Jg9MOzST8h45G
+	19XwCkr21+552s89bYv5A6MXNfYsNgUnDy/JGCy/GbCN0napruvvKD7hE/1tx5TfWiWWsp5gp+SWC
+	xFgp2fMbu0DJMnj5+FqgdEF61KCKIqCe+eHZlY3/zmANvDq09SqRohIWwOrddy1mH0ajNtYSfyRQN
+	yMJbMcoQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj9qm-00000006xur-1jak;
-	Thu, 31 Dec 2026 06:41:24 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xjAdI-00000006zsw-2bYy;
+	Thu, 31 Dec 2026 07:31:32 +0000
+Received: from mail-pg1-f176.google.com ([209.85.215.176])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj9ql-00000006xuj-0dbT
+	id 1xjAdB-00000006zsJ-0zws
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 31 Dec 2026 06:41:23 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3CCA260E2F;
-	Thu, 31 Dec 2026 06:41:22 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798699281;
-	b=Ip/ASg9qouzfX9cLySouGDQy5OudFMyi3Bqr6lAYK/A+qXpOAgj3JaG+s/KXwu/NjwuA
-	 kSHtEePoL/fIU/QSjDgVWnAQDrblqIUUoUinlIePBwiFh1lqQ4odnu8geIkWSXknluD6w
-	 Dhfypnvf1cw85HdcSTyS2JkUxAfdEe5HTqpmXVXodQs7J6wpzjPhRJjfbskpM7B0qmFhS
-	 bX2icwNI6qNXR7YDYr8lwTodBNMI00hKp/+NGWWF4ECLeUtAaxoRo2Oy61Cn+gfRK/s1e
-	 CdplKCASLKS68l9/qCELYknltR7FeIkqUBYSI1k6F1ffkhcFx88qmR523pmVJ9eS69g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798699281;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HxktEtYlnjvssJkD/XISmVbe011jouEK7cz9IxYUfZk=;
-	b=DqgO+HzKWNvBpwWeHK6lJDTCqx5YwsLzEW3UTr/XP0wKcY/LFI2JKokBYyEKMCmrpz12
-	 mZ/eyJIvnokaryKHJoKzujYwSBW/svhhiTPOoGvKxgrowBXbKASYuzQxzAPzHDHKMIcem
-	 28VoTtjW8pfzy28/ONHp8g/OT79GZGhGfmKjgEvuPBqkCkT/KTf5OAE4Rw7pGf5VRWCIN
-	 zhSToi5y13LalTyuK8YQuYhOw7d8UvyZzdpYG8a5DQ4JpyuE3/hDF4S/Kw0cdolJdJkTI
-	 vHrz3IQS8ABITnBNY97HxSW3o9AVumDfCz6ZtBVICFB3oFHGux0tFxhHh5sRoGQEIBA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6964C1F000DA;
-	Thu, 31 Dec 2026 06:41:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798699281;
-	bh=HxktEtYlnjvssJkD/XISmVbe011jouEK7cz9IxYUfZk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Erhh0aq80r8OB0SwilxOn70tOCZwjpF682tVxdpt3hFnmUoAa8QISwy0PmvaRq112
-	 6O/dEZaKEwsbJAWdT3llTT1OHoHwOjd9eahuAyRn9ASznu5CcvKfVbBHwnKQYgvELx
-	 3mhkH6q/NE59xdaCLP9Edcbl/W/yNdbd5s9D3PXrf1Y0d1Qhf6GBQttto17TLXHxFX
-	 IsEy9zn+TSBcDwRmSldJ6Uw7OTedRJIVxwXipwia4wOyqDD9z/hOtzhPmTqgSqZzwV
-	 zHChuS+LL7oT7O78gPo2WCFb9mKJrKcfT3Cgu+ae9/u/rwApBw2RxSTsIfzoFri/9u
-	 Ku8yIeOh3RJ/w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B9B1958D9F;
-	Thu, 31 Dec 2026 06:41:20 +0000 (UTC)
-From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
-Date: Thu, 31 Dec 2026 14:41:20 +0800
-Subject: [PATCH] iio: adc: imx8qxp-adc: clamp the FIFO count in
- imx8qxp_adc_isr()
+	Thu, 31 Dec 2026 07:31:31 +0000
+Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-cd69954c755so6022339a12.3
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 30 Dec 2026 23:31:24 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798702284; x=1799307084;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EieZCqlB4QVDAlTB7HmYDCppEQqEIgQQop8Y05M9bIY=;
+        b=zk5VPnw0X/plPf0BAnfvPxl3kWrUCgb3TXO46Xo5AychQikSDrFHl5bBNsv+Gn1ztk
+         DleoyG/pZ9BnhJ7M8NuK0T1bULMS38hT+VWYHPdlENo/cbQfh0EkwQRck0eMGaRU7Jq/
+         JgblbeCjbs8y6V41IxiRegDHx9vGyQBzdvEzImI/KfS/rq3Z6cGnYk7tY9ysZN5Pf75Z
+         VyNH7ZDPTUloHu5qML4Y7EIQKWLFE4aWThoTO9ec+ESYZIH1DR5mvGH207Dpl6AEDTVm
+         AW2aruL0HYsEMJVOwjMy7ho5g1PxMWf0LFZQOE266ZogNMwDR6KAySblke5v+Zwr+aBI
+         +kQg==
+X-Forwarded-Encrypted: i=1; AL+hErHv0mSfOqZ07TyfxMqmH0Im31P4/Cc2klOafu1x1kZ9sUL/wlbxu620NiBDJPGU+0E0Wa1Er5DYT3Cmt21qe8p/@lists.infradead.org
+X-Gm-Message-State: AB4q+uFmZ1QZLDaZ1ftAygsjbfMArRpFYrnpf0NRXWFsdRwy+eTwrYWM
+	oSGV8xNGD0i9KPRXuV1q6gqg01Kkgyg7bk48dFKeTveoMtJxrnHo/0FXYRYeZXNEbgw=
+X-Gm-Gg: AZFdTZcFsl/VKrMloC5oCqWYmak6ugy3WPFYkYVglVbWZh7OtshG9YzVFcyrqvmkzXo
+	QDhEtfmaotbBcRjo1W7SfYgeSO05ADuoYs46fBtJP0LB+HLp1u5LEM96dPEdmybfogvgYPo1app
+	HXpAv9YIPfTQLFUm0mHbFSrWbKfl65lPb0mBBLH1zuVt3kdapav/jpn2ORISIs1ZWZ+KGOxTQWM
+	EtXRGeeeu0eeOrqDrjm4810LKJm9RUT2NSdynGgINzxxxpPdYZ9pr743CGJ0+lzrkKzjZnhhz0P
+	t2q7c809h7RRftj4i5oqyAJ5giDZjXquvg8yc/5IW56pQ3HEyseV3JoZjwKay9K1MC6r+9wgE6o
+	MyBnBIfxzWY0fWdpID7MHEHM4W/azwQCr5LvUJLPXkt5pl2zy9IpZXBUsjfU7Bk3zlf6atvF/Yp
+	UyqJgl46Xz+BFeaE3gUuZnfihbFyLXWlQx269CU6vQ+2tfbPCJcx146XRxfUGLfWoMY38QM9oPe
+	ybna1mwwGsWfBXOuRwlQED7gtWdJ87V622vhbDuAmnuT0bC6QHQd3yOYz/RTwm7hR8vj0zgDnKx
+	4RRB6+BaMPz+JNNbexfeknJV2bQTEegkXPeaUQV/Hh7Ufc1pL9rdN8PzEEigivbqoTFT6Potw5n
+	VsQ==
+X-Received: by 2002:a17:90a:c10f:b0:3bb:f26d:4b56 with SMTP id 98e67ed59e1d1-3bbf26d4c06mr19443641a91.13.1798702283604;
+        Wed, 30 Dec 2026 23:31:23 -0800 (PST)
+Received: from localhost.localdomain ([134.195.101.30])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd176597dsm45676663a91.11.2026.12.30.23.31.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 23:31:23 -0800 (PST)
+From: Hongyu Xie <xiehongyu1@kylinos.cn>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Kees Cook <kees@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Juergen Gross <jgross@suse.com>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Tejun Heo <tj@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-watchdog@vger.kernel.org,
+	kvmarm@lists.linux.dev,
+	virtualization@lists.linux.dev,
+	linux-perf-users@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	rcu@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hongyu Xie <xiehongyu1@kylinos.cn>
+Subject: [PATCH v5 0/7] arm64/watchdog: close hardlockup detection and debuggability blind spots
+Date: Thu, 31 Dec 2026 15:31:04 +0800
+Message-Id: <20261231073111.22366-1-xiehongyu1@kylinos.cn>
+X-Mailer: git-send-email 2.32.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-imx8qxp-adc-fifo-count-v1-1-ca11d576d67d@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAA/5NWsC/3WMQQ7CIBBFr9LM2kmAGlK9inEBdLBjIlRoG5Kmd
- xd07fL9vP92yJSYMly7HRJtnDmGCvLUgZtMeBDyWBmUUFqqXiK/yvAuM5rRoWcf0cU1LKgH54W
- /9GdhNNTznMhz+YZv9x/n1T7JLa3WDGsyoU0muKlNf7rNguP4AC8HxTKoAAAA
-X-Change-ID: 20261231-imx8qxp-adc-fifo-count-68cf0f9340a6
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, imx@lists.linux.dev, 
- Maoyi Xie <maoyixie.tju@gmail.com>, Cai Huoqing <cai.huoqing@linux.dev>, 
- Sascha Hauer <s.hauer@pengutronix.de>, Frank Li <Frank.Li@nxp.com>, 
- Haibo Chen <haibo.chen@nxp.com>, linux-arm-kernel@lists.infradead.org, 
- linux-iio@vger.kernel.org, Fabio Estevam <festevam@gmail.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798699280; l=1370;
- i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
- bh=OxANk40rx6Xp2IqVXX5qg6xHm4fi/+wZwIRmju/FJtk=;
- b=hxvyggFBU95qvhBkhnkhmDWs3SRDCMdFfPYAbJY0Y1JdT40YDYcOzj/fEZdAUtTz0W19E5hkr
- Yc3rA8jTK++Cf1Je+6tVwFThWRAkr98i16g9bxC3q/bp/huArTutjPF
-X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
- pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
-X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
- auth_id=1755
-X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261230_233125_286314_9F0B9C1A 
+X-CRM114-Status: GOOD (  13.51  )
+X-Spam-Score: -1.6 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,56 +117,112 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: maoyixie.tju@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Maoyi Xie <maoyixie.tju@gmail.com>
+This v5 series hardens all 7 patches based on multi-round per-patch
+blind review, module/Kconfig build-matrix verification, and QEMU
+regression testing:
 
-imx8qxp_adc_isr() reads the 5-bit FCOUNT field of the FCTRL register
-and stores that many RESFIFO entries in adc->fifo[]. The array has
-IMX8QXP_ADC_MAX_FIFO_SIZE (16) entries and is the last member of the
-private data, so a count of 17 to 31 writes up to 60 bytes past it.
-This needs an ADC that reports more than 16 entries.
+- Patch 1 (watchdog touch budget): default watchdog_touch_budget to 0
+  (opt-in to preserve legacy touch_nmi_watchdog() semantics), scale
+  exemptions by watchdog_hardlockup_miss_thresh across buddy and perf
+  detectors, serialize buddy per-CPU state updates, and gate buddy
+  checks around CPU hotplug teardown.
+- Patch 2 (arm64 paravirt PV_TIME_ST): initialize per-CPU stolen-time
+  baselines before publishing reg->kaddr under raw_spin_lock_irqsave()
+  (unpublishing via RCU before teardown), sample (stolen_time,
+  monotonic_ns) consistently, cap the pause threshold against lockup,
+  RCU CPU stall (rcu_jiffies_till_stall_check() / 2), and workqueue
+  watchdog (wq_watchdog_thresh_secs() / 2) timeouts, and drop stray
+  static_key redeclarations.
+- Patch 3 (WDOG_STOP_ON_PANIC / sbsa_gwdt): add WDOG_ATOMIC_PANIC_STOP
+  so only lockless, atomic-safe ops->stop() callbacks execute from the
+  INT_MAX atomic panic notifier, publish WDOG_HW_RUNNING before
+  ops->start() (clearing on error), and document
+  crash_kexec_post_notifiers.
+- Patch 4 (cpu/hotplug AP stall): select st->thread vs
+  idle_thread_get(cpu) strictly by caller context independently of
+  cpu_online(cpu) while gating trigger_single_cpu_backtrace() on
+  cpu_online(cpu).
+- Patch 5 (arm_pmuv3 cycle counter reservation): make
+  reserve_cycle_for_watchdog read-only (0444), document
+  arm_pmuv3.reserve_cycle_for_watchdog= in kernel-parameters.txt, add
+  memory-barrier pairing comments for cpu_irq/cpu_irq_ops release/
+  acquire ordering, and tighten per-PMU NMI and chained-counter checks.
+- Patch 6 (cross-CPU idle diagnostics & nohz_full heartbeat): report
+  factual remote idle_cpu= and tick_stopped= state without heuristic
+  labels, and prefer HK_TYPE_KERNEL_NOISE / HK_TYPE_DOMAIN housekeeping
+  CPUs with an unpinned 1 Hz timer and unbound system_dfl_long_wq.
+- Patch 7 (KUnit & LKDTM tests): keep upstreamable LKDTM fault-injection
+  triggers (HARDLOCKUP_TOUCH, HARDLOCKUP_DAIF, HARDLOCKUP_WFI,
+  HARDLOCKUP_ALLCPU, CPUHP_AP_STALL, NOHZ_HB_STALL) and 11 KUnit test
+  cases verified both built-in and as loadable modules.
 
-Clamp the count to the size of adc->fifo.
+Verified on arm64 across 4 configurations (CONFIG_KUNIT=y buddy,
+CONFIG_HARDLOCKUP_DETECTOR_PERF=y, CONFIG_KUNIT=n, and CONFIG_MODULES=y
+with CONFIG_LKDTM=m + CONFIG_WATCHDOG_KUNIT_TEST=m + modpost: 0 errors),
+QEMU KUnit 11/11 PASS plus runtime fault-injection scenarios, and
+scripts/checkpatch.pl --strict (0 errors, 0 code warnings).
 
-Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
----
-Found with a CodeQL-based static analysis tool and compile-tested only
-with W=1.
+Hongyu Xie (7):
+  watchdog: add touch budget limit to detect touch_nmi_watchdog()
+    livelocks
+  arm64: paravirt: implement kvm_check_and_clear_guest_paused() via
+    PV_TIME_ST
+  watchdog: add WDOG_STOP_ON_PANIC support and wire up sbsa_gwdt
+  cpu/hotplug: add AP state transition stall timeout and backtrace
+    diagnostics
+  perf: arm_pmuv3: reserve cycle counter for kernel hardlockup watchdog
+  watchdog: add cross-CPU idle diagnostics and nohz_full heartbeat
+    monitor
+  lkdtm/bugs & watchdog: add KUnit white-box and arm64 hardlockup
+    fault-injection tests
 
-I used an LLM to help write the harness and this patch.
----
- drivers/iio/adc/imx8qxp-adc.c | 1 +
- 1 file changed, 1 insertion(+)
+ .../admin-guide/kernel-parameters.txt         |  55 ++
+ Documentation/admin-guide/sysctl/kernel.rst   |  33 +
+ .../watchdog/watchdog-parameters.rst          |  11 +
+ arch/arm64/include/asm/kvm_para.h             |  32 +
+ arch/arm64/include/asm/paravirt.h             |   9 +
+ arch/arm64/include/uapi/asm/Kbuild            |   2 -
+ arch/arm64/include/uapi/asm/kvm_para.h        |  11 +
+ arch/arm64/kernel/paravirt.c                  | 509 ++++++++++-
+ drivers/misc/lkdtm/bugs.c                     | 173 ++++
+ drivers/perf/arm_pmu.c                        |  48 +-
+ drivers/perf/arm_pmu_acpi.c                   |   1 +
+ drivers/perf/arm_pmuv3.c                      | 122 ++-
+ drivers/watchdog/sbsa_gwdt.c                  |  12 +-
+ drivers/watchdog/watchdog_core.c              | 106 ++-
+ drivers/watchdog/watchdog_dev.c               |  14 +-
+ include/linux/cpuhotplug.h                    |   7 +
+ include/linux/nmi.h                           |  53 ++
+ include/linux/perf/arm_pmu.h                  |   2 +
+ include/linux/perf/arm_pmuv3.h                |   5 +
+ include/linux/rcutiny.h                       |   1 +
+ include/linux/rcutree.h                       |   2 +
+ include/linux/watchdog.h                      |  30 +
+ include/linux/workqueue.h                     |   4 +
+ kernel/Makefile                               |   1 +
+ kernel/cpu.c                                  | 136 ++-
+ kernel/rcu/tree_stall.h                       |  12 +
+ kernel/watchdog.c                             | 820 +++++++++++++++++-
+ kernel/watchdog_kunit.c                       | 536 ++++++++++++
+ kernel/watchdog_perf.c                        | 166 +++-
+ kernel/workqueue.c                            |  13 +
+ lib/Kconfig.debug                             |  16 +
+ 31 files changed, 2849 insertions(+), 93 deletions(-)
+ create mode 100644 arch/arm64/include/asm/kvm_para.h
+ create mode 100644 arch/arm64/include/uapi/asm/kvm_para.h
+ create mode 100644 kernel/watchdog_kunit.c
 
-diff --git a/drivers/iio/adc/imx8qxp-adc.c b/drivers/iio/adc/imx8qxp-adc.c
-index d7cc9774359e..b5ef5cc6a87c 100644
---- a/drivers/iio/adc/imx8qxp-adc.c
-+++ b/drivers/iio/adc/imx8qxp-adc.c
-@@ -269,6 +269,7 @@ static irqreturn_t imx8qxp_adc_isr(int irq, void *dev_id)
- 
- 	fifo_count = FIELD_GET(IMX8QXP_ADC_FCTRL_FCOUNT_MASK,
- 			       readl(adc->regs + IMX8QXP_ADR_ADC_FCTRL));
-+	fifo_count = min(fifo_count, ARRAY_SIZE(adc->fifo));
- 
- 	for (i = 0; i < fifo_count; i++)
- 		adc->fifo[i] = FIELD_GET(IMX8QXP_ADC_RESFIFO_VAL_MASK,
 
----
-base-commit: d0ac0ed03397698072d7b3b146b75cef734b70f9
-change-id: 20261231-imx8qxp-adc-fifo-count-68cf0f9340a6
-
-Best regards,
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 -- 
-Maoyi Xie <maoyixie.tju@gmail.com>
-
+2.39.5 (Apple Git-154)
 
 
