@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82CF2606A691
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 13:32:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E006D606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 13:45:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WSTSY1qr;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gXsTUoAt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qIhmgBXP;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gyVz/Bn2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,59 +14,51 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=4TTrQbTS4b2bNmd9CAMABDqrvcUjOYKZht/HQp7YyFA=; b=WSTSY1qrJihHca5sYDmVIlAFLA
-	ChbNNViROYKvx5DynB6l5iwSlZzOBeEJSRiN3zjC8jSbPitZys+w4RFvoW2EUq73o7B6lh1G00Bx5
-	Z43oPWPlZaV6T1cThV1f30aT2vCztY3Fwf/gg5Vqh9KhyMI6SxCN1XR3XYMBhxmZl/ka7tHwydn+K
-	DBwqGX1UQrusexi80750ZGEKPLVIV5DVWBK+27/2iylrVEIlcjS2rQ2zUNt9bj30J+bgqUVPLtTFh
-	xD82H6/HG0Z3Srrp0LQQcQVfSNfIFbbhHuWDO6ju3j/xcXwnEtEGarPTr852PElMI2VPH7qObVIwl
-	nZJnlloQ==;
+	bh=Ic0Z8kqS18+WPSLhsQm4eXDDbusagZSBsC8FXcwWl30=; b=qIhmgBXP5sqK1fC9Ie6NHdOKNW
+	QLdEpJ8b++ueLxyUmlB5UBTysRp7XsnkfY8z7duRouaP5tVMTAt1EqWQrxhtlOp2GZh0NaXiDzqdZ
+	0KtLhDH2PGP7VmrtTXRziFVSGg4OfQ/y1xaoCx/H4X242csQJdLXoIzYj6VaxeDos8Psggl9cj6Jb
+	oLc1CWFENXLHhgDUJW2xnNMI/h4HLNov3kV5ofQp4Sl6uViA/4uFWTBZnN7Zq4aah/hY9rSzPrrIp
+	/AqgDGWkHHWvEvk41HGJZBiby6CjQaLMa1A8ZiBJ5Cm5fr6+g5UlXBFr9Ho6gvIKW09a6hNcoATzM
+	/sPZgHnw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjGGg-000000008KP-0l1r;
-	Thu, 31 Dec 2026 13:32:34 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xjGT0-000000008mT-1Rnp;
+	Thu, 31 Dec 2026 13:45:18 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjGGf-000000008KH-01k9
+	id 1xjGSy-000000008mK-3U8M
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 31 Dec 2026 13:32:33 +0000
+	Thu, 31 Dec 2026 13:45:16 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2426B41788;
-	Thu, 31 Dec 2026 13:32:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 827D01F000DA;
-	Thu, 31 Dec 2026 13:32:30 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 0541C60A4D;
+	Thu, 31 Dec 2026 13:45:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCFF61F000DB;
+	Thu, 31 Dec 2026 13:45:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798723952;
-	bh=4TTrQbTS4b2bNmd9CAMABDqrvcUjOYKZht/HQp7YyFA=;
+	s=k20260515; t=1798724715;
+	bh=Ic0Z8kqS18+WPSLhsQm4eXDDbusagZSBsC8FXcwWl30=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gXsTUoAty7ekXytI3YNl0hx+hc8Ca7DPSujhc4D62IA2qJmRS+7y5eFsy15SS/2Um
-	 stSeo0jgx6QUCqO6MFC31aYZUDDkosvHeJqTql0/PvxVnjqp3Z27vyk6RIq6rAnbCn
-	 C+NvUeq1ICf3xDiBWcmHEmAVZN66RzQ2VJjpjMIio5k+JrT18RrHGZ3HfmNE8Uio36
-	 XV6G+cwads3Cpc20KbIfwZZtj3EW1TMRC6B1x0kD0xCvdtkgublDirzXWrLbS3YC21
-	 dst5Z8Ybx/naaY86yfFgk+wisVoVjF4UoIta5tt6PXa2wKz2Ad+FFpjAtGHQKTBVAG
-	 XcbKdmPJ8tAyQ==
-Date: Thu, 31 Dec 2026 13:32:28 +0000
+	b=gyVz/Bn2a9cXKyLbfnlUAYybvaqqskTrjxF+6tY0ZYk2alOpHIoRmHWIGDJYKR7zg
+	 JiV1V5JTUOg+FAwC+1AJ+ry13nS/+yffN6X2mAS8F0x8oXqnRwMhu0BQ9/Z3m2I6zf
+	 zI/7zo4EC8Lfi8UbwmOTH0b5+fjx/PnDPFQtPSgGz6GhmK4Ix/Q9A4EuXLbJz3gjdF
+	 TWiL8Oh5DOxCPyw+4w9BM/rTnmPnWuwsI+bHK/e2ZijwYPHWc30FSgKrPE/NHyZ5i8
+	 KR3DDCTYZuOlc1Uil7uZm3OmYp3uNAr66rAxYRef8PzlSryU6iyFKWfHVsLFrmyc5T
+	 4qymTKi2UFRVg==
+Date: Thu, 31 Dec 2026 13:45:13 +0000
 From: Sudeep Holla <sudeep.holla@kernel.org>
-To: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
-Cc: Marc Zyngier <maz@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH 0/5] firmware/irqchip: Add FF-A DT interrupt support for
- donated NS SGIs
-Message-ID: <20261231-satisfied-whale-of-enhancement-ab5d65@sudeepholla>
-References: <20260412-b4-ffa_ns_sgi_gicv3-v1-0-af61243eb405@kernel.org>
- <86cxzr1coz.wl-maz@kernel.org>
- <fee6a6d9-1d28-4531-ab1a-94a95ac8b065@oss.qualcomm.com>
- <20261208-premium-faithful-dog-13ecbb@sudeepholla>
- <20261208-tested-amorphous-lemur-bbef60@sudeepholla>
- <db016d2b-dc77-4a73-b6e4-7f1901da1864@oss.qualcomm.com>
- <95835b6a-1445-4b94-a6c9-622d80bcdaf9@oss.qualcomm.com>
+To: Omkar Anand Kulkarni <omkar.kulkarni@arm.com>
+Cc: linux-arm-kernel@lists.infradead.org, james.morse@arm.com,
+	Sudeep Holla <sudeep.holla@kernel.org>
+Subject: Re: [PATCH] mailbox: pcc: Use threaded IRQ for shared platform IRQs
+Message-ID: <20261231-refreshing-mini-auk-23940c@sudeepholla>
+References: <20261123161231.3912629-1-omkar.kulkarni@arm.com>
+ <20261123-imported-dainty-chicken-6409ac@sudeepholla>
+ <kovsdwsvqbgonhnemrfihmwijccbegee2lgpybnyzg2u56ltpi@oxiesofeptyd>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <95835b6a-1445-4b94-a6c9-622d80bcdaf9@oss.qualcomm.com>
+In-Reply-To: <kovsdwsvqbgonhnemrfihmwijccbegee2lgpybnyzg2u56ltpi@oxiesofeptyd>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,79 +76,54 @@ X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 01:13:41PM +0530, Kuldeep Singh wrote:
-> >>>> I would like to reinitiate this discussion on supporting FFA
-> >>>> notification atleast on the Qualcomm platforms where this feature is
-> >>>> prerequisite for multiple upcoming features like qcomtee doorbell etc.
-> >>>>
-> >>>>>
-> >>>>> I haven't looked at this in any detail, but these are the additional
-> >>>>> issues someone needs to address:
-> >>>>>
-> >>>>> - The GIC(v3) is dead, long live the GIC(v5)! SGIs don't exist in the
-> >>>>>   brave new world, so FFA needs to find new ways to signal interrupts.
-> >>>>
-> >>>> There are atleast few Qualcomm platforms which are implementing GIC v3.
-> >>>>
-> >>>>>
-> >>>>> - FFA doesn't necessarily live in secure world, and could be
-> >>>>>   implemented by a hypervisor. In the context of a single security
-> >>>>>   domain machine (that's what a VM is), the guest *owns* all SGIs. So
-> >>>>>   there is absolutely nothing to donate, and this doesn't work. FFA
-> >>>>>   also needs fixing here.
-> >>>>>
-> >>>>> - All of the above should work with the other firmware description
-> >>>>>   (Avoid Critical Periodic Interrupts). But maybe FFA is not a thing
-> >>>>>   on these machines? If not, it should be made explicit.
-> >>>>>
-> >>>>> Overall, it only indicates that FFA should behave as a device, and
-> >>>>> use interrupts that are valid for a device.
-> >>>> Any recommendation to proceed?
-> >>>> I am willing to pursue this effort further.
-> >>>>
-> >>>
-> >>> I did post GICv3 DT part[1] and ACPI needs to be addressed as well which is
-> >>> in progress.
-> >>>
-> >>
-> >> Sorry, my bad I pointed back to the same thread, I assumed it was much older
-> >> thread.
-> >>
+On Mon, Dec 28, 2026 at 08:12:05PM +0530, Omkar Anand Kulkarni wrote:
+> On Mon, Nov 23, 2026 at 04:45:59PM +0000, Sudeep Holla wrote:
+
+[...]
+
 > > 
-> > Thanks for following up. As there was no communication on this series so
-> > I thought the thread became abandoned ;)
-> > It's better if you can continue.
+> > The issue is multiple PCC sub-space can share the interrupt line.
+> > By moving it into threaded irq, access to the IRQ related registers
+> > may need to be protected which is otherwise not required and is totally
+> > unnecessary. I need to think through it to see if it can be done just
+> > within the handler instead of register level locking.
+> > 
+> > Or am I overthinking here ? Let me read the code, PCC part of ACPI spec
+> > and think.
 > >
+> 
+> Thanks, this is a valid concern.
+> 
+> I have addressed this in v2 by keeping the threaded IRQ path limited to
+> PCC interrupts that firmware marks shareable. Non-shareable PCC
+> interrupts continue to use devm_request_irq().
+>
 
-It is not abandoned, it is still incomplete to merge.
+If you look at the code, it is not firmware marking it as shared, it is
+just driver checking if the IRQ is level rather than edge. So we have no
+indication from the firmware.
 
-> > For the series, seems Marc argument is to have generic infra to signal
-> > interrupt rather than focusing mainly on Gic v3 based SGI donation.
-> > 
-
-Yes.
-
-> > Instead of SGI donation, a target with a reserved interrupt number(be
-> > SGI or PPI) be read by arm-ffa driver and can do
-> > platform_get_irq_optional + devm_request_irq?
-> > 
-
-No, the SGI donation must be handled at the GIC so that GIC is aware of
-such IRQ and sets up the domains so that any consumer pointed to it from
-the firmware(DT or ACPI) can use it.
-
-> > This makes more generic across Gic v5 and Gic v3 both?
-> > Or do you have other plans in mind?
-> > 
+> For the shared case, v2 adds a primary hard-IRQ filter which only wakes
+> the threaded handler when the interrupt belongs to that PCC channel.
+> This keeps unrelated interrupts on the shared line from running the full
+> PCC completion path.
 > 
 
-GICv5 may need to multiplex the only one SW PPI it supports, so need more
-work there.
+OK will have a look.
 
-> Sudeep, do you have more suggestions here?
+> I also added a spinlock around the PCC register read-modify-write and
+> error-clear sequences. This covers the doorbell, platform interrupt
+> acknowledgement, command-complete update and error-clear paths. The lock
+> is kept narrow and is not held across mbox_chan_received_data(),
+> mbox_chan_txdone(), or any client callback.
 > 
 
-Sorry, seem to have missed the last 2 emails.
+The spinlock essentially serialises one thread to run but then why do we
+need threaded IRQ(I know because GED driver uses it so).
+
+Further, it may impact all the existing platforms which share IRQs
+within PCC sub-channels. I am not sure if that is acceptable impact on
+the existing systems.
 
 -- 
 Regards,
