@@ -2,78 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3C6A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE7EB606A683
 	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 20:52:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2/NjRUhD;
-	dkim=pass (2048-bit key) header.d=sartura.hr header.i=@sartura.hr header.a=rsa-sha256 header.s=sartura header.b=uYhClwlD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4hz3kPxb;
+	dkim=pass (2048-bit key) header.d=sartura.hr header.i=@sartura.hr header.a=rsa-sha256 header.s=sartura header.b=KvZD4h4N
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=NlTjllVi1hbUuCQ7HSZWvrNKNSc+ab6dgUk2kAxqugg=; b=2/NjRUhDnBGON9
-	QFWvXdU7AlrkxLxNZHXU59YVTHYrksdxKwJ1XS4RCpTX1b2vQkZ+pnjyl65frJ5YiflsNjpIV3+b8
-	npEdUDDEqGU1VI/vqidDvumWEkIXR1k8acaUQglpSmznFbhcwIhHjh7wsGIFpNLQBUFuKByf/cL3j
-	hAHSMaKKXhQTaBkyFVSvZ9RbtCBu7/ivjeLvyXgXPxAsteMFLnNo/mZs3z3idPyknYh6ILke5aIA6
-	YIjWhCLpa7vQWgFyQUyNEKvjUMXsx0pisopqXnt4+CB/gUdWbgJe/ot30I4QCq0W/wxqHHOSlPRx6
-	LAA/8tYTScjE+yZZlAgQ==;
+	List-Owner; bh=ZKGGYEzxD1yyv+C+u6THZ/sP6SvkWIinz86fdZ1Ygms=; b=4hz3kPxbZ2xVgC
+	IhQlK+GQhShgmAplA1cuJ2hKHQWAQ/4cqgenox0Zcxwo4lvhfYxjFPDRzx3gZgbOKCQrMuK344okE
+	OIK/Djpck0R+1ZGfm+xnMyTkGOrrRT9/3NIFhb5PHLrVSVxMUoCvAG4q+nNG+qth71rq0IG1wwUFw
+	svVsoqdUz1Ov9bu/nxeg/YFaP8R1hI92vNcotXBymV3Z2GFtREoDDPn/bFFd8Mr8I5OFgtgOjalhb
+	1QTWDjNYU5P8Sy727TAaNJy7SKl9v57vAKI4VWeS7dTAwccoEl897BbsVmcrswmyC0DShGzSxti4t
+	GXxND6U8CZHeI+/+YS3A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjN8T-00000000Wt1-2MRn;
+	id 1xjN8T-00000000WtB-2gQo;
 	Thu, 31 Dec 2026 20:52:33 +0000
-Received: from mail-wr1-x434.google.com ([2a00:1450:4864:20::434])
+Received: from mail-wr1-x42c.google.com ([2a00:1450:4864:20::42c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjN8D-00000000WnG-2F0x
+	id 1xjN8E-00000000WnU-27ma
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 31 Dec 2026 20:52:18 +0000
-Received: by mail-wr1-x434.google.com with SMTP id ffacd0b85a97d-4ef23c94113so4923464f8f.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 31 Dec 2026 12:52:16 -0800 (PST)
+	Thu, 31 Dec 2026 20:52:19 +0000
+Received: by mail-wr1-x42c.google.com with SMTP id ffacd0b85a97d-4f13ac1b5e1so5836225f8f.2
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 31 Dec 2026 12:52:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sartura.hr; s=sartura; t=1798750336; x=1799355136; darn=lists.infradead.org;
+        d=sartura.hr; s=sartura; t=1798750337; x=1799355137; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NlTjllVi1hbUuCQ7HSZWvrNKNSc+ab6dgUk2kAxqugg=;
-        b=uYhClwlDffjeny8wzTLEeFWLRtYYqvipi79BwUROHWbtVnVbbxFGbi1Vv2TxNAbblQ
-         vjhUL227S9Pp/PftmQP2zcsGjqB2VMpwnNmaboM0AwlWHeRoSot/K1eNA9Esjy2xdiih
-         KWNBbH6EzBnMpSl/7zmGKjHsFUO748G+BKG4BP4KqjU+vVHi2ecfxRkGuYdkzcavNqua
-         ri6ZbZIfqDaF06VeKEsiI8sJGLswhE/ScrPxB+5UccofPs8PRXNAII+1WtXJBKdUQBDC
-         b8lkydG58kI+BlauO+ytLUUnh8vjOxY5mPG/6rTDKWqkmVNiPGSEifFS4wofvYsMYqtV
-         nALw==
+        bh=ZKGGYEzxD1yyv+C+u6THZ/sP6SvkWIinz86fdZ1Ygms=;
+        b=KvZD4h4NhYkOU+Ae9slwEwSI7EHBeZIi/x2nQi1Ogg19rt+pFLzfK/qkFkNw050mgD
+         +r8/4uM3i+qN7a9jacB9ShYdgNMzMkVOByYrMkM9JZjkLlR32GaWyyIW2d0W4uRT14uH
+         D4JXfmT+GntF8udEPYMyTbBQlGDcqvCdiVHon1rdSK+QnhttrXbyQu+eRNak8bfspQ1p
+         FKtSjEj+NJk85488yjTD82qxkJhTNftehVdyAyypuF+POq9yHiR76YxKOI8XsOHE42dI
+         SfA+FdecVTodZKhwq+lK40Czc0MSHPC4rf9usSyZZfwsS2ta+2QdRx+sZ7gzo3ynb3Mg
+         uUsA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798750336; x=1799355136;
+        d=1e100.net; s=20260707; t=1798750337; x=1799355137;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NlTjllVi1hbUuCQ7HSZWvrNKNSc+ab6dgUk2kAxqugg=;
-        b=0MFALMpRMvsI81GOXVXFMGBuao0E+oEk7XXJJxGnMhf+nb0yjL7IQnzxvXWuBQnVBs
-         5UIy4NJ9rpMlWq+FygLDvlPG9hvQKvACVDuqFfbcwFjbRDGdM8bWFgSkvk/nteHQUQiJ
-         tgmjbrl6ZEZg/TjzJrbMLBD4GyVScgSqIL/EwRIoKhFbqrhkFMwVNzj6nEtyLshzCSwu
-         zsrD4qr6duWvfsshHoHqhNoJsGNAG3wtIDQKnGjEEeQuHksVd2OIFgz9haiu1DTT+Dpi
-         RNkNytJJEG9Cum9uDrc44Dt7/qANyBu16qk3a/DgsB18oCpcx9zLahCekQjUMqCHww6s
-         aw9Q==
-X-Forwarded-Encrypted: i=1; AL+hErFHWveCvfFxHEJp6QJuFZeXMFKdBJtYjVTGulK3na2suzJNQn8TZi0/U6GwG0H7n8JPt6GupKTHiJRsJ4uTU97i@lists.infradead.org
-X-Gm-Message-State: AB4q+uHAGh0JJdB3Fb/b/7vbu/yU0BfQehauGoZBLj4bmbH8OypJkjRQ
-	MQmrsRUELQp5IBnhs8DpkD1dmGM1lUoO8MkyDIs/AuHEw41VhoKvW2320CoSnYr7Iig=
-X-Gm-Gg: AZFdTZdCwFg6OUWPzU057qJFvieF54wrVdYZ1L/mf7zLCShLgGHO5jeMD1nCRBHfeWl
-	XaYsaAiV4M699VdqUEiTW6lJZ5ZA9eBIMfvmK1euHuwFS8S2wyGyrO3oefM39DOYLxg3cZrmEc7
-	ehKD2PD6OkKk9reCKnnlx31J4cPxQ1OQzsDmyaTEYRepyeCKdm1k7YeUwKR0IDuaI+Kpiwcv8QO
-	/rJ/yDuBsXhemtx5mgbyFttrrZAkK8KM+LtPcNH/wJxuDqz4IBHcbMhv+XvrTQ1dWWCjccM08N5
-	i2IC8akko2CqN33m47AXKbahk2nahn+iQd2PJnkSZorZ1+kIzNE49KXlqJlh6AujAzLAG2cqRAr
-	1lgZm2dypCU9DVUX6/QXA7PeJ0gjIVvKeqUN96MRO6iviJZmk1cMBrX5IC9KfVTWBw1aQzA0qPT
-	p3XFyg3wcbDgEWAmaxtstvUGEDhXW6Gzo4t070AmdOrOeUO4pSqX/WAXvepwAP3lPsr+IkL7Re5
-	RhQuyTQSjWByp+qrNZGLz99SFFUwXgjpmCY8ytOKQFMbVx5jfcgEFOseZezGCSo4sUXgsUH3ar0
-	XYvoZf4wuke60HsMvvZF58g8y8Dcn8R6DJ/aE1U6hCb1ETe4kF5nWGKHWPq8435u4gR4hoS3vLJ
-	9RUY9BWZLROjiMMBqYm3Nq+ike/yrRA4k4kOX/nFPIZAF1KXmzKo2PeAgUeex6SqYUw+KRaThTV
-	KxLLV7Sy5b/Vm/TtWAL1V2RWjGw8cuYOaaUiUhc1Y=
-X-Received: by 2002:a05:6000:2287:b0:4f0:fb6f:b43e with SMTP id ffacd0b85a97d-4f0fb6fb91emr54155635f8f.3.1798750335709;
-        Thu, 31 Dec 2026 12:52:15 -0800 (PST)
+        bh=ZKGGYEzxD1yyv+C+u6THZ/sP6SvkWIinz86fdZ1Ygms=;
+        b=Yg24O5vW7L9Tz6p/7vSqNM2L0nP7sy0p0cwrHhYnRl4Ug0KQ6u9GWHVq106E+LFUhY
+         wshepfktLhO7smSFmYboAK6jSnGu49gV1hX7xVqpSemb2GhTSTXrgLnzttzusu4fpnDi
+         +ocOq/ovEtNJIpnEGWtkqLDAStaWRVEoZJWIQppuaFb9v2aVcIjOZzbAniXA6byhBK8b
+         YuVEV3Bfhk/zMSsoXhpTSf8KtpWWDxAucJV5H2sJuAzO4mF9HCkqi3bCGAaAARPjTUo5
+         LIsu5Qnw9GR71sjfnY6neWAPR/jBJlyQGQxSWxeVFa15dnpKhIJQpekehGuqdaGxIUaU
+         rZrg==
+X-Forwarded-Encrypted: i=1; AL+hErH044NNP/V15IzPV1f2Brir8WsTciy3MY0i2ynNqO3Il567gjKDZ2ldV5fojn8tSEY93LUdkxo71iPGbC3G7O9X@lists.infradead.org
+X-Gm-Message-State: AB4q+uGIX8Bdfef+SDBV2trz4uWEyz2oyoi65xG0GxVb+g4lBR2nGNRT
+	0qz0DgnyGJ3hKibgSm0dxahJA0bsdSXaN/l/8qOkWhocxzHG53TTScR8dP6TNH5FUCY=
+X-Gm-Gg: AZFdTZeHTwseQgymOS9VJqF2vh5mE1wQxSvWihtXGv5XpFaekDByQOQwm2ssaLIEzaz
+	7RcDCgfmTsEx4ZFCHmXgYZ3I+5Cjbs95NWDdYRm3F4B253+2R7KqgZN5o+hEHbWZ1AP3MgKt1cX
+	HSGspXfEE5C35fvihmM6AjyyyLxP7ssvSwRtipH2/OVm/92oEINvGhZO9m4F6dxhXQPAjuyi9UL
+	S5pR828nG195ujQuzAbuicfFAM6X0gdB5ikvtGFYc2haM8L/dtns2N54UrFxxJ71Bl/e2ptsjKz
+	bGkfakKmfYPEGd6EbKLN5En2CT0KwS84OZlcuA7kkYx4DweNRAz2y0n9YoJMswXywh3fcp3Ks2C
+	h0m+zeXlocE7DJiuDmQouLehC95mRRRI2Hurm2I0yhS31vQZmg6mKWHM/ZloeUzthmF4Dr4EQZi
+	0TPcNKQTRNpVLAPUparBJ+F0emEHn2Y7CdtYkgLzvTAZB7Oms3/1uWTjPAdHaX0H882Xedg97nj
+	AXTqRyDaVGU2e62evb5hkA0/cbWAyoJb4Qrh3at4PCoYEKVJDDWz8fabD9jxUubZXUJn33ZURPa
+	aGSY64yvm7c6JpWcKGKi7jS5EULivv6hU1oWGKq5EJeegIZxggpM3xTCUz0g6xvO1TN1tLD4jDf
+	9ADhBd+0LB+QhGRcAl11HICp3CwmuMeuC+tY2mkKFZiHSA10XFUjTX4kIsVLb48BOwq8BXPdznj
+	R8YRtWVAnRtBXzwTMWiDASe2hYokvIEjcnl5oideg=
+X-Received: by 2002:a05:6000:24c2:b0:4f1:5806:86b7 with SMTP id ffacd0b85a97d-4f15806874cmr35185275f8f.35.1798750336743;
+        Thu, 31 Dec 2026 12:52:16 -0800 (PST)
 Received: from threadripper-fedora-workstation (d-zg2-125.globalnet.hr. [213.149.37.125])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm70883289f8f.6.2026.12.31.12.52.14
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm70883289f8f.6.2026.12.31.12.52.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 12:52:15 -0800 (PST)
+        Thu, 31 Dec 2026 12:52:16 -0800 (PST)
 From: Robert Marko <robert.marko@sartura.hr>
 X-Google-Original-From: Robert Marko <robimarko@gmail.com>
 To: ulfh@kernel.org,
@@ -91,9 +91,9 @@ To: ulfh@kernel.org,
 	linux-arm-kernel@lists.infradead.org
 Cc: luka.perkov@sartura.hr,
 	Robert Marko <robert.marko@sartura.hr>
-Subject: [PATCH v4 2/4] mmc: sdhci-of-at91: add LAN969x support
-Date: Thu, 31 Dec 2026 21:51:16 +0100
-Message-ID: <20261231205203.1472700-3-robimarko@gmail.com>
+Subject: [PATCH v4 3/4] arm64: dts: microchip: lan969x: add SDMMC nodes
+Date: Thu, 31 Dec 2026 21:51:17 +0100
+Message-ID: <20261231205203.1472700-4-robimarko@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261231205203.1472700-1-robimarko@gmail.com>
 References: <20261231205203.1472700-1-robimarko@gmail.com>
@@ -101,8 +101,9 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_125217_600013_4A8FD6FB 
-X-CRM114-Status: GOOD (  17.20  )
+X-CRM114-CacheID: sfid-20261231_125218_565532_78402EE9 
+X-CRM114-Status: UNSURE (   9.55  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -124,116 +125,77 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Robert Marko <robert.marko@sartura.hr>
 
-Add support for the SDMMC controllers found on Microchip LAN969x SoCs.
+Add nodes for both SDMMC controllers. Connect their bus interface clock to
+the fabric clock and their core clock to the corresponding generated clock.
 
-Like SAM9X60, LAN969x generates the base clock internally by dividing
-the generic clock (GCLK) by two.
+Configure SDMMC0 with a 100 MHz generated clock for 50 MHz eMMC DDR
+operation. Configure SDMMC1 with an exact 50 MHz generated clock so the
+integer base clock encoded in the SDHCI capabilities remains accurate and
+the identification clock does not exceed 400 kHz.
 
-However, LAN969x requires a full software reset before disabling GCLK
-to allow the internal DLL to stop. Otherwise, subsequent software
-resets and I/O requests may time out.
-
-Stop SDCLK before performing a full software reset and reset the
-controller before disabling its clocks during runtime suspend and
-probe error handling.
-
-This follows the workarounds documented for similar SAMA7G5 issues in
-Microchip DS80001016K, sections 21.1 and 21.3.
+Keep both nodes ordered by unit address.
 
 Signed-off-by: Robert Marko <robert.marko@sartura.hr>
+Reviewed-by: Aubin Constans <aubin.constans@microchip.com>
+Reviewed-by: Claudiu Beznea <claudiu.beznea@tuxon.dev>
 ---
 Changes in v4:
-* Use the existing clock gating and resume paths instead of keeping
-  the input clocks enabled across runtime suspend.
-* Reset the host before gating GCLK on runtime suspend and probe
-  failure. Sashiko flagged the deferred probe case.
-* Stop SDCLK before full resets on LAN969x and reference the related
-  SAMA7G5 errata in DS80001016K, sections 21.1 and 21.3.
+* No changes.
 
 Changes in v3:
-* Set pm_runtime_disable_clks to false instead of setting keep_clks_on
-  to true.
-* Explain why LAN969x must keep its clocks running during runtime suspend
-  and reference the similar SAMA7G5 erratum (DS80001016).
+* Drop the SAM9X60 fallback from both SDMMC nodes.
+* Write both SDMMC register sizes as 0x300 instead of 0x00000300.
+* Add Reviewed-by tags from Aubin Constans and Claudiu Beznea.
 
 Changes in v2:
-* Add LAN969x match data to keep the SDMMC clocks enabled during runtime
-  suspend.
+* Use the fabric clock for the SDMMC bus interface clock.
+* Configure SDMMC1 with an exact 50 MHz generated clock.
+* Move the SDMMC1 node to preserve unit-address ordering.
+* Explain the selected clock rates in the commit description.
 
- drivers/mmc/host/sdhci-of-at91.c | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
+ arch/arm64/boot/dts/microchip/lan9691.dtsi | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/drivers/mmc/host/sdhci-of-at91.c b/drivers/mmc/host/sdhci-of-at91.c
-index 8acf2ddf5885f..29b3ef152cad7 100644
---- a/drivers/mmc/host/sdhci-of-at91.c
-+++ b/drivers/mmc/host/sdhci-of-at91.c
-@@ -38,6 +38,7 @@
- struct sdhci_at91_soc_data {
- 	const struct sdhci_pltfm_data *pdata;
- 	bool baseclk_is_generated_internally;
-+	bool reset_before_clk_disable;
- 	unsigned int divider_for_baseclk;
- };
+diff --git a/arch/arm64/boot/dts/microchip/lan9691.dtsi b/arch/arm64/boot/dts/microchip/lan9691.dtsi
+index f28db9c6b380a..1e6daa415c136 100644
+--- a/arch/arm64/boot/dts/microchip/lan9691.dtsi
++++ b/arch/arm64/boot/dts/microchip/lan9691.dtsi
+@@ -414,6 +414,17 @@ qspi0: spi@e0804000 {
+ 			status = "disabled";
+ 		};
  
-@@ -116,6 +117,16 @@ static void sdhci_at91_reset(struct sdhci_host *host, u8 mask)
- 	struct sdhci_at91_priv *priv = sdhci_pltfm_priv(pltfm_host);
- 	unsigned int tmp;
++		sdmmc0: mmc@e0830000 {
++			compatible = "microchip,lan9691-sdhci";
++			reg = <0xe0830000 0x300>;
++			interrupts = <GIC_SPI 64 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&fabric_clk>, <&clks GCK_ID_SDMMC0>;
++			clock-names = "hclock", "multclk";
++			assigned-clocks = <&clks GCK_ID_SDMMC0>;
++			assigned-clock-rates = <100000000>;
++			status = "disabled";
++		};
++
+ 		qspi2: spi@e0834000 {
+ 			compatible = "microchip,lan9691-qspi";
+ 			reg = <0xe0834000 0x00000100>,
+@@ -429,6 +440,17 @@ qspi2: spi@e0834000 {
+ 			status = "disabled";
+ 		};
  
-+	/*
-+	 * Stop SDCLK before a full reset, as for the SAMA7G5 SDMMC
-+	 * erratum in DS80001016K, section 21.1.
-+	 */
-+	if (priv->soc_data->reset_before_clk_disable && (mask & SDHCI_RESET_ALL)) {
-+		u16 clk = sdhci_readw(host, SDHCI_CLOCK_CONTROL);
++		sdmmc1: mmc@e0838000 {
++			compatible = "microchip,lan9691-sdhci";
++			reg = <0xe0838000 0x300>;
++			interrupts = <GIC_SPI 50 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&fabric_clk>, <&clks GCK_ID_SDMMC1>;
++			clock-names = "hclock", "multclk";
++			assigned-clocks = <&clks GCK_ID_SDMMC1>;
++			assigned-clock-rates = <50000000>;
++			status = "disabled";
++		};
 +
-+		sdhci_writew(host, clk & ~SDHCI_CLOCK_CARD_EN, SDHCI_CLOCK_CONTROL);
-+	}
-+
- 	sdhci_reset(host, mask);
- 
- 	if ((host->mmc->caps & MMC_CAP_NONREMOVABLE)
-@@ -157,9 +168,17 @@ static const struct sdhci_at91_soc_data soc_data_sam9x60 = {
- 	.divider_for_baseclk = 2,
- };
- 
-+static const struct sdhci_at91_soc_data soc_data_lan969x = {
-+	.pdata = &sdhci_sama5d2_pdata,
-+	.baseclk_is_generated_internally = true,
-+	.reset_before_clk_disable = true,
-+	.divider_for_baseclk = 2,
-+};
-+
- static const struct of_device_id sdhci_at91_dt_match[] = {
- 	{ .compatible = "atmel,sama5d2-sdhci", .data = &soc_data_sama5d2 },
- 	{ .compatible = "microchip,sam9x60-sdhci", .data = &soc_data_sam9x60 },
-+	{ .compatible = "microchip,lan9691-sdhci", .data = &soc_data_lan969x },
- 	{}
- };
- MODULE_DEVICE_TABLE(of, sdhci_at91_dt_match);
-@@ -269,6 +288,13 @@ static int sdhci_at91_runtime_suspend(struct device *dev)
- 	if (host->tuning_mode != SDHCI_TUNING_MODE_3)
- 		mmc_retune_needed(host->mmc);
- 
-+	/*
-+	 * Reset the controller so the internal DLL can stop when GCLK
-+	 * is gated, as described for SAMA7G5 in DS80001016K, section 21.3.
-+	 */
-+	if (priv->soc_data->reset_before_clk_disable)
-+		sdhci_do_reset(host, SDHCI_RESET_ALL);
-+
- 	clk_disable_unprepare(priv->gck);
- 	clk_disable_unprepare(priv->hclock);
- 	clk_disable_unprepare(priv->mainck);
-@@ -438,6 +464,9 @@ static int sdhci_at91_probe(struct platform_device *pdev)
- 	pm_runtime_set_suspended(&pdev->dev);
- 	pm_runtime_put_noidle(&pdev->dev);
- clocks_disable_unprepare:
-+	if (soc_data->reset_before_clk_disable)
-+		sdhci_do_reset(host, SDHCI_RESET_ALL);
-+
- 	clk_disable_unprepare(priv->gck);
- 	clk_disable_unprepare(priv->mainck);
- 	clk_disable_unprepare(priv->hclock);
+ 		reset: reset-controller@e201000c {
+ 			compatible = "microchip,lan9691-switch-reset",
+ 				     "microchip,lan966x-switch-reset";
 -- 
 2.98.0
 
