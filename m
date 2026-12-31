@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55B5B606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 14:07:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7B61606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 14:08:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zJS2Jtwt;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m83Jo4V5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ih782pa+;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRrXMQYD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,44 +14,44 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=CdnTAqmVC/lqM1UQ4i0+v/h2ZSAB5gZInUgQbQUVE2A=; b=zJS2JtwtYpJSLYOeaGDDeXxYTK
-	SkL1IqXisuciYpORP1ubl+PpqQcjalDlHIznbiWzGOYVVGw5s/BlxhzZZzxrfzsDWkZnqn32Pc0Dm
-	aDGceASI3qj+7mRjqosFVazPoF11Y/XoW5QtudcDSf+ThMV7/lEn+paP7cYzKHzZ4bLxW6zFPXl4D
-	uk6xvhIyn6p2Z1f5jdSTL5c4Q/Db3V+VZddhpL5MuXe0MNFjw7rybx24mWOuvwrvHOH4L3U35NYdx
-	3ZtxJ9/N85d4pr7x6+hXOYeJXyqF4EhwIV5XEHq6qsAati9XP9q8yxG5zm2x9fdSZOJiA9Tea8Q9Z
-	Uh4WqDfQ==;
+	bh=CdnTAqmVC/lqM1UQ4i0+v/h2ZSAB5gZInUgQbQUVE2A=; b=ih782pa+9FZ27A+sJAIOQXeEgd
+	t0Dly9Ka2pgprgx+ssT6dlA30eUdFe3OI+ZSXWyBgU4KUzfNdtGwjS0MIvZe2FlZzvNntDTVk95zl
+	7gg7y9eaBYOGcDErCvRPNhXO6OPauL8z+o49n+S3fRhk+8RxYNhrT44iOaJXQcyA3S5Pu1ML6r6/q
+	kIhKSNEQi8Y49gPw/A29zxJGR/hazeF5VNYA1ei6YYTZAi9zi3CMafqdxKlcRlVTnvFGRtv4U3JdN
+	IyXSUXonVxM1tf8+eO4lKsc9y0vItcP9NUJ/nFuQgDkYZDAepfrgD1YwXkxxp6fFo/R7KREH4iA0S
+	DNj/Et1w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjGof-00000000AIq-0zsz;
-	Thu, 31 Dec 2026 14:07:41 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xjGox-00000000ALp-1UoY;
+	Thu, 31 Dec 2026 14:07:59 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjGoe-00000000AIk-2SZM
+	id 1xjGow-00000000AL2-26Pc
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 31 Dec 2026 14:07:40 +0000
+	Thu, 31 Dec 2026 14:07:58 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E3BED40D79;
-	Thu, 31 Dec 2026 14:07:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A84C01F000DB;
-	Thu, 31 Dec 2026 14:07:39 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E9E594382A;
+	Thu, 31 Dec 2026 14:07:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE2B81F000DB;
+	Thu, 31 Dec 2026 14:07:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798726059;
+	s=k20260515; t=1798726077;
 	bh=CdnTAqmVC/lqM1UQ4i0+v/h2ZSAB5gZInUgQbQUVE2A=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=m83Jo4V5xNjzPJQS9hBFkexm7ixjnhIJHh9mYRLWnoZla2S0+DwInMn7DH1WLBHe0
-	 yc6Npn3gpHH5rFhH8T8++HEN2rqv91/lT8bjYYNQ0VV8bS7PjGmo3nstU499KDJNuL
-	 9vXQidWnf8EVq4eAf2cqiMy78kBq9TOQtbnfAAOcbduI+Z9XrlMUgevcwLGbROPhyH
-	 troYhzFK+p7jv1Yvb5ydDFyXiJ5PBL6gc0o1hedKskYD5PG6BPpbni250M20/rd9qr
-	 ygwAXa5akg9KqAwYHqV3B2S3Z4GY6LCpYEe/JeDf4a1ocravrq+/uzvFlfk59mFTZk
-	 VvgZzS290ojVA==
+	b=CRrXMQYDh5el3UaJIu/czkWtGsrJ5SC+f9lTBrxYAd6FQL17v/+ftT08p3zJAKMDL
+	 iDrq8H6l8FQz4vByzQtTxAtE5xefNig/v8QkupL5u5X4azSeYQWAyn087AvBKm+iG0
+	 62oyWT39QvDS+46nXLccQ/l68W4Ng5mPLKjK+Oc/ODAVsovKb/mXjhFiU4snI8ChTY
+	 WmmNSEPfnC6xTGk9rOuqaAEi8uZlCcE2/0tH5rC0VSCqYj0T+rYI+qzDh5zxGXcqMF
+	 RngYGkc5O1vsdOCOBlmDnQpNi6GRl6eLS1G6t398xcDZ0+VsezPqsmuUnBiqIkKrm2
+	 TEbCyCXG7StyQ==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xjGmz-0000000Ghme-3R1R;
-	Thu, 31 Dec 2026 14:07:37 +0000
-Date: Thu, 31 Dec 2026 14:08:09 +0000
-Message-ID: <87sdzdfsqe.wl-maz@kernel.org>
+	id 1xjGos-0000000Ghnf-2dX9;
+	Thu, 31 Dec 2026 14:07:55 +0000
+Date: Thu, 31 Dec 2026 14:10:05 +0000
+Message-ID: <87pkuhfsn6.wl-maz@kernel.org>
 From: Marc Zyngier <maz@kernel.org>
 To: Mostafa Saleh <smostafa@google.com>
 Cc: linux-arm-kernel@lists.infradead.org,	kvmarm@lists.linux.dev,	linux-kselftest@vger.kernel.org,	oupton@kernel.org,	fuad.tabba@linux.dev,	joey.gouly@arm.com,	seiden@linux.ibm.com,	yuzenghui@huawei.com,	catalin.marinas@arm.com,	will@kernel.org,	mark.rutland@arm.com,	suzuki.poulose@arm.com,	seanjc@google.com,	pbonzini@redhat.com,	shuah@kernel.org,	Punit Sharma <punitsharmas@google.com>
