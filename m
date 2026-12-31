@@ -2,33 +2,33 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22AF8606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 13:07:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88796606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 13:07:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Yesq76TC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vhN+E1Gn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=9L/CwYa97dT9qJSlkDHhavZt5WEBT4H6p1y+2pI2WoU=; b=Yesq76TCDsS8pr
-	ZFpi831RTTSP4RziKg0ZVwcaO3GEII3AsPlL5o6AVox6/++4W/ZwGjsNAM5JSRbigqujs5j3OoK/E
-	3CRESpqOm+EUMShNt8xc2q+YSh+S8vOZ/im8+WhNkPNgMcFLLAZIAAFety0ReQnn/HAbPpafYTieh
-	y6BGOT2Yd5oA6Zo568bfv3m5XDjbcJ9fKFewJxQ5H2msutLRDKRpYZMesgY1XoD6jGIqSu7WVsWzw
-	qWdIRcbbPY0G2ia3/hfv+yR5yVTAKcABusCXnF5F7cjFH7gbp6HitxcyWqceMhEHCWOqrtJLBE5h5
-	hbgw1+shd5SD01E35cJw==;
+	List-Owner; bh=p4L9XFwmYh3lG1Z0seWzGj3RBr4UGVapHxwXDvlTMr0=; b=vhN+E1Gnrw8spP
+	517thTAtgP6ZeH17Sor1s13sazEqOmJJi9dw5Uk7M9dbqqPFgHdnYLrYI7hrjbZHG8qggPyBgdXsG
+	h3o/E39nu2ziO/Sc0bFdgP2Sr5HdGSfesbpv7elOoH+ZFCniFQyy49taXIUMzVIEnhcZulfH2vOjY
+	KK/XYa5zIedq+eq83ch/3GrLtjkWfB//kaOqwJtBRW1TW1dH8twRrEkbgPoPVo63Y7NeoOLigQKUG
+	rwEPxTbEZfjc8zRrdF0C0oioAWGaBStUthfDT/ylkKc58jBDKkZhHyphe2nv+7y0gyJwmC3hHA8GC
+	6RIFVcYYBt+GluzymKbQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjFsZ-000000007M9-27RJ;
-	Thu, 31 Dec 2026 13:07:39 +0000
+	id 1xjFsh-000000007PW-2g2b;
+	Thu, 31 Dec 2026 13:07:47 +0000
 Received: from mail.erikinkinen.fi ([172.234.120.78])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjFsN-000000007Ih-0TbX;
+	id 1xjFsO-000000007Ik-1otW;
 	Thu, 31 Dec 2026 13:07:29 +0000
 Received: from toolbx (91-152-59-168.elisa-laajakaista.fi [91.152.59.168])
-	by mail.erikinkinen.fi (Postfix) with ESMTPSA id 9807D200C7;
-	Thu, 31 Dec 2026 13:07:22 +0000 (UTC)
+	by mail.erikinkinen.fi (Postfix) with ESMTPSA id 8D9F220221;
+	Thu, 31 Dec 2026 13:07:24 +0000 (UTC)
 From: Erik Inkinen <erik.inkinen@erikinkinen.fi>
 To: Krzysztof Kozlowski <krzk@kernel.org>
 Cc: Lee Jones <lee@kernel.org>,
@@ -44,18 +44,18 @@ Cc: Lee Jones <lee@kernel.org>,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH 1/2] dt-bindings: mfd: mediatek: Make the MT6370 indicator optional
-Date: Thu, 31 Dec 2026 15:06:46 +0200
-Message-ID: <20261231130658.16355-2-erik.inkinen@erikinkinen.fi>
+Subject: Re: [PATCH 2/2] mfd: mt6370: Register the indicator only when described
+Date: Thu, 31 Dec 2026 15:06:47 +0200
+Message-ID: <20261231130658.16355-3-erik.inkinen@erikinkinen.fi>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261231-brown-cougar-of-painting-02cafd@quoll>
-References: <cover.1798619643.git.erik.inkinen@erikinkinen.fi> <393d7461b7cdc2d3d85d5c48e870bc937ab79643.1798619643.git.erik.inkinen@erikinkinen.fi> <20261231-brown-cougar-of-painting-02cafd@quoll>
+In-Reply-To: <20261231-fanatic-chowchow-of-perfection-de5ded@quoll>
+References: <cover.1798619643.git.erik.inkinen@erikinkinen.fi> <ac4f5ac471bff33a6f91b9b4ac86dd1ff454a8a9.1798619643.git.erik.inkinen@erikinkinen.fi> <20261231-fanatic-chowchow-of-perfection-de5ded@quoll>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_050727_303169_3A154785 
-X-CRM114-Status: UNSURE (   6.45  )
+X-CRM114-CacheID: sfid-20261231_050728_619677_22AA891B 
+X-CRM114-Status: UNSURE (   8.84  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -77,15 +77,23 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Dear Krzysztof,
 
-> The indicator device is still there, so I would expect node to be
-> still present, so driver can probe and shut itself down.
+> If your LED driver fails for some reason, that needs fixing, not
+> MFD.
 
-Thank you for pointing this out. I checked both Volla board DTBs
-with the indicator node present and enabled, but without any LED
-children. Both passed validation against the existing MT6370 binding.
+I agree. I will drop the MFD change. With the indicator node enabled
+and no LED children, mt6370_leds_probe() returns -EINVAL before it
+accesses the hardware. I reproduced this in UML both with and without
+the proposed MFD change.
 
-I will drop the binding change and keep the controller enabled so
-that the RGB driver can probe and turn off the unused outputs.
+I propose fixing this in the RGB driver. When the controller is
+described but has no available LED children, the driver would turn
+off the unused outputs and return success without registering any
+LED class devices.
+
+One detail I will check before posting a patch is how to handle the
+fourth channel. It can operate automatically as a charge indicator,
+and the driver currently takes software control only when that
+channel is explicitly described.
 
 Best regards,
 Erik Inkinen
