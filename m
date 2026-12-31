@@ -2,118 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6777B606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 13:08:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AD4B606A683
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 31 Dec 2026 13:30:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zxpYQVWF;
-	dkim=pass (1024-bit key, unprotected) header.d=leica-geosystems.com header.i=@leica-geosystems.com header.a=rsa-sha256 header.s=selector1 header.b=C0RgdxeI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SS4v23In;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=N2r0hqek
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=VAVr3OeMIphVeBdvgeULCo2E6UoZ9S+7rxJyNnIRcEk=; b=zxpYQVWFZx68fPCw2Dj130B0u+
-	P4F8ws9mKRqG58ccJuOcNdmPTTHBJrUXfmKIy7GEbHhNnKE6CC+TbUaQX0nkRcuDw6WC1CdMxpLx5
-	oTnaHMAnRuYZ2C2R8MTsFkNuMYNb37mfsSLsbbi3lFeZLRsoQg+ejS7S4MlxpcNAWdo3UQcQL1M3e
-	viZkLaC5+VOUQa/SrdpkH7Ga+FfQeTx8zRvn9/kn6ho71bXXQPvmn9EjzTP+wWkVJGXW3yqvB8J5R
-	Tf0YFzMySx7jdbkJWr4pP4Orsr5eabuaNHUxj3S90ozXEw94BcC353HTAjpSDRHhCWclm4PaQj5uA
-	pcYFsg9A==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Yp3oFhRUuMxI2TkHAu8XtOBWK9ONvm2y2We1Rk5QTw0=; b=SS4v23InkMd3Yp
+	tJK7Veff5zXKVGdeo5uwxTezbygrDAGfKcg1RWzUJErXrsFGBeXi+HEU4nTn8HuJ2jgmSswaYfhfn
+	x4MVz+Uqeut1Goksf/0fM0OpvZJnxVsU/8/QLpvCJ4Vv+Ei8pGJBWj9lEu/3IvFAww3wWoOqwzWkQ
+	7IZu7Flge0JmkylllW3U5e+beuTdtIKU+lsLmRFrjDwd0LwVifABONLLw8Ng5v9Evenaf4It3jC9K
+	jaiM/VsmIk6fK4hV8el8aiFBqtjIhuIBNMcafT3gwv7AOAhqo0ve59Lcmw9etSKGU/SWsZTjLFKa2
+	Bk7GoPjhu986QlHiIBgQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjFtW-000000007ef-3jom;
-	Thu, 31 Dec 2026 13:08:38 +0000
-Received: from mail-northeuropeazon11012020.outbound.protection.outlook.com ([52.101.66.20] helo=DUZPR83CU001.outbound.protection.outlook.com)
-	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjFtT-000000007dx-3f7d
+	id 1xjGE4-000000008AH-3fXq;
+	Thu, 31 Dec 2026 13:29:52 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
+	id 1xjGE1-0000000089s-3qT9
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 31 Dec 2026 13:08:37 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=trj0uQNhnzmQ3B5ZylO9SoYrCpLskFyhp8gKTrB0i2zS0Pk2aFzNlkQdzkxScJJCSpaK4Nz3BjlPX+Ms3+++OZUVvsy8Fwkj3vUOIIleLzpOjiWOAf2Ed7yfhhftTTnV+maYL4CN8uYqaJ7YoyGtG22I9wlfNHrQW35K6d94NG1QzCnBQaAp42iZHAy2vB0fV632+JlJ52KUGpA84ALCqfip74axORLnv7fuKR1QDZjf2TFt/9ka4xEXR1GctT0tP73buohwIbltH/x1ekJmUWCiLcuK+LzE3qcx469uaDqNvZhODKqekJLS7pGVUwnbM0KAC8AO7KlSCLPthAWuzg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=VAVr3OeMIphVeBdvgeULCo2E6UoZ9S+7rxJyNnIRcEk=;
- b=GTCQsPK6uKPo9g6ok3jaRYifM/z+ls2LUtz/XxP54a7ieUvv1V3s1RoaMTFpq6ObIlGzWFgvI8lmvQmvo3bZJSk70Eln3p0pASxu7nVyF2VKYeyg/kaD9yxh8oc9PYG+n6iPj5T7uwUhTPd6G5/FsEJW6FkDuwWA/MDKdJfnsYNsjwzRdPGBR0I09fomFBSj7zXQgLoyioUVDPuIANz4WzQiaCZ/HBLnh4DTNEvRP+1RRB4iaDX/JAEBOy1W/l/ASAgmWvazUHS/JegW2yZj9OiDI85vU99GnVEzwTn0YdjBawbsqicLoXS7CVTbd/BnhmD16TGNOFI/VLZQIZMGlA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 193.8.40.99) smtp.rcpttodomain=lists.infradead.org
- smtp.mailfrom=leica-geosystems.com; dmarc=pass (p=reject sp=reject pct=100)
- action=none header.from=leica-geosystems.com; dkim=none (message not signed);
- arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=leica-geosystems.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=VAVr3OeMIphVeBdvgeULCo2E6UoZ9S+7rxJyNnIRcEk=;
- b=C0RgdxeI9y+Ul/lDPvGC9rSvfH7dbo6BGJUeicpuHkp7hhCClGF11+Rf8JWe7410PyqRzEDV6Yajm4xFmPw5ZwXZnKotcT1xXOHGviJOGwSji3hHnxklhmKub7pBQqFN6juhMDYQD5JAkiP6LAWT/l+zSvPPlOZp6bXoiNCTzt4=
-Received: from AM9P195CA0030.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:21f::35)
- by CPH1PFB973714C2.eurprd06.prod.outlook.com (2603:10a6:388::4cf) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Thu, 31 Dec
- 2026 13:08:30 +0000
-Received: from CPH1EPF00000529.eurprd05.prod.outlook.com
- (2603:10a6:20b:21f:cafe::48) by AM9P195CA0030.outlook.office365.com
- (2603:10a6:20b:21f::35) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.9 via Frontend Transport; Thu, 31
- Dec 2026 13:08:30 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 193.8.40.99) smtp.mailfrom=leica-geosystems.com; dkim=none (message not
- signed) header.d=none;dmarc=pass action=none
- header.from=leica-geosystems.com;
-Received-SPF: Pass (protection.outlook.com: domain of leica-geosystems.com
- designates 193.8.40.99 as permitted sender) receiver=protection.outlook.com;
- client-ip=193.8.40.99; helo=hexagon.com; pr=C
-Received: from hexagon.com (193.8.40.99) by
- CPH1EPF00000529.mail.protection.outlook.com (10.167.241.164) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.804.2 via Frontend Transport; Thu, 31 Dec 2026 13:08:28 +0000
-Received: from aherlnxbspsrv01.lgs-net.com ([10.61.228.61]) by hexagon.com with Microsoft SMTPSVC(10.0.17763.1697);
-	 Thu, 31 Dec 2026 14:08:28 +0100
-From: Johannes Schneider <johannes.schneider@leica-geosystems.com>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>
-Cc: Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	linux-watchdog@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] watchdog: imx2_wdt: Keep the configured timeout over deep suspend
-Date: Thu, 31 Dec 2026 13:08:28 +0000
-Message-ID: <20261231130828.3643484-1-johannes.schneider@leica-geosystems.com>
-X-Mailer: git-send-email 2.43.0
+	Thu, 31 Dec 2026 13:29:51 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E814B497;
+	Thu, 31 Dec 2026 05:29:43 -0800 (PST)
+Received: from [10.211.55.3] (unknown [10.57.83.112])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 827F43F85F;
+	Thu, 31 Dec 2026 05:29:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798723786; bh=Get2deloRMsCh7yS+K6oPir4kaG0Gk29/c3mQUGZZBU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=N2r0hqekCesTSVs06QE90Jj2RW7sthR2t2jolA7KBrecFK+Ifxx7/2M/Ll6IhELUx
+	 mRpG/Htrujtqw0XpSPeCZqtYORHPdrCnXYj0NXHrMoYBiI3VznhqVsVmpDg2AqmJkr
+	 wI9EkxuUtDSECudb5+2MaZOKVjFgpIBh9TMZKGe0=
+Message-ID: <7226259e-058e-4db0-b7ac-b00c679f4d06@arm.com>
+Date: Thu, 31 Dec 2026 13:29:40 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-OriginalArrivalTime: 31 Dec 2026 13:08:28.0552 (UTC) FILETIME=[06F62880:01DD9928]
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CPH1EPF00000529:EE_|CPH1PFB973714C2:EE_
-Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: ba58385f-2fb8-4cf5-08bc-08df673f2996
-X-SET-LOWER-SCL-SCANNER: YES
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|82310400026|23010399003|1800799024|36860700016|376014|261223233116899003|18002099003|10067099003|261021121427099003|261021123027099003|261009223027099003|261022075727099003|261026121527099003|261102123227099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info: Gc8g6jsBuqSRH571+Kz9tncWQazGIlLfuevrUNk6v+eEKWCzdBE+3X6uBeiYwqNsL/S3qsLsQVDLz3mfEDCnRQaqbvp44z2la4ZWOu/rN8ypBYSOfwaLoNOeNo4yvIwM2JYBhyXSdt5j7oMXQ4rPamqddNKwngj1cZY1KIGlBBdL04ZGwR4Se1isWrIcogm7PAuFKGKdCacTFWeU/FQIh3/VK59b+jvaOLh20eORrD2EDP46Whq5+y5p70Z9ppqRaH3ACgVeVC0nsZlZUCW1Zv4x6sJsSF19j8NXIlflAeLn8olXjsJlws1NUtiZqrrwEzxyICnTDKc9a2IKQltg5eFtNlGcLshMBeLbZFi8LxdCFi198Qve533ZwLRD1HaN7nGl363W9V3PN64qahRLBPG6ON1W3el9AYNajWFCvkGfsVGQv9TO34KpIeI1T1PyARGf84g4Zz1jHK9vdKwzIFexvN2ivdQWJp4GVlkjEoIkRr5nydevSo1I8ibHL8+CTSH2wysooNBqG3u4dWmeZTGxn/bA9h6X1CzRkM1WOP0CjOCptesSDgN3y/P4DlmxTGCeYazW8tZd4GiIX/U71wUQMBJVLrt9pgbs8R7OiOR1tnmHsdH5rOZOXHIoKXGJu2u3+cuZ07HJx7zKdqkDiMcZ/gj3CiS4MZ679HbjbeRENH12vtqI2+wgD1Sdb6nTzjgRXq4j4Xrx61E6veW+Kw==
-X-Forefront-Antispam-Report: CIP:193.8.40.99;CTRY:CH;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:hexagon.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(1800799024)(36860700016)(376014)(261223233116899003)(18002099003)(10067099003)(261021121427099003)(261021123027099003)(261009223027099003)(261022075727099003)(261026121527099003)(261102123227099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 2DOyZ80gw+0jzt8Ifd/Lxh1vnOZYHkpGYTxCi0iqwNNulwn3bCsP21ZYVS9FVntB6/rUTvIawopFv1j3VByjVkKLgC2qp+VhvX1oVVRwrx9kCGCNSv+a9e0SfsZYlTHsnXwZN0rg/byZHED1UO7EF07Ic1CK3wPSZsr49fmUiimeo5H2zxAMk0w9wOTHbUNi1TgCDVZR2y2mUvNP0ndtJT9y+8cA6oOPrq0+Cq+DCA/inJvWVNdokD/cv9SH4yvnBj1HH8z3Riw+m4PGEv0xjFMf9rZVa1ExRusW/xHoYUhVPnSBbThxrEsmdatonNM7YGxnQ/MP7jhMnX2TOO5+Laa1SyfviyfSDGKpDeKltqDRvZWLwYP8SpWzI4pcgweeraTdCJzDldEvfjOgaPMG2L11Wile/tNWpRTAW1spd7Jb67XwOE3f9Wq15RDuGCVx
-X-OriginatorOrg: leica-geosystems.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 13:08:28.7765
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: ba58385f-2fb8-4cf5-08bc-08df673f2996
-X-MS-Exchange-CrossTenant-Id: 1b16ab3e-b8f6-4fe3-9f3e-2db7fe549f6a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=1b16ab3e-b8f6-4fe3-9f3e-2db7fe549f6a;Ip=[193.8.40.99];Helo=[hexagon.com]
-X-MS-Exchange-CrossTenant-AuthSource: CPH1EPF00000529.eurprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CPH1PFB973714C2
+User-Agent: Thunderbird Daily
+Subject: Re: [PATCH v3 0/2] arm_mpam: Free per-CPU error IRQ dev_id on probe
+ failure and disable
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Cc: james.morse@arm.com, reinette.chatre@intel.com, fenghuay@nvidia.com,
+ gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
+ johan@kernel.org, corbet@lwn.net, ruanjinjie@huawei.com,
+ driver-core@lists.linux.dev, linux-doc@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ dinghao.liu@sdu.edu.cn, guoshanqing@sdu.edu.cn
+References: <20261230125919.1743252-1-liguangshuo@mail.sdu.edu.cn>
+ <azVjdRdFjqLpoUVm@ashevche-desk.local>
+Content-Language: en-US
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <azVjdRdFjqLpoUVm@ashevche-desk.local>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_050836_071860_EC9F270F 
-X-CRM114-Status: GOOD (  18.44  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261231_052950_111687_20BE9599 
+X-CRM114-Status: GOOD (  15.44  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -124,92 +76,51 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-imx2_wdt_suspend() always sets the hardware maximum of 128 s. When the
-system hangs while it suspends or resumes, the watchdog resets it only
-after more than two minutes, whatever timeout user space configured.
+Hi Andy,
 
-The maximum is needed where the counter runs on while the system
-sleeps. With WCR.WDZST set it stands still in deep suspend, so there the
-timeout has to cover only the time the system is awake between the
-suspend and the resume callback.
+On 30/12/2026 20:03, Andy Shevchenko wrote:
+> On Wed, Dec 30, 2026 at 08:59:17PM +0800, Guangshuo Li wrote:
+>> __setup_ppi() allocates msc->error_dev_id with alloc_percpu(), leaking
+>> the per-CPU allocation both when probe fails after
+>> mpam_msc_setup_error_irq() and when mpam_disable() tears down MPAM at
+>> runtime while the platform driver remains bound.
+>>
+>> As suggested by Ben Horgan, patch 1 restores devm_free_percpu(), and
+>> patch 2 switches __setup_ppi() to devm_alloc_percpu() while explicitly
+>> freeing msc->error_dev_id with devm_free_percpu() in mpam_msc_destroy().
+> 
+> Can somebody explain why do we need this revert? Wouldn't be better to follow
+> the used pattern and add respective cleanup calls?
 
-Use the configured timeout for suspend-to-RAM if WDZST is set. Keep the
-maximum for suspend-to-idle, where WDZST does not stop the counter, for
-hibernation, and where the bootloader started the watchdog without
-WDZST, which is write-once.
+You mean just keep the alloc_per_cpu() and add the required free_percpu()? Certainly doable but I don't know whether it
+is better.
+> 
+> Using devm_*() and cleaning it explicitly should be well justified. Is the
+> driver already using other devm_*() calls?
 
-On an i.MX8MP with a 30 s timeout, a forced hang in suspend is now
-reset after 31 to 34 s instead of 130 to 143 s, and 20 suspend cycles
-with a 60 s wakeup alarm complete without a reset.
+devm_kzalloc() is used in at probe in do_mpam_msc_drv_probe() to allocate the struct mpam_msc. This allocation last for
+the whole usable lifetime of the driver. The complication is that the driver can become unusable until reboot as the
+result of an MPAM error (e.g. an MPAM error interrupt or a communication failure with the MPAM firmware). As this isn't
+a probe failure or detach the cleanup on MPAM error needs to be explicit. On MPAM error, mpam_disable() is scheduled the
+msc are added to a garbage list in mpam_msc_destroy() and then free'd with devm_free() in free_garbage(). The garbage
+handling avoids multiple waits for the srcu grace period. (The synchronize_srcu() in mpam_msc_destroy() is a mistake and
+I will remove it shortly.) This error handling strategy is more complicated then I'd like so if you have any suggestions
+on how to do it better they would be very welcome. Perhaps I could look into calling platform_unregister_driver() on
+MPAM error.
 
-Signed-off-by: Johannes Schneider <johannes.schneider@leica-geosystems.com>
----
-Tested on an i.MX8MP on 7.3 with this patch applied. The v7.4 version is
-only compile-tested, with and without CONFIG_SUSPEND. Other SoCs and
-suspend-to-idle are not tested.
+Anyhow, for the moment do you think it is best to stick with alloc_per_cpu() or it is worth reinstating devm_free_per_cpu()?
 
-The hang was forced: a network transmit with the MAC clocks off. The
-figures are the time from the last kernel message to the next kernel
-start, for five hangs in suspend with the patch and three without.
+> 
 
-Claude (claude-opus-5-6) wrote the code and the changelog and helped with
-the tests.
+Thanks,
 
- drivers/watchdog/imx2_wdt.c | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/watchdog/imx2_wdt.c b/drivers/watchdog/imx2_wdt.c
-index 8ab25505b69f..7f6618244b93 100644
---- a/drivers/watchdog/imx2_wdt.c
-+++ b/drivers/watchdog/imx2_wdt.c
-@@ -30,6 +30,7 @@
- #include <linux/platform_device.h>
- #include <linux/regmap.h>
- #include <linux/stringify.h>
-+#include <linux/suspend.h>
- #include <linux/watchdog.h>
- 
- #define DRIVER_NAME "imx2-wdt"
-@@ -382,6 +383,21 @@ static void imx2_wdt_shutdown(struct platform_device *pdev)
- 	}
- }
- 
-+/* The counter must not expire while the system sleeps */
-+static unsigned int imx2_wdt_suspend_timeout(struct watchdog_device *wdog)
-+{
-+	struct imx2_wdt_device *wdev = watchdog_get_drvdata(wdog);
-+	u32 val;
-+
-+	regmap_read(wdev->regmap, IMX2_WDT_WCR, &val);
-+
-+	if (pm_suspend_target_state == PM_SUSPEND_MEM &&
-+	    (val & IMX2_WDT_WCR_WDZST))
-+		return min(wdog->timeout, IMX2_WDT_MAX_TIME);
-+
-+	return IMX2_WDT_MAX_TIME;
-+}
-+
- /* Disable watchdog if it is active or non-active but still running */
- static int imx2_wdt_suspend(struct device *dev)
- {
-@@ -394,7 +410,7 @@ static int imx2_wdt_suspend(struct device *dev)
- 		 * Don't update wdog->timeout, we'll restore the current value
- 		 * during resume.
- 		 */
--		__imx2_wdt_set_timeout(wdog, IMX2_WDT_MAX_TIME);
-+		__imx2_wdt_set_timeout(wdog, imx2_wdt_suspend_timeout(wdog));
- 		imx2_wdt_ping(wdog);
- 	}
- 
--- 
-2.53.0
-
+Ben
 
