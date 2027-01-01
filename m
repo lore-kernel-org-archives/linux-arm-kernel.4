@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CCF4606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 23:33:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75821606A683
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 23:33:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m1OOqDwn;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yRqSBJxc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gAyNEprU;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=DqMiy1hQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,58 +14,64 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=pg53Tp+8DFDEYu5cijKPI27nlKNHnAlVaT1uD2J3cQw=; b=m1OOqDwnFU5Vy6MNiVGP8lWuuy
-	M+GFwpfcrM6N9Yp+9Nfa8dcCYJXHof0DNg9gVPaNf8QVEkHtzsoiuuE7OtMf+i37roXPaqOroBHJV
-	CChzMZp+RgFUzgc5LU/SjIP5L+wj9K3ibZSdHRkaTC8xR0UixBdGwoe9pFXAkWmXzxqGzY9aW/vhm
-	TIOcjBk3sLi6NmSr3ttjOn0FsGXYvvyETt6+Y0/8SIO7brYZk27egDBEy9DAEh6da/psFW/u9AEfa
-	RH9hJsVW/0v7PUvPzTNUL3LFgmX4NMajeVbg/d90+6cH9EeJ+r2iyUS6NqCahpz5Kcs8vLItjCE3q
-	Cz/xjlwA==;
+	bh=a19QCigOX3NDQdKRwoS4/PD8dr5xcoNVP0TSbiFOtz4=; b=gAyNEprUTFjcZ1eilMwSe4skcX
+	IfWZxpbkfEzEQbJXpoatXO7Ip+yjTWHa0PgfuQ+JMESPVGdqI0FK8HlTLHr0ObzMhFZe1z/8vjlro
+	naKd4NEoepElp+ihw9miyx6/lDJIyKDG10/mQZ1wbClkANgDHf/TtstXq28oEXIM1eZzF9fFp5VFO
+	odnIR2i5HzNT8++zhDqv50EeJWUww/n1jUqVWfhOkz4Sj1h0YajmoZkgNAOVGIX5oXvIrGGx6oiwW
+	Hlu7vDGaWbAq9zq7SpKLUy8wt70jmd+3hqUFfux5gme2kzSY9wrXABHpe0ggoLNTLYNIAWxcr/WUi
+	KhRejn5g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjm7G-00000001zWl-1vFo;
-	Fri, 01 Jan 2027 23:32:58 +0000
-Received: from smtpout-03.galae.net ([185.246.85.4])
+	id 1xjm7S-00000001zZl-2LOc;
+	Fri, 01 Jan 2027 23:33:10 +0000
+Received: from smtpout-04.galae.net ([185.171.202.116])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjm7D-00000001zWJ-1J7q;
-	Fri, 01 Jan 2027 23:32:56 +0000
+	id 1xjm7P-00000001zYX-0Nj0;
+	Fri, 01 Jan 2027 23:33:08 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 574994E4059C;
-	Fri,  1 Jan 2027 23:32:52 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 21652C6344B;
+	Fri,  1 Jan 2027 23:33:04 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 22E81608D0;
-	Fri,  1 Jan 2027 23:32:52 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 59EC511550051;
-	Sat, 02 Jan 2027 00:32:48 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 1324A608D0;
+	Fri,  1 Jan 2027 23:33:05 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8D4C511550051;
+	Sat, 02 Jan 2027 00:32:57 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798846371; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=pg53Tp+8DFDEYu5cijKPI27nlKNHnAlVaT1uD2J3cQw=;
-	b=yRqSBJxcdrRmwoPPoOwkn8gTg6pMajOXTfg5+Q5e0EENKYTUyo5DWuHLpkuW1iz/zZAzgH
-	Wt5LfBOllIM9HLBDHxPR6QWlr99fumaf8ZvGggnqOLPf5FLPE25n2AZ08Uun/AAapwI3a4
-	yK+Z1VTySewrpwn4FY41VBGo6FE2VKKXpZtQ1/qnCfdDzCuxDZzyk04rXWZoT4mIx9VkOQ
-	YDPiZ2byYiFPqiy3jx0tvvDyy7wDv1tx0IVfr3ZRIY7SHuc+YG/dxlOjp6RDM4q/MHLaNa
-	08/ctY2i0wnfQ8HelGFw8Lz4rEgxtMozR2dNGGYFrLDisHDl4yzHt88lBb3eIg==
-Date: Sat, 2 Jan 2027 00:32:47 +0100
+	t=1798846384; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=a19QCigOX3NDQdKRwoS4/PD8dr5xcoNVP0TSbiFOtz4=;
+	b=DqMiy1hQmpMu/A9GLe+E9rdtPtkOQGn0tdGDPzmtI9ar1qI5xOuNj/Djnc4IDbxSVyr6NV
+	hCTI78YgfVipSjJO8t0iVHdD1GyyzyrY+qVcGruQlE6rnxTHmadTg14hEHpWC3ixDvt5CW
+	06SBaynOLKe4xWuDTRd+79wYLjcldyqofk40Ki7tzrJpuQI/QjZg6t1Ljp6F3EIFuzLeO5
+	VVcBo2FfK+l7LIV848wRBj0mmsJIlajenVAbI6mM2fB76KFD+B4+fKZnxTxJM+BaS3AEQl
+	TdsAC9oEisJKqk0yNJ/NwgJGdlf6f1NZ2xQsGFitMea37vh3Lu952T5fuNdv3w==
+Date: Sat, 2 Jan 2027 00:32:57 +0100
 From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Igor Velkov <iav@iav.lv>
-Cc: linux-rtc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] rtc: meson-vrtc: keep the alarm across the hibernation
- snapshot
-Message-ID: <179884633931.3057784.16034208375482583820.b4-ty@b4>
-References: <20261117-meson-vrtc-thaw-v1-1-b58a2c3919d3@iav.lv>
+To: Sen Chu <sen.chu@mediatek.com>, Sean Wang <sean.wang@mediatek.com>,
+	Macpaul Lin <macpaul.lin@mediatek.com>, Lee Jones <lee@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Eddie Huang <eddie.huang@mediatek.com>,
+	Ryan Brue <ryanbrue.dev@gmail.com>
+Cc: linux-pm@vger.kernel.org, mfd@lists.linux.dev,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, linux-rtc@vger.kernel.org
+Subject: Re: [PATCH v3 0/2] rtc: mt6397: provide the RTC's 32 kHz output as a
+ clock
+Message-ID: <179884633926.3057784.12992585962652156792.b4-ty@b4>
+References: <20261116-rbrue-suez-upstreaming-mt6397-rtc-32k-v3-0-179145eb7e89@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261117-meson-vrtc-thaw-v1-1-b58a2c3919d3@iav.lv>
+In-Reply-To: <20261116-rbrue-suez-upstreaming-mt6397-rtc-32k-v3-0-179145eb7e89@gmail.com>
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_153255_492348_6B39D9CC 
-X-CRM114-Status: GOOD (  10.46  )
+X-CRM114-CacheID: sfid-20270101_153307_269561_19020B73 
+X-CRM114-Status: GOOD (  13.84  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -80,24 +86,32 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 17 Nov 2026 20:13:03 +0000, Igor Velkov wrote:
-> SIMPLE_DEV_PM_OPS also installs meson_vrtc_resume() as the .thaw
-> callback, so the alarm is cleared as soon as the hibernation image has
-> been created. An alarm set through the RTC (rtcwake, wakealarm) is then
-> lost: with hybrid-sleep the system suspends with a zero wakeup time in
-> the SCP and does not wake on it. The alarmtimer is not affected, as it
-> sets the alarm again from its own suspend callback.
+On Mon, 16 Nov 2026 12:46:32 -0600, Ryan Brue wrote:
+> The MT6397 RTC drives a 32 kHz clock out of the PMIC, which boards use as
+> the sleep clock of a Wi-Fi/Bluetooth combo chip. RTC_CON.F32KOB gates it,
+> and mainline never touches that bit, so the chip only works if the
+> bootloader happened to turn the output on.
+> 
+> On the Amazon Fire HD 10 (2017), which can boot through U-Boot instead of
+> the vendor's LK, nothing sets it in the former - LK sets the bit at every
+> boot, and the MT6630 combo chip's Wi-Fi and Bluetooth never come up.
+> Letting the RTC provide the output as a clock lets the chip's
+> mmc-pwrseq-simple enable it. With the clock wired up both came up on that
+> board in two boots out of two, and in none of three without it.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] rtc: meson-vrtc: keep the alarm across the hibernation snapshot
-      https://git.kernel.org/abelloni/c/7d8661bf8b87
+[1/2] rtc: mt6397: rename the write trigger register offset
+      https://git.kernel.org/abelloni/c/d7da201cdfdd
+[2/2] rtc: mt6397: provide the 32 kHz output as a clock
+      https://git.kernel.org/abelloni/c/bdb6c876064c
 
 Best regards,
 
