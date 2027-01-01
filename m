@@ -2,62 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5D53606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 22:32:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6E12606A687
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 23:05:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rg68TdX2;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=zhwt620z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=o09g9Cet;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OPLAj3ho
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
-	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=TvbMq228nsepVQ+LyspucCbmyb924LiNlr3UvjPY47I=; b=rg68TdX25zGYfX
-	NMVVt/sgDaiBaI7usg1epwF1pk/VWLDPKi2UtelG2RIiXQo5eYEEsi0EIGSoINbScbTWAfXlDRLv1
-	dyLrfF8mEipYde0OM5snN5BhEhYVoItLVB+Z/mkgntkrNU2eLNdpNY9LGIrbdqzimVHRGfGbfWjxA
-	ZzXlB2CMx5jnBzEve8AfB2TwNONxHlfMoHnMeeZzrHQbLt9LmHewMmnJ0YFYQtcj2JcxThknx/a+o
-	RWDZCD4A4+y0HJuAhYbNdZD+3r7a3uOjJBYrbPaWQ7GzRIt0eUvykmAlyMVf8by36L7CUC86JdVJ6
-	B0+hJuOxOp1h/etdNYQg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=pvOpu/t49hdHVhwnpxzTavs7dZeqvmpkPTsT9CKunik=; b=o09g9Cet1h0eZJ/HNQS81fJKxE
+	0f5pbuR4fQrMctPeHCP6Hbm0jaSHsB9ZOUFYEysUjUsqvGuX7oEsWsrJqRGxaSnRvit1zNFQ0PyRx
+	h16qADSx64eI0OPnf2cDKxgL3MQG/mLQm55i2EIFhCLb8vjUjDtzQlA8jwhqktBdf9HYEgliGbagc
+	KIwdBXVK85VLgZ5OAusuNFOR+2eNvKdjBQ7ffUbMRtbJbCUTY6KYvHo04BT3lqfYWNUSXhoLQPC2M
+	NY0ihnp0yOGdKXbXStOaY1/mCsdVLZk6JMZs+Q3Hb91lfTap7Q2LEdRmi4LkRkvLS6jPZGeHwetN/
+	DDlJhq3Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjlAr-00000001xSp-14Tw;
-	Fri, 01 Jan 2027 22:32:37 +0000
-Received: from mail-24418.protonmail.ch ([109.224.244.18])
+	id 1xjlgP-00000001yYu-2NUI;
+	Fri, 01 Jan 2027 23:05:13 +0000
+Received: from smtpout-02.galae.net ([185.246.84.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjlAo-00000001xSD-3lPz
+	id 1xjlgL-00000001yXv-3Fas
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 01 Jan 2027 22:32:36 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798842752; x=1799101952;
-	bh=TvbMq228nsepVQ+LyspucCbmyb924LiNlr3UvjPY47I=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=zhwt620zBPOEuYnjz9LVGf4sjnW7TTn7DIbIMg/LbzGEMDyIZ4xKZ1ZIG/0Kyy4uc
-	 jJngMrM4LPrrmXwiYtk3ZEgefAE6VqgZFMPFJ8rNeheMK7bXyDHXVyvQOVGUkIUTp5
-	 vT4dwdqBFupWANIpkNtZgVng2+JbR3/okLHPn221+G2bicxWgz09Qxp1Zkjf88c1V2
-	 0khgxiSDi49gYL5O4TAjWTw0cZ8FkqgrG3koX7agQJnVp86R+bITPeLc4v3Q30in8+
-	 ESP9v1ILcmXF9kOZ2aSlUG7UXLrjnNZg/23V/KebFEdP0hdERR5BJcCUVL+wVgC0Xy
-	 /KjfXCejeh/NQ==
-Date: Fri, 01 Jan 2027 22:32:27 +0000
-To: Paul Menzel <pmenzel@molgen.mpg.de>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Chaotian Jing <chaotian.jing@mediatek.com>, Ulf Hansson <ulfh@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Wenbin Mei <wenbin.mei@mediatek.com>, Pin-yen Lin <treapking@chromium.org>, linux-mmc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH] mmc: mtk-sd: Do not warn about expected timeouts of card detection
-Message-ID: <eoW4kTsQorZJNs0RBWid6WygadNhHS9-KoSiyf8qGs14XTt3-Y11hZ-AjI9FHlENdQe_eHcU1gk-m2nPXnL16v8gLdarCnALw2coAL4JuQc=@protonmail.com>
-In-Reply-To: <20270101222334.160331-1-pmenzel@molgen.mpg.de>
-References: <20270101222334.160331-1-pmenzel@molgen.mpg.de>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 5a4c4be9240f4c38b401ecaf3e4deda0bcfbeaae
+	Fri, 01 Jan 2027 23:05:11 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 901B81A03D6
+	for <linux-arm-kernel@lists.infradead.org>; Fri,  1 Jan 2027 23:05:03 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 5091F608D0;
+	Fri,  1 Jan 2027 23:05:03 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C0FEE1155006C;
+	Sat, 02 Jan 2027 00:05:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798844702; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=pvOpu/t49hdHVhwnpxzTavs7dZeqvmpkPTsT9CKunik=;
+	b=OPLAj3hoNJs3xxHDpnJE/wmnPpUFzvAX/7Rxeli41PC0wBbjgqjIDwXVZD59cvFBdCZeMV
+	bxYLVf61Q5B3Mv1oXfPdhFgOBqWd6vEo982UIYSNPRaxZc1n8FxrHe7oEjN7kHUfUGcbr5
+	H8zRHoo5dxnN3HZ0pW+hdO2O29rf/7XBc/6A5AGC9iw8YMVqlsOdd51u+/lKwqiZipZJEW
+	QEt0b1oW/+HeCvZojJoV0dsoE1I0oNxQlxcr9i4n0toDDu4k++c8TdS4odzzDoP3zWvC5p
+	1CARTH9XTnXWPN7YawpfyCMMMYRlgexF2/jDmRd36123gaokazD4Z6YVNvVFPg==
+Date: Sat, 2 Jan 2027 00:05:00 +0100
+From: Alexandre Belloni <alexandre.belloni@bootlin.com>
+To: linux-rtc@vger.kernel.org, Rosen Penev <rosenp@gmail.com>
+Cc: Hans Ulli Kroll <ulli.kroll@googlemail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] rtc: ftrtc010: use devm_platform_ioremap_resource()
+Message-ID: <179884453875.3048436.9719460758886055692.b4-ty@b4>
+References: <20261004220258.401706-1-rosenp@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261004220258.401706-1-rosenp@gmail.com>
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_143235_099556_73349925 
-X-CRM114-Status: GOOD (  24.91  )
-X-Spam-Score: -2.5 (--)
+X-CRM114-CacheID: sfid-20270101_150509_956904_7C03DFE5 
+X-CRM114-Status: GOOD (  10.39  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,113 +74,33 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+On Sun, 04 Oct 2026 15:02:58 -0700, Rosen Penev wrote:
+> Replace the open-coded platform_get_resource() plus devm_ioremap()
+> sequence with devm_platform_ioremap_resource(), and propagate its
+> ERR_PTR() directly.
+> 
+> This also reserves the MMIO region. The only user, gemini.dtsi,
+> describes a single 0x100 window at 0x45000000 that no other node
+> overlaps, so this introduces no conflict.
+> 
+> [...]
 
-On Saturday, January 2nd, 2027 at 12:24 AM, Paul Menzel <pmenzel@molgen.mpg=
-.de> wrote:
+Applied, thanks!
 
-> To find out if an SDIO, SD or (e)MMC card is present, the MMC core sends
-> commands which only some of these types answer. The timeouts of the
-> others are expected, and the core handles them. Since
-> commit 9463571b29bf ("mmc: mtk-sd: Increase the verbosity of msdc_track_c=
-md_data")
-> the driver warns about each of them, for example on the Acer Chromebook
-> R13 (MT8173) with a working eMMC (11230000) and a working SDIO Wi-Fi
-> card (11260000):
->=20
->     mtk-msdc 11230000.mmc: msdc_track_cmd_data: cmd=3D52 arg=3D00000C00; =
-host->error=3D0x00000002
->     mtk-msdc 11230000.mmc: msdc_track_cmd_data: cmd=3D52 arg=3D80000C08; =
-host->error=3D0x00000002
->     mtk-msdc 11230000.mmc: msdc_track_cmd_data: cmd=3D8 arg=3D000001AA; h=
-ost->error=3D0x00000002
->     mtk-msdc 11230000.mmc: msdc_track_cmd_data: cmd=3D5 arg=3D00000000; h=
-ost->error=3D0x00000002
->     mtk-msdc 11230000.mmc: msdc_track_cmd_data: cmd=3D55 arg=3D00000000; =
-host->error=3D0x00000002
->     mtk-msdc 11260000.mmc: msdc_track_cmd_data: cmd=3D52 arg=3D00000C00; =
-host->error=3D0x00000002
->     mtk-msdc 11260000.mmc: msdc_track_cmd_data: cmd=3D52 arg=3D80000C08; =
-host->error=3D0x00000002
->     mtk-msdc 11260000.mmc: msdc_track_cmd_data: cmd=3D8 arg=3D000001AA; h=
-ost->error=3D0x00000002
->=20
-> Device tree properties like `no-sdio` cannot avoid all of them. A slot
-> for SDIO cards needs the CMD52 reset, and mmc_sdio_pre_init() repeats it
-> and CMD8 each time it powers up the card again.
->=20
-> So, do not warn if the only error is a command timeout (REQ_CMD_TMO),
-> and the command is either a broadcast command with response
-> (MMC_CMD_BCR), which no card has to answer, or the CMD52 of
-> sdio_reset(). The type tells CMD5, CMD8 and CMD55 apart from
-> MMC_SLEEP_AWAKE, MMC_SEND_EXT_CSD and the CMD55 to a selected card,
-> which have the same opcodes. CRC errors, a busy controller, and timeouts
-> of all other commands are still reported, and if no card can be
-> initialized in the end, the MMC core says so. The debug message in
-> msdc_cmd_done() still covers the expected timeouts.
->=20
-> Tested on the Acer Chromebook R13: The warnings above are gone, and eMMC
-> (HS400) and Wi-Fi card (SDR104) work, also after suspend. An occasional
-> timeout of another CMD52, which wakes the Wi-Fi chip, is still reported:
->=20
->     mtk-msdc 11260000.mmc: msdc_track_cmd_data: cmd=3D52 arg=3D90000002; =
-host->error=3D0x00000002
->=20
-> Fixes: 9463571b29bf ("mmc: mtk-sd: Increase the verbosity of msdc_track_c=
-md_data")
-
-Is this really a fix and not cosmetic change?
-
-> Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
-> ---
->=20
-> Notes:
->     Code and commit message were written by an LLM (Claude Opus 5.6 in Cl=
-aude
->     Code), which also ran the tests. The tested kernel was commit 4282ca8=
-931bb8
->     with this patch, further fixes, and an out-of-tree GPU driver.
->=20
->  drivers/mmc/host/mtk-sd.c | 20 ++++++++++++++++++++
->  1 file changed, 20 insertions(+)
->=20
-> diff --git a/drivers/mmc/host/mtk-sd.c b/drivers/mmc/host/mtk-sd.c
-> index b7a45d56d897f..755dda5cbaa8e 100644
-> --- a/drivers/mmc/host/mtk-sd.c
-> +++ b/drivers/mmc/host/mtk-sd.c
-> @@ -1345,8 +1345,28 @@ static void msdc_recheck_sdio_irq(struct msdc_host=
- *host)
->  =09}
->  }
->=20
-> +/*
-> + * To find out which type of card is present, the MMC core sends command=
-s which
-> + * only some types answer. No response to these is not an error.
-> + */
-> +static bool msdc_cmd_is_probe(struct mmc_command *cmd)
-> +{
-> +=09/* Broadcast, for example CMD5, CMD8, and CMD55 without a card addres=
-s */
-> +=09if (mmc_cmd_type(cmd) =3D=3D MMC_CMD_BCR)
-> +=09=09return true;
-> +
-> +=09/* sdio_reset() reads CCCR_ABORT of function 0, and writes it with RE=
-S */
-> +=09return cmd->opcode =3D=3D SD_IO_RW_DIRECT &&
-> +=09       (cmd->arg & GENMASK(30, 9)) =3D=3D SDIO_CCCR_ABORT << 9 &&
-> +=09       (!(cmd->arg & BIT(31)) || (cmd->arg & BIT(3)));
-
-What are these nameless BITs and GENMASK? Perhaps use #define?
+[1/1] rtc: ftrtc010: use devm_platform_ioremap_resource()
+      https://git.kernel.org/abelloni/c/89ce8b662ed9
 
 Best regards,
-Roman
+
+-- 
+Alexandre Belloni, co-owner and COO, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
