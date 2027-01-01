@@ -2,110 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCCB8606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 09:40:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2C41606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 10:18:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m49GJ1M7;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fLi3gWCX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ugx0sNwn;
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Lb/6mYOJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
+	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Y4Aty4m4WOTugRorg8kmNzqSv/saIrDvSQXZRHL+oJ0=; b=m49GJ1M7J78nx0
-	5CR9SwCxaerz+oTVK3z0zQXKhRhPCKqBqxk/IxoxYC2gAQUILCfoG3h9Vu3JUmu0YBXKH3R7BJZs/
-	N8682E6BnnZ08jw9UB2Ya6VsVD1uKBCKrf7BGN32Xg+z77YXOODZrTO6PgVHKS81tsqKJGPG/u/FH
-	pF+o0yl5JNkETH37YSMkuoffh26Pa10x04EJrNdmzsTxa6p9OajNU0aPlmm9zIXaamIxCijmkoEyD
-	CkMesxm2biF8n2Etoy1NE7HVKcrDLTkFAWzJ8Pz576pUA1ihHrn3bNMG2s6uOvOmHC2Rktia7o0hH
-	NMFh6/KoL1/HOMTDsfnw==;
+	List-Owner; bh=lDSnSmGGKOPha8JtdQ3BX0QBFx4xzWPIc9E3+G1l1yI=; b=Ugx0sNwn5htezS
+	SYfGcwTKggZBB4n/83Wepoo6VUkJat92T8DzuTc56ZtVbFiZZFsVT0aY7o9p0Ew6aOrUxsG7QA0EX
+	NgQU1yyJ8xlQIdQkHTJvUgCxBctz45ioLxiCbpdCjuoqhRxdO83LN9PyqzWFD9qAGHx/JGwx2wLE9
+	H+Zu1UVJM/1tNnCU7bM/xjzMArnuMd6/+YzFc//380xkbLo7OLeswO2Ut46M6VE7Bl1eyvQIx/ulU
+	b3BK1wHAcMkcj+Ll/hrQugyxfZO2/P0NDhIO0PEbyMLubokAgKo7KPJT5ZlNMhfgtHu2d6LzHFQMk
+	hAsvrZDKpD3u2b3lGyow==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjZ7z-000000013ce-0bgk;
-	Fri, 01 Jan 2027 09:40:51 +0000
-Received: from mail-dy1-x1329.google.com ([2607:f8b0:4864:20::1329])
+	id 1xjZi3-000000015F6-1o01;
+	Fri, 01 Jan 2027 10:18:07 +0000
+Received: from mail-244123.protonmail.ch ([109.224.244.123])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjZ7x-000000013c4-0Lsm
+	id 1xjZi1-000000015EW-2A1V
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 01 Jan 2027 09:40:50 +0000
-Received: by mail-dy1-x1329.google.com with SMTP id 5a478bee46e88-3282db206d3so15466556eec.0
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 01 Jan 2027 01:40:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798796448; x=1799401248; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Y4Aty4m4WOTugRorg8kmNzqSv/saIrDvSQXZRHL+oJ0=;
-        b=fLi3gWCXDyekjwKOj8kUTcgZBtrKvwdjSXPUKF1hfcb3GjJfnNmGMaQp26G8alaFc7
-         /MeFqSjrQX1pbO3L6/ky5YIQMkXQXZyihJXS5rNHYIhLVg4e0jBgPrmFsg2ZmewlBsfS
-         BorfFo0sGRZdhT++2M8QBRmA8RqSXF6QX4+C0PTWQsz36L/rr6PrP4TAQAA3Mr6rZgc9
-         A0PgBZcclJhFwo2JnURTpqcz7FqDduhoG26ZUExGPw+OkyAy+klzcuQ+0aO5En0W9Pox
-         ReDUy35tEvClcbcn47LDYMmimx7xTDgjdMu5fSK2L5bI9M4B0Mc1dincoThkgMmfaqLh
-         /cEg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798796448; x=1799401248;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Y4Aty4m4WOTugRorg8kmNzqSv/saIrDvSQXZRHL+oJ0=;
-        b=P/rZXveHH7dIi6KopSkQiDA1ezL7GEW76w/SWrcJAAkOtO8S8AowJrDDhACJ6M7e/N
-         7L4JDZ6qJmGw0eh9hLcsHYDaZ8fLj2RJ1raT9HR2aBV8Zqf/KJn8YLceoYbYQTrIbFf6
-         gpTqpfM467zAd+4RRkXg68FqNRBZ1rJfxO2MbWnTT8Q+m24hEZS2q8BbzyPWtSzY7VXg
-         +OmNRKzflg83kHqwWWQVqaE4sCg8fWGUMSf4kZZkm3lIpHo3zeVHr5th++K+sRrrM2nE
-         Ca/sYvOa8+l5jol77Rq8iCH+C9vMfWFxcJGk5IwCiRS2tYRt17zCJBOT12x8KjfsIxYY
-         DupA==
-X-Forwarded-Encrypted: i=1; AL+hErGASt2zghA81RHpxuEH+QS8Kr9svVMJPDgytC7pMTJD5RxREnd2ckKe+EScZp+I8HAPB5SBKpsxVPFHbHgMb75u@lists.infradead.org
-X-Gm-Message-State: AB4q+uF5PdqnsPiyuabfG9FBdJYl2cvoKos+pYAMp/GGZEDWfmWKoRAk
-	TmJ9emlugSXC9OhnbmtF+4hrlD/qgoLNWXzwRsiGz0ShH2nXp+ckUzRF
-X-Gm-Gg: AZFdTZd9evnmLvPG/wdYIgdqfJTwg8aqYZH79Mmzix9hLAB8YDiCvfNYHbtbqJebe1Q
-	jYNVWtHOCgUOgly9Tb1rVm5Hhu3uiyVGUjmQyY++VseYsD7DRrmbgqWyUhNHNu41Rb463qnfdfX
-	WR9OQmN5Br70vSXR6p2C5QyMuE+RLQr/p/qGqbi0sxjN8VI31xGpKZgsAqMDFS7cgH8j7XbDeAs
-	CqrS84jZa8jSiZLyxKjRYAD4fhlGntvy7xSaMC7IfCUwH/Vs5lua9xs4uGXkuICYbn1Ey53+Zsp
-	vF+KZ9dpIOfyJbxbhKUx34bzmyUDtPTZr+EvpkVazMvQ3JZrBr69knzpGHL89l5557pJb91WvAu
-	jMByTFbVpi1B0hYZm7D9YRDNmt8yLFzyL9Mnr2Cu7ZeFRfFksbO4KFUBHK+2g3akS9ABY+TBvZQ
-	XoqXmsj1BiitrCcGSubdSEH5T6+CF5QCKSyto3znbMjr7kaE+rAAUxlzFVySR40UdWqi3lv36fF
-	aoz+ilyoJbPZdFxRNW0ugiHFlvcg87lF9Tyqxvo3avckUpjmOvdaPccGXd4Jx0Yj8xWmSuLH0AA
-	Hi7Ona1nTSKa8GbFa80nwkJS5rMv3Y1BvC36ulSipcDwWhTGXGbm5Hbke+qmoUUeBVdsSwXPQqk
-	LVhk=
-X-Received: by 2002:a05:7300:538c:b0:38d:9c17:f085 with SMTP id 5a478bee46e88-38d9c17f51amr3843135eec.26.1798796447921;
-        Fri, 01 Jan 2027 01:40:47 -0800 (PST)
-Received: from sinistersix ([2402:a00:163:2ce9:e956:f84a:5439:4d87])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3eff0d06sm55086573eec.17.2027.01.01.01.40.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 01:40:47 -0800 (PST)
-From: Shail Parmar <shailparmar26@gmail.com>
-To: andy.yan@rock-chips.com,
-	sebastian.reichel@collabora.com
-Cc: Sandy Huang <hjc@rock-chips.com>,
-	=?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>,
-	Daniel Stone <daniels@collabora.com>,
-	Alexey Charkov <alchark@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	dri-devel@lists.freedesktop.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	kernel@collabora.com
-Subject: Re: [PATCH RFC v2] drm/rockchip: vop2: Add clock rate mode check
-Date: Fri,  1 Jan 2027 15:10:16 +0530
-Message-ID: <20270101094016.590344-1-shailparmar26@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20260409-vop2-clk-rate-check-v2-1-b207cfc427d7@collabora.com>
-References: <20260409-vop2-clk-rate-check-v2-1-b207cfc427d7@collabora.com>
+	Fri, 01 Jan 2027 10:18:06 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798798680; x=1799057880;
+	bh=lDSnSmGGKOPha8JtdQ3BX0QBFx4xzWPIc9E3+G1l1yI=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=Lb/6mYOJ9nebvsHG2Jj23UtbtY5j1x1hVAZdlPdnfRhcYk+n2f5lJcZmiHgBuY6rD
+	 HpXynFpGWnZEh/1xm39JIawwqzWVBNxiqyjBj8wgBZG1g4UAZKYigPwYvJ1PQld7yC
+	 mAy4yT9+iOXBEVILJxNrAgZo157cG26+G/1GhH+r3xl9y2z1WDza7C1D08DRghGn6g
+	 NKpIeK9/tb0yOYBHy+KtYkXz6oUnHTfQ1ZZaQXLXVE61M8KhyuABaRm9r3RO/TP31e
+	 FPzARS2fZGAZNoaO1sd0Wd7CxbJIZ6/xPXSlWgm7SwV1XuDyOifM4JLWK42eZHcLNe
+	 WcoM4vq2dpYbw==
+Date: Fri, 01 Jan 2027 10:17:54 +0000
+To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH 2/2] arm64: dts: mediatek: Add Volla Phone 22
+Message-ID: <70v3F-BLpDWzhqkzbR4MsD_73M4t6tH15bQ0-3KNvZDOxR4Ea-07k8BAp8sWfnp1tHTyOvXYxVePNRAeCt-ho9nUWPQHhbbgJqtYndHhFTw=@protonmail.com>
+In-Reply-To: <20261231-mt6768-initial-v1-2-fa7d7b7e6a12@erikinkinen.fi>
+References: <20261231-mt6768-initial-v1-0-fa7d7b7e6a12@erikinkinen.fi> <20261231-mt6768-initial-v1-2-fa7d7b7e6a12@erikinkinen.fi>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: 8ad94473f8fd462ea8699efb46f352e6481615e4
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_014049_119357_3611E689 
-X-CRM114-Status: UNSURE (   9.87  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20270101_021805_707178_BCA20EAF 
+X-CRM114-Status: GOOD (  16.09  )
+X-Spam-Score: -2.5 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -116,46 +68,100 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Andy and Sebastian,
+Hi,
 
-Thank you for the clarification.
+On Friday, January 1st, 2027 at 2:51 AM, Erik Inkinen <erik.inkinen@erikink=
+inen.fi> wrote:
 
-I went through the RK3588 TRM V1.0, Part 2, particularly Sections 7.3.1,
-7.3.6 and 7.6.1.7.
+> Use the MT6768 description for the MT6769Z-based Volla Phone 22. Enable
+> UART0 for the serial console.
+>=20
+> Reserve 384 KiB for Arm Trusted Firmware. The bootloader supplies
+> the RAM banks and the remaining reservations, which depend on the
+> firmware version.
+>=20
+> The stock firmware stalls when Linux enters the shared PSCI CPU sleep
+> state. Disable that state on this board and retain architectural idle.
+>=20
+> Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
+> ---
+>  arch/arm64/boot/dts/mediatek/Makefile         |  1 +
+>  .../dts/mediatek/mt6769-volla-mimameid.dts    | 43 +++++++++++++++++++
+>  2 files changed, 44 insertions(+)
+>  create mode 100644 arch/arm64/boot/dts/mediatek/mt6769-volla-mimameid.dt=
+s
+>=20
+> diff --git a/arch/arm64/boot/dts/mediatek/Makefile b/arch/arm64/boot/dts/=
+mediatek/Makefile
+> index 4fe50c95321f..713b403d55a4 100644
+> --- a/arch/arm64/boot/dts/mediatek/Makefile
+> +++ b/arch/arm64/boot/dts/mediatek/Makefile
+> @@ -2,6 +2,7 @@
+>  dtb-$(CONFIG_ARCH_MEDIATEK) +=3D mt2712-evb.dtb
+>  dtb-$(CONFIG_ARCH_MEDIATEK) +=3D mt6755-evb.dtb
+>  dtb-$(CONFIG_ARCH_MEDIATEK) +=3D mt6768-xiaomi-merlin.dtb
+> +dtb-$(CONFIG_ARCH_MEDIATEK) +=3D mt6769-volla-mimameid.dtb
+>  dtb-$(CONFIG_ARCH_MEDIATEK) +=3D mt6779-evb.dtb
+>  dtb-$(CONFIG_ARCH_MEDIATEK) +=3D mt6795-evb.dtb
+>  dtb-$(CONFIG_ARCH_MEDIATEK) +=3D mt6795-sony-xperia-m5.dtb
+> diff --git a/arch/arm64/boot/dts/mediatek/mt6769-volla-mimameid.dts b/arc=
+h/arm64/boot/dts/mediatek/mt6769-volla-mimameid.dts
+> new file mode 100644
+> index 000000000000..a44f74752045
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/mediatek/mt6769-volla-mimameid.dts
+> @@ -0,0 +1,43 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/* Copyright (c) 2026 Erik Inkinen <erik.inkinen@erikinkinen.fi> */
+> +
+> +/dts-v1/;
+> +
+> +#include "mt6768.dtsi"
+> +
+> +/ {
+> +=09model =3D "Volla Phone 22";
+> +=09compatible =3D "volla,mimameid", "gigaset,gs5",
+> +=09=09     "mediatek,mt6769", "mediatek,mt6768";
+> +=09chassis-type =3D "handset";
+> +
+> +=09aliases {
+> +=09=09serial0 =3D &uart0;
+> +=09};
+> +
+> +=09memory@40000000 {
+> +=09=09device_type =3D "memory";
+> +=09=09reg =3D <0 0x40000000 0 0>;
+> +=09};
+> +
+> +=09reserved-memory {
+> +=09=09ranges;
+> +=09=09#address-cells =3D <2>;
+> +=09=09#size-cells =3D <2>;
+> +
+> +=09=09/* 384 KiB for Arm Trusted Firmware. */
+> +=09=09secmon@4ce00000 {
+> +=09=09=09reg =3D <0 0x4ce00000 0 0x60000>;
+> +=09=09=09no-map;
+> +=09=09};
+> +=09};
+> +};
+> +
+> +&cpu_sleep {
+> +=09/* The firmware stalls when entering this state through PSCI alone. *=
+/
 
-My understanding is that we need to distinguish the logical pixel rate
-from the physical VOP DCLK. In dual channel MIPI operation, the hardware
-clock relationships account for pixel parallelism, allowing the physical
-DCLK to remain within its specified limit even when the logical pixel
-rate is higher.
-
-On my RK3588 setup running the Rockchip 6.1.75 BSP kernel, I tested
-640×240 at 2000 FPS using dual channel MIPI DSI (left/right split).
-To enable this mode, I temporarily relaxed the pixel rate check in
-the VOP2 driver.
-
-The logical pixel clock was 396 MHz, while the physical VP3 DCLK was
-198 MHz. Both MIPI interfaces ran at the expected clock rate, and
-both FPGA receivers passed the payload and framing checks during a
-continuous 15 minute data transfer test.
-
-One point I would appreciate clarification on is the VP3 specification
-in Section 7.3.6, which lists a maximum pixel rate of 200M.
-
-Does this 200M figure represent the maximum physical DCLK, or is it also
-intended to constrain the aggregate logical pixel rate in dual channel
-operation?
-
-Thanks for your time.
+Why not use firmware from the mt6768 series cover letter? There's no
+benefit keeping stock, since you can't even power down the device
+without cooking it.
 
 Best regards,
-Shail Parmar
+Roman
 
