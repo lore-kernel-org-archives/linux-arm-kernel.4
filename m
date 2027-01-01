@@ -2,109 +2,99 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA3C1606A684
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 07:20:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDA3E606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 07:31:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pLH23DSQ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EfhIZQnz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z5L4QMUw;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hx6alRk8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=/VcsrKeFJnPgU1hjg3unYb2dYbp4nPSbqxtvxguro3U=; b=pLH23DSQIg3CxRQng29S5Kydfo
-	GQoU+15jTGbcbisSZd3Xbw1f/7w7hw1cjfvuOEl9H4kpRRgP/ah90W4p0OtGp9Dik8s5izl5IDLvy
-	WbgGWuJiuG1OLepTOf5Cbw6BvEJGVuBRQyodceh7ufEAza9W05fbBdD/jQaBlX0+Ou0essClw2phl
-	tm4LBBdjnV2bfo+ZyRFGeCPZM8gkYqsIjswkv1C1cUDr587O8+PPrG6Ym0ynan3XqERVp9ILsEcR8
-	5Wk6/+hmxoGNGk4ap3e6MHXP6Y/6ZPdsvMoUsmdlGBjowohPQNtGft57Dm3BSAxypmoA0bbF0Rh9R
-	8octvBQw==;
+	bh=AzYc1cb7DgYITMxZ0b+m+fXwgzHzwF/gxwohgPrrC6U=; b=Z5L4QMUwY/aSTO6Vhjs08Vv5Vz
+	hU98rA/BiTnDsgIHB4/zQLNgQJRmy9M0GxJ5+aub+ZU0T5rnvvXalC+vJSlGych440VQur+HJamdf
+	W8WQdkd8c2yF/+t6pRP4lzDcwY0ADhM/hL+16ZVbFRqCNTNrmJ/3vfzOuAdebqWb7Xko6peMs0en2
+	zp4JDLHFFFwI2vzQG6smqMF8tXDu5jRy8ZiKmp2GtidPgTxIY0cvYGvTg7807XINKFunppYue+uLP
+	4ILCqjmpjFkT6l50fUryoxedFzlma4w5MMc9gnmnyecWejsN/xHT45g+NfBUU00s7RZ/ZMPTHYwC2
+	1HHtAXbQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjWw7-00000000wIR-1bmR;
-	Fri, 01 Jan 2027 07:20:27 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xjX6p-00000000wuD-35Vi;
+	Fri, 01 Jan 2027 07:31:31 +0000
+Received: from mail-pg1-x52d.google.com ([2607:f8b0:4864:20::52d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjWw6-00000000wHR-2IBI;
-	Fri, 01 Jan 2027 07:20:26 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 707FE60A58;
-	Fri,  1 Jan 2027 07:20:25 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798788025;
-	b=mB18byFhS9bcdFmAU5xvekZLDt344+sar1RJ0mR+ffFq86rO4oJFMedYMhkrEV7cVhBM
-	 +CUDraTojX2Xi5VDk+UuJqI15BU+K0iWjVc4vGW9hGPIdcRdGF95aAXsmRXKzCK7a++Mh
-	 SIIt+REkFgteUnLRc7y3WqAk86EkJiGzXWwVlWe6uu8ns1JEtZ3WeU9MtlZaaoPMI5sIn
-	 wXwohEvtBy3vxSZRD9xcpbDHEF+j78AOWGwDw/JMmNadogT+9Ad6aP7D+0PKlWn2jzOLY
-	 Kj/CD9kuRTZ1kYA3PW1KsXEJM2ZZJuUagplfDt/ooy5sMEmf2deOG3ncnvlPp1UWbCA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798788025;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=/VcsrKeFJnPgU1hjg3unYb2dYbp4nPSbqxtvxguro3U=;
-	b=M5ANIsNhR+0mC2i14weC9o5u/dFOmKpiQ568uffNkOcV3WjcS8sOOU1801ZIGY4sbmH1
-	 yJ34nb4WVFxoD1yowS8S0tEhpl/x5LRoHvmW+31EP57laPBRlIyAmzMlxEBzovmLccMpt
-	 G/Ltl9TtMefDs3XQLJSMSdnr+OgFAh1p7/ufh+gx0Cw56e1CJoTKbNodl8Kdc0AsepifC
-	 LFBF9SPAEDqTsy77njyHTBBWt6J68hQlTDc4oii9y81dXRIJxCixblfYmusOeHOzoKT8s
-	 wC/Yyb1G9vVlCdffwuEpHU0hfgZ5jt3QM0RVrISGO6bbZUxBlvRV1qjE/T0UaMBf+3w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 954A91F000CA;
-	Fri,  1 Jan 2027 07:20:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798788025;
-	bh=/VcsrKeFJnPgU1hjg3unYb2dYbp4nPSbqxtvxguro3U=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=EfhIZQnzX4pdeUlSDXB6LLOr+F2W4xdBpGh7PKc6u6+/zNeMc7xHUJF/WVzYY8NB+
-	 TFWrR0IMiL8ZPBcNMGpL0rAzwZ0umAxIiCHaRcw79bOAzQO+1e9fIAgTUkeN4xfBGC
-	 dPQtBVyKA+qGuig9yv3pqwZXD0IbnX7jWD9macBSoqZKY8GnrzdoMsE900/8kyOQqe
-	 ZTf/ZzpssYEecYZRN/2RqXZHt5hTsUPry0e3Ep1EZ/XstbCLahGjNg3bEmbMPMVJ9q
-	 pMYSgf+tQLiX7zn4LKKXWtfs9n9ZGDTLc7KmVDqJv1IRLOuAjB120ukqiasZlBANge
-	 DUpgD3dL47N5w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 252FA55017;
-	Fri,  1 Jan 2027 07:20:24 +0000 (UTC)
-From: Lewis Lakerink via B4 Relay <devnull+lewis.retsim.com@kernel.org>
-Subject: [PATCH 0/2] ASoC: mediatek: mt8196: Turn off the AFE in system
- sleep
-Date: Fri, 01 Jan 2027 18:20:18 +1100
-Message-Id: <20270101-upstream-mt8196-afe-v1-0-77616eb9d3d5@retsim.com>
+	id 1xjX6n-00000000wtT-1nXu
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 01 Jan 2027 07:31:31 +0000
+Received: by mail-pg1-x52d.google.com with SMTP id 41be03b00d2f7-ce1a838a5b6so4783110a12.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 31 Dec 2026 23:31:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798788688; x=1799393488; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AzYc1cb7DgYITMxZ0b+m+fXwgzHzwF/gxwohgPrrC6U=;
+        b=hx6alRk89K7TxlayqgFvd9b4ca34Yi9mBYNUllQPDG1LBSA+VruzvKUPx8KG3/GzSk
+         VZA5JWRtVT9FAqXQzT6jhZJAlQmimQnoEW1jlawVjChlgjyIVWjmgNiReo5CElk3IA9u
+         SV28qVgxijhAExhMP28UZAu6XgU5h1kWD6AibRIsBobY5Jso5XQQtRoyz0LgjLGwZ0M6
+         xRUVtrcTPpmUkjpXkKKHiFcddfPMSDw01eF7aAOGubeitfh6OAPHjpQtVf9pvmMADLYa
+         xub7OQIZLG+IdMVZz3PpYUu6QBS1+vZ32W3jwW464avTEhSIQGg3p6kXiatjdnnMjvy0
+         SiKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798788688; x=1799393488;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AzYc1cb7DgYITMxZ0b+m+fXwgzHzwF/gxwohgPrrC6U=;
+        b=whPs8sRkrhLJQR853Ytu71SmRyd6X4byGhx0leuGSbYRT1xbKF2DZdHSkhcHQ9/813
+         Y52TYcEY0s4J1eYMYm/dazQVslCq+MJPyG7pjFU33JOfqOXYuQv9tjdNeTQnmScejICB
+         XSvhI/UEGT2r9PhGVsVO+MLS6gdrUlJ0Fuuo+cg35rX5uxTQdbl6qTYyviSbRvnHwYfU
+         I6xiMazrTejwbpn/nBjoPtvu9zKyo5Ep157tnzLP1WKOGlJ49EQYAygGTbcjb02E3sgn
+         o8eTYW3LL1jTeQtnDlaR4HDDBLUKdAt74pfsNgh8GXv8xL/lVXFJjsU/3y5lzTU6e/Q0
+         E9cQ==
+X-Forwarded-Encrypted: i=1; AL+hErGrPkazNB76xLYVsEGi76BrNM4dAdn6TlVdryn93zA1G3qpRPsYAnCd7WWOioCao7XlWHK2+HXWnBGo9ynSACMI@lists.infradead.org
+X-Gm-Message-State: AB4q+uE64wymy2/TqTZbzPiSIrsfcNJ9m92lG3+D0Y8XqLzG4qP5DuYB
+	y4ZjQb7AgQy6fv76aBaRyLO7rmnVzrGp2lmGkab7y2i0mkkfcfX/M3BkZxzM9OlJTYiNV7ew
+X-Gm-Gg: AZFdTZfTUiSpruZXX2aZog9dOMbK6xV01i8d6n6Dzji+sLo7fpigWqohB86GAlyhlLQ
+	8LYzficX3LIF9D2cldykMTNZm1tt3ZXW7Osqcp1Zv/jSbH3FyIjeuXdIyPLKmcKGXcGjeyV3FR+
+	eSHcEgmvgD268D3JXpSMkHJcgLAfd0M8MJmhQ83wtpr+bhD7Z1KVTyw1zKr4fl2wF1ElDDgHGBh
+	+m1VNzNB7kYH98ygqMJMEgYe3S7pNXcN4B91c0+aKW1Gl2jRWcNrIP4beWreQDbrScwH5ioHbwf
+	Ee5VQRCQKDaseML3npGuyPF5HNqd1lQS44kqHqaXjnT3Xqf/f8/zVV4wg4nTtjsnEtgfxaYsBhP
+	d02f9UkllUPhTRdyIpvicrKHyU0kEwjrKhJ6Nen3lIS1shoV7RnVzBURLat32PD4ueqE813N4Fb
+	Le40eaDeCeHxLPpWujLFDrl4sIM6CepUpIVUMSKbjhPZR5V6WQQsTD0KPiagepxJ8N1QOpfzX5H
+	e30+y2exVxPm63/ifLZ3C3DgMbSwqhS+yGHGNUUHx83L0BxExSkKMGsaTXG6nEVpWq5pTVg/H3B
+	nnc2D7qki6T0myNdxkSWvv6qm/bxqggtpC0yvjl8354TCb/BjsIPZrVbi0FZt9XzNmZNHt3YgTu
+	u6GGEOA==
+X-Received: by 2002:a05:6a20:7343:b0:42b:ed72:4302 with SMTP id adf61e73a8af0-430dce390f0mr27448609637.30.1798788688137;
+        Thu, 31 Dec 2026 23:31:28 -0800 (PST)
+Received: from DESKTOP-IMM9V9V.tail754a39.ts.net ([183.234.199.43])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce465f05a12sm13244522a12.26.2026.12.31.23.31.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 23:31:27 -0800 (PST)
+From: Yutao Zheng <its.ithaix@gmail.com>
+X-Google-Original-From: Yutao Zheng <its.IthaiX@gmail.com>
+To: Heiko Stuebner <heiko@sntech.de>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	John Clark <inindev@gmail.com>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	Yutao Zheng <its.IthaiX@gmail.com>
+Subject: [PATCH] arm64: dts: rockchip: Fix SD supplies on NanoPi M5
+Date: Fri,  1 Jan 2027 15:31:14 +0800
+Message-ID: <20270101073114.362096-1-its.IthaiX@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQqDMBBA4avIrDuQaKjVqxQXMZm0U/CHTBRBv
- LvRLr/FezsIRSaBttgh0srC05ihHwW4rx0/hOyzoVRlrbTSuMySItkBh/TSzRNtIAzG18YZV/n
- GQC7nSIG3+/ru/pal/5FL1wqO4wQ9/mlbdwAAAA==
-X-Change-ID: 20270101-upstream-mt8196-afe-f4d74c4c3d94
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Darren Ye <darren.ye@mediatek.com>, Cyril Chao <Cyril.Chao@mediatek.com>, 
- Venkat Yadlapati <venkat.yadlapati@yahoo.com>, 
- Lewis Lakerink <lewis@retsim.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798788023; l=3512;
- i=lewis@retsim.com; s=default; h=from:subject:message-id;
- bh=fzJ9U0PbDMAcVgMlfDuAKPvY+PShd8r1z9cqA34myNs=;
- b=BAQc0h0dqAyAN/nge4h2CuWqXmLMy2hSWSP3rMoB7G89HbD9zRYUbAwos6llKNPZ8H4M4Fs7P
- EMNQvw+MyGTCi6C7tfETAnYM7bxE3MTiZGr0qz9W0za5UalPxIWu33a
-X-Developer-Key: i=lewis@retsim.com; a=ed25519;
- pk=CexlkDNYh7/WrDMRbcGAlwteGmxj/CqQNuMsW1iGNOs=
-X-Endpoint-Received: by B4 Relay for lewis@retsim.com/default with
- auth_id=2048
-X-Original-From: Lewis Lakerink <lewis@retsim.com>
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261231_233129_475243_11F7F9AF 
+X-CRM114-Status: GOOD (  13.02  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,92 +104,89 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: lewis@retsim.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi all,
+The microSD card slot is powered by the GPIO-controlled vcc3v3_sd_s0 rail
+(MICROSD1 pin 4, VDD, switched via Q5620 from vcc_3v3_s3), while the
+SoC's VCCIO1 domain for SDMMC0 (pin 2A8, VCCIO1_VCC) is supplied by
+RK806S-5 PLDO5 (vccio_sd_s0, pin 65), which can switch between 1.8 V
+and 3.3 V.
 
-On my Lenovo Chromebook Plus 14 (MT8196), the 26 MHz clock stays on for
-the whole sleep if a stream is open. Patch 2 fixes that with
-mtk_afe_suspend() and mtk_afe_resume(), like mt8173 and mt2701 do.
-mtk_afe_resume() ignores a failed resume though, and when I forced one
-on this laptop the kernel panicked, so patch 1 fixes that first.
+The controller node currently uses the unswitched vcc_3v3_s3 as vmmc
+and the fixed 3.3 V card rail as vqmmc. This prevents the MMC core from
+switching signalling voltage for UHS-I cards: on a NanoPi M5 with an
+SDR104 card, the kernel logs "Skipping voltage switch" and falls back
+to high-speed mode at 50 MHz (3.30 V).
 
-This is how long the 26 MHz clock was off in a sleep with a stream open:
+Connect vmmc-supply to vcc3v3_sd_s0 and vqmmc-supply to vccio_sd_s0 as
+wired in the NanoPi M5 LP4X 2411 schematic (pages 8, 14 and 16). With
+this change, the card trains in UHS-I SDR104 mode at 198 MHz (1.80 V).
 
-               before           after
-  playback     0.0 of 28.9 s    59.7 of 59.7 s
-  recording    0.0 of 29.4 s    59.4 of 59.4 s
-
-Both streams carried on after waking, with and without the patches.
-
-I also tried fixing it the way mt8188 was fixed in 6c97476ea8d6 ("ASoC:
-mediatek: mt8188: Suspend the AFE across system sleep"), with the AFE no
-longer a syscore device. That turned the clock off too, but it also
-turned off the AFE's power domain, and playback stopped with an I/O
-error after waking (recording was fine). That's probably because the
-rate and channels for that stream are in AFE_DL_24CH_CON0. It's
-volatile, so they're lost when the domain is turned off.
-
-To test patch 1 I used a kprobe to make mt8196_afe_runtime_resume() fail
-once, after a sleep with a stream open. Without the patch the kernel
-panicked about 1.5 seconds after the stream was closed. With it, runtime
-PM turned the AFE back on and playback carried on.
-
-I also made the resume fail every time until the stream was gone.
-Playback stopped with an I/O error, and there were still some clock
-warnings from turning the APLL off, but the next stream worked.
-
-There might still be a race in those helpers. If the AFE is on with no
-stream open when the system suspends, runtime PM could suspend it a
-second time before the card has resumed. I couldn't trigger that here
-though, because the AFE turned off as soon as I closed a stream.
-
-There's a pending series from Venkat Yadlapati that uses the same
-helpers on mt8192 [1]. It already passes on the error from
-mtk_afe_resume(), so patch 1 should be useful there too.
-
-From reading the code, mt8189 probably has the same problem in system
-sleep. I don't have one to test on, so I've left it alone.
-
-There's no device tree for this laptop in mainline yet, so all of this
-was on v7.4 with the cabochon/linux rauru-7.3 patches and some local
-ones. At least one of the local ones, a clock fix, is needed for the 26
-MHz clock to turn off in sleep at all. I built the sound tree's AFE
-driver and common code as modules for that kernel. On the sound tree
-itself I've only compile tested the series. I don't have an mt8173 or
-mt2701 to test patch 1 on.
-
-I used an AI coding assistant to find the bugs, write the patches and
-the test scripts, and draft the commit messages and this cover letter
-(see Documentation/process/generated-content.rst). I've reviewed it all
-myself.
-
-[1] https://patch.msgid.link/20261217-aries-audio-v3-3-d756b6ec56c3@yahoo.com
-
-Signed-off-by: Lewis Lakerink <lewis@retsim.com>
+Fixes: 96cbdfdd3ac2 ("arm64: dts: rockchip: Add FriendlyElec NanoPi M5 support")
+Assisted-by: Codex:GPT-6
+Signed-off-by: Yutao Zheng <its.IthaiX@gmail.com>
 ---
-Lewis Lakerink (2):
-      ASoC: mediatek: common: Handle a failed resume in mtk_afe_resume()
-      ASoC: mediatek: mt8196: Turn off the AFE in system sleep
+Tested on NanoPi M5 via temporary kexec using the same pure-mainline
+7.4.0+ Image built from 84298131257d (parent 4282ca8931bb), changing
+only these two supply properties in the DTB.
 
- sound/soc/mediatek/common/mtk-afe-fe-dai.c | 13 +++++++++++--
- sound/soc/mediatek/mt8196/mt8196-afe-pcm.c |  2 ++
- 2 files changed, 13 insertions(+), 2 deletions(-)
----
-base-commit: d496a20e49f7b4fe3c376e9364d70e107600b9a4
-change-id: 20270101-upstream-mt8196-afe-f4d74c4c3d94
+Before (4282ca8931bb DTB):
+  dmesg:
+    [    6.496954] mmc0: Skipping voltage switch
+    [    6.960394] mmc_host mmc0: Bus speed = 50000000Hz (req 50000000Hz, actual 50000000HZ div = 0)
+    [    6.960578] mmc0: new high speed SDXC card at address aaaa
+  /sys/kernel/debug/mmc0/ios:
+    actual clock:   50000000 Hz
+    timing spec:    2 (sd high-speed)
+    signal voltage: 0 (3.30 V)
+  /sys/kernel/debug/regulator/regulator_summary:
+    vcc_3v3_s3 -> 2a310000.mmc-vmmc (3300mV)
+    vcc3v3_sd_s0 -> 2a310000.mmc-vqmmc (3300mV)
+    vccio_sd_s0: 3000mV (0 consumers)
 
-Best regards,
---  
-Lewis Lakerink <lewis@retsim.com>
+After (84298131257d DTB):
+  dmesg:
+    [    2.394210] mmc_host mmc0: Bus speed = 198000000Hz (req 200000000Hz, actual 198000000HZ div = 0)
+    [    2.434864] dwmmc_rockchip 2a310000.mmc: Successfully tuned phase to 78
+    [    2.434874] mmc0: new UHS-I speed SDR104 SDXC card at address aaaa
+  /sys/kernel/debug/mmc0/ios:
+    actual clock:   198000000 Hz
+    timing spec:    6 (sd uhs SDR104)
+    signal voltage: 1 (1.80 V)
+  /sys/kernel/debug/regulator/regulator_summary:
+    vcc3v3_sd_s0 -> 2a310000.mmc-vmmc (3300mV)
+    vccio_sd_s0 -> 2a310000.mmc-vqmmc (1800mV)
 
+Three 16 MiB write/fsync/reread SHA256 checks passed on /dev/mmcblk0p9
+in both boots (tainted=0). Signal voltages are from kernel debugfs, not
+an external meter. W=1 build of rk3576-nanopi-m5.dtb had no warnings.
+
+ arch/arm64/boot/dts/rockchip/rk3576-nanopi-m5.dts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/rockchip/rk3576-nanopi-m5.dts b/arch/arm64/boot/dts/rockchip/rk3576-nanopi-m5.dts
+index c6474b5b955a..9496c9bc19d4 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3576-nanopi-m5.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3576-nanopi-m5.dts
+@@ -964,8 +964,8 @@ &sdmmc {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&sdmmc0_clk>, <&sdmmc0_cmd>, <&sdmmc0_det>, <&sdmmc0_bus4>;
+ 	sd-uhs-sdr104;
+-	vmmc-supply = <&vcc_3v3_s3>;
+-	vqmmc-supply = <&vcc3v3_sd_s0>;
++	vmmc-supply = <&vcc3v3_sd_s0>;
++	vqmmc-supply = <&vccio_sd_s0>;
+ 	status = "okay";
+ };
+ 
+-- 
+2.53.0
 
 
