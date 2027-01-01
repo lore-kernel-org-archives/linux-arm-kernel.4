@@ -2,108 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A052606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 20:17:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1E96606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 20:53:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZL6FaD7p;
-	dkim=pass (2048-bit key, unprotected) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=Xv3/odwd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BR4048zN;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O/ai6j/8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=EnJ17eKDaTMaSfska/qwMPZ68oGfgG4fpY+R6vR5hqA=; b=ZL6FaD7psZkySN
-	BCnPS8TmwkUByvjSvRYMawYtANPVccVK3eEHjB0B++qDmphOSPXPaOYxNLHMAtrmj7WQRFb0CtBi5
-	0rzC8ycbnSlO4lgG4RhKpALQipheNKhMYhX033eikfa5vdtjd9XsEr1CMsya5daoPzfNemDHAQ0LY
-	zXyJifkWFLnOkv6q9bZq8QeBEw/Tou6LXGKYfcR+f5Utm2OsUUzz7d6zvW+yBxX0Qv02MPNhiNu5U
-	QdaRnS/GQp55mnJPQ6F+Bacos7EnuWxlE55lTKU8NbIy7vU6vhBuCSRsbneLMJwXKrLuDi/2gNesl
-	tq1o7+vKSsTq7w8jMCbQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=UUBQwq/SfSy9thagoPlPNZkwoU/zbQowI11OaxPITe8=; b=BR4048zNIU8AwvHSejZi7ie/wo
+	C1ioK72xdfrZ6CX/Ts9P/l5ms22L8t5uN4g1EIRH/0NmL7JnrKcfRsFe0rS8OrdaHPCh2Qwh8HecU
+	TbmxQgtfsmaXoIWRsIhvrEnRps0V02TDNnJFJItGcTm1rsa35j8U+w0eKonOP4mbo0NouU/kdtTED
+	RHOOTccNF8ZD46ZEUj77QzgQADV7JJfenMYfuC9l1Sr0/yUPCPkK011TA0VwS9EEapxKhBhg1JJAO
+	7ZuuA5B+SiuX8/uqcZcLWLxAZ9C2nyP0sJP77nvVQw2TdVORkZPuiKlgUjQi1s6AZhIvRVR84sBYM
+	ATeIuphA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjj4I-00000001rKs-0y44;
-	Fri, 01 Jan 2027 20:17:42 +0000
-Received: from mout.gmx.net ([212.227.15.15])
+	id 1xjjcT-00000001tCF-1gwM;
+	Fri, 01 Jan 2027 20:53:01 +0000
+Received: from mgamail.intel.com ([192.198.163.18])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjj4F-00000001rKR-1PzO
+	id 1xjjcQ-00000001tBr-3UQQ
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 01 Jan 2027 20:17:41 +0000
-DKIM2-Signature: i=1; m=1; t=1798834655;
- mf=PHdhaHJlbnN0QGdteC5uZXQ+;
- rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
- d=gmx.net;
- s=s31663417:rsa-sha256:huUNZ41Q0e3pX/1YuBScJdgcNqQ1
-   /WzG50k0WvRK4A6bhFFcvqhAt/Hb4orzJZuC6INLJwA07+5vK3M2ZmbuditygZj3/BICzbdMYG5
-   /IlCWPVqs+KSccpLKEQd1JG5B4joPLhDnDu+ebL5ktZRe7cdmaQUZhpeDy9iNtW/6jvCWzSsyhR
-   0uoT7+33jo1zxNUN9+xrxo0GzsMA8e5513A+Wbn2CyJb/HXmSJ5gpO3MSwvx6oxLFVLkDVSHl4F
-   40qd1LwLQbOkRdiWD/vaSQeubW9yMW5QtSZIqZYAd/UUjRP5qrzSM460vfY8oJ36DWk0dyw3qsm
-   S5JhFzQM5ZTXyA==;
-Message-Instance: m=1;
- h=sha256:
-   fTiD/OPlgKDonJVI0LvyysYJLiRPcnTzTzlDZRqLSbY=:
-   M8Q2jDMyr64tWSokOAq+IiHEgJB+/GhrLFeC8u2BYGI=,
-  sha512:
-   a9LfQMXVY2TJFDIifad64pW6fgs9CQ2p0ycjL4JVWABjOsm3w+JGs7DllleELPGIVbhqovmcSfsKTyUqd0LQOg==:
-   cclqaP6tQoRT89gPoSmPzx2X1ydoz1x8sGTdiPkzCzrucWvFDVDKVcOERT/sxmtSnPNdvF4RUTsprtcDRQhwmg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
-	s=s31663417; t=1798834651; x=1799439451; i=wahrenst@gmx.net;
-	bh=EnJ17eKDaTMaSfska/qwMPZ68oGfgG4fpY+R6vR5hqA=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=Xv3/odwdmKYW3slaZYuwhQIXrzwIj8eVZa/QL+VIlw9q+z4TeStjATiYfPSy5KP6
-	 G37rGadiSRf5cXfBmb14EDRkV8oNT56L3ng1c1tN7PumosyO0NbpZ5JSDUVgDiaAT
-	 j9u1kxUn4mvIW4/TWcU2qAK5b+sMExUb+ObEGHa0fo04rJXlUxHglQfiOmESqcCt+
-	 ufAPza04KRiq247zrE+xNWB4fYpogculXeun7F5PdNumGqFWzBBJBDux69IMd30aR
-	 AAUM0dhte6FnyBV0WGcWu9fzH2FgXQQifNLWHeqTANC/gonsVGZVxdLo7lkbDa8Na
-	 yeOJXPsVqkTEUhNNJA==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MXXuH-1xny2m1Fkd-00W4lJ; Fri, 01
- Jan 2027 21:17:31 +0100
-Message-ID: <4cb4f6e6-0ded-4e71-adce-08e05eec4ab1@gmx.net>
-Date: Fri, 1 Jan 2027 21:17:30 +0100
+	Fri, 01 Jan 2027 20:53:00 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798836779; x=1830372779;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=UUBQwq/SfSy9thagoPlPNZkwoU/zbQowI11OaxPITe8=;
+  b=O/ai6j/80inzsAuNeaSA5DBzB62GN01mKmbD3ZqRITD1eGSqWYXtsrP/
+   J7EK5lLBZbnGl118gU+N5Cl/MucVertIElXhaIOnvb8XjiOfiP72MdQyk
+   a3FK6bM7k7e9DhaF3JlngtsC/l2RFObhdCWm3MQv3zVsyMGmKuUjln8gz
+   DSX+zKy7eZ0D1itKvhwbQTmEf6mgAHVsZwoFtaijZOEaajDQQh292Hd8P
+   4H63/SJTZ7i5RaMkkiobJ/ixB7MOIsPLVWwkXnkYwdJvtfur0EmOMSQum
+   A5Q5EI0c6TZ/s+f5KHWfOwbcmC2dYduMM/1Is+QnaWYFxgkEwCarifCBV
+   A==;
+X-CSE-ConnectionGUID: A3U1rks9T8SqxU/XiTQhcQ==
+X-CSE-MsgGUID: wlUDVy5rQmivvzcXHekj6A==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7689254"
+X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
+   d="scan'208";a="7689254"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 12:52:57 -0800
+X-CSE-ConnectionGUID: RjjznBDYThaVP/kTR4dTlQ==
+X-CSE-MsgGUID: OJcaCJOsQMyidXoSbIs2BA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
+   d="scan'208";a="21168331"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by orviesa002.jf.intel.com with ESMTP; 01 Jan 2027 12:52:54 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjjcJ-00000000123-1D7X;
+	Fri, 01 Jan 2027 20:52:51 +0000
+Date: Fri, 1 Jan 2027 21:52:20 +0100
+From: kernel test robot <lkp@intel.com>
+To: Conley Lee <conleylee@foxmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev, devicetree@vger.kernel.org,
+	Corentin Labbe <clabbe.montjoie@gmail.com>
+Subject: Re: [PATCH] net: sun4i-emac: add TX DMA support
+Message-ID: <20270101214943.MHWZLF5I-lkp@intel.com>
+References: <tencent_32965FD37C812A1B82C7C4BB70816129C706@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: dts: broadcom: bcm2712-rpi-5: Add LEDs
-To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@debian.org>,
- Florian Fainelli <florian.fainelli@broadcom.com>,
- Peter Robinson <pbrobinson@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>,
- Gregor Herburger <gregor.herburger@linutronix.de>,
- devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org
-References: <20270101182655.2855295-2-ukleinek@debian.org>
-Content-Language: en-US
-From: Stefan Wahren <wahrenst@gmx.net>
-Autocrypt: addr=wahrenst@gmx.net; keydata=
- xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
- IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
- NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
- JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
- TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
- f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
- V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
- aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
-In-Reply-To: <20270101182655.2855295-2-ukleinek@debian.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:Pom7lserOehXENrOpY3sQ5Khf40HdDUP1rBWGJ9ZabPmdUnoDgx
- P4vJkMHZ2Bk6d5ba1Wxq/87iwq61L+nmeu/EuuMyLQ2AnZ8MTwSxu4OmX1rqO49FoeDgiER
- da+i+MExVEN3R2gNXG9BmcxETtquKIAPy4b/2SWi7GNMMxSN0k/X1Pr6jSpCN2jsRj2BCc9
- c4eyElB/WqUNMqqmcsbEA==
-UI-OutboundReport: notjunk:1;M01:P0:sZj+cVUSGAM=;Xh3Y5RUFjeUBr2YQF7dUqJvZCh2 60InP1LRhf2jt+K2c58bQRJOvJjnAqsxT7zCGpxSlYOzgE+Lz/YWPgKO6CYWfHyPTG+8bvOYu sxmankQLhUz8I0RQTTO83jKa8xYfsbzXLnIHjGwAcBbiPGzTaKyq59KT9LgjV8XgN4L5agxHx Kcc2g2Qei/ugkR+y25WFhc5YosqpsFhz7dF0fEmMeti1WuYdvEFQDML0t8hX5YK0BR1UUwLf6 lLzB11R/ovUDwywM+pL9SWiWLy1gm3tipRPx6MZ31PTkJxznUtqy4g7EgUMM8+vQopyC7+dAV IiTl8MZPQMu7vuCBjTtsbsDoPmbxk7sOkzX0TEnzbAWNst0G5MrcbRuJ2RbmowrwfDhLZiIGa FZTqJZMYIx7rn3uMnt106/9uKEcE/sCpYHJUnWTgEt9Me//UADBBI1UHDVdukK736HGTwxkhD 7GzQNT1Iw9Edo0RnqNFtgwGODD9D50qySz7VnsPkqSMORpgYvkrDRbcwWBL4rqRHM46hr/4SK eQkixo9n/PxrKXtQqgyxvf6ZiqVo+94l+w72pO8ZchtnkkTPebUYe9a3HLVVIYlwIORnFBZDW cTLlInPzxbAMrEhLRHgUURFG7RKK6GMcGMLIHVYLrtvSFGUp/7F+FeHCTBhIU/S2kENXKh8Cp VhOWAyTyxWySOQy403EJ5j/jyV+CifbjmWs2X0NrHia9As+1Uu+Az0xpXprkOR4Dw/w5my4I6 pdPhgy6rWltQFndy64/mi2OZXzykHlM4KsCHzyfpOPi6rFABJhI+KqsBeRAncdKO+oNQEaIcE Njgl3yEcPDqzqTtHjb7LvZQvbMe38no6jLO3bq9ocdXgiN1Z0Mghrl63yNnMhjuWCBrU+SSC5 JeP4kQZi/Psmf2JJrWt1HAyhQxTB+XWKQg0FwEO+zYXIbgllpXwyOibHylIJmigSo1eNjyO9H TUOEkcVL4Bgk4AKnRSfiaNdZZ/DtyiA4d9gI9iayOF6VcNoafTSIrbBYB0jf+1nGkRdX/FpVi 8WhuP8HGxIdYxi6NlIeYqafSN6Rt6MCc811kLUaI6qrcbXHeOl34jgeeXwPHMqrhe4GwxdUqH lA+Z8aCsvQHYFAEVsN+MmDtw7T9eBbxN1WjCV8f1VHvBvzJW96wTMh8iFyjqKHulhagcq9NzE U52dxVMfYb41KM4y/dWsE6Jw4Tjz8pDXFPT3NhFl/K8MFnrC8JriXudhe5wYxH++fTIeO8i8K +7NcjsvqMB2ERoecIf/kz/tY5GKdUpmfU06uY6Lr6VieL51HTMqg1FaxSoqO3JOpeacToVnl7 9APhDqIkb43bCf9J9ErAAnMDUb4yKWZQFBKMnx2/SFikUQuhxwa4k38JmJ2+6UAsYg8uhdY6d L05dtRxgzHc4VQtITNNhx9B3F7+DjPgOvVe2tZHVzLGzkwBJJvRJILBJ9V0XIDfmL6u5zKBn9 6987yLkgw2WgZ8SJoKDxjDO22aQ6ITrJbg1P2GL+SQ4FVbnS2t51tiRv/8htPPihdjCxqpgS6 5AOFxOpWWt+/tYAiuzor+DgJEe3Eb9hwQld7nWNCPUFNqOxdvjXVicvSmQu9VQOtMSsoxqN5U za+4pCtICzrW3uDW5Q583Mn7RQnpwe9wx+jnyrBIioYvfXduv1eMply2ZwSG//O6mnUlWyIEq xY0w++zYZBdE17n4C0MpzmWztrsT/143PDAcliBINyZI2WQjKSU8RWLM1LawhQ/TLtLPGisS2 mPCPv/HKMDQzg/3GkaSQXwOlE1RgPLGepwsvdXSeX4O8yUaXAoAWK3coPU2iwMy189dPF/vIz xWb4DWPb9OzGQxSdwFgm2SioyeBbo1RnOPuh732eQjlRxpErjUGi7E6hwwcSr4fp4GXQrPjPK 42kzzQaUoThRWdu/4z657R34FWK7GM21OXrO6d4pzytQdK6fw53Kn4F79r3P7zX3eu9+pGm7h FFrWXczrVZkvi/VBZ5vg/d5jfUKIbMcif/Jf8SL5qLPg0XHLzhu4dnQw+GRzpMK1X6PUgk5Zf 3RA8jAXFKjtvgCr42s6Fm8QWXhJ/pqCuX+/O0zfIzFcFRVZeAMR0p19udwzzGKNzv+ZNq2C6A lyXltldv8oVVwyBV7tA1BWBZRFSZ2lszAcuJ38Qh81lqCp3EpbdkLAX0+B6SeVe0nayLRXcZl 8A41eOKuPqSzWRzDeeffGcs0Xk6qKBlyv2uG7TEg/goT1dKVNSs/eMwTkCHaKH9/MLEe9k0aE nKkEUUHaRyh871pt3PA3b2fLetH5T4GlaThJXd/fT8q1KWSM4kMgHMpmrrkFGieFa5sTzowb9 MTMRRAi6wKtGljX4i919J5x4mj1IWzkbzmxL0qpbB8LYsC5CS6/vgDAyzPjf30rfNkAl842q5 Fr6yMstGH6JR9ziJWRwE0to4NipLb0+8ev7Wuul+2YBdFqO8pgguHLId4ILEXm4Y1XVUHifwV j6ycgTvUhqpWg1ittBEmD5cZm1RWQyJ47AhYbVuZBE+0YD/vjuL3ZOYdXciVl7eDPAbMWMD6A vYFcNGpfAk2YLEjI8ITZM909L1rE+waZFUFzLyHLgD92QR6AhkuN+PDF/GJzZ8/QHPv7WRnyT +pkp5msIhzFntOKoSaYKaqJYIFgY/Bv0mf9nWM/KTR5qUTJG4mMYNiWPXCgSebyRe+AEjYL87 k6eS+qIBs1SML3P2CoHIUKuJnWJJS2AliXfVCOjzkXZXxDUMXkuTN33V+JFweq1DgjrbaMVgx GaB2vLzNR8ApYyRhl3+O6NT6UizjN/u75suyotePSq2bZEZDVGCA7DXr//TWY7GNwDzWt+bLN Evc01BIhV+5ncwdazxKAJcOIeEootn7EQsMr0lUG5zP/ROx1TglSJXfi9UsWWQVdQ2XR2Hrfj +vznBOb85rI5IdCkjPSQ1wjrh7lZVhR+1kuNmYKnD7uYv/9usWUk3uXEn+mrI+NPUBGkp9fjy hvMfe3tzFyZBHJmfFZBetB2IbKyMssoCanFCjVqA4FSYgaQ6+K63JTY53bSWz1AnXbtUdYEuA 0KeK1orihTCXXuIdovw0zPYm3M8etzuBXkrdwfKqT1bS/YRGQNtg7Hb37Wm2YYqu5riuu4GHm RbV7d7vKw3gPOI89xziP/c/Ry/AX0OU0VwnF0hW4/o01XiLKPXwgTVf0INHyVI4rSVQzr33oS An4rdI4Y4sV4eB2A2AM6UUVJ+5t04k3QxjGfcLw51jChgA0NmZvNv5+lAn+UD/zKuFhNPAudr 1D70s/mtjjPdIxHWAAtX7nqYzpW6cXPsPeEw2hIaWExtNZDLUzPd6ZJ3lRPb0KzSmrEGddO7t 7fiif1P+4K5rb7mA+FWDoCwV/weSwERtai01auyg5/vJn2NcT0mrzsYtU/lkx1axJvFm05SRz zKA/XQBbQvyXHbddDVIqKvMscTs51tYv/vdVUHm88+PairpCb+zPt5eb3JaF+MtECHyRyjdpM /pGhQEs8ZuPniaYRVTd/c4p9uzip3/a8br30TGynjpaZZJM+JoyTUf2KoyrmAuuN83aCGrGQ2 o8V4dNCqE1Dwqk7wCxGAYmxa0rbLdtBmAoQeip/62XKBYACGnjuVAlDMkjMFwW5xwvaEdGBR1 ao/2LRqDtwodmQjbWVAuJ4sy096G8j3yHR3hMv+d/Bv5HS1FPP6RhWlmwv/8HWbHRtytz6mbc L2H7dcq35qsquZs1foEJzI7FAt9HyyBw2gj+KSrgWCg8j0L7DyH49c3i6stHp7p4jQOr96eeS 3keO4xdsFQN89rY8zpzgsdviyMqKno21XfXPc5qpJrjscvddM4pJzF3GvexweMpHMU7lG59II Y0jp5NSBRR2HQVK6/F9GtFr82QEphzW/pIs0mHEPLl+iERTFnPKoROLlWrnCjqXmLnh53dz6t
- qlyENiuaS9ZQj3Ty3lcXm6k3nxYpNwjYtGC154NhetHqYsp8NGKdCQAQw1aZQZjxL7BBp1GQz 2e1JI4CBHRx9AmpzUlU6zUqnuRXiFtcd+SrFc5ltBZb/YLu+JO3DFMeeNYbUePe0ab4YsrUai uW8Q4PjMTPulu2dfk7GJy+UqowdB198/7n/0T79Yy65QSw8C5k2fvehWTVvzJHUtw+JjZrL3s 1ZIzGcRmUOfmUigevvzLnFFPp6Hgz0yqK92fDbs91WYLwX6nEmu2ddY2EIiYEkWpdCogbP1Vs c4PztI00ej0+hw3i6VgmGuMem3wLgu6mrgbXVCAjdMxnxvuJsmTKOrjRYPs67bLumGY7RxVnd knM7ZGhGX/RIMZ8K0hZM+bqPfH/mW4tO7Mrz8q4+3sk3fxHnrqBk0c5ME5LIoBEslaM3czsW9 SSdC0yhXIv0SgyTGDA5j2wMUqHVgEfbnbM3kEKv1xFHfMWcdPoZwFW+RtD94LEaEnjyoLPtZG SHHV85XVwwEG533l3fOVhTnZBQF5H4Ca/YUg6RoWdr34EzL2C6iUdjNWX0lNJjlQggacsSPkI gB4uaO9LPUe8tSTLmxXsXjAEh4NCGQIhOTUxN6khEUbeuUEYhwdyMLLC62CaZ1S2paP0HAfgD DGH4/2SOXXtZ5UruxGUd5DgOgpjLPJNFHtKWakDqToPQU4/dXChkiBgOUXzwa/QO7zdzZc+zQ XwNyOuD4BmRfrrBXjW2kiBd1ADj2MJVjOsHf2Ut4m4ru+6EQhef9sinVqMy3WaWRtOQX04sLW XmtYLiCaqlokv1zs4PKhGH5gQlyjX3eeSmSJooWSrBZklLagO7X637mRkU/wIgLiOXFDwib9W FLjj/tx4RQXrrVZXbRyryg0uSJq/3VpnZykD9fRIdBEOat1L506a1BKxtM2Mc5Hpwzu/QQwqJ wepRtkwD49aEgz/NUOYYiDscTy6CYSiCP0JacNhn2bLQhSQZ8dan8FrwQJwcPIOYjclWuhb5M ujcnlOdpLy+F9NarwQIUzgHcTcxCzC3LANNGuIsAjnVOm1G4vjyBC9Sbj30GRIN4RRCKlez8P /IiGTHlHFvTO9TLSBl9JDFs+36oKhcrgVqOVcGLuuxk+zXrX/qXee7hW8iB2Nc1jpEDP8Y0kE dTAdBDKjFiVgNXKS55cEBM7Mv+GCnwV2bze1bi8wpYX3z8cEtOALkvd0X2MzsHGjXnPQvLENQ l5TIFvb9GorTGa3FYJ0o+g2hRKwwHsjIuuaRU/oYyhQauRQDsiSB3tsUwBhKv/FNSrVKEIdnW ZU+oRbnNUw0MAZC9lpV9SjWiNkP6+C4I1eDIa8Dnhbflzdc5ppjaPebz+5sI89/OESGNKMVEn MjHBy6XffsKrYkAuPZACGEpuGPiFlNHY63pS3OAws/83FBYfT+wIw5n+AzfuYQvqWgI+mg79K oSY9ft3pQxHEFxdxgLhqi0UGSBm7IdcoAu4u/zf96QjzvngqG6mHRslVi37PODcl4qEv3vN39 do5vHOKQkEUVU0yMpJvjT75/uqRdLHte+7Jbm57bzYMRm/46abUuqOkbQcaiuTESYSMTOnLtb UJDNQWPBHUiu68OaGg9E93vQEiBRWPRXnVEs2APEpqT4bL/e8p9HoEZ0HMFLSyhqvMyzTjDoh OaS1MvVMlSmxwLUA93zP8K2ZGaioZT9NYOqOS5BvUmuHjSnoXdsycuSAa5K9TK20tWFVRUCjD PFLKb4uvcZHGWfu5NXZHWJH2+v665yyADBCGhzwqJNMtFoZ4me9N4SLkvOpbyouDkZee+qYl2 h7WVcpXzOGtMuHeajRLyH3vQwZeI5JCm7ErX44KrHy7mdx45HE/aWH9gWaAyBiODbV4i0cRdp 5ufdtuk4hiFE8DI8WyyFnppljCozG8FwHWGcc2vGBJ501g69Y4C9ivzS24C3rKp8iZjoBqazt l2au4DKPl/jhLzhjH2AUDZE5FuO12lIeW5Km69WG77M6IVX35n4YxqTTV0CseuiYsrkh2O7ad +YtVTf4uJHpO4gY5LR1Skrprff3lAKnnu80vXrCCZGZ8hRDQeHUnMQavk0VEmSqC9crXP5A/8 eabfwhvnzl8actJ2H++2b8vdr0VhyqIDtkObgCk0zhBB6lC6KKOBpdp7wVLd2s2CTjj+cl5wi fl9tk1aLnwGPGoIorHb1I8IOIwfGeRGLs33WvAnb+uBabRW6hlYrryfrToMaLvBx959hh54zI 1v34D3DnRb2vzoD0hIub+JJjm5faTqu48JSCZ2E7GXPToOirYKipC8BIPQ6ujNXkfi0bkQedD lMoljfKOubZzyaFzLvrmXu/Vb9fuwGudPaxMpzytTP4Erqe/l/PSQN3TQeZOwQWxEMYhU+eHK xKaY8Ab5Y5i+vlDdkeUgMX3uAs3s/GXHUIRVdzLfOreWFH5wevEERkQE5OMwz7Bl4HHgH1DQM bzjSk7KyGutlxsxHx62LKH2VQ+lUCM3OL4J1AKI42lioIPX0OvJTJ/oO/9ZL6b4zJMoM/d6ss IkceNZWH+d4MnSIqKJhR4q5cZtF8ja0y3/b8quu2WJWLRmnM2tt/u3iy2KcUl6spPEIto18dh /zO0TIMRumVByBLJaxUEqr8SejwKHdy67CpQXWq5chVgH9AHdZGHLAp4NPuqoa0jgf+FQmuzO 9EXPOOBEc/3ky5t24oTS1lE8VYmKlfPdybI1S2H0gv1aG6llW7p9QLNkYVW/UuE5eP7FA79BH QdvMpdjd6yjSKiVaj+iXkkQvPaCLrwbSrVKlgiOMUbplWiwYSvwDfEQxdRq+nlulJd57sKfIZ wSadsUs45gF0geFA8K+FtZjljnozhHLvlPN1AKrKKQttVRoeuJX232JxRjyvNnBFx/zq2EbfM 4W2aTfGA05huMIu/Qhs4BEdzPafwHWEdrVxwepQhQYQoYvSrwleGqGCrXSpI0SgDyHlPhvshN ZMW8vAgfQ1SXkIbIQVnwkG+gEQFmcTmDgPmOx/GWIQ5HLqgN+VJa1uep04IxscztJKdu+ngZI k4I1fvBiU75cn8Y5TudFcS+KmUNPAGeYPeTR1xeMlAo82UPfb1LYTrqmMJtyMOeIuGfJnb5m5 yfSkqJXuPsScS3gmgFj4KzZL1ZXq/rnI7qOWktP1LDLwMaoeGVHPiudZZRd0nL++GLrIelxem x3O/yqYu7Map4XP56SnbnHRplVz2y6jDQSUXh9m2AbS2WF/+zyPR2Q3wSGwxCOCBeOSKd1T6z Hm4LzOSGjVIg9ZMgnEHNAYqoUsqKTGpgFP28rEsCDi0yZE4qahoYrQBW+e8PjdInTx99C9iC8 FPAKnV1/JAl1YyzJ5Oc/ntJ/hOgpbLmWjtRjdy+5VKfJ3HTRtxVGIAfsyvQ00wRLHJuSRFlJU 18oKAu7yhz162ciCEyf/5u1paZiZbmJFW3uEi31mfsDqDpIktWs7z8rguXYGu61iVKWNw8Ga4 Ap7dZOdR3ZHDZ/qehDf+S2Q2Y4ccIGUQOjA4ebVRasEBMjJEttSXHsSUDY=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <tencent_32965FD37C812A1B82C7C4BB70816129C706@qq.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_121739_751122_92850189 
-X-CRM114-Status: GOOD (  17.16  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20270101_125258_910682_53F14BCA 
+X-CRM114-Status: GOOD (  13.48  )
+X-Spam-Score: -5.5 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,70 +97,61 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Uwe,
+Hi Conley,
 
-Am 01.01.27 um 19:26 schrieb Uwe Kleine-K=C3=B6nig:
-> The rpi5 boards has two LEDs controlled by GPIO, labelled PWR and STAT
-> respectively. Create a gpio-leds device for them.
->
-> Signed-off-by: Uwe Kleine-K=C3=B6nig <ukleinek@debian.org>
-> ---
-> Hello,
->
-> I'm a bit irritated because the vendor tree[1] claims that the GPIO for
-> the STAT LED (called ACT there for legacy reasons) uses GPIO_ACTIVE_LOW,
-> too. But I need GPIO_ACTIVE_HIGH to have it work as expected. The vendor
-> dtb has some override that I might not understand completely?!
-Could you please doublecheck it on GPIO level against the vendor tree?
-Does the DT in /proc of the vendor tree still has GPIO_ACTIVE_LOW aka 1?
->
-> Best regards
-> Uwe
->
-> [1] https://github.com/raspberrypi/linux/blob/664804e82bca22c2e318d8b626=
-e5d2b235e73466/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts#L23
->   .../boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi   | 15 +++++++++++++++
->   1 file changed, 15 insertions(+)
->
-> diff --git a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi b/ar=
-ch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
-> index d81498fd57db..6bd3da1a11b8 100644
-> --- a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
-> +++ b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
-> @@ -71,6 +71,21 @@ power: power {
->   		};
->   	};
->  =20
-> +	leds {
-> +		compatible =3D "gpio-leds";
-> +
-> +		led-pwr {
-> +			label =3D "PWR";
-The label property is deprecated, the common LED binding suggests the=20
-usage of color & function.
+kernel test robot noticed the following build warnings:
 
-Best regards
-> +			gpios =3D  <&rp1_gpio 44 GPIO_ACTIVE_LOW>;
-> +		};
-> +
-> +		led-stat {
-> +			label =3D "STAT";
-> +			gpios =3D <&gio_aon 9 GPIO_ACTIVE_HIGH>;
-> +			linux,default-trigger =3D "mmc0";
-> +		};
-> +	};
-> +
->   	sd_io_1v8_reg: sd-io-1v8-reg {
->   		compatible =3D "regulator-gpio";
->   		regulator-name =3D "vdd-sd-io";
+[auto build test WARNING on sunxi/sunxi/for-next]
+[also build test WARNING on v7.4]
+[cannot apply to net-next/main net/main linus/master next-20261229]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
+url:    https://github.com/intel-lab-lkp/linux/commits/Conley-Lee/net-sun4i-emac-add-TX-DMA-support/20261229-183207
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/sunxi/linux.git sunxi/for-next
+patch link:    https://lore.kernel.org/r/tencent_32965FD37C812A1B82C7C4BB70816129C706%40qq.com
+patch subject: [PATCH] net: sun4i-emac: add TX DMA support
+config: arm-defconfig (https://download.01.org/0day-ci/archive/20270101/20270101214943.MHWZLF5I-lkp@intel.com/config)
+compiler: clang version 20.1.8 (https://github.com/llvm/llvm-project 87f0227cb60147a26a1eeb4fb06e3b505e9c7261)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270101/20270101214943.MHWZLF5I-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101214943.MHWZLF5I-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+>> drivers/net/ethernet/allwinner/sun4i-emac.c:1240:26: warning: unused variable 'db' [-Wunused-variable]
+    1240 |         struct emac_board_info *db = netdev_priv(ndev);
+         |                                 ^~
+   1 warning generated.
+
+
+vim +/db +1240 drivers/net/ethernet/allwinner/sun4i-emac.c
+
+492205050d77bc Stefan Roese 2013-05-30  1236  
+492205050d77bc Stefan Roese 2013-05-30  1237  static int emac_resume(struct platform_device *dev)
+492205050d77bc Stefan Roese 2013-05-30  1238  {
+492205050d77bc Stefan Roese 2013-05-30  1239  	struct net_device *ndev = platform_get_drvdata(dev);
+492205050d77bc Stefan Roese 2013-05-30 @1240  	struct emac_board_info *db = netdev_priv(ndev);
+492205050d77bc Stefan Roese 2013-05-30  1241  
+492205050d77bc Stefan Roese 2013-05-30  1242  	emac_init_device(ndev);
+492205050d77bc Stefan Roese 2013-05-30  1243  	netif_device_attach(ndev);
+492205050d77bc Stefan Roese 2013-05-30  1244  
+492205050d77bc Stefan Roese 2013-05-30  1245  	return 0;
+492205050d77bc Stefan Roese 2013-05-30  1246  }
+492205050d77bc Stefan Roese 2013-05-30  1247  
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
