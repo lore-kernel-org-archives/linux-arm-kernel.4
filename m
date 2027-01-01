@@ -2,61 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC921606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 10:52:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA1C5606A683
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 10:57:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iHYDETfc;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=RH/sIZ14
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XY8L/Gs3;
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=QUCKt2vp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
 	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=h68Q3T0Zco2F02s8yD0yCQUK+8OLoGnp5oIqobtVACg=; b=iHYDETfcxpxJHv
-	CCLv+LLbFPfeQ4RbpNO8euBVqZvr23iPvOYvuJriyO/7EyZfosyb0ROdEOfg+nRRUazpbyuLEmTin
-	TG579ACNOOK7z85ADR6EDcjSxtfzDZ2mO5rA7mPkuijvPBIY1EryBHrKQ6u80tTvjCxt2TYhQ45pu
-	yUy1zVV++8Bjc7H4vWOhpemOa5LbjND5ilbpeCckX2dfRgNlrkWu7Izhab0yiqKBF8uzvfeX+9KCt
-	mfNMRpsbJq1Vdtn4iRW1SwVihUcvHZWebh5F2/lEG7IBwD/LJPRWbe+AqfqvDhh2rtCm+LAK41DUF
-	4URpEsjAOMcmOgKhyD6g==;
+	List-Owner; bh=RgrHQL1K20wcCb1hLI3MmM6ZvUnPt1yQsYTzbhaKTB0=; b=XY8L/Gs3MRPov8
+	VNz17SLubHRJ9P2GrSkqUdC70hihPI8uzLtwQBQPFDlkUbl3rat8t/1+B8iOehkgLGlfXz5FWXbYG
+	DaF8k6Vj3DjEqihK8FPEFR1NDErd4UEuXZQJha2msfvqTtw8F5X13KbgAbXkd5zep8ixwHS0qePuO
+	POJaxhCcBUPHghoqeHbxUpjghIKFOISxehgLXkAQF9vS7nmIQ9YFaKUTtgGNoIa5xob4ne5zh00an
+	iXTnErdyQoNHXMU3NVgh5N75xQSVE+or9qRH5WrdjR0Ejm8PaMhMbLxbpKk2+/uQHemNPmTr8pBJg
+	nHe+OErl0iDv8hyuIBNw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjaFX-000000016qe-3g4z;
-	Fri, 01 Jan 2027 10:52:43 +0000
-Received: from mail-106120.protonmail.ch ([79.135.106.120])
+	id 1xjaKX-000000017JD-2E7s;
+	Fri, 01 Jan 2027 10:57:53 +0000
+Received: from mail-244121.protonmail.ch ([109.224.244.121])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjaFV-000000016pP-3BFE
+	id 1xjaKV-000000017IZ-1Jr6
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 01 Jan 2027 10:52:43 +0000
+	Fri, 01 Jan 2027 10:57:52 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798800759; x=1799059959;
-	bh=h68Q3T0Zco2F02s8yD0yCQUK+8OLoGnp5oIqobtVACg=;
+	s=protonmail3; t=1798801069; x=1799060269;
+	bh=RgrHQL1K20wcCb1hLI3MmM6ZvUnPt1yQsYTzbhaKTB0=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=RH/sIZ14TZA+7umt95Qfot53xBcOLGval+XxPgCVvhk1TlwHMPC6h5VuKYB0ofYA8
-	 RVMvj0yMReE7VIb0T8F+1QMhcDb4FJZKXw2gLxE9376xnM5cl2W5vfAXcb8NQutkaz
-	 vEtD1HuyLNAsytZMZudIaEV78z8y1g5BLHuuXQcIxEVnK1jpRSvzdD4DPqmlbLMPGU
-	 vVzmkRKcvdpFe+UylHidqXgYscFXeqw7i29UQSc+2+7L+Yp9x8P7Q/qqJ6xugCCe/L
-	 kDj+yovli+1HFKgAqkqVeSWmKcyMgNPlG8U8PaXhyOzJ51T05pn2Aw03c11l0uzDM5
-	 s/3wReP3JQMIw==
-Date: Fri, 01 Jan 2027 10:52:34 +0000
+	b=QUCKt2vp/ocG6u++7pWJWlzUZJBUQgOidD8lVMKiuRdlUyHkEynSyQfQIQAi9zyAW
+	 DSCi/yeD0kUDD0KzGlbxlB0Cwl9vHmtxh7MOvXpgKquNWmyNYqOtM8Pqs17JtCJ5nQ
+	 fDLXhUqh2DIFeadlKAbBhVh3PrSEpAW8BaoAjPpwEKe5C/NchLE9V46PNtgXKUYURN
+	 j9yzYrKLL8iwJJPMjIQNc1oGkPn4Iak7OrdMvhS/2sfJAYVNvFc6jqpfXPOkVLHyLn
+	 nrghYRzz+W3J9gLMG+VN97Hw+bceRXMjNpxctp9cadIu0Eh6d/uli4O4RzPlgBFVXP
+	 RO3XGqv9iF1NA==
+Date: Fri, 01 Jan 2027 10:57:47 +0000
 To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
 From: Roman Vivchar <rva333@protonmail.com>
-Cc: Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH 06/10] dt-bindings: timer: mediatek: Add MT6763 system timer
-Message-ID: <IcWoDwlSK0cxkJtRpCLX7xAy9s7yOY3gGoEbPbNs-NnfrRpx94oGjUUMAVyZbB4i-lCGV2v-VCCjQR9MDUYiR9VgdsQb5XGq_wbEEMeK0d8=@protonmail.com>
-In-Reply-To: <20261231-mt6763-initial-v1-6-5511d03af302@erikinkinen.fi>
-References: <20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi> <20261231-mt6763-initial-v1-6-5511d03af302@erikinkinen.fi>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-serial@vger.kernel.org
+Subject: Re: [PATCH 05/10] dt-bindings: serial: mediatek: Add MT6763 UART
+Message-ID: <JHX4SUdlNlI58Z3aL4LT9gdmLyCl9W0gs93TJbKz2cceQEEGhThGr9iHPQ-Nq2WaL7-qYWZxomPzLXAJD1c9KYgPZn6USlliLgBnA_DXG7w=@protonmail.com>
+In-Reply-To: <20261231-mt6763-initial-v1-5-5511d03af302@erikinkinen.fi>
+References: <20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi> <20261231-mt6763-initial-v1-5-5511d03af302@erikinkinen.fi>
 Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: badf2d3ad72eb31b57d9dd4d9a94ecb5e6dcd701
+X-Pm-Message-ID: 58fa6a68f6a7f7b95321f62da7e1afc52bf18638
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_025241_949421_8488B38D 
-X-CRM114-Status: UNSURE (   8.94  )
+X-CRM114-CacheID: sfid-20270101_025751_500348_97EF4577 
+X-CRM114-Status: UNSURE (   7.23  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.5 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -80,31 +80,15 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 On Friday, January 1st, 2027 at 1:46 AM, Erik Inkinen <erik.inkinen@erikink=
 inen.fi> wrote:
 
-> The 13 MHz system timer on MT6763 uses the same register layout as
-> MT6765. Document the SoC-specific compatible with the MT6765 fallback.
->=20
+> Document the MT6763 UART with the MT6577 fallback so the existing 8250
+> driver can handle its baud rate generator and register layout.
+
+Nit: dt-bindings are supposed to not depend on the OS/bootloader. If you
+have to send v2, it might be better to rephrase the commit message.
+
 > Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
 > ---
->=20
-> The MediaTek timer binding uses both -timer (MT8183) and -systimer
-> (MT8365) for system timers. I used the more common -timer suffix for
-> the MT6763 system timer at 0x10017000.
->=20
-> MT6763 also has a general-purpose timer at 0x10008000. On MT6795,
-> -timer identifies the general-purpose timer and -systimer identifies
-> the system timer. Would you prefer that convention here?
 
-There are 3 types of timers:
-APXGPT (the oldest one with 6 timers inside)
-SYST (since mt676x)
-CPUXGPT (also named XGPT or CPUX, since mt6595)
-
-The -systimer on mt6795 is CPUXGPT timer. mt6763 (and almost every 67xx)
-has all 3 timer blocks, but in reality you need only SYST for cpuidle
-wakeups. APXGPT can't raise per-CPU interrupts and CPUXGPT is managed
-by secure firmware.
-
--timer suffix is fine here.
 Reviewed-by: Roman Vivchar <rva333@protonmail.com>
 
 Best regards,
