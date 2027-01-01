@@ -2,95 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 866E9606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 17:49:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F92B606A683
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 17:58:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uCf9HkmB;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vJ6vAOXN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0G3IWlxO;
+	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=vYACrlyG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=0HxnedjbfEhGiI75IvOo1mdJwQjybRMqXh92wkaMtys=; b=uCf9HkmBZFsrKUowIwV3SoyYv2
-	IDV08UGzH/87/snxtarD+x6KLZX6s+D5lzpJGU+Yi4vm5BfwU6B+QuCXu77+OuDDtfjyLv1l9K9Uf
-	RbJzcaatQu3sTkP5GKsNEFF/OWugO3rdrFFYPPYITtITgCQn543Q9pF8rrFaQSpcyxdKRDoC9TQ7F
-	m135PF6+y1RYkb4HwQod4/b4uusR4TdVAWHZOYxmhXg7YUKviIh8+eNoe0SjgkATif5N/6xSS8fJ0
-	DB2EpvzkbN+JEFHvYYgIYT4bE6gKVBL2SiJa8YcB3a2UM3hfrJTAvnM87RlEx4xeDVlrAa7dADwxY
-	xDuA95tA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=G8w8nAhCG+1RtH0376cfuAJOqDKeyls1M86UBBtKluM=; b=0G3IWlxOyJXWh1
+	g6hUaEG53prUosUjY1pm5riS2bCJ7QJxNZRMpI2RX6ul1ZuGHRZ/3piRnTu7ofV8Qx2wOFfFo1F/h
+	dt/Lc3l2SQ5f7815gm/QF5eHRuhL6vHeLMZDB26czmHWSuJEdG19HYtQP4jY3372IyBhWEhz68TMc
+	+3JiLJOlofmmhRTANrARi7TOOMyxOUvI7k2WHfqxm5UhEQxY5fgtUTgZWi+Zml4vLXlVHOcccXTRe
+	Y+dpKYptdVZ/+GjyGaP+ShYXqlIKnoYDpjVPDvichP/1ltK39iVjFAMAdcOUT6ybcZr6VemvxgMvS
+	poYiJndfEYvAIYrBDC2w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjgkP-00000001kDj-36sT;
-	Fri, 01 Jan 2027 17:49:01 +0000
-Received: from mail-wr1-x42e.google.com ([2a00:1450:4864:20::42e])
+	id 1xjgtW-00000001lY3-3Sxx;
+	Fri, 01 Jan 2027 17:58:26 +0000
+Received: from mail-m49197.qiye.163.com ([45.254.49.197])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjgjL-00000001jVb-3ESo
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 01 Jan 2027 17:48:52 +0000
-Received: by mail-wr1-x42e.google.com with SMTP id ffacd0b85a97d-4f13c94e364so3973450f8f.0
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 01 Jan 2027 09:47:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798825653; x=1799430453; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0HxnedjbfEhGiI75IvOo1mdJwQjybRMqXh92wkaMtys=;
-        b=vJ6vAOXNA95eKFezenD/yldCaenQvRXJXQ2FIcnVNby8o9RtsLiySSzEcKa/Kuyptv
-         rqiavLhfW4gjg3Pt56KruYD5Zzo0pKK5WgysFxjyvbJbMF7qLk4xxSgMwSd8lfoz73ID
-         +TKufVyeyhNuGiP9FgvxXiEX5sfqoIb847csNPQgKyoNo02i82yY0Fp5rRhAU14HRqgN
-         1VhJlaoHOrymRh9/ZAPbScuWeCCR4FcVyyDrZWL5Vt+avQGky986kGpWbvpIEEEuBE0h
-         pUA2H+9fn/2qHj3GD+izPxr76MIibPfo0Pen6Rw7x6PTBdQMaEj2bjWplZUY+jcw9pbv
-         WCMg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798825653; x=1799430453;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0HxnedjbfEhGiI75IvOo1mdJwQjybRMqXh92wkaMtys=;
-        b=lqg3JUt6e8/ZMLbFrGxF2sJC1ux/idlLXteXpk/G7LHKEcqu6EWoFt/jpiPcSklx/v
-         a3IVGekn1pOB9aOhNZSF/eOWy70DlCf5VJQx6JFXqwmncmCFwbpY22NJJyKRfKNFWmT2
-         zDcdPjMtydwOLk3e27iArSmYBb0apUsYKQLz2ia9R3Ti4VnYDt8B4BEeplqOw7oAQwJx
-         9AUeU+HuukpbU+AIJFEl33V0NNCMr3sVjmok2hnXRZAlI2R/LTCXn6dZOmUkhKA6EoRc
-         xtfbWEUNx75K+eDparMUSAYFRlNMmNywznxgXtiKms8V0e/Qe9X9n/hBtuBIDXjhk9dS
-         X6Pw==
-X-Forwarded-Encrypted: i=1; AL+hErEmhw/9T7XXxQ0hDYWo43Dmuuuv9g6ygraVdkT5w0m8p7Pb+tdOvuYjxNleZHB3/+zj0jO6Mf0eqOxXUY24ff0X@lists.infradead.org
-X-Gm-Message-State: AB4q+uGIINFGHMS60mz80Mn+X2Yyl78FjNOU6Gi8OQd+R+OgFmBEp9KY
-	gd84g8/U+7amNX6A8BYVitBb81f/OvFgA2Of9aJ2Ag7Sb8UwtKjJeYKW
-X-Gm-Gg: AZFdTZdxKYJf54K+uLHddf29Ptd2QyXke7ei7c8n5zEHLv6EsgylQA+5UZtm9DqT5hU
-	FNjqdLvCpoK1LvLtzkApU/sqTjKuU4peEOKJj9wOdYt0P90dIHy/D1goyOmvY35v2OydsMy4RPu
-	Sa2FmwTl2XuhwJQorlF7DA2IukjSEAgZ2HCDcAWJMOTF2IKPJepooFFvrYQz/0qUK0UH/C9ITri
-	U2PmDJ72bJxMd6iKem+suak4bwYXjQkvtNwawz2Rt7ZJlh1F0fvLIjsfrZAMbOBIUeYiiYgkOoI
-	t10+liOOIs0DGNTZLuSuu3p1zaSerEXCSpdX2UE94rAET/cHVLSEmawkIlvE7oA5134vShUYGWk
-	7xmOedutqZtHtEfHBtAYMX3futz/dRxZJJ9Bc7I/iBMWfFXWnvItMOXWpZ4g8YxSZBC96R5ZTtq
-	rERuV8juJPe01uySo8FU31+TQvnDV+UjJyH1z1EoVVq11BMZJwzljNSX/jjCv32fv0+hng3Gt2k
-	wMJazcWGkajUHuymkzluhjH3coXXvkpkQkH6E5GSmejrIk33ri3hBJ9R4UgfqbC1ziu/7YRKstn
-	6zNLOP7lk010JMEsDaB5rHwT1vrGZKn6JCCMAL8/Ua//LkiSg+c85Z9F2FsOclj0XGehYmpyXT7
-	xAaJB3MQYMz5foOSMbJE=
-X-Received: by 2002:a05:600c:470a:b0:4bc:23a9:d35e with SMTP id 5b1f17b1804b1-4bdcf8beb35mr516137205e9.10.1798825653305;
-        Fri, 01 Jan 2027 09:47:33 -0800 (PST)
-Received: from DESKTOP-OSK5VOE ([2a01:e0a:d10:7e20:e1a8:a691:7fba:7056])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0dd40a5sm945066925e9.1.2027.01.01.09.47.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 09:47:32 -0800 (PST)
-From: =?UTF-8?q?St=C3=A9phane=20ANCELOT?= <sancelot88@gmail.com>
-To: linux-media@vger.kernel.org
-Subject: [PATCH 02/10] media: meson: vdec: vp9: do not deadlock when the buffers already fit
-Date: Fri,  1 Jan 2027 18:46:51 +0100
-Message-ID: <20270101174659.883-3-sancelot88@gmail.com>
-X-Mailer: git-send-email 2.53.0.windows.1
-In-Reply-To: <20270101174659.883-1-sancelot88@gmail.com>
-References: <20270101174659.883-1-sancelot88@gmail.com>
+	id 1xjgtJ-00000001lUg-38IS;
+	Fri, 01 Jan 2027 17:58:25 +0000
+Received: from 192.168.0.102 (unknown [183.34.200.217])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 72f6d14f1;
+	Sat, 2 Jan 2027 01:58:03 +0800 (GMT+08:00)
+From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
+To: Yunfei Dong <yunfei.dong@mediatek.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Tiffany Lin <tiffany.lin@mediatek.com>,
+	Andrew-CT Chen <andrew-ct.chen@mediatek.com>
+Cc: Lewis Lakerink <lewis@retsim.com>,
+	Yaohan Li <shunsheng1218@gmail.com>,
+	Kyrie Wu <kyrie.wu@mediatek.com>,
+	Irui Wang <irui.wang@mediatek.com>,
+	Chen-Yu Tsai <wenst@chromium.org>,
+	linux-media@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Juntao Hu <hujt25@mail2.sysu.edu.cn>
+Subject: [PATCH v2 1/2] media: mediatek: vcodec: decoder: harden IPI instance validation and lifetime
+Date: Sat,  2 Jan 2027 01:58:01 +0800
+Message-ID: <20270101175802.59107-2-hujt25@mail2.sysu.edu.cn>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20270101175802.59107-1-hujt25@mail2.sysu.edu.cn>
+References: <20270101175802.59107-1-hujt25@mail2.sysu.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2d266d25003a1kunmd4854064129333
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTkgZVkgYS05DSRhJQkxDT1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKQ0hVSE9VSUtLVUlKTFlXWRYaDxIVHRRZQVlPS0hVSktJQk
+	NDTFVKS0tVS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=vYACrlyGKpssMxI1Ambwrrdi0L+xEWR/bM7/vCUCuq5JDAOVwdr4Nxitkt0XV8Uf6Nyh+HkrQrbPk9I64zDTNqpiGHgSm3gRSCmrzx8R2zTDLamfWwXpKnC9LTkIDOSmT0Y+LtGV/ggI5UpCIieXC1FHpaslZ25bPl1ud0qGfZI=; c=relaxed/relaxed; s=default; d=mail2.sysu.edu.cn; v=1;
+	bh=G8w8nAhCG+1RtH0376cfuAJOqDKeyls1M86UBBtKluM=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_094805_744299_A6697878 
-X-CRM114-Status: GOOD (  18.11  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20270101_095817_876329_D50B03AA 
+X-CRM114-Status: GOOD (  21.22  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -100,108 +80,339 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Cc: neil.armstrong@linaro.org, nicolas.dufresne@collabora.com, martin.blumenstingl@googlemail.com, khilman@baylibre.com, linux-staging@lists.linux.dev, christianshewitt@gmail.com, linux-kernel@vger.kernel.org, doruk@0sec.ai, gregkh@linuxfoundation.org, linux-amlogic@lists.infradead.org, mchehab@kernel.org, sancelot88@gmail.com, linux-arm-kernel@lists.infradead.org, jbrunet@baylibre.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-codec_vp9_threaded_isr() calls amvdec_src_change() with vp9->lock held. If
-the CAPTURE queue already streams with buffers that fit, that function
-calls the resume op at once, which takes the same lock: the IRQ thread
-waits for itself, and no picture is decoded.
+vpu_dec_ipi_handler() reads msg->ap_inst_addr before validating priv,
+data, or the incoming message length, and combines vpu_dec_check_ap_inst()
+with the msg_id range check in a single branch. When
+vpu_dec_check_ap_inst() fails, the error path still dereferences the
+invalid vpu pointer via mtk_v4l2_vdec_err(vpu->ctx, ...), writes
+vpu->failure = -EINVAL, and sets vpu->signaled = 1.
 
-Note that the resume was asked for, and do it at the end of the source
-change, once the previous frames are cleaned up.
+This does not require corrupted firmware to trigger: a late ACK arriving
+for a decoder instance that has already been torn down after a timeout or
+interrupted wait is sufficient to fail vpu_dec_check_ap_inst() and crash
+in vpu_dec_ipi_handler().
 
-The analysis, the patch and this text were written with an AI assistant
-(Claude Code).
+Two related instance-lifetime gaps also remain during init failure and
+teardown:
 
-Fixes: 00c43088aa68 ("media: meson: vdec: add VP9 decoder support")
-Signed-off-by: Stéphane ANCELOT <sancelot88@gmail.com>
+1. vpu_dec_init() publishes vpu->ctx->vpu_inst early and never clears it
+   on error paths or in vpu_dec_deinit(), leaving a dangling pointer on
+   dec_dev->ctx_list after the codec driver frees the containing instance.
+2. vpu_dec_check_ap_inst() drops dec_dev->dev_ctx_lock before returning,
+   allowing concurrent teardown to free the instance while
+   vpu_dec_ipi_handler() is still accessing it.
+
+Validate priv, data, and the common header length up front, and validate
+per-msg_id payload lengths using offsetofend() so legacy MT8173 VPU and
+SCP ABI v1/v2 init ACKs continue to work. Hold dec_dev->dev_ctx_lock via
+guard(spinlock_irqsave) across vpu_dec_check_ap_inst() and the rest of
+vpu_dec_ipi_handler() (all callees, including mtk_vcodec_fw_map_dm_addr(),
+are non-sleeping), returning immediately with ratelimited logging and no
+vpu dereference on lookup failure. Publish and clear vpu->ctx->vpu_inst
+under dec_dev->dev_ctx_lock in vpu_dec_init() (including all error paths)
+and vpu_dec_deinit() so any in-flight IPI handler finishes before the
+instance can be freed.
+
+Fixes: 655b86e52eac ("media: mediatek: vcodec: Fix possible invalid memory access for decoder")
+Cc: stable@vger.kernel.org
+Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
 ---
- drivers/staging/media/meson/vdec/codec_vp9.c | 29 ++++++++++++++++++--
- 1 file changed, 26 insertions(+), 3 deletions(-)
+Changes in v2:
+- Note that a late ACK after teardown can trigger the crash without
+  corrupted firmware (Lewis Lakerink).
+- Hold dec_dev->dev_ctx_lock via guard(spinlock_irqsave) across
+  vpu_dec_check_ap_inst() and the rest of vpu_dec_ipi_handler(), and
+  publish/clear ctx->vpu_inst under dec_dev->dev_ctx_lock in
+  vpu_dec_init() (including all error paths) and vpu_dec_deinit()
+  (Yaohan Li).
+- Add ABI-aware offsetofend() payload length checks for INIT_ACK and
+  GET_PARAM_ACK, and switch invalid-length/unknown-instance IRQ logs to
+  ratelimited helpers without printing raw pointers (Yaohan Li).
+- Link to v1: https://lore.kernel.org/linux-media/20261209192802.65789-2-hujt25@mail2.sysu.edu.cn/
 
-diff --git a/drivers/staging/media/meson/vdec/codec_vp9.c b/drivers/staging/media/meson/vdec/codec_vp9.c
-index 263744f5d..de7ccfb27 100644
---- a/drivers/staging/media/meson/vdec/codec_vp9.c
-+++ b/drivers/staging/media/meson/vdec/codec_vp9.c
-@@ -438,6 +438,10 @@ struct codec_vp9 {
- 	/* VP9 context lock */
- 	struct mutex lock;
+ .../mediatek/vcodec/decoder/vdec_vpu_if.c     | 147 +++++++++++++-----
+ 1 file changed, 108 insertions(+), 39 deletions(-)
+
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec_vpu_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec_vpu_if.c
+index b35759a0b..d171fbfb9 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/vdec_vpu_if.c
++++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec_vpu_if.c
+@@ -4,15 +4,27 @@
+  * Author: PC Chen <pc.chen@mediatek.com>
+  */
  
-+	/* Set while the IRQ thread, which holds the lock, reports a change */
-+	struct task_struct *src_change_task;
-+	bool resume_now;
++#include <linux/cleanup.h>
++#include <linux/dev_printk.h>
++#include <linux/lockdep.h>
++#include <linux/printk.h>
++#include <linux/stddef.h>
 +
- 	/* Common part with the HEVC decoder */
- 	struct codec_hevc_common common;
+ #include "mtk_vcodec_dec_drv.h"
+ #include "vdec_drv_if.h"
+ #include "vdec_ipi_msg.h"
+ #include "vdec_vpu_if.h"
  
-@@ -1359,13 +1363,13 @@ static void codec_vp9_process_lf(struct codec_vp9 *vp9)
- 				: (param->p.seg_lf_info[i] & 0x3f);
- }
- 
--static void codec_vp9_resume(struct amvdec_session *sess)
-+static void codec_vp9_do_resume(struct amvdec_session *sess)
+-static void handle_init_ack_msg(const struct vdec_vpu_ipi_init_ack *msg)
++static void handle_init_ack_msg(struct vdec_vpu_inst *vpu, const void *data,
++				unsigned int len)
  {
- 	struct codec_vp9 *vp9 = sess->priv;
- 
--	mutex_lock(&vp9->lock);
-+	lockdep_assert_held(&vp9->lock);
+-	struct vdec_vpu_inst *vpu = (struct vdec_vpu_inst *)
+-					(unsigned long)msg->ap_inst_addr;
++	const struct vdec_vpu_ipi_init_ack *msg = data;
 +
- 	if (codec_hevc_setup_buffers(sess, &vp9->common, vp9->is_10bit)) {
--		mutex_unlock(&vp9->lock);
- 		amvdec_abort(sess);
++	if (len < offsetofend(typeof(*msg), vpu_inst_addr)) {
++		mtk_vdec_err(vpu->ctx, "invalid init ack len=%u", len);
++		vpu->failure = -EINVAL;
++		return;
++	}
+ 
+ 	mtk_vdec_debug(vpu->ctx, "+ ap_inst_addr = 0x%llx", msg->ap_inst_addr);
+ 
+@@ -36,6 +48,12 @@ static void handle_init_ack_msg(const struct vdec_vpu_ipi_init_ack *msg)
+ 	if (mtk_vcodec_fw_get_type(vpu->ctx->dev->fw_handler) == VPU)
  		return;
- 	}
-@@ -1374,7 +1378,20 @@ static void codec_vp9_resume(struct amvdec_session *sess)
- 	codec_hevc_setup_decode_head(sess, vp9->is_10bit);
- 	codec_vp9_process_lf(vp9);
- 	codec_vp9_process_frame(sess);
-+}
-+
-+static void codec_vp9_resume(struct amvdec_session *sess)
-+{
-+	struct codec_vp9 *vp9 = sess->priv;
  
-+	/* Called back by our own amvdec_src_change(): finish there first */
-+	if (READ_ONCE(vp9->src_change_task) == current) {
-+		vp9->resume_now = true;
++	if (len < offsetofend(typeof(*msg), vdec_abi_version)) {
++		mtk_vdec_err(vpu->ctx, "invalid init ack len=%u", len);
++		vpu->failure = -EINVAL;
 +		return;
 +	}
 +
-+	mutex_lock(&vp9->lock);
-+	codec_vp9_do_resume(sess);
- 	mutex_unlock(&vp9->lock);
+ 	/* Check firmware version. */
+ 	vpu->fw_abi_version = msg->vdec_abi_version;
+ 	mtk_vdec_debug(vpu->ctx, "firmware version 0x%x\n", vpu->fw_abi_version);
+@@ -43,6 +61,11 @@ static void handle_init_ack_msg(const struct vdec_vpu_ipi_init_ack *msg)
+ 	case 1:
+ 		break;
+ 	case 2:
++		if (len < offsetofend(typeof(*msg), inst_id)) {
++			mtk_vdec_err(vpu->ctx, "invalid init ack len=%u", len);
++			vpu->failure = -EINVAL;
++			return;
++		}
+ 		vpu->inst_id = msg->inst_id;
+ 		break;
+ 	default:
+@@ -52,10 +75,16 @@ static void handle_init_ack_msg(const struct vdec_vpu_ipi_init_ack *msg)
+ 	}
  }
  
-@@ -2152,7 +2169,10 @@ static irqreturn_t codec_vp9_threaded_isr(struct amvdec_session *sess)
- 
- 	codec_vp9_fetch_rpm(sess);
- 	if (codec_vp9_process_rpm(vp9)) {
-+		vp9->resume_now = false;
-+		WRITE_ONCE(vp9->src_change_task, current);
- 		amvdec_src_change(sess, vp9->width, vp9->height, 16);
-+		WRITE_ONCE(vp9->src_change_task, NULL);
- 
- 		/* No frame is actually processed */
- 		vp9->cur_frame = NULL;
-@@ -2164,6 +2184,9 @@ static irqreturn_t codec_vp9_threaded_isr(struct amvdec_session *sess)
- 		if (vp9->frames_num)
- 			codec_vp9_save_refs(vp9);
- 
-+		if (vp9->resume_now)
-+			codec_vp9_do_resume(sess);
+-static void handle_get_param_msg_ack(const struct vdec_vpu_ipi_get_param_ack *msg)
++static void handle_get_param_msg_ack(struct vdec_vpu_inst *vpu,
++				     const void *data, unsigned int len)
+ {
+-	struct vdec_vpu_inst *vpu = (struct vdec_vpu_inst *)
+-					(unsigned long)msg->ap_inst_addr;
++	const struct vdec_vpu_ipi_get_param_ack *msg = data;
 +
- 		goto unlock;
++	if (len < offsetofend(typeof(*msg), param_type)) {
++		mtk_vdec_err(vpu->ctx, "invalid get param ack len=%u", len);
++		vpu->failure = -EINVAL;
++		return;
++	}
+ 
+ 	mtk_vdec_debug(vpu->ctx, "+ ap_inst_addr = 0x%llx", msg->ap_inst_addr);
+ 
+@@ -72,22 +101,19 @@ static void handle_get_param_msg_ack(const struct vdec_vpu_ipi_get_param_ack *ms
+ 	}
+ }
+ 
+-static bool vpu_dec_check_ap_inst(struct mtk_vcodec_dec_dev *dec_dev, struct vdec_vpu_inst *vpu)
++static bool vpu_dec_check_ap_inst(struct mtk_vcodec_dec_dev *dec_dev,
++				  struct vdec_vpu_inst *vpu)
+ {
+ 	struct mtk_vcodec_dec_ctx *ctx;
+-	unsigned long flags;
+-	int ret = false;
+ 
+-	spin_lock_irqsave(&dec_dev->dev_ctx_lock, flags);
++	lockdep_assert_held(&dec_dev->dev_ctx_lock);
++
+ 	list_for_each_entry(ctx, &dec_dev->ctx_list, list) {
+-		if (!IS_ERR_OR_NULL(ctx) && ctx->vpu_inst == vpu) {
+-			ret = true;
+-			break;
+-		}
++		if (!IS_ERR_OR_NULL(ctx) && ctx->vpu_inst == vpu)
++			return true;
+ 	}
+-	spin_unlock_irqrestore(&dec_dev->dev_ctx_lock, flags);
+ 
+-	return ret;
++	return false;
+ }
+ 
+ /*
+@@ -102,31 +128,54 @@ static bool vpu_dec_check_ap_inst(struct mtk_vcodec_dec_dev *dec_dev, struct vde
+  */
+ static void vpu_dec_ipi_handler(void *data, unsigned int len, void *priv)
+ {
+-	struct mtk_vcodec_dec_dev *dec_dev;
+ 	const struct vdec_vpu_ipi_ack *msg = data;
++	struct mtk_vcodec_dec_dev *dec_dev;
+ 	struct vdec_vpu_inst *vpu;
++	struct device *dev;
++
++	if (!priv || !data || len < sizeof(*msg)) {
++		pr_err_ratelimited(MTK_DBG_V4L2_STR
++				   "invalid decoder IPI message (len=%u)\n",
++				   len);
++		return;
++	}
+ 
+-	dec_dev = (struct mtk_vcodec_dec_dev *)priv;
++	dec_dev = priv;
++	dev = &dec_dev->plat_dev->dev;
+ 	vpu = (struct vdec_vpu_inst *)(unsigned long)msg->ap_inst_addr;
+-	if (!priv || !vpu) {
+-		pr_err(MTK_DBG_V4L2_STR "ap_inst_addr is NULL, did the SCP hang or crash?");
++	if (!vpu) {
++		dev_err_ratelimited(dev,
++				    "ap_inst_addr is NULL, did the SCP hang or crash?\n");
++		return;
++	}
++
++	guard(spinlock_irqsave)(&dec_dev->dev_ctx_lock);
++
++	if (!vpu_dec_check_ap_inst(dec_dev, vpu)) {
++		dev_err_ratelimited(dev,
++				    "invalid decoder instance for msg_id 0x%x\n",
++				    msg->msg_id);
+ 		return;
  	}
  
+-	if (!vpu_dec_check_ap_inst(dec_dev, vpu) || msg->msg_id < VPU_IPIMSG_DEC_INIT_ACK ||
++	if (msg->msg_id < VPU_IPIMSG_DEC_INIT_ACK ||
+ 	    msg->msg_id > VPU_IPIMSG_DEC_GET_PARAM_ACK) {
+-		mtk_v4l2_vdec_err(vpu->ctx, "vdec msg id not correctly => 0x%x", msg->msg_id);
++		mtk_v4l2_vdec_err(vpu->ctx, "vdec msg id not correctly => 0x%x",
++				  msg->msg_id);
+ 		vpu->failure = -EINVAL;
+-		goto error;
++		vpu->signaled = 1;
++		return;
+ 	}
+ 
+ 	vpu->failure = msg->status;
+-	if (msg->status != 0)
+-		goto error;
++	if (msg->status != 0) {
++		vpu->signaled = 1;
++		return;
++	}
+ 
+ 	switch (msg->msg_id) {
+ 	case VPU_IPIMSG_DEC_INIT_ACK:
+-		handle_init_ack_msg(data);
++		handle_init_ack_msg(vpu, data, len);
+ 		break;
+ 
+ 	case VPU_IPIMSG_DEC_START_ACK:
+@@ -138,14 +187,13 @@ static void vpu_dec_ipi_handler(void *data, unsigned int len, void *priv)
+ 		break;
+ 
+ 	case VPU_IPIMSG_DEC_GET_PARAM_ACK:
+-		handle_get_param_msg_ack(data);
++		handle_get_param_msg_ack(vpu, data, len);
+ 		break;
+ 	default:
+ 		mtk_vdec_err(vpu->ctx, "invalid msg=%X", msg->msg_id);
+ 		break;
+ 	}
+ 
+-error:
+ 	vpu->signaled = 1;
+ }
+ 
+@@ -201,27 +249,31 @@ static int vcodec_send_ap_ipi(struct vdec_vpu_inst *vpu, unsigned int msg_id)
+ 
+ int vpu_dec_init(struct vdec_vpu_inst *vpu)
+ {
++	struct mtk_vcodec_dec_dev *dec_dev = vpu->ctx->dev;
+ 	struct vdec_ap_ipi_init msg = { };
+ 	int err;
+ 
+ 	init_waitqueue_head(&vpu->wq);
+ 	vpu->handler = vpu_dec_ipi_handler;
+-	vpu->ctx->vpu_inst = vpu;
++	scoped_guard(spinlock_irqsave, &dec_dev->dev_ctx_lock)
++		vpu->ctx->vpu_inst = vpu;
+ 
+-	err = mtk_vcodec_fw_ipi_register(vpu->ctx->dev->fw_handler, vpu->id,
+-					 vpu->handler, "vdec", vpu->ctx->dev);
++	err = mtk_vcodec_fw_ipi_register(dec_dev->fw_handler, vpu->id,
++					 vpu->handler, "vdec", dec_dev);
+ 	if (err) {
+ 		mtk_vdec_err(vpu->ctx, "vpu_ipi_register fail status=%d", err);
+-		return err;
++		goto err_clear_inst;
+ 	}
+ 
+-	if (vpu->ctx->dev->vdec_pdata->hw_arch == MTK_VDEC_LAT_SINGLE_CORE) {
+-		err = mtk_vcodec_fw_ipi_register(vpu->ctx->dev->fw_handler,
++	if (dec_dev->vdec_pdata->hw_arch == MTK_VDEC_LAT_SINGLE_CORE) {
++		err = mtk_vcodec_fw_ipi_register(dec_dev->fw_handler,
+ 						 vpu->core_id, vpu->handler,
+-						 "vdec", vpu->ctx->dev);
++						 "vdec", dec_dev);
+ 		if (err) {
+-			mtk_vdec_err(vpu->ctx, "vpu_ipi_register core fail status=%d", err);
+-			return err;
++			mtk_vdec_err(vpu->ctx,
++				     "vpu_ipi_register core fail status=%d",
++				     err);
++			goto err_clear_inst;
+ 		}
+ 	}
+ 
+@@ -235,10 +287,19 @@ int vpu_dec_init(struct vdec_vpu_inst *vpu)
+ 
+ 	if (IS_ERR_OR_NULL(vpu->vsi)) {
+ 		mtk_vdec_err(vpu->ctx, "invalid vdec vsi, status=%d", err);
+-		return -EINVAL;
++		err = -EINVAL;
++		goto err_clear_inst;
+ 	}
+ 
++	if (err)
++		goto err_clear_inst;
++
+ 	mtk_vdec_debug(vpu->ctx, "- ret=%d", err);
++	return 0;
++
++err_clear_inst:
++	scoped_guard(spinlock_irqsave, &dec_dev->dev_ctx_lock)
++		vpu->ctx->vpu_inst = NULL;
+ 	return err;
+ }
+ 
+@@ -307,7 +368,15 @@ int vpu_dec_core_end(struct vdec_vpu_inst *vpu)
+ 
+ int vpu_dec_deinit(struct vdec_vpu_inst *vpu)
+ {
+-	return vcodec_send_ap_ipi(vpu, AP_IPIMSG_DEC_DEINIT);
++	struct mtk_vcodec_dec_dev *dec_dev = vpu->ctx->dev;
++	int err;
++
++	err = vcodec_send_ap_ipi(vpu, AP_IPIMSG_DEC_DEINIT);
++
++	scoped_guard(spinlock_irqsave, &dec_dev->dev_ctx_lock)
++		vpu->ctx->vpu_inst = NULL;
++
++	return err;
+ }
+ 
+ int vpu_dec_reset(struct vdec_vpu_inst *vpu)
 -- 
-2.43.0
+2.34.1
 
 
