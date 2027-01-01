@@ -2,75 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3EC5606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 17:58:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D138606A697
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 18:27:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4uN94rnk;
-	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=aGrD0OIA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eF8LHF13;
+	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.master header.b=kR3ISTu8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=K5woMXosv4FEF/KyfERmvHE9B7CrYlYoi7nu0N2XNko=; b=4uN94rnkz8sx3J
-	tHLKBq3Y0P58+qQO/DEdvT29gCjwHyoKBDviN2CrO911hcy6GD0lhX6plpYVckoKtP7c20tBrAXc1
-	enVTkoKT1Tmx5GZ+o9cPRnHDROCnLgYqvlwYTDwSqJktMkzATgL9HU0OjbrwWmhJUWO4E5FvMkmU0
-	J1fX8vMmEWBrswinB1Mz8wXup8hMwqTnacdMlz/0uEIoDbX33T3k1bvBvJc6PSB3hNyiaO0PRvA8n
-	3zhBclTKXue9bw7YUHT/U3kxqh8a27G2CJ8of2UV4zGwGGTzypH6fYVZ9nO6+7TvwzKOs5uyNdC9A
-	55fi+1WSukxjIUOdSCzA==;
+	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=v0Pzsdgj7dKTXhl6R6iRsH7KlD4p9cnZtJBRC8zSevQ=; b=eF8LHF13IDPb4nAX5aSoMf1g1h
+	x5Nr1yefulum3vVwgQn91lgfmKcWBnVqhyYP6e9cvDlfd4Lz8+bUO1MmgS0HRAU/xHxtVWkV+XI/v
+	n/6oItkLEYgzRpkLgUl9xMI7q0L/eWa5QoizawXWnQzz9FTTTgQZ9dz01/pSI2yI215UXwBZVYlHE
+	X+G109zVtCRgL8YoF0fjub4clRv2NhVFIPq8bt/n44i48n+QIqzZ3aru+qnrHfqbY370rLBhWAipe
+	kMU5hAMQimSjltfYksGTSTAjhTWi4dCuOiHiX2NmXNvh+U5XpqvVBND2v2ZklcfcR2vq0qa/E5a+G
+	81wW4/NA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjgtZ-00000001lae-1Lzr;
-	Fri, 01 Jan 2027 17:58:29 +0000
-Received: from mail-m49197.qiye.163.com ([45.254.49.197])
+	id 1xjhLh-00000001no6-12P9;
+	Fri, 01 Jan 2027 18:27:33 +0000
+Received: from master.debian.org ([2001:41b8:202:deb:216:36ff:fe40:4001])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjgtN-00000001lUn-3VEJ;
-	Fri, 01 Jan 2027 17:58:26 +0000
-Received: from 192.168.0.102 (unknown [183.34.200.217])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 72f6d14f4;
-	Sat, 2 Jan 2027 01:58:04 +0800 (GMT+08:00)
-From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
-To: Yunfei Dong <yunfei.dong@mediatek.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Tiffany Lin <tiffany.lin@mediatek.com>,
-	Andrew-CT Chen <andrew-ct.chen@mediatek.com>
-Cc: Lewis Lakerink <lewis@retsim.com>,
-	Yaohan Li <shunsheng1218@gmail.com>,
-	Kyrie Wu <kyrie.wu@mediatek.com>,
-	Irui Wang <irui.wang@mediatek.com>,
-	Chen-Yu Tsai <wenst@chromium.org>,
-	linux-media@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Juntao Hu <hujt25@mail2.sysu.edu.cn>
-Subject: [PATCH v2 2/2] media: mediatek: vcodec: encoder: harden IPI instance validation and lifetime
-Date: Sat,  2 Jan 2027 01:58:02 +0800
-Message-ID: <20270101175802.59107-3-hujt25@mail2.sysu.edu.cn>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20270101175802.59107-1-hujt25@mail2.sysu.edu.cn>
-References: <20270101175802.59107-1-hujt25@mail2.sysu.edu.cn>
+	id 1xjhLc-00000001nn5-2RSj;
+	Fri, 01 Jan 2027 18:27:30 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.master; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	In-Reply-To:References; bh=v0Pzsdgj7dKTXhl6R6iRsH7KlD4p9cnZtJBRC8zSevQ=; b=kR
+	3ISTu8RvOjVlO5j7dYYu6DRs+PlH1HOqqQi/DQIHhWAnzLXFG7rxQCH9CWbmaNSRHeb3CCeZ9ejdy
+	ze3vR/r4cTZzinvl4zbo0tnjP3n8sLWsLULC+9+EhsNj4MkqwAJiMG8R69M805DaxVAkJK6ID1uYO
+	spWqX5d/qkuZcLnzrFJsoKlOv0yK91tjhYajAyLYwuf8yZYFsDsjCY15RC1A8C0NmqfVuf2kTZtQI
+	2g2/Z6gYffJb+Bd33tz0ZQQNbAg3es5gMqRciGBzZBq6e9l2+MNl7wYMN6jkmeK5SuSPfYdmP8um+
+	tkST1Clo3O3mZ0d5rK8g8KQPYW19UlCA==;
+Received: from ukleinek by master.debian.org with local (Exim 4.96)
+	(envelope-from <ukleinek@master.debian.org>)
+	id 1xjhLG-000BkH-1z;
+	Fri, 01 Jan 2027 18:27:06 +0000
+From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@debian.org>
+To: Florian Fainelli <florian.fainelli@broadcom.com>,
+	Peter Robinson <pbrobinson@gmail.com>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Stefan Wahren <wahrenst@gmx.net>,
+	Gregor Herburger <gregor.herburger@linutronix.de>,
+	devicetree@vger.kernel.org,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] arm64: dts: broadcom: bcm2712-rpi-5: Add LEDs
+Date: Fri,  1 Jan 2027 19:26:54 +0100
+Message-ID: <20270101182655.2855295-2-ukleinek@debian.org>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1479; i=ukleinek@debian.org; h=from:subject; bh=2s1BUKwEGfqkJx0972yUHYTwW8+1ntAidPR7f+7GXPY=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrN+/vP/eVAwYdN+CSAm17biCeZ3+5xmGCM6Y+3 OuTmVDYEUyJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCazfv7wAKCRCPgPtYfRL+ Tke9B/9wfVfcuvj1FXt6BgY7Ib207StBY9ezQcEV0Pg90UHnIlfM47DKTbh1QaEH89ihY/8LiSA ev0vrH7GzLhyCzrwgoDIncOFIurffcJYJNYRftB2G0KNtwA63y1EWO+rxFUpe4xfAoheoVp2Gh9 nL9Wje8GQPNDzERHPL4zNiHNdoFau2Y0ReAz8+atC0+TejNUSlFDSEvXW4E+48oCmUJM2nLRVDM rzwKZSqDa9HlnkPmYdhmHFSEztFN2SzFvdew67Iujad10FFAtHes6+2s3RfMRbocF1R+AmP3AUI HAAJO1mx13oGehZ/M60a17WQq5qncnQO6vkBPHj/47XZyLKu
+X-Developer-Key: i=ukleinek@debian.org; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2d266d61303a1kunmd4854064129336
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSUNPVhhJS05KGRgfQkpIQlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKQ0hVSE9VSUtLVUlKTFlXWRYaDxIVHRRZQVlPS0hVSktJQk
-	NDTFVKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=aGrD0OIADbJfTXzm2UaZxt9H+CNiJl0nO85iwPQA67vv/yZFHt8vW/SIwC73aSflffs+cKtsAwOICD1dPN5rdeF4PUErnUTW+re5v8NhRj+KLQhEIskeYZIG6QaMRyKkaISQ0RCXWdFvJ7TWwQ1wYCx5Qtx3DhnAJ0/4uq/K1I0=; c=relaxed/relaxed; s=default; d=mail2.sysu.edu.cn; v=1;
-	bh=K5woMXosv4FEF/KyfERmvHE9B7CrYlYoi7nu0N2XNko=;
-	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_095818_084901_28C82E56 
-X-CRM114-Status: GOOD (  19.79  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20270101_102728_621214_7F34F51D 
+X-CRM114-Status: UNSURE (   8.74  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -5.4 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,318 +78,60 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-24.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-vpu_enc_ipi_handler() reads msg->venc_inst before validating priv, data,
-or the incoming message length, dereferences vpu->ctx in mtk_venc_debug()
-before calling vpu_enc_check_ap_inst(), and when vpu_enc_check_ap_inst()
-fails its combined error branch still dereferences vpu->ctx in
-mtk_v4l2_venc_err(), writes vpu->failure = -EINVAL, and sets
-vpu->signaled = 1.
+The rpi5 boards has two LEDs controlled by GPIO, labelled PWR and STAT
+respectively. Create a gpio-leds device for them.
 
-This does not require corrupted firmware to trigger: a late
-VPU_IPIMSG_ENC_DEINIT_DONE ACK arriving for an encoder instance that was
-already freed (for example, after killing ffmpeg while encoding on an
-MT8196 Chromebook once the driver stops waiting for the ACK) fails
-vpu_enc_check_ap_inst() and crashes dereferencing vpu->ctx->dev in
-vpu_enc_ipi_handler().
-
-Two related instance-lifetime gaps also remain during init failure and
-teardown:
-
-1. vpu_enc_init() publishes vpu->ctx->vpu_inst early and never clears it
-   on error paths or in vpu_enc_deinit(), leaving a dangling pointer on
-   enc_dev->ctx_list after the codec driver frees the containing instance.
-2. vpu_enc_check_ap_inst() drops enc_dev->dev_ctx_lock before returning,
-   allowing concurrent teardown to free the instance while
-   vpu_enc_ipi_handler() is still accessing it.
-
-Validate priv, data, and the common header length up front, and validate
-per-msg_id payload lengths using offsetofend() so legacy MT8173 VPU and
-SCP init ACKs continue to work. Hold enc_dev->dev_ctx_lock via
-guard(spinlock_irqsave) across vpu_enc_check_ap_inst() and the rest of
-vpu_enc_ipi_handler() (all callees, including mtk_vcodec_fw_map_dm_addr(),
-are non-sleeping), moving mtk_venc_debug() after validation and returning
-immediately with ratelimited logging and no vpu dereference on lookup
-failure. Publish and clear vpu->ctx->vpu_inst under enc_dev->dev_ctx_lock
-in vpu_enc_init() (including all error paths) and vpu_enc_deinit() so any
-in-flight IPI handler finishes before the instance can be freed.
-
-Fixes: 1972e32431ed ("media: mediatek: vcodec: Fix possible invalid memory access for encoder")
-Cc: stable@vger.kernel.org
-Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
+Signed-off-by: Uwe Kleine-König <ukleinek@debian.org>
 ---
-Changes in v2:
-- Document the MT8196 late VPU_IPIMSG_ENC_DEINIT_DONE ACK crash
-  observed after killing ffmpeg while encoding (Lewis Lakerink).
-- Hold enc_dev->dev_ctx_lock via guard(spinlock_irqsave) across
-  vpu_enc_check_ap_inst() and the rest of vpu_enc_ipi_handler(), and
-  publish/clear ctx->vpu_inst under enc_dev->dev_ctx_lock in
-  vpu_enc_init() (including all error paths) and vpu_enc_deinit()
-  (Yaohan Li).
-- Add ABI-aware offsetofend() payload length checks for INIT_DONE and
-  ENCODE_DONE, and switch invalid-length/unknown-instance IRQ logs to
-  ratelimited helpers without printing raw pointers (Yaohan Li).
-- Link to v1: https://lore.kernel.org/linux-media/20261209192802.65789-3-hujt25@mail2.sysu.edu.cn/
-- Link to report: https://lore.kernel.org/linux-media/010101a2cf93d0e7-90a77d1e-8213-4be2-8893-c97dd3351db7-000000@us-west-2.amazonses.com/
+Hello,
 
- .../mediatek/vcodec/encoder/venc_vpu_if.c     | 127 +++++++++++++-----
- 1 file changed, 92 insertions(+), 35 deletions(-)
+I'm a bit irritated because the vendor tree[1] claims that the GPIO for
+the STAT LED (called ACT there for legacy reasons) uses GPIO_ACTIVE_LOW,
+too. But I need GPIO_ACTIVE_HIGH to have it work as expected. The vendor
+dtb has some override that I might not understand completely?!
 
-diff --git a/drivers/media/platform/mediatek/vcodec/encoder/venc_vpu_if.c b/drivers/media/platform/mediatek/vcodec/encoder/venc_vpu_if.c
-index 0c825aa72..5defbdbf0 100644
---- a/drivers/media/platform/mediatek/vcodec/encoder/venc_vpu_if.c
-+++ b/drivers/media/platform/mediatek/vcodec/encoder/venc_vpu_if.c
-@@ -4,14 +4,27 @@
-  * Author: PoChun Lin <pochun.lin@mediatek.com>
-  */
+Best regards
+Uwe
+
+[1] https://github.com/raspberrypi/linux/blob/664804e82bca22c2e318d8b626e5d2b235e73466/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts#L23
+ .../boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi   | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
+index d81498fd57db..6bd3da1a11b8 100644
+--- a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
++++ b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
+@@ -71,6 +71,21 @@ power: power {
+ 		};
+ 	};
  
-+#include <linux/cleanup.h>
-+#include <linux/dev_printk.h>
-+#include <linux/lockdep.h>
-+#include <linux/printk.h>
-+#include <linux/stddef.h>
++	leds {
++		compatible = "gpio-leds";
 +
- #include "mtk_vcodec_enc_drv.h"
- #include "venc_ipi_msg.h"
- #include "venc_vpu_if.h"
- 
--static void handle_enc_init_msg(struct venc_vpu_inst *vpu, const void *data)
-+static void handle_enc_init_msg(struct venc_vpu_inst *vpu, const void *data,
-+				unsigned int len)
- {
- 	const struct venc_vpu_ipi_msg_init *msg = data;
- 
-+	if (len < offsetofend(typeof(*msg), vpu_inst_addr)) {
-+		mtk_venc_err(vpu->ctx, "invalid init ack len=%u", len);
-+		vpu->failure = -EINVAL;
-+		return;
-+	}
++		led-pwr {
++			label = "PWR";
++			gpios =  <&rp1_gpio 44 GPIO_ACTIVE_LOW>;
++		};
 +
- 	vpu->inst_addr = msg->vpu_inst_addr;
- 	vpu->vsi = mtk_vcodec_fw_map_dm_addr(vpu->ctx->dev->fw_handler,
- 					     msg->vpu_inst_addr);
-@@ -20,6 +33,12 @@ static void handle_enc_init_msg(struct venc_vpu_inst *vpu, const void *data)
- 	if (mtk_vcodec_fw_get_type(vpu->ctx->dev->fw_handler) == VPU)
- 		return;
- 
-+	if (len < offsetofend(typeof(*msg), venc_abi_version)) {
-+		mtk_venc_err(vpu->ctx, "invalid init ack len=%u", len);
-+		vpu->failure = -EINVAL;
-+		return;
-+	}
++		led-stat {
++			label = "STAT";
++			gpios = <&gio_aon 9 GPIO_ACTIVE_HIGH>;
++			linux,default-trigger = "mmc0";
++		};
++	};
 +
- 	/* Check firmware version. */
- 	mtk_venc_debug(vpu->ctx, "firmware version: 0x%x\n", msg->venc_abi_version);
- 	switch (msg->venc_abi_version) {
-@@ -33,68 +52,96 @@ static void handle_enc_init_msg(struct venc_vpu_inst *vpu, const void *data)
- 	}
- }
- 
--static void handle_enc_encode_msg(struct venc_vpu_inst *vpu, const void *data)
-+static void handle_enc_encode_msg(struct venc_vpu_inst *vpu, const void *data,
-+				  unsigned int len)
- {
- 	const struct venc_vpu_ipi_msg_enc *msg = data;
- 
-+	if (len < offsetofend(typeof(*msg), bs_size)) {
-+		mtk_venc_err(vpu->ctx, "invalid encode ack len=%u", len);
-+		vpu->failure = -EINVAL;
-+		return;
-+	}
-+
- 	vpu->state = msg->state;
- 	vpu->bs_size = msg->bs_size;
- 	vpu->is_key_frm = msg->is_key_frm;
- }
- 
--static bool vpu_enc_check_ap_inst(struct mtk_vcodec_enc_dev *enc_dev, struct venc_vpu_inst *vpu)
-+static bool vpu_enc_check_ap_inst(struct mtk_vcodec_enc_dev *enc_dev,
-+				  struct venc_vpu_inst *vpu)
- {
- 	struct mtk_vcodec_enc_ctx *ctx;
--	unsigned long flags;
--	int ret = false;
- 
--	spin_lock_irqsave(&enc_dev->dev_ctx_lock, flags);
-+	lockdep_assert_held(&enc_dev->dev_ctx_lock);
-+
- 	list_for_each_entry(ctx, &enc_dev->ctx_list, list) {
--		if (!IS_ERR_OR_NULL(ctx) && ctx->vpu_inst == vpu) {
--			ret = true;
--			break;
--		}
-+		if (!IS_ERR_OR_NULL(ctx) && ctx->vpu_inst == vpu)
-+			return true;
- 	}
--	spin_unlock_irqrestore(&enc_dev->dev_ctx_lock, flags);
- 
--	return ret;
-+	return false;
- }
- 
- static void vpu_enc_ipi_handler(void *data, unsigned int len, void *priv)
- {
--	struct mtk_vcodec_enc_dev *enc_dev;
- 	const struct venc_vpu_ipi_msg_common *msg = data;
-+	struct mtk_vcodec_enc_dev *enc_dev;
- 	struct venc_vpu_inst *vpu;
-+	struct device *dev;
-+
-+	if (!priv || !data || len < sizeof(*msg)) {
-+		pr_err_ratelimited(MTK_DBG_V4L2_STR
-+				   "invalid encoder IPI message (len=%u)\n",
-+				   len);
-+		return;
-+	}
- 
--	enc_dev = (struct mtk_vcodec_enc_dev *)priv;
-+	enc_dev = priv;
-+	dev = &enc_dev->plat_dev->dev;
- 	vpu = (struct venc_vpu_inst *)(unsigned long)msg->venc_inst;
--	if (!priv || !vpu) {
--		pr_err(MTK_DBG_V4L2_STR "venc_inst is NULL, did the SCP hang or crash?");
-+	if (!vpu) {
-+		dev_err_ratelimited(dev,
-+				    "venc_inst is NULL, did the SCP hang or crash?\n");
-+		return;
-+	}
-+
-+	guard(spinlock_irqsave)(&enc_dev->dev_ctx_lock);
-+
-+	if (!vpu_enc_check_ap_inst(enc_dev, vpu)) {
-+		dev_err_ratelimited(dev,
-+				    "invalid encoder instance for msg_id 0x%x\n",
-+				    msg->msg_id);
- 		return;
- 	}
- 
--	mtk_venc_debug(vpu->ctx, "msg_id %x inst %p status %d", msg->msg_id, vpu, msg->status);
--	if (!vpu_enc_check_ap_inst(enc_dev, vpu) || msg->msg_id < VPU_IPIMSG_ENC_INIT_DONE ||
-+	mtk_venc_debug(vpu->ctx, "msg_id %x inst %p status %d",
-+		       msg->msg_id, vpu, msg->status);
-+	if (msg->msg_id < VPU_IPIMSG_ENC_INIT_DONE ||
- 	    msg->msg_id > VPU_IPIMSG_ENC_DEINIT_DONE) {
--		mtk_v4l2_venc_err(vpu->ctx, "venc msg id not correctly => 0x%x", msg->msg_id);
-+		mtk_v4l2_venc_err(vpu->ctx, "venc msg id not correctly => 0x%x",
-+				  msg->msg_id);
- 		vpu->failure = -EINVAL;
--		goto error;
-+		vpu->signaled = 1;
-+		return;
- 	}
- 
- 	vpu->failure = (msg->status != VENC_IPI_MSG_STATUS_OK);
- 	if (vpu->failure) {
--		mtk_venc_err(vpu->ctx, "vpu enc status failure %d", vpu->failure);
--		goto error;
-+		mtk_venc_err(vpu->ctx, "vpu enc status failure %d",
-+			     vpu->failure);
-+		vpu->signaled = 1;
-+		return;
- 	}
- 
- 	switch (msg->msg_id) {
- 	case VPU_IPIMSG_ENC_INIT_DONE:
--		handle_enc_init_msg(vpu, data);
-+		handle_enc_init_msg(vpu, data, len);
- 		break;
- 	case VPU_IPIMSG_ENC_SET_PARAM_DONE:
- 		break;
- 	case VPU_IPIMSG_ENC_ENCODE_DONE:
--		handle_enc_encode_msg(vpu, data);
-+		handle_enc_encode_msg(vpu, data, len);
- 		break;
- 	case VPU_IPIMSG_ENC_DEINIT_DONE:
- 		break;
-@@ -103,7 +150,6 @@ static void vpu_enc_ipi_handler(void *data, unsigned int len, void *priv)
- 		break;
- 	}
- 
--error:
- 	vpu->signaled = 1;
- }
- 
-@@ -132,36 +178,42 @@ static int vpu_enc_send_msg(struct venc_vpu_inst *vpu, void *msg,
- 
- int vpu_enc_init(struct venc_vpu_inst *vpu)
- {
--	int status;
-+	struct mtk_vcodec_enc_dev *enc_dev = vpu->ctx->dev;
- 	struct venc_ap_ipi_msg_init out = { };
-+	int status;
- 
- 	init_waitqueue_head(&vpu->wq_hd);
- 	vpu->signaled = 0;
- 	vpu->failure = 0;
--	vpu->ctx->vpu_inst = vpu;
-+	scoped_guard(spinlock_irqsave, &enc_dev->dev_ctx_lock)
-+		vpu->ctx->vpu_inst = vpu;
- 
--	status = mtk_vcodec_fw_ipi_register(vpu->ctx->dev->fw_handler, vpu->id,
-+	status = mtk_vcodec_fw_ipi_register(enc_dev->fw_handler, vpu->id,
- 					    vpu_enc_ipi_handler, "venc",
--					    vpu->ctx->dev);
--
-+					    enc_dev);
- 	if (status) {
- 		mtk_venc_err(vpu->ctx, "vpu_ipi_register fail %d", status);
--		return -EINVAL;
-+		goto err_clear_inst;
- 	}
- 
- 	out.msg_id = AP_IPIMSG_ENC_INIT;
- 	out.venc_inst = (unsigned long)vpu;
- 	if (vpu_enc_send_msg(vpu, &out, sizeof(out))) {
- 		mtk_venc_err(vpu->ctx, "AP_IPIMSG_ENC_INIT fail");
--		return -EINVAL;
-+		goto err_clear_inst;
- 	}
- 
- 	if (IS_ERR_OR_NULL(vpu->vsi)) {
- 		mtk_venc_err(vpu->ctx, "invalid venc vsi");
--		return -EINVAL;
-+		goto err_clear_inst;
- 	}
- 
- 	return 0;
-+
-+err_clear_inst:
-+	scoped_guard(spinlock_irqsave, &enc_dev->dev_ctx_lock)
-+		vpu->ctx->vpu_inst = NULL;
-+	return -EINVAL;
- }
- 
- static unsigned int venc_enc_param_crop_right(struct venc_vpu_inst *vpu,
-@@ -364,14 +416,19 @@ int vpu_enc_encode(struct venc_vpu_inst *vpu, unsigned int bs_mode,
- 
- int vpu_enc_deinit(struct venc_vpu_inst *vpu)
- {
-+	struct mtk_vcodec_enc_dev *enc_dev = vpu->ctx->dev;
- 	struct venc_ap_ipi_msg_deinit out = { };
-+	int ret = 0;
- 
- 	out.msg_id = AP_IPIMSG_ENC_DEINIT;
- 	out.vpu_inst_addr = vpu->inst_addr;
- 	if (vpu_enc_send_msg(vpu, &out, sizeof(out))) {
- 		mtk_venc_err(vpu->ctx, "AP_IPIMSG_ENC_DEINIT fail");
--		return -EINVAL;
-+		ret = -EINVAL;
- 	}
- 
--	return 0;
-+	scoped_guard(spinlock_irqsave, &enc_dev->dev_ctx_lock)
-+		vpu->ctx->vpu_inst = NULL;
-+
-+	return ret;
- }
+ 	sd_io_1v8_reg: sd-io-1v8-reg {
+ 		compatible = "regulator-gpio";
+ 		regulator-name = "vdd-sd-io";
 -- 
-2.34.1
+2.53.0
 
 
