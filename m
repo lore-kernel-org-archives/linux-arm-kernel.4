@@ -2,108 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01DEE606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 06:09:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 925CC606A68A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 07:19:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=luMwsYIH;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PqPvDhkC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qzeC1V1z;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UPZgLIi5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=fjTBN4P1QLz+FruD7T0u2xbUjP07lEEUjdE0F0JjjzY=; b=luMwsYIHakhgdgThZl2PI+kkGE
-	PKOH6OOAFIRq+6Lxsg5I6Ge8qmjZyRPnFQV0olQF3EQigpuPRMzUriWaCjV4hOXha6cWUEvsdUSl7
-	dM3eVeL487oAIYcAz2Blf7rGZEqzx+zXe7mzEPE/j+AeGzTEm4lzsGjDoejmX7wnACUhZFHBJbSIe
-	kZwomTchaXUzOJV+tI0G9SQsQYt9s2q6o2G7HOO8eIXFRrs9aXzcya6zvi6yK5Q/UuAHxZ+wHxXnL
-	oAnmhb69/MoNoXRpb4380DPDdz2SVwBaRMHTETFdXDOYCdDfpCZQCRHRDXi/vR7KPaE15YB7byoWG
-	i/Pb7+EA==;
+	bh=9hzovB43zT9OZAAc7qJo8XFn8uJ2AhyRTQTxK88U8qE=; b=qzeC1V1zFBck3oZtXRJr7J+UAs
+	VCqjHYP2kSgogjwtjBLiZ9VeeDKknjT8akzRNXZI5lrJc8866wZ6hHntX3cI8FCsVwW//bcSl4MtE
+	BvBne9fapQmJB5TaqIC7epu13e91WoHtvxb0YrgQjrmYXO/APZ+i4aPZB7/rK+zdThddhzMhS5P7u
+	iLEj3iON+IEkiooTNWdQufec0hdkWfA3jnbSL8Tbi4sAbdNRatBJ86KXDK/W2ti1udeJquouT7UpS
+	75vuNyzm4wD8HcLNJWfkRJ94B5L8VNX4COQFQgV65BPoL4L0mpcPsVEqqdmpBQZZkighpGnPY+VJ1
+	iP9Mp7xg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjVpP-00000000ubY-3cT4;
-	Fri, 01 Jan 2027 06:09:27 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xjWv4-00000000w8c-481O;
+	Fri, 01 Jan 2027 07:19:22 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjVpO-00000000ubE-0v7r
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 01 Jan 2027 06:09:26 +0000
+	id 1xjWv3-00000000w8S-3Wei;
+	Fri, 01 Jan 2027 07:19:21 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 96F7B40885;
-	Fri,  1 Jan 2027 06:09:25 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 53AEE60DC5;
+	Fri,  1 Jan 2027 07:19:20 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798783765;
-	b=EeGb+sVdhvlu7New6VK2YzJTI12qFSz0LVs6Xsh34VM/GKzBbVucREEBt3/Ce5UQ/rDU
-	 U9QLQZYchn9i7dcitdPTe6Ndisr0z0iLSJngsNVhbXB5N/GOIl3pVOV5FMAiFYQSDbDQ6
-	 aZ03RqPyeqBgvONywBlK6Q62pDGMpTMgJUUrLJiTZuhbV4cIozVTnm2Untsz5hrkst4i6
-	 HiJ9I5H0pBdlEUH8qhJS4ydTuXqpiNF14Ho+A7N2DqsoYqDGfEuEMJKPM04MwWnj7ssL5
-	 eCQ90XTG4oc7QEbMsFg3e6WBqFS6Bd1K8+YxZBzBEBbLVxRE8tjCGA24NPXgGUUEeQg==
+	t=1798787960;
+	b=k/kyvxMS9pyobPzR0ikIMmppyOjP9+lyksbr8TdxiBAf/lGRnS9y8aFYrCaKbB6uGtZR
+	 XMbq0rXjX04O2sv23T//1/b9tMdznlFaR1IJ++PAVu/laznFEO8sU9eNVyv89ERd9EpdR
+	 gs9szTSBgUhIHPKMQIvmAf8ydPWx7dQQ7XZAlXvClkZ8l+cEGSIj+L/XUHqG4jtgOkmcl
+	 bqF5K+Pb9XudJZOEJhc8vioRHMhO639gqvz6s7zC1c1dFEtnWkFpdwSsb2ar9rh8HF10R
+	 tI0FDhQLVX3RBVyubzg71EUO+O2YUtEx+p5FYGgAbpB7sfNlDGDST94GjBrvR6D6r/w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798783765;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=fjTBN4P1QLz+FruD7T0u2xbUjP07lEEUjdE0F0JjjzY=;
-	b=tLjNEm2QetO3qVOxnHMieekAh1MUL2H39mN498kV8NxNywK15qvDXpLWbUxOR72PaMjn
-	 UBruX3MWTXQo5m6GKBRko2SE2WhQ9i/qmdxLfCMMoX3/YVtJorEM0nD2Q3MKbp5OL5SV3
-	 T0AfL9IyWEKUFiT2UleTeCglQAbvVTWRMBdBnAtoG/3Cp6fK/kPt04Tmxh7uUo00IpcKg
-	 Z4VuMbgeKZOD66cmm3Ip5VjPYqNgU0IQE7oJ/QHgKx177B7hztNGFUFKnlowpQbWQQ6FU
-	 MViW3e9JggD2xmlZqbLm7fGr5sxpALXadT0SDj/wG9JQVpsOCvODsgivKGkBljV+I7A==
+	c=relaxed/relaxed; t=1798787960;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9hzovB43zT9OZAAc7qJo8XFn8uJ2AhyRTQTxK88U8qE=;
+	b=h0BLfpzaWkDs5mHvtJSH0GmZIvzGxNdXmivWDBDTFV5O1ifD/2d+7Hhfmf3iBiciyVdy
+	 HuobXg//6j0Y7ZYpItkmT0uJZsj3lcjpd4IJ4ICzOJAQfZFMyIaI2PF26vxMh3go8cOM5
+	 CuOpxrNhngMP74PDxBjpif6DKGmPY+ZtyV288TMNUqcHQTU+T9f81Cpb2IUu1S8kEt5E/
+	 ZMDI0HLVcEA8y8Uj9cZ9j+nQXS6JYDj2d+MxSvYqtUKMzJSzURWt5ozh4rTx5Vmc8CZN1
+	 YNiH1Ar9EdXsoltfSt07BPpYvkZPDoZ5qyZFoNok418xJwsJrsclhr5x/PTDsHZhxpQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0830C1F000C4;
-	Fri,  1 Jan 2027 06:09:25 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 88A5F1F000D0;
+	Fri,  1 Jan 2027 07:19:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798783765;
-	bh=fjTBN4P1QLz+FruD7T0u2xbUjP07lEEUjdE0F0JjjzY=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=PqPvDhkCfDJsq8++LDE5SOeHrKlXU3p3u1e7BuWSn0NltX4qYtdnt3A8cqRlQ5kjA
-	 X67qNubWS9XcGKQCMmj3tXmJcKxhg75TmV0mggOnTa0CBWd1LJUniByH/xFRuwZkI1
-	 71Zo9CApCSUgeIkOSNKLZSiq7NraupUi8b/myixnc5VkgqfoudFsa+7dyoPDLICTI7
-	 YFjZxCdksdRC/4kA6re2x27eRIKg9CipaKQIcXlp0CqDBieo/lP+022OnvS/+AICYh
-	 f98sfyMEJKZ8byiLtQ3kiPfSWsvL3+MgIiixjo4iCD0teEzQcVL5WsstVwoHJBJLiI
-	 mukiFIUF3Xzrg==
+	s=k20260515; t=1798787960;
+	bh=9hzovB43zT9OZAAc7qJo8XFn8uJ2AhyRTQTxK88U8qE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=UPZgLIi5yEcyUpHu916CADvJPN8akk+6/bU71ptZB3ssM2owKjbQ2KtY9c2IqHfqk
+	 byM2cvGHfwRtUJLSP9UbizOiirjqtRoBuyzkqw9Pgc+WbchhXfrtuGpx4OK8czHCHe
+	 Qv7LrKd6fPg4J6/tVLpi5u5mEj3fzWBX+fZeAobNJLCfJPl8MUf2W5dpxxUgT2oqXM
+	 rcrillCfEjUbPh+HuRaKt+6McixPfbDBH+Q6IiftL/PzPt1JoO365SliVQD7Ada897
+	 s2k1zUlnMoXB2PzM531ophAzNhReL8zxH/x+aY/rtK0trUb+aD3AwfF79BgXxdw1Hj
+	 ftTqd2jgjcP5w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5EC9D54FDE;
-	Fri,  1 Jan 2027 06:09:24 +0000 (UTC)
-From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
-Subject: [PATCH v3 0/2] Input: stmpe-keypad - fix out-of-bounds keymap
- accesses
-Date: Fri, 01 Jan 2027 14:09:23 +0800
-Message-Id: <20270101-stmpe-keypad-keymap-v3-0-62ca78e3e65d@gmail.com>
+	by lkml.kernel.org (Postfix) with ESMTP id D7E9C55001;
+	Fri,  1 Jan 2027 07:19:18 +0000 (UTC)
+From: Lewis Lakerink via B4 Relay <devnull+lewis.retsim.com@kernel.org>
+Date: Fri, 01 Jan 2027 18:19:10 +1100
+Subject: [PATCH] ASoC: mediatek: mt8196: Don't disable the AFE clocks twice
+ on removal
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-upstream-mt8196-afe-clks-v1-1-806c2bd8640e@retsim.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ6CMBBA4auQWTtJSwgUrkJclGGqo/ylU4wJ4
+ e5WXX6L9w5QjsIKXXFA5JeorEuGvRRAd7/cGGXMhtKUjbHG4r5piuxnnJOzbY0+MNL0VKR6dG5
+ oqQoNQc63yEHev3V//Vv34cGUvj84zw9DqfsufAAAAA==
+X-Change-ID: 20270101-upstream-mt8196-afe-clks-c6d88b9c4f7c
+To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Darren Ye <darren.ye@mediatek.com>, Cyril Chao <Cyril.Chao@mediatek.com>, 
+ Lewis Lakerink <lewis@retsim.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798787958; l=2167;
+ i=lewis@retsim.com; s=default; h=from:subject:message-id;
+ bh=Q5eChSW2hKb3DjME4nMtS7jFQNq8ZvvcKL5sKyOL8kU=;
+ b=QgEzlFvVuErL/1JCeN02gxgFNC4HnMN4kj4DHwnii2+VgVGTEyCAKCp5xx+tYomF/ItRk7tIk
+ bbvjmrj3LkrBsBYNTIa2ia/xHhJWZJ+URhpS4jbISBHRV+A/7KO/L8L
+X-Developer-Key: i=lewis@retsim.com; a=ed25519;
+ pk=CexlkDNYh7/WrDMRbcGAlwteGmxj/CqQNuMsW1iGNOs=
+X-Endpoint-Received: by B4 Relay for lewis@retsim.com/default with
+ auth_id=2048
+X-Original-From: Lewis Lakerink <lewis@retsim.com>
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIABNDN2sC/33Oyw6CMBAF0F8xXTumDE9d+R/GRR8DVC2QFomE8
- O9S3GhCXDW3uXNyJ+bJGfLstJuYo8F40zZLiPc7pmrRVARGL5khxyxCPILvbUdwp7ETOjxWdIB
- FTjxNeJyjYstl56g0r1W9XD/ZP+WNVB+o0JDCE0gnGlWHry00VEK1Nr5v3bguHKJA/h8zRBBBr
- lWcygxlgdm5ssI8Dqq1LIwZ8MuI+baBwCErS60SnSdc/xjzPL8BgW249jcBAAA=
-X-Change-ID: 20261229-stmpe-keypad-keymap-287e0540372c
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-input@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-stm32@st-md-mailman.stormreply.com, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Maoyi Xie <maoyixie.tju@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798783763; l=1317;
- i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
- bh=B1sgzBxvDagGDx/CV/xGv4y8dTREDTxGdx4SQ985lgU=;
- b=r7/1eS6ZTwV5BOSDXYHdftKVrtZqfkVCcBCBdV39zNBypyBM4b3bkoaMqfO6al7zELVNcmMqD
- 6sykSVkdmtiBI5Nnf0dzK0P7itmE46Iwry6OMGHYvDdISCtril8G3TI
-X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
- pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
-X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
- auth_id=1755
-X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,48 +113,73 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: maoyixie.tju@gmail.com
+Reply-To: lewis@retsim.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The keymap of this driver has room for 8 rows, but STMPE2401 and
-STMPE2403 support 12. Patch 1 sizes the keymap for 12 rows and rejects
-a matrix larger than the chip supports. The code of patch 2 is
-unchanged from v1. With patch 1 it ignores only rows 12 to 14.
+From: Lewis Lakerink <lewis@retsim.com>
 
-Patch 2 fixes a bug found with a CodeQL-based static analysis tool that
-we are developing. Each case was reproduced in a userspace harness
-under AddressSanitizer. Not tested on hardware. Compile-tested with
-W=1.
+mt8196_afe_pcm_dev_remove() disables the AFE clocks when they're already
+off. Either runtime PM has turned them off, or the function has just
+called mt8196_afe_runtime_suspend() itself, which does the same.
 
-I used an LLM to help write the harness and these patches.
+So the second disable drops references the driver doesn't have.
+Unloading the module warns that vlp_audio_h, vlp_aud_intbus and adsp are
+already disabled and already unprepared.
 
-Changes in v3, from the Sashiko review of v2:
-- Patch 1 checks the matrix size against the limits of the variant
-  instead of 12x8. STMPE1601 supports 8 rows.
+Remove the second disable.
 
-v2: https://lore.kernel.org/all/20261230-stmpe-keypad-keymap-v2-0-6ffdc4d740d6@gmail.com/
-v1: https://lore.kernel.org/all/20261229-stmpe-keypad-keymap-v1-1-7dc35b62b826@gmail.com/
+Fixes: 57513aabfe5b ("ASoC: mediatek: mt8196: add platform driver")
+Signed-off-by: Lewis Lakerink <lewis@retsim.com>
 ---
-Maoyi Xie (2):
-      Input: stmpe-keypad - size the keymap for 12 rows
-      Input: stmpe-keypad - ignore key data outside the keymap
+Unloading the driver on my Lenovo Chromebook Plus 14 (MT8196) gave two
+warnings for each of the three clocks. With this patch there were none.
 
- drivers/input/keyboard/stmpe-keypad.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+There's no device tree for this laptop in mainline yet, so I tested this
+on v7.4 with the cabochon/linux rauru-7.3 patches and some local ones. I
+built the sound tree's AFE driver as a module for that kernel. On the
+sound tree itself I've only compile tested it.
+
+From reading the code, mt8189 looks like it has the same problem. I
+don't have one to test on, so I've left it alone.
+
+I used an AI coding assistant to find the bug, write the patch and the
+test scripts, and draft the commit message and these notes (see
+Documentation/process/generated-content.rst). I've reviewed it all
+myself.
 ---
-base-commit: 295899b6fd1b6aac9399e15c3b5d8265c9282389
-change-id: 20261229-stmpe-keypad-keymap-287e0540372c
+ sound/soc/mediatek/mt8196/mt8196-afe-pcm.c | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/sound/soc/mediatek/mt8196/mt8196-afe-pcm.c b/sound/soc/mediatek/mt8196/mt8196-afe-pcm.c
+index 1194f0557e..5e4f45a3ec 100644
+--- a/sound/soc/mediatek/mt8196/mt8196-afe-pcm.c
++++ b/sound/soc/mediatek/mt8196/mt8196-afe-pcm.c
+@@ -2487,10 +2487,6 @@ static void mt8196_afe_pcm_dev_remove(struct platform_device *pdev)
+ 
+ 	if (!pm_runtime_status_suspended(dev))
+ 		mt8196_afe_runtime_suspend(dev);
+-
+-	mt8196_afe_disable_main_clock(afe);
+-	/* disable afe clock */
+-	mt8196_afe_disable_reg_rw_clk(afe);
+ }
+ 
+ static const struct of_device_id mt8196_afe_pcm_dt_match[] = {
+
+---
+base-commit: d496a20e49f7b4fe3c376e9364d70e107600b9a4
+change-id: 20270101-upstream-mt8196-afe-clks-c6d88b9c4f7c
 
 Best regards,
--- 
-Maoyi Xie <maoyixie.tju@gmail.com>
+--  
+Lewis Lakerink <lewis@retsim.com>
 
 
 
