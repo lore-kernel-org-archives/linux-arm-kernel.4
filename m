@@ -2,109 +2,90 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32ED6606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 11:05:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3BAA606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 11:18:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iFO23O/C;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ncHkRLz+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=slnW0qiE;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ecK0446+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Q5upaRT71hnlE6clwzEnQtJ7bozDkQC+zBImBf9UOs8=; b=iFO23O/CRgmjCs0eGHL+i/8woC
-	GHsh/wPWqxJBd724CCi4iOXKF8+7j1HkxpnvHkCfkhK2JCdbGIMtd6eEIaFXnmaBOP4AbKMQ6HMOd
-	CygT420/T2zC2WcRBugKu72ZXaip1rWxc+bdGF9zaNFOmWEPBHAUI2yugn3heLxAZWu+1uMyk/L+m
-	2YoDLyoemVUU4xkNh7VUlT3aNxWcwrwu+5H4Jt4F+2b0GTP0oob15gGhRtsWaoo/nqHER4BLo/FRO
-	9A8XCLYjbiWBilKbs6LroxAXdQ2MN02LXgPdhS94yp8092d3D7HCNC2jaCVed12n3se9TKvUG1yt+
-	PwQGGR8Q==;
+	bh=4Q4mxzCCvValuJ1hUOJGYnPuMsbx+GG/0pYbZzHgy4g=; b=slnW0qiEj7T/9Hx8N8q1vmF7G6
+	D1lNivHafSeZZbVIIpGemNOoLlSOiUoUcBZZ++VdrtDrVVk6aBXugU9cr/S86NzTku5JBWI/KTICT
+	WIih9IvG162QkPNPcBQ+Ssfh2Yna9cSfrUBQp9BZdW6DJYHlFlk1sCtOHk9gJpIm/8t5YEK8bsoGH
+	YKy/FSBPWeYyPcucwnIScUet+i90frtuDM/zY+GP0Z4Ms4PpAthfFP3tEG662tD0qFx9OOzCuMnTk
+	lGFCrp/Hu0RH9zSxOGBiNQHHFkxZGoNq/SdTTdY0TQU/YkElEDxp9A/E1x+EZk5YJf+R+rqn+jrWG
+	TUwuLbJQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjaRh-000000017vv-2gF6;
-	Fri, 01 Jan 2027 11:05:17 +0000
-Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
+	id 1xjaet-000000018L6-03J1;
+	Fri, 01 Jan 2027 11:18:55 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjaRe-000000017tt-393j
+	id 1xjaes-000000018L0-0LZZ
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 01 Jan 2027 11:05:16 +0000
-Received: by mail-wm1-x332.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so58326685e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 01 Jan 2027 03:05:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798801512; x=1799406312; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Q5upaRT71hnlE6clwzEnQtJ7bozDkQC+zBImBf9UOs8=;
-        b=ncHkRLz+YIQYPVGXdQbn1mivO1c+xShCThh+5SxrHG3viCorEEnrMOzqpdA2FcW24t
-         R19g6LMCKfcageauzpqwvKC+xc8n2Z93UcF68l9vnIjs/TIAh/ew9N4oCa66PiXrzyXk
-         ScW1kjijdqHK+CkQ5rgkWpUm8Kho5LuLyrdxHuScJT/hQxsuodU5vOU/ESFKM0S2ecPD
-         XhnHaeYxhiWk1vQOPzdX/sk8PYSMd2z6UL+ljn1gqXSDtnig4wCMeZYy9susvkkQm+yS
-         Hm47GAp5LXfwGDhoIZ+JeIGsR/+TLvKaQoM5Fbr8O4gcOdCaA2x1SzArI5F7DF3R7iBP
-         2Kcw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798801512; x=1799406312;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Q5upaRT71hnlE6clwzEnQtJ7bozDkQC+zBImBf9UOs8=;
-        b=uFc6jLyxnpzmw6b+g/ySbjPzEuPS+AcpC6/XRO9DhUB/jyE1RuwdtkJ2x6onZFJP0F
-         NPJPf+i3gm56py+kFjz2PAO/GFMzCroOHWX+ArCreLnAa/xZI10qSw/wvdMdV1zoqgOH
-         TpzTh+rQZY3YTpIZ/jxPmqXrH3Jv8LcVrrQsSrmZ+PY6v8LF5Fd86s8YlhYLua8KmJm4
-         ugtuR/iKyS/PSMoPtneHjNKAMzffqrCaqrMkbN7zSHC3ya1YyIP6OfnLF5SnZqGGqCum
-         +TB0SB4Q97aoxc3vByf6+QmVB4iBQvu7dtWySmTWesPmXZlwpp8pJwQyQZSYOGkQJ6k/
-         VsTQ==
-X-Forwarded-Encrypted: i=1; AL+hErF8ttdV8qOj5vYiKC9VPB7zPiDj1ysFQDKWzzuubGsuB2x7QHMdCRuocrHoWB+5qCAzCL1QCmWm8Dyz2KeAevI0@lists.infradead.org
-X-Gm-Message-State: AB4q+uF3PDTJEAOYQyajlytTnYFntoV/1AAimy3oh8ToQryvWCLM0OdU
-	Qy9ywYzwX/wH1W6Wa8oFdJOE0WLHbxb7yFSTX/LcuKlO6TFVs4C8JAX5
-X-Gm-Gg: AZFdTZdCbFCcHIw3zLToNomyZ3MmgsMVheFa0DPDUyTuooLHiTzxFGRESLzv4L1RBNm
-	HtmYv0ICDJRaBpR/8J66hxGWBM9r+0q9iozzRKx2T6eC7in0Yn2nC07rFIVjAjz9jcEPJIj/LjH
-	/6V/cybEzb+zyrEIgdffX7c0c/eLJUJk/Y7EaWWt4xNTPZ79bmgO55Y7BEdPoo/qUa1pN9ca0gq
-	NER4Z1rc8aFXZhyPSGhX+Pcn/IGwxDw77t/+G7FmED6rDAxsfJUeYQVCnvmZYutZxUrCTINwYOJ
-	mEpQ6L6LnppNdzWsR9ZU2Lrrm6y81CdpFEpczxiBTVnAqxzRL76NBXr9FqzckR381qkLq6XeS0V
-	7wY6NShWHxssf0u4Wys5ThHDa8XV6GD4WQULUCGjzICYZmgv54pI5lBb91pHw/sFtVPNkhynfrD
-	+p5mdpvUmE0HIiEcoIB91J1xdptuVGDXlchHwH4sKVW7zHioScs0Dyzt2Nm6vAen/6LdUK8F/+/
-	olilzbOBqUaPFeMaIiuCU1pC92kp2psezT7jq53G+hmOiTaEJMo4p99YK1noDK0ZW5ebbS0nKec
-	vGvrznPSGN9psZey9H2EqnZEw901Vnlz9yY634IUxY9I0ZFcwEVmPNPeDMMYaXOthZ5c9YyB4I4
-	ZOSt8O1Fv5XSIg/H59ZCaIrKBNlD0Pb8Yx6tpVkLFjYGb6OhPj7yiIjdF16N4X7cT25CXVtoqVU
-	gIoqdpywtsyBhviV3LifTzvm86TkazyJ0=
-X-Received: by 2002:a05:600d:650f:20b0:4bd:972f:d351 with SMTP id 5b1f17b1804b1-4bdcf891513mr310939865e9.7.1798801512231;
-        Fri, 01 Jan 2027 03:05:12 -0800 (PST)
-Received: from expensify-bounty-vm.epromvcn.oraclevcn.com ([130.61.113.139])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm1196072695e9.3.2027.01.01.03.05.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 03:05:12 -0800 (PST)
-From: Ahmed Mohamed Sabri <ahmedsabri85@gmail.com>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>,
-	Kees Cook <kees@kernel.org>,
-	Anshuman Khandual <anshuman.khandual@arm.com>,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Daniel Micay <danielmicay@gmail.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-hardening@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] arm64: let stack randomization follow vm.mmap_rnd_bits
-Date: Fri,  1 Jan 2027 11:05:11 +0000
-Message-ID: <20270101110511.2901389-1-ahmedsabri85@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	Fri, 01 Jan 2027 11:18:54 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 2DC29601EC;
+	Fri,  1 Jan 2027 11:18:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7A451F000CA;
+	Fri,  1 Jan 2027 11:18:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798802332;
+	bh=4Q4mxzCCvValuJ1hUOJGYnPuMsbx+GG/0pYbZzHgy4g=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ecK0446+bX+3+lPeEJrocmzxGUZ0ytcrPLMwo/j+msK8ChWvM8kzGbvtSsthLMZWe
+	 U9ko5EjjUrE2wBxefVnZ5Fr8I+4De2/RG8oxeAw3KKsSbyEXrFpMnb2Wyzks5CtSE9
+	 swdXN4Qubup0vFEUuT8ox+E6TfexITZXMMmLrHcgWzpM13naHDCmxdNf8+Qe/zOMSE
+	 /Q/9OEBZNEQPVKBCyr2BTIRhtK/VqKw9hQZ2HDDtDf2zUKleVc32sp/VkhrVRBguvN
+	 IasEbqpyC6jbGQuh9mt7MLiXL3BUDsZsxU6MNeA0uQhyzQ7Kb6B8DjAbdAQq/p/29U
+	 ZYYHYb303FmMg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xjaen-0000000GrDu-3dxm;
+	Fri, 01 Jan 2027 11:18:50 +0000
+Date: Fri, 01 Jan 2027 11:20:59 +0000
+Message-ID: <87jykofkdg.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Mostafa Saleh <smostafa@google.com>
+Cc: linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kselftest@vger.kernel.org,
+	oupton@kernel.org,
+	fuad.tabba@linux.dev,
+	joey.gouly@arm.com,
+	seiden@linux.ibm.com,
+	yuzenghui@huawei.com,
+	catalin.marinas@arm.com,
+	will@kernel.org,
+	mark.rutland@arm.com,
+	suzuki.poulose@arm.com,
+	seanjc@google.com,
+	pbonzini@redhat.com,
+	shuah@kernel.org,
+	Punit Sharma <punitsharmas@google.com>
+Subject: Re: [PATCH 1/2] KVM: arm64: vgic-v3: Notify irqfds on EOI even if not seen active
+In-Reply-To: <azafAQ32iHoLMS6M@google.com>
+References: <20261229125417.3639792-1-smostafa@google.com>
+	<20261229125417.3639792-2-smostafa@google.com>
+	<87pkuhfsn6.wl-maz@kernel.org>
+	<azafAQ32iHoLMS6M@google.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_030514_818012_ECCC952B 
-X-CRM114-Status: GOOD (  20.16  )
-X-Spam-Score: -1.9 (-)
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: smostafa@google.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kselftest@vger.kernel.org, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, suzuki.poulose@arm.com, seanjc@google.com, pbonzini@redhat.com, shuah@kernel.org, punitsharmas@google.com
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,133 +96,280 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The top of the user stack is randomized by a fixed 18 bits of 4K pages
-(1GB), while the mmap base and the PIE load address follow
-vm.mmap_rnd_bits. With 48-bit and 52-bit VA that is 28 bits of 4K pages by
-default since commit ac9de62b1902 ("arm64: raise default
-ARCH_MMAP_RND_BITS for 48-bit and 52-bit VA"), so the stack has 1024 times
-fewer possible positions than the mappings around it, and raising the
-sysctl does not help.
+On Thu, 31 Dec 2026 18:29:21 +0000,
+Mostafa Saleh <smostafa@google.com> wrote:
+> 
+> On Thu, Dec 31, 2026 at 02:10:05PM +0000, Marc Zyngier wrote:
+> > On Tue, 29 Dec 2026 12:54:16 +0000,
+> > Mostafa Saleh <smostafa@google.com> wrote:
+> > > 
+> > > When a level-triggered SPI is injected into a VM, the guest can ack and
+> > > deactivate it within the same vCPU run. This raises a maintenance
+> > > interrupt, which exits the guest. kvm_vgic_sync_hwstate() then calls
+> > > vgic_fold_state() and vgic_v3_fold_lr_state(), which inspects each LR
+> > > in vgic_v3_fold_lr(). If the guest has handled the interrupt, this
+> > > calls kvm_notify_acked_irq() to lower the virtual line and trigger
+> > > resampling, so that VFIO unmasks the physical interrupt.
+> > > 
+> > > KVM decides whether the interrupt was deactivated with:
+> > > 
+> > >   deactivated = irq->active && !(val & ICH_LR_ACTIVE_BIT);
+> > > 
+> > > However, the LR state is only copied to irq->active when the LRs are
+> > > folded, so KVM misses that the interrupt was briefly active during the
+> > > last vCPU run. The notification is then skipped, so the virtual line
+> > > stays asserted and KVM injects the same interrupt again after each EOI.
+> > > This repeats until an unrelated exit, such as a host timer tick, lands
+> > > between the guest's ack and EOI and lets KVM see the interrupt active.
+> > > Until then, VFIO keeps the physical interrupt masked, so the next
+> > > device interrupt is delayed.
+> > > 
+> > > Also treat an interrupt as deactivated if it was in an LR that now
+> > > signals an EOI maintenance interrupt. Emulated deactivations, such as a
+> > > trapped DIR write, still check irq->active. Add an argument to
+> > > vgic_v3_fold_lr() to tell the two apart, as checking irq->on_lr instead
+> > > is racy: vgic_v3_deactivate() drops irq->irq_lock before folding, so
+> > > another vCPU can load the interrupt into an LR in between and cause a
+> > > spurious notification.
+> > > 
+> > > Fixes: 1c3b3cadcd69 ("KVM: arm64: GICv3: Add SPI tracking to handle asymmetric deactivation")
+> > > Reported-by: Punit Sharma <punitsharmas@google.com>
+> > > Signed-off-by: Mostafa Saleh <smostafa@google.com>
+> > > ---
+> > >  arch/arm64/kvm/vgic/vgic-v3.c | 16 +++++++++++-----
+> > >  1 file changed, 11 insertions(+), 5 deletions(-)
+> > > 
+> > > diff --git a/arch/arm64/kvm/vgic/vgic-v3.c b/arch/arm64/kvm/vgic/vgic-v3.c
+> > > index 65b77fb35be3..38cd21171bcb 100644
+> > > --- a/arch/arm64/kvm/vgic/vgic-v3.c
+> > > +++ b/arch/arm64/kvm/vgic/vgic-v3.c
+> > > @@ -71,7 +71,7 @@ static bool lr_signals_eoi_mi(u64 lr_val)
+> > >  	       !(lr_val & ICH_LR_HW);
+> > >  }
+> > >  
+> > > -static void vgic_v3_fold_lr(struct kvm_vcpu *vcpu, u64 val)
+> > > +static void vgic_v3_fold_lr(struct kvm_vcpu *vcpu, u64 val, bool from_lr)
+> > >  {
+> > >  	struct vgic_irq *irq;
+> > >  	bool is_v2_sgi = false;
+> > > @@ -93,7 +93,13 @@ static void vgic_v3_fold_lr(struct kvm_vcpu *vcpu, u64 val)
+> > >  		/* Always preserve the active bit for !LPIs, note deactivation */
+> > >  		if (irq->intid >= VGIC_MIN_LPI)
+> > >  			val &= ~ICH_LR_ACTIVE_BIT;
+> > > -		deactivated = irq->active && !(val & ICH_LR_ACTIVE_BIT);
+> > > +
+> > > +		/*
+> > > +		 * The guest can ack and deactivate an IRQ between two folds, so
+> > > +		 * one that was in an LR may never have been seen active.
+> > > +		 */
+> > > +		deactivated = (irq->active && !(val & ICH_LR_ACTIVE_BIT)) ||
+> > > +			      (from_lr && lr_signals_eoi_mi(val));
+> > >  		irq->active = !!(val & ICH_LR_ACTIVE_BIT);
+> > >  
+> > >  		/* Edge is the only case where we preserve the pending bit */
+> > > @@ -153,7 +159,7 @@ void vgic_v3_fold_lr_state(struct kvm_vcpu *vcpu)
+> > >  	DEBUG_SPINLOCK_BUG_ON(!irqs_disabled());
+> > >  
+> > >  	for (int lr = 0; lr < cpuif->used_lrs; lr++)
+> > > -		vgic_v3_fold_lr(vcpu, cpuif->vgic_lr[lr]);
+> > > +		vgic_v3_fold_lr(vcpu, cpuif->vgic_lr[lr], true);
+> > >  
+> > >  	cpuif->used_lrs = 0;
+> > >  	if (!irq)
+> > > @@ -189,7 +195,7 @@ void vgic_v3_fold_lr_state(struct kvm_vcpu *vcpu)
+> > >  		if (lr & ICH_LR_HW)
+> > >  			vgic_v3_deactivate_phys(FIELD_GET(ICH_LR_PHYS_ID_MASK, lr));
+> > >  
+> > > -		vgic_v3_fold_lr(vcpu, lr);
+> > > +		vgic_v3_fold_lr(vcpu, lr, false);
+> > >  		eoicount--;
+> > >  	}
+> > >  }
+> > > @@ -286,7 +292,7 @@ void vgic_v3_deactivate(struct kvm_vcpu *vcpu, u64 val)
+> > >  	if ((lr & ICH_LR_HW) && !vgic_state_is_nested(vcpu))
+> > >  		vgic_v3_deactivate_phys(FIELD_GET(ICH_LR_PHYS_ID_MASK, lr));
+> > >  
+> > > -	vgic_v3_fold_lr(vcpu, lr);
+> > > +	vgic_v3_fold_lr(vcpu, lr, false);
+> > >  
+> > >  put:
+> > >  	vgic_put_irq(vcpu->kvm, irq);
+> > 
+> > This doesn't feel quite right. There is no reason why the folding
+> > process should be any different based on how we deactivate an IRQ, be
+> > it by trapping or normal handling.
+> > 
+> > I think the correct way to deal with this is to not take the
+> > transition into account at all when it comes to performing the
+> > notification. After all, having the LR in an invalid state with the
+> > EOI bit set is a clear indication of the need for notification.
+> > Funnily enough, this is exactly what GICv2 does already. In this case,
+> > it is the handling of active_spi that is totally wrong. See below for
+> > what I think is the correct approach.
+> 
+> Thanks Marc! And sorry for the mess before the new year.
 
-Use mmap_rnd_bits for native tasks. Its minimum is 18, 16 or 14 bits for
-4K, 16K and 64K pages, the same as the fixed mask, so no configuration
-loses entropy.
+No worries. I'm trying to pick the dregs in my 2026 inbox before
+archiving it and not looking back...
 
-mmap_base() reserves the whole stack range. At the maximum value the stack
-and mmap would each take one eighth of the address space, and mmap_base()
-could fall below the highest PIE load address and leave brk() no room.
-Stay two bits below the maximum to keep mmap_base() above PIE. One bit
-would also do, but leaves only 1.3GB between them with 36-bit VA; two
-leave 3.3GB. The one exception is 16K pages with 52-bit VA, where the two
-ranges already overlap at the maximum today. The defaults are not affected
-by this limit.
+> 
+> That fixes the regression here. I had looked into the same approach,
+> but Sashiko reported locally that a duplicate DIR write for an SPI that
+> is already inactive, but still on an ap_list, sends a spurious
+> notification. That is why I added the bool argument.
+> 
+> Here the exact report:
+>   Can removing the deactivated check here cause vgic_v3_deactivate() to
+>   deliver spurious ack notifications for an already-inactive level SPI?
+>   Under irq->irq_lock, vgic_v3_deactivate() checks irq->vcpu and !irq->on_lr
+>   but not irq->active.  If a non-HW level SPI is still on target_vcpu's
+>   ap_list after a prior deactivation (before target_vcpu processes
+>   KVM_REQ_VGIC_PROCESS_UPDATE to prune it), a duplicate ICC_DIR_EL1 write
+>   synthesizes an LR via vgic_v3_compute_lr() & ~ICH_LR_ACTIVE_BIT.
+>   Because vgic_v3_compute_lr() always sets ICH_LR_EOI for non-HW level
+>   interrupts, lr_signals_eoi_mi() returns true and vgic_v3_fold_lr() calls
+>   kvm_notify_acked_irq() -> irqfd_resampler_ack().  That extra line
+>   de-assertion can race with a device re-asserting the line and drop a real
+>   interrupt.
 
-The cost is address space: mmap_base() is about 1TB lower at 28 bits and
-8TB lower at the maximum, out of 256TB. With 39-bit VA it is at most 16GB
-out of 512GB. Compat tasks keep the fixed 8MB, because their address
-space is small.
+I don't think this is relevant. Signalling a level SPI implies that
+the guest has to interact with the provider of the interrupt to lower
+the level before deactivating it. Therefore the provider always know
+whether the level is high or not when receiving the notification, and
+already has all the tools to know whether it needs to signal a new
+interrupt or not. The key insight is that deactivation doesn't mean
+the level is low.
 
-Daniel Micay wrote a similar change for linux-hardened in 2017, linked in
-the issue below. It has no limit at the maximum and also covers compat
-tasks.
+> 
+> Sashiko also flagged on:
+> 
+> > +		if (deactivated)
+> > +			atomic_dec_if_positive(&vcpu->kvm->arch.vgic.active_spis);
+> 
+> With an edge SPI that is raised again while
+> active, a DIR write from another vCPU no longer deactivates the second
+> instance. I haven't repro this one though, but I can look into it
+> further:
+> 
+> Here is the exact report:
+>   Can decrementing active_spis on every deactivated SPI fold drop the
+>   refcount prematurely and clear ICH_HCR_EL2_TDIR while SPIs are still
+>   active?
+>   vgic_queue_irq_unlock() only increments active_spis when an SPI is first
+>   added to a vCPU's ap_list (when irq->vcpu is NULL).  Re-injecting an SPI
+>   already on an ap_list returns early without incrementing active_spis
+>   again.
+>   If an edge-triggered SPI is activated and re-triggered while still on the
+>   ap_list, vgic_v3_compute_lr() loads it as Pending+Active.  When the guest
+>   deactivates the first instance, vgic_v3_fold_lr() sees deactivated == true
+>   with ICH_LR_PENDING_BIT still set and decrements active_spis even though
+>   the SPI stays on the ap_list.
+>   Repeated cycles while on the ap_list decrement active_spis multiple times
+>   for a single increment, which can drive active_spis to 0 while this or
+>   another SPI is still active.  Other vCPUs in vgic_v3_configure_hcr() then
+>   clear ICH_HCR_EL2_TDIR, so asymmetric ICC_DIR_EL1 deactivations in
+>   EOIMode=1 stop trapping to EL2 and leave SPIs stuck active.  Pairing the
+>   decrement with ap_list removal under the same
+>   vgic_model_needs_bcst_kick() && vgic_valid_spi() predicate would keep the
+>   refcount balanced.
 
-Tested with 4K pages under QEMU, by reading the [stack] line of
-/proc/self/maps in 250 (48-bit VA) and 120 (39-bit VA) new processes per
-setting. Random stack bits:
+This is an interesting one. We could either be checking for the state
+of the pending_latch together with the deactivate signal, or bump the
+active_spi counter on the injection path. I reckon the former is
+simpler.
 
-                            before   after
-  48-bit VA, 18 bits        18       18
-  48-bit VA, 28 (default)   18       28
-  48-bit VA, 33 (maximum)   18       31
-  39-bit VA, 18 (default)   18       18
-  39-bit VA, 24 (maximum)   18       22
+>
+> 
+> > 
+> > Additionally, the use of MMIO-based deactivation should result in the
+> > same notification process.
+> 
+> Sashiko reports an out-of-bound access in:
+> KVM: arm64: vgic: Notify deactivation from a write to GICD_ICACTIVER
+> notify is only masked in the last branch of vgic_mmio_change_active(),
+> so it stays set for the HW-mapped timer PPI, and kvm_notify_acked_irq()
+> is called with pin = 27 - 32.
+> 
+> Which I can repro by running a VM:
+> [  309.584079] Unable to handle kernel paging request at virtual address fff00004c1453fec
+> [  309.584140] Mem abort info:
+> [  309.584150]   ESR = 0x0000000096000005
+> [...]
+> [  309.594203] pstate: 21402005 (nzCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+> [  309.594759] pc : kvm_irq_map_chip_pin+0xc/0x14
+> [  309.595719] lr : kvm_notify_acked_irq+0x3c/0xa8
+> [  309.596072] sp : ffff8000848eb800
+> [  309.596352] x29: ffff8000848eb800 x28: 0000000008040000 x27: 0000000090000000
+> [  309.596959] x26: fff00000cb99e9b8 x25: 0000000000000001 x24: fff00000c145a360
+> [  309.597503] x23: 0000000000000000 x22: 0000000000000000 x21: 00000000fffffffb
+> [  309.598074] x20: 0000000000000001 x19: fff00000cb99e000 x18: 000000000000002d
+> [  309.598786] x17: 000000000000002e x16: 000000000000000c x15: 000000000000000f
+> [  309.599396] x14: 0000000000000000 x13: fff00000c11f5880 x12: fff0800172fe3000
+> [  309.599999] x11: ffffc1ffbf757c50 x10: 0000000000000001 x9 : 0000000000000000
+> [  309.600581] x8 : fff00000c1454000 x7 : 0000000000000000 x6 : 0000000000000008
+> [  309.601162] x5 : fff00000c145c270 x4 : ffff8000800b1fb4 x3 : 0000000000000000
+> [  309.601739] x2 : 00000000fffffffb x1 : 0000000000000000 x0 : fff00000cb99e000
+> [  309.602485] Call trace:
+> [  309.602844]  kvm_irq_map_chip_pin+0xc/0x14 (P)
+> [  309.603602]  vgic_mmio_change_active+0x178/0x190
+> [  309.604071]  vgic_mmio_write_cactive+0xc8/0x158
+> [  309.604458]  dispatch_mmio_write+0x14c/0x188
+> [  309.604828]  __kvm_io_bus_write+0x16c/0x1b4
+> 
+> This diff fixes it:
+> 
+> diff --git a/arch/arm64/kvm/vgic/vgic-mmio.c b/arch/arm64/kvm/vgic/vgic-mmio.c
+> index f9b5c4a2615c..c7c37bdb547c 100644
+> --- a/arch/arm64/kvm/vgic/vgic-mmio.c
+> +++ b/arch/arm64/kvm/vgic/vgic-mmio.c
+> @@ -551,6 +551,8 @@ static void vgic_mmio_change_active(struct kvm_vcpu *vcpu, struct vgic_irq *irq,
+> 
+>         raw_spin_lock_irqsave(&irq->irq_lock, flags);
+> 
+> +       notify &= !active && irq->active && vgic_valid_spi(vcpu->kvm, irq->intid);
+> +
+>         if (irq->hw && !vgic_irq_is_sgi(irq->intid)) {
+>                 vgic_hw_irq_change_active(vcpu, irq, active, !requester_vcpu);
+>         } else if (irq->hw && vgic_irq_is_sgi(irq->intid)) {
+> @@ -564,7 +566,6 @@ static void vgic_mmio_change_active(struct kvm_vcpu *vcpu, struct vgic_irq *irq,
+>                 u32 model = vcpu->kvm->arch.vgic.vgic_model;
+>                 u8 active_source;
+> 
+> -               notify &= !active && irq->active && vgic_valid_spi(vcpu->kvm, irq->intid);
+>                 irq->active = active;
+> 
+>                 /*
+>
 
-32-bit programs keep 11 bits, and no stack randomization is done with
-randomize_va_space=0. A program that uses brk, large mmaps, a deep stack
-and threads still works, also when built with AddressSanitizer or
-ThreadSanitizer on 48-bit VA at the default. ThreadSanitizer from GCC 13
-fails at 33 bits with and without this patch. Other page sizes were only
-compiled.
+Duh, yes. The joys of writing stuff, changing it last minute, and not
+really testing much. Thanks for spotting it.
 
-An AI assistant (Claude) wrote the patch, this text and the tests, working
-from the KSPP issue.
+> 
+> > 
+> > I've pushed out a branch at [1] with both fixes. It'd be great if you
+> > could update the test to deal with both deactivation paths.
+> 
+> Sure. The test is already on the branch, do you want the other case on
+> top or folded into the existing patch?
 
-Suggested-by: Daniel Micay <danielmicay@gmail.com>
-Link: https://github.com/KSPP/linux/issues/279
-Signed-off-by: Ahmed Mohamed Sabri <ahmedsabri85@gmail.com>
----
-Not addressed: mmap_base() and randomize_stack_top() each read the
-sysctl. If root raises it during an exec, the stack of that one program
-can end up below the gap that mmap_base() reserved for it.
-arch_mmap_rnd() reads the sysctl the same way.
+Probably a single patch testing both cases would be better. In any
+case, I'll update the branch with the above fixes, and we can sync-up
+again in a few days.
 
-KSPP #279 also asks for x86_64. This patch is arm64 only.
+Happy new year!
 
- Documentation/admin-guide/sysctl/vm.rst |  3 +++
- arch/arm64/include/asm/elf.h            | 13 ++++++++++---
- 2 files changed, 13 insertions(+), 3 deletions(-)
+Thanks,
 
-diff --git a/Documentation/admin-guide/sysctl/vm.rst b/Documentation/admin-guide/sysctl/vm.rst
-index 18dd0ac9e..a2dc844c6 100644
---- a/Documentation/admin-guide/sysctl/vm.rst
-+++ b/Documentation/admin-guide/sysctl/vm.rst
-@@ -610,6 +610,9 @@ resulting from mmap allocations on architectures which support
- tuning address space randomization.  This value will be bounded
- by the architecture's minimum and maximum supported values.
- 
-+On arm64, this value also selects the number of bits used to randomize
-+the stack of native tasks, up to two bits below the maximum.
-+
- This value can be changed after boot using the
- /proc/sys/vm/mmap_rnd_bits tunable
- 
-diff --git a/arch/arm64/include/asm/elf.h b/arch/arm64/include/asm/elf.h
-index 5a0bd3d38..fe78c38ed 100644
---- a/arch/arm64/include/asm/elf.h
-+++ b/arch/arm64/include/asm/elf.h
-@@ -131,6 +131,7 @@
- #include <linux/bug.h>
- #include <linux/errno.h>
- #include <linux/fs.h>
-+#include <linux/minmax.h>
- #include <linux/types.h>
- #include <asm/processor.h> /* for signal_minsigstksz, used by ARCH_DLINFO */
- 
-@@ -178,13 +179,19 @@ struct linux_binprm;
- extern int arch_setup_additional_pages(struct linux_binprm *bprm,
- 				       int uses_interp);
- 
--/* 1GB of VA */
-+/*
-+ * Native tasks follow vm.mmap_rnd_bits, whose minimum gives 1GB of VA. Stay two
-+ * bits below its maximum, so that mmap_base() remains above the highest PIE
-+ * load address (except at the maximum with 16K pages and 52-bit VA).
-+ */
-+#define STACK_RND_BITS			min(mmap_rnd_bits, mmap_rnd_bits_max - 2)
-+
- #ifdef CONFIG_COMPAT
- #define STACK_RND_MASK			(test_thread_flag(TIF_32BIT) ? \
- 						0x7ff >> (PAGE_SHIFT - 12) : \
--						0x3ffff >> (PAGE_SHIFT - 12))
-+						(1UL << STACK_RND_BITS) - 1)
- #else
--#define STACK_RND_MASK			(0x3ffff >> (PAGE_SHIFT - 12))
-+#define STACK_RND_MASK			((1UL << STACK_RND_BITS) - 1)
- #endif
- 
- #define COMPAT_ELF_PLATFORM		("v8l")
+	M.
 
-base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
 -- 
-2.43.0
-
+Jazz isn't dead. It just smells funny.
 
