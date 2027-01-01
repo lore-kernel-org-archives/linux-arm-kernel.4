@@ -2,100 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D42B606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 01:23:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EF03606A686
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 01:45:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bj8pXokO;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hzMEixXJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DhnHfpF7;
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=KE33CZqa
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Y0FVzyiYfr+AWzhjEQk1GOs0C7SzGYdOd73EErI+dL4=; b=bj8pXokOlnY6TweV+Kg9NeaRzH
-	jfFcna5UV9RkjoY7YMl1jyGpWGW0GUdFwuGXGpXGHAtx/rLk1J9lnKiDcEfCNfA5GgtG5ADBaSh3x
-	SDi0JVwxmEyLDHLIoEl+2XiSo7/5YvXWR7T+oh5yrb+zkUbkhpU7xrFqbbdTJ0yS/mqrTDn7pUeJK
-	BsvIyaAJBOoCMWYKHWvQBv7NsXTZzqMalyuXOonW8uZ/3CLs2w+Sgp9vwLllJDiKdGHV/GUN/sGxi
-	wMri/O5EV2wl4atDvHFPkuqqJAXgKwlZYBJxDvy3lw3sk2kAaoFwhIBs9A6a/j6WypE/joq2NvLWY
-	aOe4iF6w==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:References:Cc:To:Subject:From:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=kZ+Nq7ElgOKlrnbZ1we9QDcgY8Op1KVVDSnjL4a87b0=; b=DhnHfpF7og45UJ
+	yCmKI8Ag7SC7ecf1Rel9GUamjqVY96Llo8BoZ2vGeroEbpWeWrI7DIrnFD0i5upVfKoVZfC66Ew83
+	46zAoFQCr1rwM/mOu6buCt096DyjY56lHUCHnxcahuTRP2jp4jkunv0KybT+PEOIERCo6yyZHkPrD
+	MQeM81T8dIrnwndyOdwe3apDk5l60gd0NbRPSqhDFrFrLAiak3JzZn/ufzzPAJW0C6l3kCxD13DE3
+	NrygRstCXFQePF9FVCpo+t3MxOGtRS+tAGNF5QPSbkesUBOLj+CQIwHJ10ajpNbh233/oTaDyGp11
+	3Yp2YaznowhCvkNV2nwA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjRMX-00000000oPL-0k0J;
-	Fri, 01 Jan 2027 01:23:21 +0000
-Received: from mail-qv1-xf2d.google.com ([2607:f8b0:4864:20::f2d])
+	id 1xjRhZ-00000000olj-13SU;
+	Fri, 01 Jan 2027 01:45:05 +0000
+Received: from mail-m60229.netease.com ([210.79.60.229])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjRMU-00000000oOw-1Ni8
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 01 Jan 2027 01:23:19 +0000
-Received: by mail-qv1-xf2d.google.com with SMTP id 6a1803df08f44-926613a5cf9so31637106d6.2
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 31 Dec 2026 17:23:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798766596; x=1799371396; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Y0FVzyiYfr+AWzhjEQk1GOs0C7SzGYdOd73EErI+dL4=;
-        b=hzMEixXJ2d/5yDTqnj0PV4yv3A5uxOFb/eDr1DZKZCCkEj4/LbU20KupeyGLrRmTEB
-         PB71F7e6NHU1TO8Yyva0CN9K6pUwcJYIPl52dQLteCaPa3UuEp41lEI7iulMsXn5UVm3
-         1gbXFaATZu+yrqPUMznZBcwZt2QRUA4PaA2syDoGlGdtq5+DbzDTVHEqSKJA6RbEgtSI
-         jgp0mmldlGYKxLRiRPUOYTlGX/xilYAWm7TE+9ZEEiq7hBUUK8nf5TvMpTyJiY0+wPvh
-         HsSACf1TXX0jYq4Jy8hRg/1cEUJ3Nx4uvC9W0RZ4mVSsq7qG9XrhvxI/sDPrOp9gFJGd
-         ZOqw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798766596; x=1799371396;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Y0FVzyiYfr+AWzhjEQk1GOs0C7SzGYdOd73EErI+dL4=;
-        b=1pUwElF3HHjcD0EavK2neJ5lf3UnUszliSdmslFFqgZLgRdo7J7A8S86BtfrypMcUA
-         JeGurBIW91CCoDo9giGywFcuehFNFeFSS7t2oz/rPmWxB3CwmIiLw8isNDwKUWcfMuY+
-         c7Kv1WRyxwowXiUjKrw6q36nGhyk7RnhGkaX733sU/YpfL+e1ncco5lr7BttjzvXPf4N
-         ohRVy3pNszQJn/KVAyB9QvVUta45mlC9zseKA6setgudYJ3NJW9azG5d61lNPOFDP5xj
-         YmUFFxEdjgoIUta0MABgano550NBzHTfYAEyydRU58oM/dA1l8DE7NmxdggDbiJcrQXP
-         YRnA==
-X-Forwarded-Encrypted: i=1; AL+hErFQ/I+MqEaMOiDnuaLXgozrZwdkgduXkAu8kIFcb0eabqOFY6eIWuR1QinCWHaYIOgqTzULG9eZpSwTs6+NTB23@lists.infradead.org
-X-Gm-Message-State: AB4q+uGGJAfszYnes/6umYDRZqpadN8G74T/y1+L4SzAUqKJ48wCgeo5
-	eMYQ5DsI/6JbjrT7GTtEDO1v9PufveHCMw2y2q7zu58QjQQKTzDU1XSb
-X-Gm-Gg: AZFdTZcBRiO0Enj+ZNuIbjIq/q60xolOu20oZFUq/BZwgVkDzEw+gdKpRQqPI+v+iJi
-	V+AZ2QnRomKpP3BLMc6MlijdejHnRBVf7mAuf5o8WCkTEX9cNOda21t/zLzBf6kNdeoPwE1fRqU
-	j6MiguqfRlK8+ATH8DC8Pfq0DepMKaqJY3NiS/mkarZVoU3GpLWeY6ysCJsjfZfqVC2ZPOXBki9
-	sYFbgAk75bE9smUZWLKDM4JgqTnxEtCQYn4Arb4v+ca/fSPg6vxgCqfEj33R+B9S5TqO0iyErVc
-	c+CNhlrf0mAR/Mb6PYCaNadycsCbuCDjVTUhso6ruGxnIXPVGRgFs7RycD5g7bmQM8bniuWaoQJ
-	4G/cLRLhB9ycrJ+UrwaSgQFkmA8M9wmY288gawi9whjUS3PIjC+Qr9WYFSibwpDrSjaFvPixinV
-	nwYdMOALV9y1dSFzZaHW7nzUYwpg7spmOKDUdnj+P9ERoasf7XZhX9ofdejpv7Rs1f9dGjAeS8w
-	7QJsMgpLsVS7LKrmfJ85/lXWYFuVv5TV57uV0UzRU1LPjaR/Nu3n4onLIVf9IRbUdDBL9u63oFS
-	HD6aPYWyl1rzCoQ6nzTAEPrRzwz5ePeq3OKvKkaLzm5HsJdDfr10MjwmorOSpX0PSwUAMD3/e9I
-	chf8=
-X-Received: by 2002:ad4:5c82:0:b0:921:d630:9b7f with SMTP id 6a1803df08f44-9249fc311cbmr592637916d6.2.1798766596496;
-        Thu, 31 Dec 2026 17:23:16 -0800 (PST)
-Received: from localhost ([72.53.202.194])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9265863599fsm205327216d6.38.2026.12.31.17.23.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 17:23:16 -0800 (PST)
-Date: Thu, 31 Dec 2026 20:23:15 -0500
-From: Felix Huang <akafelixab@gmail.com>
-To: Liu Weibin <liuwb@xiaopeng.com>
-Cc: Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>, 
-	Alain Volmat <alain.volmat@foss.st.com>, Andi Shyti <andi.shyti@kernel.org>, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Wolfram Sang <wsa@kernel.org>, M'boumba Cedric Madianga <cedric.madianga@gmail.com>, 
-	linux-i2c@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
-	linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] i2c: stm32f7: reject an oversized SMBus block length
-Message-ID: <azb_kenXM-opOY9z@fe-arch-pc.localdomain>
-References: <20261228060746.4082487-1-liuwb@xiaopeng.com>
+	id 1xjRhU-00000000okO-47q4;
+	Fri, 01 Jan 2027 01:45:03 +0000
+Received: from [172.16.12.74] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 72ea74a3d;
+	Fri, 1 Jan 2027 09:44:46 +0800 (GMT+08:00)
+Message-ID: <0eeb0cb6-4117-4cbd-9ba3-aa3faf7ec709@rock-chips.com>
+Date: Fri, 1 Jan 2027 09:44:45 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261228060746.4082487-1-liuwb@xiaopeng.com>
+User-Agent: Mozilla Thunderbird
+From: Damon Ding <damon.ding@rock-chips.com>
+Subject: Re: [PATCH v13 00/23] Synopsys DisplayPort Controller improvements
+ for Rockchip platforms
+To: Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
+ <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Andrzej Hajda <andrzej.hajda@intel.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, Alexey Charkov <alchark@flipper.net>,
+ dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ kernel@collabora.com, linux-arm-kernel@lists.infradead.org,
+ Sashiko <sashiko-bot@kernel.org>, Igor Paunovic <royalnet026@gmail.com>,
+ Ricardo Pardini <ricardo@pardini.net>,
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+ Yury Smirnov <yurymonzon@gmail.com>
+References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
+Content-Language: en-US
+In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa2ceebbea403a8kunm3129277116bcdb
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTBpDVh1MSh9OS0JJSUlJH1YVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=KE33CZqa7HFAnfYiEa1/6ZRzq3Ab/4/m8PxvmtbuVtznDcM+jW1+1cy+Xyja8qqdRFFSrMht7dMZTffglBr7zWx2SaR++VSMuKPpe6f7pmyaMOM+ocA7P6Xdp6v2aOUWV4R1vkOlb97KW8n/lhnKk7UCc/g/HB2WyzHN43HDRpo=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=kZ+Nq7ElgOKlrnbZ1we9QDcgY8Op1KVVDSnjL4a87b0=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_172318_372422_76711615 
-X-CRM114-Status: UNSURE (   8.51  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261231_174501_573464_69B1F37F 
+X-CRM114-Status: GOOD (  20.71  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -107,24 +92,115 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-2.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Liu,
+Hi Sebastian,
 
-Thanks for the fix. One question on the oversized case: after
-setting count to 0 and returning, nothing clears RELOAD or writes
-CR2 again. Does the controller then stay in reload state (holding
-SCL low) until stm32f7_i2c_smbus_xfer() times out and returns
--ETIMEDOUT?
+On 12/13/2026 2:25 AM, Sebastian Reichel wrote:
+> This patch series updates the Synopsys Designware DisplayPort bridge
+> together with the only existing user: The Rockchip RK3576/RK3588:
+> 
+>   1. Follow-up bridges (PHY, USB-C connector)
+>      This is needed to get USB-C DP AltMode working; I've followed
+>      the Qualcomm driver as reference
+> 
+>   2. Runtime PM
+>      The initial driver has been upstreamed without RPM; add it to
+>      avoid wasting power when nothing is plugged
+> 
+>   3. Audio
+>      The initial driver has been upstreamed without audio support;
+>      this adds all missing bits for audio with single stream transport
+> 
+> There is a soft-dependency on these two USBDP series, which are needed
+> to get sensible USB-C DP AltMode on RK3588/RK3576:
+> 
+>   * https://lore.kernel.org/linux-phy/20261114-b4-rockchip-dwc3-rockchip-glue-v19-0-b79fb5f4b42a@collabora.com/
+>     (queued to usb-testing, expected to land in v7.5)
+>   * https://lore.kernel.org/linux-phy/20261114-b4-rockchip-usbdp-cleanup-part3-v17-0-1af5f566408e@collabora.com/
+> 
+> For testing with pre-attached cable this patch is also relevant:
+> 
+>   * https://lore.kernel.org/all/20260821-drm-connector-oob-hotplug-cache-v1-1-e92e146fdc7b@collabora.com/
+> 
+> Boards using the DP controller for native DP connectors (or HDMI
+> bridges), currently directly link to the connector/hdmi bridge. These
+> are not affected by the USBDP changes and should keep working in any
+> case. The difference is, that with this series the DRM side is aware of
+> the link. I don't have any of those boards, so this code path is
+> untested. This becomes relevant for boards having on-board DP2HDMI
+> chips and exposing an HDMI connector as the port will be properly
+> named "card<number>-HDMI-A-<number>" when properly described.
+> 
+> I added a dedicated bridge callback for out-of-band hotplug events,
+> which is separate from the hotplug_notify. I have a feeling, that
+> there might be a better solution, but haven't found it. Please comment.
+> 
+> Heiko and Igor also reported some problems with VOP ACLK on 4K output.
+> I think fixing that independent and out of scope; the series is already
+> quite big.
+> 
+> 
 
-If so, should this set f7_msg->result (e.g. -EPROTO or -EINVAL)
-and issue a STOP so the transfer ends right away?
+I tested this series on my RK3576 IOTEST board using its full-size DP
+connector. 1080p display output, HPD and basic SPDIF audio playback
+work.
 
-Felix
+This board intentionally modifies the DP lane mux and polarity to test
+both features, so the additional patch [0] is required. Relevant DTS
+configuration:
+
+&spdif_tx3 {
+     status = "okay";
+};
+
+dp_sound: dp-sound {
+     compatible = "simple-audio-card";
+     simple-audio-card,name = "RK3576 DP";
+     #address-cells = <1>;
+     #size-cells = <0>;
+
+     simple-audio-card,dai-link@0 {
+         reg = <0>;
+         mclk-fs = <512>;
+
+         cpu {
+             sound-dai = <&spdif_tx3>;
+         };
+
+         codec {
+             sound-dai = <&dp 1>;
+         };
+     };
+};
+
+&dp {
+     #sound-dai-cells = <1>;
+     pinctrl-0 = <&dpm0_pins>;
+     pinctrl-names = "default";
+     status = "okay";
+};
+
+&usbdp_phy {
+     rockchip,dp-lane-mux = <1 0>;
+     rockchip,dp-lane-polarity-inverse;
+     status = "okay";
+};
+
+I did not test the USB-C DP AltMode path, so please feel free to add my
+Tested-by tag to the patches not related to USB-C:
+
+Tested-by: Damon Ding <damon.ding@rock-chips.com>
+
+Best regards,
+Damon
+
+[0] 
+https://lore.kernel.org/all/20261230090012.347079-1-damon.ding@rock-chips.com/
 
