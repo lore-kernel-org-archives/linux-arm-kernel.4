@@ -2,76 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04F25606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 19:10:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 578F2606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 19:16:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GcawTxi9;
-	dkim=pass (1024-bit key) header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=MPDlQqc6;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=NtEjQ06h
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xrnKnlZ/;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJISllRE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Date:Content-Transfer-Encoding:Message-ID:Subject:Cc:To:From:References:
-	In-Reply-To:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=MVl+DUsPWe02//m3qprPtnRPchAS7lkE4I+W9MIQM/c=; b=GcawTxi9+ZRMFb
-	dSG63rZx29lhjFFU/IPNceo5HqN5wYlR3cN1FG9z8bn8/HYyKDH+u+IlnmuYSm7pOjxJpq/cMwpJ/
-	Z9vy4YFpKpq2aOVCSmp/QjTVcL+i3CVymuuopH590wycYlQz746dR0NojPgly4ryq59xCHcslr79F
-	yWWEK4ddNRnDTW4A1OTTy0DodC1CwcNefOlDRPpwugO/WUAaP5haGRDm++G6xSbUuTjcOzx3BmJU3
-	V+gjizzQ8fr0VmmEnfo9WTwTG8czZLi5UxXO2IR3MccHYEawZXgw5NcARoHHez73oj67Wka6wkmRp
-	J2Khm5BAhXEqK5jNOrZA==;
+	List-Owner; bh=dZ1uzuJCNUmLRKrHTNfTTe0ToHie4psltshoNzf9+a4=; b=xrnKnlZ/uody2Y
+	FpOvDhxaZRs+nyKoWHRAc1B6wpeqGwvPC67J2jZ9lg/VT+0Ni8veTck9fgidVZrTJQb+SvNqhC1P4
+	AaJJYNwOCtDg5fwCUvuHa4uWMjRCQKflMf1yOXj+8+G6TlTT9OtVFsJCXK4wwxQIm28FKf5W/RrzY
+	gDbtae6gxDhfoOfkrbUEVrTTk5Ke0QJOpP6dUY4tG6dzwEni9aKdk2QgPD/Xka3nnRoHBQFYe66VV
+	IDHiA6GwXjg3Lkp+Qi/pHOlom2dR4H4nn+D8TuQXIGCoeaAtETo4u+FEFBC20//ojWAjEPMSvMbQD
+	+srzxLOnvt5186EfoFaw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xji1X-00000001pHj-0eqT;
-	Fri, 01 Jan 2027 19:10:47 +0000
-Received: from e234-60.smtp-out.ap-northeast-1.amazonses.com ([23.251.234.60])
+	id 1xji65-00000001ph5-3SyI;
+	Fri, 01 Jan 2027 19:15:29 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xji1U-00000001pHD-3hgj
+	id 1xji62-00000001pgz-24w6
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 01 Jan 2027 19:10:46 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=fqwqf.xyz; t=1798830639;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=MVl+DUsPWe02//m3qprPtnRPchAS7lkE4I+W9MIQM/c=;
-	b=MPDlQqc6MD0dntF5lvFAd4hxzUNniyoIbgSCBZqxTZ2FTj51b3SAI0clxI0uo8nk
-	1sv1uvGvmEjl/UR/0gNTOgpoa3YFvphm4TVbvhqi8omGjdu8zmwy3W8NYwt2QNo5IAl
-	kpH/nkFI90y1zd0SfY6BlyxgfdWFqKFa2V05xW/k=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1798830639;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=MVl+DUsPWe02//m3qprPtnRPchAS7lkE4I+W9MIQM/c=;
-	b=NtEjQ06hxOffJYJ1Re+kNYDNyEqN1TnzgeivODmB9nflLy9LUiYI3Qz+tRMOLkl3
-	e8S8Wh7ZbdzqBcEmsRW48lPBwqfjx8bovtNI5eTtEUMRga6uNqldOHZdxyDXT0VH6h+
-	Rr8B60NEwh7bzvaP5ugp+f9A0ERFzV1Im3z+Y46o=
-In-Reply-To: <20261228-mica-adsp-v2-3-4605bb83dce9@gmail.com>
-References: <20261228-mica-adsp-v2-0-4605bb83dce9@gmail.com>
- <20261228-mica-adsp-v2-3-4605bb83dce9@gmail.com>
-X-Mailer: git-send-email 2.53.0
-From: Jizhou Tong <fqwqf@fqwqf.xyz>
-To: Chia-I Wu <olvaffe@gmail.com>
-Cc: sumit.garg@oss.qualcomm.com, andersson@kernel.org, 
-	konradybcio@kernel.org, abelvesa@kernel.org, 
-	robin.clark@oss.qualcomm.com, will@kernel.org, robin.murphy@arm.com, 
-	joro@8bytes.org, srini@kernel.org, ekansh.gupta@oss.qualcomm.com, 
-	arnd@arndb.de, gregkh@linuxfoundation.org, 
-	mathieu.poirier@linaro.org, linux-arm-msm@vger.kernel.org, 
-	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	dri-devel@lists.freedesktop.org, linux-remoteproc@vger.kernel.org
-Subject: Re: [PATCH v2 3/5] misc: fastrpc: skip remote heap with iommu
- passthrough
-Message-ID: <010601a2d2a94960-0b77614e-59c6-45ce-957e-40a804347e1b-000000@ap-northeast-1.amazonses.com>
-Content-Transfer-Encoding: 7bit
-Date: Fri, 1 Jan 2027 19:10:39 +0000
+	Fri, 01 Jan 2027 19:15:27 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id ABA1040A66;
+	Fri,  1 Jan 2027 19:15:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FFB11F000C4;
+	Fri,  1 Jan 2027 19:15:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798830925;
+	bh=dZ1uzuJCNUmLRKrHTNfTTe0ToHie4psltshoNzf9+a4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=YJISllREvhSviSP6eQAOL+0fU8Eog1CgSKWSjvqaFt8ABvj4qYNx9gAc0Mfx88Nyk
+	 X3LXRLeMOTP+CDBDJFvMD3wu9fEPR5bvyuI3TGlVnYdkocFRJul6sLsczqy1m8zB8x
+	 QDX4uFWRwQtgmDvgfjPN8cHthYiQihdaRC+3At7Z5ptNU8uPqciNtN5vXFNmc/y8Oo
+	 trfqYMnwpvDozW/+iGu6juA0DRPEgJjPfjJp26MO/Zd3hEuRDTAWRAocfD/CsRF/of
+	 thpNe27XwELA9jqm51BAkeTaZrFXHbTnJzYn3JOe4JMUYGZ/Dm51g4OqUVTV9WePJi
+	 wB6os8Hx9Qr5A==
+Message-ID: <b0aa6a19-a4d0-40db-9937-81083dd6f789@kernel.org>
+Date: Fri, 1 Jan 2027 20:12:57 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.ap-northeast-1.6BGMgStFQE7EJYq5syaCRzdneEHVt/+DAaGDrqUmDs9QLO4/SllUBZ3fHvnZ8rcAX/3IjUyTRgi5JFZsWrikFHwlPJqCkqEMlxDFM4JXh+ycxH/J5Tudg5bGdz6h4331g1L1EFsGR8kuYNfGLsrxz4Nym4YXoPcZxeVkrHry4Zx21n8vEVLEjc7s+OCM8PU9:1.ap-northeast-1.DTXDV/V9GPBWozcllKo8innbNB2qs2O/3F8XZSzd9ZM=:AmazonSES
-X-SES-Outgoing: 2027.01.01-23.251.234.60
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_111045_064022_67A8E993 
-X-CRM114-Status: UNSURE (   5.96  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -0.5 (/)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] Bluetooth: hci_bcm4377: fix completion ordering issue
+To: Anisse Astier <anisse@astier.eu>, Janne Grunau <j@jannau.net>,
+ Neal Gompa <neal@gompa.dev>, Marcel Holtmann <marcel@holtmann.org>,
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>, asahi@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-bluetooth@vger.kernel.org
+References: <20270101162702.167482-1-anisse@astier.eu>
+Content-Language: en-US
+From: Sven Peter <sven@kernel.org>
+In-Reply-To: <20270101162702.167482-1-anisse@astier.eu>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,34 +70,40 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.5 required=3.0 tests=BAYES_00,BULK_RE_SUSP_NTLD,
+X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FROM_SUSPICIOUS_NTLD,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,T_PDS_OTHER_BAD_TLD,
-	USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Chia-I,
 
-I ran into a related case on a Surface Laptop 7 (Snapdragon X Plus).
-I boot at EL2 with slbounce, and my local 7.4-based kernel attaches
-to the DSPs started by qebspil. As in the X1 WoA overlay after
-8ba94ea5c001, the ADSP remoteproc node has no iommus property.
 
-qcom_scm_assign_mem() returned -EINVAL and the ADSP FastRPC channel
-kept reopening. I counted 7,308 failures in five seconds. Removing
-just the memory-region reference from the ADSP FastRPC node stopped
-the loop. Both FastRPC channels bound and the built-in speakers
-worked, but this leaves the static Audio PD without a heap.
+On 01.01.27 17:27, Anisse Astier wrote:
+> Update fields before waking any potential thread that will read them,
+> and could (very unlikely) read a stale value.
+> 
+> This ordering issue was found through review of the surrounding code; I
+> did not trigger it in practice.
+> 
+> Looking a bit more at the history of the code, it evolved before
+> submission, and initially the cached values were only for the interrupt
+> handler, so ordering had no impact. Then they were also used elsewhere
+> in the code to prevent costly MMIO reads, and that introduced a
+> potential race.
+> 
+> Fixes: 8a06127602de ("Bluetooth: hci_bcm4377: Add new driver for BCM4377 PCIe boards")
+> Signed-off-by: Anisse Astier <anisse@astier.eu>
+> ---
 
-With qcom,vmids present and no iommus, fastrpc_init_reserved_mem()
-still takes the SCM path and never reaches the identity-domain
-check in 3/5. Do you know how Linux can tell whether the ADSP can
-safely access this heap after the firmware handoff?
+Reviewed-by: Sven Peter <sven@kernel.org>
 
-I can test on the Surface.
 
-Best regards,
-Jizhou Tong
+Thanks,
+
+
+Sven
+
+
 
