@@ -2,84 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2477F606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 10:42:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F391606A687
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 10:44:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iugZ1/Rp;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XInK0/o6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SEcEclMo;
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cAc/Jjwc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=wK1Mkc7CXh3DCKcJ+Mndbqfayj0uT1Ut/ZhFVY4nGm4=; b=iugZ1/RpJIcMWyYQUTMHMBsnnW
-	TaXT3Yiu7kSExcFrtYR5uCO1+H9HiWbtuLRENbj+qALWIJflmDN9VXiNOfgEJJj5x8wvyRolOGOlt
-	4JLxewTS9AW9/ga5FUmTdrmomFqDtMQBTIKueGPPDzBK75XEeVmkgSP+wEc/cAzppL9o1VPmCkt7O
-	k1jjK5QoBovyrqqwTUTOZ0SqT6++CQy8R+0thA3c3dlcqCXhOSLfP4IEQ8oIyGsqGK7Pn1Zk4LDsH
-	VbMpM/T2JMrFlalmfpV7XoRF/V3LaV+tA6N9xSLnSMBD193szEUAtEPNu4livg+B1axMgA+0SWB6l
-	lmJ6bQow==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
+	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=pN3ZltXyabOfjA9lUCzDMQxEqHh9trhVTVBLci0Yam4=; b=SEcEclMoiBYq19
+	f4pM8dKXnANhl1CPYzdgXo8odwY1o1mzv27vcQ/eg88BloEsJ0Igp4kX9CC+EOolll0wwKL0BPjfp
+	H/bES7Ur0UA7bzFalns1Z6pgJYy1bdJ80N1HZQ5NNGzHZ+ttYDeWbUl1JMnVFnIeueHw51YHI4XfV
+	exhVPFZVvkd3UnOA58CjRU88glYIafQ5GN/YDcQ7M358CR/Ho/ViNsjPwaLhPlKgf+4JfiOZ/RaDc
+	2TwcZ3gqdRseZL+WWuX47qIRv6YrAM1zFSq5MbCVXpbOVaqLV08iImR2kUSnd++4ZLqzdboMdjKpf
+	tcgEWzuz1oG7m8qxh+FA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xja5Y-000000016Bq-1rFs;
-	Fri, 01 Jan 2027 10:42:24 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xja7n-000000016NB-3POQ;
+	Fri, 01 Jan 2027 10:44:43 +0000
+Received: from mail-106120.protonmail.ch ([79.135.106.120])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xja5X-000000016Be-0gh7
+	id 1xja7k-000000016MW-3DFv
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 01 Jan 2027 10:42:23 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9033C4178F;
-	Fri,  1 Jan 2027 10:42:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71AB91F000C4;
-	Fri,  1 Jan 2027 10:42:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798800142;
-	bh=wK1Mkc7CXh3DCKcJ+Mndbqfayj0uT1Ut/ZhFVY4nGm4=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=XInK0/o6N51xPN7MFXbdtdKOlx9uzTZrdcAz+7vSN7IJpwg0DUrXX5e0P5svJ0tGn
-	 l+Ka8G750PwkqL8Hz1NkD5FKiw0eZlaq951IF3lDO+rVnE5CMROa19BNofwe1SJeje
-	 UHaq1hzqlAjHBVeUdAeM3kpc1GFF2vZfoegnKAlM9EQUTG84ApxKCzM1eEEJrcl97R
-	 WiJp2lQOf5Ky3CgOgW2LwL/XUSxWa+pLKbvlgrc6pta0uyhuLxNfR604Aehxk+tTnp
-	 VKkbq/xjSHbxUh+czo6s189R6JfoISl5QhTqzCwL3PdUadEHyKth51pQXUrhVjIGJI
-	 fSQ9emQBh/J1A==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xja5P-0000000GqzG-486C;
-	Fri, 01 Jan 2027 10:42:20 +0000
-Date: Fri, 01 Jan 2027 10:44:15 +0000
-Message-ID: <87ld54fm2o.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Wei-Lin Chang <weilin.chang@arm.com>
-Cc: kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Oliver Upton <oupton@kernel.org>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Sascha Bischoff <sascha.bischoff@arm.com>,
-	Jia He <justin.he@arm.com>
-Subject: Re: [PATCH 1/8] KVM: arm64: Move timer PPI unmasking to GICv3 load on GICv5 hosts
-In-Reply-To: <lrt2v23tr2xexbo2gwdie5pturoi3fols75diqbppom4wlypid@fqmg45esztqh>
-References: <20261218145455.3631025-1-maz@kernel.org>
-	<20261218145455.3631025-2-maz@kernel.org>
-	<lrt2v23tr2xexbo2gwdie5pturoi3fols75diqbppom4wlypid@fqmg45esztqh>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	Fri, 01 Jan 2027 10:44:42 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798800277; x=1799059477;
+	bh=pN3ZltXyabOfjA9lUCzDMQxEqHh9trhVTVBLci0Yam4=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=cAc/JjwcAa4iJsLw+jmmUvE3ox0C0DI5oVTjKF5BNn1qjrE2CfaGW4yt5wmLozZh/
+	 4RHBNJo+ZTBhtQMLQuYmQuPzM4ePTfmZfhF8yalSjhJQcTtXT57tvcrlti5dWZvaC4
+	 Y2jJ9uvoYu2j2RXg6KHzcXFoSBKHcHbVZICdZPvhqBQsuTiUf5cosGy0JSDihW5qHs
+	 rN1fxnZ6CIC56JP6pGPY7o2ZL3UWTBufz+Hh3vOPivLTiQg3JbFNGk/os/DzXvIFfX
+	 Hrs70EDIFCLhXz/6EPZU1jotOsvxG6Z9gj9NdOL2pB+K98SwBxlL4wv3U5ewvV6SXc
+	 HX09h0D70o1Bg==
+Date: Fri, 01 Jan 2027 10:44:28 +0000
+To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Conor Dooley <conor+dt@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Guenter Roeck <linux@roeck-us.net>, Jiri Slaby <jirislaby@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Radu Rendec <radu@rendec.net>, Rob Herring <robh@kernel.org>, Sean Wang <sean.wang@mediatek.com>, Thomas Gleixner <tglx@kernel.org>, Wim Van Sebroeck <wim@linux-watchdog.org>, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-serial@vger.kernel.org, linux-watchdog@vger.kernel.org
+Subject: Re: [PATCH 00/10] arm64: mediatek: Initial MT6763 and Volla Phone support
+Message-ID: <6hP7cxdaGqn4ueQr8los38kypwxBIhDS77Mc9NCaHtRRIf45QUQM5ddq3EMe5IVWo9aYgmnNQlY1Mtjfa-GxAbjoTDArFDxT6yTV1doDwZo=@protonmail.com>
+In-Reply-To: <20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi>
+References: <20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: ec6f3d1e585e1cc942fa494dd2c94bbd2707fe29
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: weilin.chang@arm.com, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, seiden@linux.ibm.com, joey.gouly@arm.com, suzuki.poulose@arm.com, oupton@kernel.org, yuzenghui@huawei.com, fuad.tabba@linux.dev, sascha.bischoff@arm.com, justin.he@arm.com
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20270101_024440_959229_F672457E 
+X-CRM114-Status: GOOD (  19.84  )
+X-Spam-Score: -2.5 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -90,167 +68,68 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 28 Dec 2026 23:19:38 +0000,
-Wei-Lin Chang <weilin.chang@arm.com> wrote:
-> 
-> Hi Marc and Sascha,
-> 
-> On Fri, Dec 18, 2026 at 02:54:47PM +0000, Marc Zyngier wrote:
-> > From: Sascha Bischoff <sascha.bischoff@arm.com>
-> > 
-> > KVM masks host delivery of the timer PPIs when it loads a vCPU on a
-> > vGICv5 platform so that the timers can signal the guest directly using
-> > DVI. It unmasks the PPIs when putting the vCPU, which can take the IRQ
-> > descriptor lock while the scheduler holds the runqueue lock. Lockdep
-> > can combine this with the opposite dependency from a device IRQ's
-> > affinity notifier because the two descriptors share a lock class.
-> > 
-> > The guest's hardware timers are already disabled in timer_save_state()
-> > and the host uses a separate PPI for its timer. Therefore, we can
-> > leave the guest timer PPIs masked on vGICv5 put.
-> > 
-> > A GICv3 guest on the same host needs its timer PPIs enabled for host
-> > delivery, and thus we unmask them again when entering a vGICv3-based
-> > guest. The existing Active update leaves the Enable bit alone, so
-> > unmask each PPI after restoring its Active state on GICv3 vCPU load.
-> > This removes the timer descriptor lock acquisition from schedule-out.
-> > 
-> > Fixes: 9491c63b6cd7 ("KVM: arm64: gic-v5: Enlighten arch timer for GICv5")
-> > Reported-by: Jia He <justin.he@arm.com>
-> > Link: https://lore.kernel.org/all/AS2PR08MB97869EA200D80B59F3939235F75F2@AS2PR08MB9786.eurprd08.prod.outlook.com/
-> > Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
-> > Signed-off-by: Marc Zyngier <maz@kernel.org>
-> > ---
-> >  arch/arm64/kvm/arch_timer.c | 36 ++++++++++++++++++++++++------------
-> >  1 file changed, 24 insertions(+), 12 deletions(-)
-> > 
-> > diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
-> > index b2c5ba499aa5a..93111161b7d39 100644
-> > --- a/arch/arm64/kvm/arch_timer.c
-> > +++ b/arch/arm64/kvm/arch_timer.c
-> > @@ -948,12 +948,6 @@ void kvm_timer_vcpu_put(struct kvm_vcpu *vcpu)
-> >  
-> >  	if (kvm_vcpu_is_blocking(vcpu))
-> >  		kvm_timer_blocking(vcpu);
-> > -
-> > -	if (vgic_is_v5(vcpu->kvm)) {
-> > -		set_timer_irq_phys_active(map.direct_vtimer, false);
-> > -		if (map.direct_ptimer)
-> > -			set_timer_irq_phys_active(map.direct_ptimer, false);
-> > -	}
-> >  }
-> >  
-> >  void kvm_timer_sync_nested(struct kvm_vcpu *vcpu)
-> > @@ -1293,14 +1287,32 @@ static int timer_irq_set_vcpu_affinity(struct irq_data *d, void *vcpu)
-> >  static int timer_irq_set_irqchip_state(struct irq_data *d,
-> >  				       enum irqchip_irq_state which, bool val)
-> >  {
-> > -	bool passthrough = which != IRQCHIP_STATE_ACTIVE ||
-> > -		!irqd_is_forwarded_to_vcpu(d) ||
-> > -		(kvm_vgic_global_state.type == VGIC_V5 &&
-> > -		 vgic_is_v3(kvm_get_running_vcpu()->kvm));
-> > -
-> > -	if (passthrough)
-> > +	if (which != IRQCHIP_STATE_ACTIVE || !irqd_is_forwarded_to_vcpu(d))
-> >  		return irq_chip_set_parent_state(d, which, val);
-> >  
-> > +	if (kvm_vgic_global_state.type == VGIC_V5 &&
-> > +	    vgic_is_v3(kvm_get_running_vcpu()->kvm)) {
-> > +		int ret;
-> > +
-> > +		/*
-> > +		 * A GICv5 guest may have left the PPI disabled on
-> > +		 * this CPU. Set its Active bit to val before setting
-> > +		 * the enable bit (unmask) so the host can receive
-> > +		 * timer interrupts for the GICv3 guest.
-> > +		 */
-> > +		ret = irq_chip_set_parent_state(d, which, val);
-> > +		if (ret)
-> > +			return ret;
-> > +
-> > +		irq_chip_unmask_parent(d);
-> > +		return 0;
-> > +	}
-> > +
-> > +	/*
-> > +	 * Use the IRQ mask to emulate Active for the remaining
-> > +	 * forwarded timers. This also suppresses host delivery for
-> > +	 * timers using DVI on GICv5.
-> > +	 */
-> >  	if (val)
-> >  		irq_chip_mask_parent(d);
-> >  	else
-> 
-> As a person new to this part of the code, it took me a very long time
-> to understand this change. In particular I saw:
-> 
-> phys_active |= vgic_is_v5(vcpu->kvm);
-> 
-> And wondered why we would want to unconditionally set active when doing
-> vGICv5. Only to find out later it's for masking physical DVI'd PPI.
-> 
-> Like this comment describes, while it's the same piece of code, its
-> meaning changes base on the calling context (sw active state emulation
-> vs GICv5), and this patch is adding more complexity.
-> 
-> You already know all the above :), but IIUC the original idea of the
-> extra timer domain is to hide the active state emulation from other
-> parts of KVM, whereas disabling physical DVI'd PPIs before entering the
-> guest is what KVM explicity wants to do. So I'm wondering if this could
-> be a good opportunity to reconsider the original proposal ([1]) of
-> having a set_timer_irq_phys_masked(), and leave the extra timer domain
-> solely for sw active state emulation. If that's done this fix can become
-> very straightforward.
+On Friday, January 1st, 2027 at 1:46 AM, Erik Inkinen <erik.inkinen@erikink=
+inen.fi> wrote:
 
-I really don't think reusing the old design is the right thing to do.
+> Dear Maintainers,
+>=20
+> Please consider this series for initial support for the MediaTek MT6763,
+> the Volla Phone (Yggdrasil) and the Volla Phone X (Yggdrasil X). The two
+> phones use the MT6763V. Each board reserves 256 KiB for Arm Trusted
+> Firmware.
+>=20
+> Both boards require a bootloader that passes the RAM size and fixed
+> firmware reservations to Linux. The U-Boot revision in [1] imports
+> these from the stock bootloader (LK) and preserves no-map. Older
+> builds that supply only the RAM size can leave firmware memory
+> available for allocation.
 
-The whole point of using irq domains is to introduce an abstraction
-that allows the overall handling of the timer state machine to be the
-same irrespective of the underlying irqchip.
+What kind of older builds?
 
->
-> If you think this is worth doing, I'm happy to do the work.
+> The SoC description includes both Cortex-A53 clusters. On the original
+> Volla Phone, the first four CPUs came online with PSCI, but CPU_ON
+> stalled when starting the second cluster. The stock firmware needs an
+> additional cluster power-up operation. The Volla Phone X uses a different
+> firmware call for this operation. Both board descriptions initially
+> expose only the first cluster. Feedback on this restriction would be
+> particularly welcome.
 
-If you think the abstraction isn't the correct one, I'm more than
-happy to entertain something else. But something that peppers GICv5
-checks all over the place like [1] did is not something I'm prepared
-to entertain.
+Consider using custom TF-A firmware to have proper PSCI.
 
-> 
-> (PS: besides the original enable/disable_percpu_irq() implementation, I
-> find implementing IRQCHIP_STATE_MASKED for
-> gicv5_ppi_irq_set_irqchip_state() and using that pretty clean too.)
+> Roman Vivchar reported related PSCI limitations on MT6768 [2]. SMP
+> startup worked there, but entering CPU idle caused RCU stalls and taking
+> a CPU offline required an additional SiP call to power down the core.
+>=20
+> The first two patches register the Volla and Gigaset vendor prefixes
+> used by several boards. The watchdog binding can go through the
+> watchdog tree. The MT6768 fallback lets the existing driver handle
+> all twelve subsystem resets on MT6763.
+>=20
+> I tested both device trees on hardware using an earlier build of my
+> staging tree [3]. Both phones boot from eMMC with working displays,
+> touchscreens and USB networking. The staging kernel uses additional
+> firmware calls to bring all eight CPUs online. With the new CPU
+> description on the original phone, Linux reported a separate 512 KiB
+> L2 cache for each cluster. I also verified PMU overflow interrupts on
+> all eight CPUs.
+>=20
+> On the original Volla Phone, I also tested dual-SIM operation, LTE data,
+> Wi-Fi, Bluetooth audio and both front and rear cameras. Incoming GSM
+> and VoLTE calls woke the phone from deep suspend, with two-way audio
+> after resume. The additional firmware calls and peripheral drivers are
+> outside the scope of this initial series.
 
-The problem is that we have multiple ways of masking the host
-interrupt. MASKED and ACTIVE both "mask" the physical interrupt, but
-ACTIVE also deals with HW deactivation, something that we heavily rely
-on for v2/v3.
+It would be great if you could mention the difference between Volla
+Phone and Volla Phone X. As far as I understand, the only difference
+is memory type?
 
-In any case, if you want to see something different, please post a
-patch.  Just be aware that this is both complex and fragile.
-
-Thanks,
-
-	M.
-
-> Thanks,
-> Wei-Lin Chang
-> 
-> [1]: https://lore.kernel.org/all/20260317113949.2548118-30-sascha.bischoff@arm.com/
-> 
-> > -- 
-> > 2.47.3
-> > 
-> 
-
--- 
-Jazz isn't dead. It just smells funny.
+Best regards,
+Roman
 
