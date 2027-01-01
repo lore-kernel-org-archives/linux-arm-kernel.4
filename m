@@ -2,86 +2,120 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EF03606A686
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 01:45:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47DC2606A683
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 03:03:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DhnHfpF7;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=KE33CZqa
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LLqemC2i;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JsSuAe7C
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:References:Cc:To:Subject:From:MIME-Version:Date:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=kZ+Nq7ElgOKlrnbZ1we9QDcgY8Op1KVVDSnjL4a87b0=; b=DhnHfpF7og45UJ
-	yCmKI8Ag7SC7ecf1Rel9GUamjqVY96Llo8BoZ2vGeroEbpWeWrI7DIrnFD0i5upVfKoVZfC66Ew83
-	46zAoFQCr1rwM/mOu6buCt096DyjY56lHUCHnxcahuTRP2jp4jkunv0KybT+PEOIERCo6yyZHkPrD
-	MQeM81T8dIrnwndyOdwe3apDk5l60gd0NbRPSqhDFrFrLAiak3JzZn/ufzzPAJW0C6l3kCxD13DE3
-	NrygRstCXFQePF9FVCpo+t3MxOGtRS+tAGNF5QPSbkesUBOLj+CQIwHJ10ajpNbh233/oTaDyGp11
-	3Yp2YaznowhCvkNV2nwA==;
+	List-Owner; bh=k/3+U5LU2geC+ccRKyUCkN4lLgroHJR1Y8gNhwu+ObQ=; b=LLqemC2i69cJGa
+	MR4b9nL3B0yGylqDTJA4aB4bxRLUFEOyIPRsZJh5Y1DaMJ8MMa/Qkr5eI7n+/J8cdQ1qs/KOFTZkU
+	wqrAa7M5zUWDalqrwkMCT94Clg0pytS4YL1w7SR+1XfQZHiCYeeB+Vu6AhXMb3udX2aKumSxFqy8l
+	DG747v6x67hM4jB9Y/q2ocwkHLDAsSsqVZLB4lRirB/gDByjjcJFxtbTNtII2W9aHOlWdHE43jxVy
+	RaSDu5y5yxHWZpT0rSpx2IgzMfFE1jEoVeD3F/ihcKX0qMDjazjfrQBWgMUXDqMOtDfWtyawcOZQR
+	VM/FR1grtHEb0YvbVf+A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjRhZ-00000000olj-13SU;
-	Fri, 01 Jan 2027 01:45:05 +0000
-Received: from mail-m60229.netease.com ([210.79.60.229])
+	id 1xjSuy-00000000qjL-3hh7;
+	Fri, 01 Jan 2027 03:03:00 +0000
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjRhU-00000000okO-47q4;
-	Fri, 01 Jan 2027 01:45:03 +0000
-Received: from [172.16.12.74] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 72ea74a3d;
-	Fri, 1 Jan 2027 09:44:46 +0800 (GMT+08:00)
-Message-ID: <0eeb0cb6-4117-4cbd-9ba3-aa3faf7ec709@rock-chips.com>
-Date: Fri, 1 Jan 2027 09:44:45 +0800
+	id 1xjSuw-00000000qj0-2hyj
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 01 Jan 2027 03:02:59 +0000
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BVNVlxW2331912;
+	Fri, 1 Jan 2027 03:02:54 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=k/3+U5
+	LU2geC+ccRKyUCkN4lLgroHJR1Y8gNhwu+ObQ=; b=JsSuAe7CFO+4Sn/Sn/T72u
+	s38DUezSWnvmQWs6D1W7LkYY2DEhU+pTgnU8FFaEQVcz5ZOKBWCWRFmeYnirgfvF
+	5zrhP5FWmZBQk/I6FFDpMhlwe1sLrRxJ1cykF9FGaoxZRmtWGYT+2XkKTK6jv2wZ
+	hpH8HNJKAJPtJVGNQoolcu1AUcXNadAT8KHoSuUPSjRBImg8RsXpTvZfTtzDqTSY
+	IDNLDMjRGJP4Ye0NxoWFzZjfbs/ZDDpJRFzYTQMxYrc3HgWgY1EWdAPDToT+//Wm
+	10uQRzFCX8X8svjNIIjeUAGLYaFSpfzJ1i00H/u5+Hk3m2db+gfCfFRQjHidEoHw
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt5a4m1du-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 01 Jan 2027 03:02:54 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BVNJWHZ1390680;
+	Fri, 1 Jan 2027 03:02:53 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jvpquqtkp-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 01 Jan 2027 03:02:53 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
+	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 70132qVM18678502
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 1 Jan 2027 03:02:52 GMT
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id BE521580CC;
+	Fri,  1 Jan 2027 03:02:52 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 551B7580CD;
+	Fri,  1 Jan 2027 03:02:49 +0000 (GMT)
+Received: from [9.124.217.165] (unknown [9.124.217.165])
+	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Fri,  1 Jan 2027 03:02:48 +0000 (GMT)
+Message-ID: <07908855-0fef-43a9-ba2a-5e27b2caf35e@linux.ibm.com>
+Date: Fri, 1 Jan 2027 08:32:47 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-From: Damon Ding <damon.ding@rock-chips.com>
-Subject: Re: [PATCH v13 00/23] Synopsys DisplayPort Controller improvements
- for Rockchip platforms
-To: Sebastian Reichel <sebastian.reichel@collabora.com>,
- Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
- <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
- Dmitry Baryshkov <lumag@kernel.org>, Alexey Charkov <alchark@flipper.net>,
- dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- kernel@collabora.com, linux-arm-kernel@lists.infradead.org,
- Sashiko <sashiko-bot@kernel.org>, Igor Paunovic <royalnet026@gmail.com>,
- Ricardo Pardini <ricardo@pardini.net>,
- Chaoyi Chen <chaoyi.chen@rock-chips.com>,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
- Yury Smirnov <yurymonzon@gmail.com>
-References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
+Subject: Re: [PATCH] irqchip/gic-v3-its: Release LPIs with unused PCI device
+ MSI domains
+To: Marc Zyngier <maz@kernel.org>, Zhuowen Chen <siakmun@amazon.com>
+Cc: Thomas Gleixner <tglx@kernel.org>,
+        Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        Radu Rendec <radu@rendec.net>, linux-arm-kernel@lists.infradead.org,
+        linux-kernel@vger.kernel.org, nh-open-source@amazon.com
+References: <20261231012016.76912-1-siakmun@amazon.com>
+ <87o6a1fldy.wl-maz@kernel.org>
 Content-Language: en-US
-In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
+From: Narayana Murty N <nnmlinux@linux.ibm.com>
+In-Reply-To: <87o6a1fldy.wl-maz@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa2ceebbea403a8kunm3129277116bcdb
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTBpDVh1MSh9OS0JJSUlJH1YVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=KE33CZqa7HFAnfYiEa1/6ZRzq3Ab/4/m8PxvmtbuVtznDcM+jW1+1cy+Xyja8qqdRFFSrMht7dMZTffglBr7zWx2SaR++VSMuKPpe6f7pmyaMOM+ocA7P6Xdp6v2aOUWV4R1vkOlb97KW8n/lhnKk7UCc/g/HB2WyzHN43HDRpo=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=kZ+Nq7ElgOKlrnbZ1we9QDcgY8Op1KVVDSnjL4a87b0=;
-	h=date:mime-version:subject:message-id:from;
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDAxMSBTYWx0ZWRfXx6EEft1FORxl
+ vUQ0YN/2tKTAIJb14kWKFuU2aN9fNPefC7kaYx28tSFdU2wTwtkwVlXxSsZyIf145rxPbgrMQ+v
+ uY4p2Oh7XBPi8+7ICjVXNW21wnCIrN6xkl3e3JVl3n7PJQVJ/7nOix0/DkwwsNSJNoisWpp5xsU
+ 7xhRkK69BXeMgjsp+sK1oZUf8YT/FzahRNRvvMacL7S+bjCv9yBFfeY2jnoPSwN5lbtKx1yfIGm
+ /4mOdJGUqA8x9ia/EVnn/12u1HQDqWJUNG6xmZMeNlxPqk0xUouXe+CyIkQJwZizd1VtxwIKxod
+ K3pCBfNhg+F4bzjMUf6KejxwPgRP7IgaviHNFeVzuRRfRnxvf6EqHxemU9N4QVjAMK1oLFl9Fn4
+ KRtDWhjCcvthHyyL/j7sBYjJvJEMx3XrOQjVTzA3es+NJ+d/M9/iW+YhmhhypIO9Zp/gmjYwNfa
+ zvOU8BM6gDsNGsovW+g==
+X-Proofpoint-GUID: hinVzzLa_EcutR_4nQHBU86O426TlZ4r
+X-Authority-Analysis: v=2.4 cv=epNKXYpX c=1 sm=1 tr=0 ts=6b37175e cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=YY_-XKmoFe4A:10 a=6gVrcd9FczAA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22
+ a=vggBfdFIAAAA:8 a=ewfDf8hqEKdKegqj-p4A:9 a=QEXdDO2ut3YA:10
+ a=NWVoK91CQySWRX1oVYDe:22
+X-Proofpoint-ORIG-GUID: hinVzzLa_EcutR_4nQHBU86O426TlZ4r
+X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDAxMSBTYWx0ZWRfXwafkJ4Jkzni2
+ m6y/o/6VZcpPyllUOYh4aw5uaPmMjgqdd/xXYYL1lbTCxHqwbWcBA50871uoekUvpa5q+Cxz3ks
+ D9DMLRi5OOze/KUv5Q9Nz3gkF/gtoGs=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-31_07,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 lowpriorityscore=0 phishscore=0 suspectscore=0 bulkscore=0
+ impostorscore=0 clxscore=1011 adultscore=0 priorityscore=1501 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701010011
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_174501_573464_69B1F37F 
-X-CRM114-Status: GOOD (  20.71  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261231_190258_701523_1F61B245 
+X-CRM114-Status: GOOD (  22.86  )
+X-Spam-Score: -2.6 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -92,115 +126,61 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Sebastian,
 
-On 12/13/2026 2:25 AM, Sebastian Reichel wrote:
-> This patch series updates the Synopsys Designware DisplayPort bridge
-> together with the only existing user: The Rockchip RK3576/RK3588:
+
+On 31/12/26 10:16 PM, Marc Zyngier wrote:
+> On Thu, 31 Dec 2026 01:20:15 +0000,
+> Zhuowen Chen<siakmun@amazon.com> wrote:
+>> The ITS driver allocates the LPIs for the complete MSI/MSI-X table of a PCI
+>> device when the per-device MSI domain is created and releases them when the
+>> domain is torn down. PCI/MSI normally retains the domain after the vectors
+>> are disabled, so a device which stays bound to its driver holds on to its
+>> LPIs even when it is unused.
+>>
+>> When many VFs are bound to vfio-pci and assigned to guests one after the
+>> other, this exhausts the LPI space and further VFs can't get interrupts.
+>>
+>> Require the removal of unused MSI device domains for the GICv3 ITS, so that
+>> the LPIs are released when MSI/MSI-X is disabled. That was also the case
+>> before the ITS driver was converted to the .msi_teardown() callback.
+>>
+>> GICv5 allocates LPIs per interrupt and is not affected.
+> Is there any scheme other than allocating one LPI per interrupt?
+> </eyeroll>
 > 
->   1. Follow-up bridges (PHY, USB-C connector)
->      This is needed to get USB-C DP AltMode working; I've followed
->      the Qualcomm driver as reference
+>> Fixes: 713335b6ee29 ("irqchip/gic-v3-its: Implement .msi_teardown() callback")
+> How can this Fixes: tag be accurate, given that the quoted commit is
+> not doing anything on its own? It merely introduces a helper that, at
+> that particular point, is unused.
 > 
->   2. Runtime PM
->      The initial driver has been upstreamed without RPM; add it to
->      avoid wasting power when nothing is plugged
+> Irrespective of that, how is that not breaking the nvme issue reported
+> in this commit changelog?
+
+With MSI_FLAG_REMOVE_UNUSED_DOMAIN, the PCI/MSI core removes the device 
+domain itself after all vectors have been freed, rather than just 
+tearing down the ITS device while retaining the domain.
+
+The subsequent allocation should therefore create a new device domain 
+and invoke .msi_prepare() again with a fresh allocation context.
+
+I think this differs from the original issue where the ITS device was 
+torn down while the MSI domain remained instantiated.
+
+However, it would be good to validate the native NVMe initialization 
+path, particularly the transition from the initial single-vector 
+allocation to the multivector allocation, along with repeated controller 
+resets.
+
+Thanks,
+Narayana Murty.
 > 
->   3. Audio
->      The initial driver has been upstreamed without audio support;
->      this adds all missing bits for audio with single stream transport
-> 
-> There is a soft-dependency on these two USBDP series, which are needed
-> to get sensible USB-C DP AltMode on RK3588/RK3576:
-> 
->   * https://lore.kernel.org/linux-phy/20261114-b4-rockchip-dwc3-rockchip-glue-v19-0-b79fb5f4b42a@collabora.com/
->     (queued to usb-testing, expected to land in v7.5)
->   * https://lore.kernel.org/linux-phy/20261114-b4-rockchip-usbdp-cleanup-part3-v17-0-1af5f566408e@collabora.com/
-> 
-> For testing with pre-attached cable this patch is also relevant:
-> 
->   * https://lore.kernel.org/all/20260821-drm-connector-oob-hotplug-cache-v1-1-e92e146fdc7b@collabora.com/
-> 
-> Boards using the DP controller for native DP connectors (or HDMI
-> bridges), currently directly link to the connector/hdmi bridge. These
-> are not affected by the USBDP changes and should keep working in any
-> case. The difference is, that with this series the DRM side is aware of
-> the link. I don't have any of those boards, so this code path is
-> untested. This becomes relevant for boards having on-board DP2HDMI
-> chips and exposing an HDMI connector as the port will be properly
-> named "card<number>-HDMI-A-<number>" when properly described.
-> 
-> I added a dedicated bridge callback for out-of-band hotplug events,
-> which is separate from the hotplug_notify. I have a feeling, that
-> there might be a better solution, but haven't found it. Please comment.
-> 
-> Heiko and Igor also reported some problems with VOP ACLK on 4K output.
-> I think fixing that independent and out of scope; the series is already
-> quite big.
-> 
-> 
+> 	M.
 
-I tested this series on my RK3576 IOTEST board using its full-size DP
-connector. 1080p display output, HPD and basic SPDIF audio playback
-work.
-
-This board intentionally modifies the DP lane mux and polarity to test
-both features, so the additional patch [0] is required. Relevant DTS
-configuration:
-
-&spdif_tx3 {
-     status = "okay";
-};
-
-dp_sound: dp-sound {
-     compatible = "simple-audio-card";
-     simple-audio-card,name = "RK3576 DP";
-     #address-cells = <1>;
-     #size-cells = <0>;
-
-     simple-audio-card,dai-link@0 {
-         reg = <0>;
-         mclk-fs = <512>;
-
-         cpu {
-             sound-dai = <&spdif_tx3>;
-         };
-
-         codec {
-             sound-dai = <&dp 1>;
-         };
-     };
-};
-
-&dp {
-     #sound-dai-cells = <1>;
-     pinctrl-0 = <&dpm0_pins>;
-     pinctrl-names = "default";
-     status = "okay";
-};
-
-&usbdp_phy {
-     rockchip,dp-lane-mux = <1 0>;
-     rockchip,dp-lane-polarity-inverse;
-     status = "okay";
-};
-
-I did not test the USB-C DP AltMode path, so please feel free to add my
-Tested-by tag to the patches not related to USB-C:
-
-Tested-by: Damon Ding <damon.ding@rock-chips.com>
-
-Best regards,
-Damon
-
-[0] 
-https://lore.kernel.org/all/20261230090012.347079-1-damon.ding@rock-chips.com/
 
