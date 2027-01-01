@@ -2,61 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C37B606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 13:46:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE225606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 14:06:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xEFti/OH;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=edEkj67w
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UNHQlrJc;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jTBSsIc5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
-	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=PdGcrCJiu+cGwfeBjPDrCUW17jPc1NSIF9oe9LE/bGo=; b=xEFti/OHBwBCN0
-	NHYmiLfAuQ0mTH/XlaPX5let5Gya9aLVCxFPGCZDJD9gawG0ie+4bdK1Ca+27JJUUpFAbQ2hwBQ8m
-	4CeBaxGlj+7O/MzgqTcrt6vsdmOoc8WuKjgbqEkQjA/MxLDJN6QK8aINZC2uN+8z6OeBJEjwpRzpu
-	DjUK+edOj+Sul3Al2SLV7oi+wk9pB/HbtuO/5wl531ccqiug1LRi3kiixOaMHsvghd90fLp+j4X3/
-	qo4jSy+WVI8tHyaKQPdMT9fYt2BumWm6s2E6DLhLxl+cvdxHmJHkndE2YstMQnrb44zFHjl64udUy
-	fe8yN42qpbwmPGNMJQlg==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=1TLYoO6RuM9DMPpLasw5eNsp0Fp2cidF8ZhBtud77vc=; b=UNHQlrJcSUX26QH/jOxEIRAVat
+	lYhPGW6X7oEoT+3JuIaM5wjSE5Nl+blJCApRIRYGlrqK2orZD7JtVfb6+MVyeC320fWuVOhDbr290
+	YgIGOsg4B84AfvdN5SQwqMTCLKjWmu2IzaNVAUsDMwQQB9YBsWC+vPNPM86mdvUNUfUaqsaLO8Raf
+	5lSCOuoACm9fNZKsyNYgp7h7eX97GM2fogCH95W2jEl1PM4O6vaBm4aXunJ2q+v1XvCct8uWqSwME
+	h7Yk+3FVSbH9ki75Z9tLdZxvwa+XOytIPZlTcUU75lEew0dfl6lSxL75qxq09oxRGYN+wQJVd/q0g
+	GHmbkCig==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjcxn-00000001XpK-0VWc;
-	Fri, 01 Jan 2027 13:46:35 +0000
-Received: from mail-4316.protonmail.ch ([185.70.43.16])
+	id 1xjdGa-00000001YTe-2zXW;
+	Fri, 01 Jan 2027 14:06:00 +0000
+Received: from m16.mail.163.com ([117.135.210.3])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjcxl-00000001Xou-1gKq;
-	Fri, 01 Jan 2027 13:46:34 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798811190; x=1799070390;
-	bh=PdGcrCJiu+cGwfeBjPDrCUW17jPc1NSIF9oe9LE/bGo=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=edEkj67wEOjMT884Bq0UWlkiMP/zhYruL++idXgIJM+rpUUGLyIp9fOe4lgDyGVi5
-	 g7RxX6gt/Rhpek+S2lHT+F6OVB5YBcoIKd4uOdx7VSz5yt8FW6b6vvWZSzfaTy+QXx
-	 pkp+DM9+EshJ3ZV1I850bsbJzqaQrRN/cTMekebr57l0HarYF48k9b8TOPd7mrpZfc
-	 WidBwNSev7H2SMGIdmF6Fwz4ff4tZFUQPQ2p2XfqEdB5Yb7+VqA0YtwMTLN4n8FDQG
-	 g5iyeGdTG85/eFAveg+ryw2IOvXjZINDVKeGXew7nlUFSEh5XKL1mTZs0dEb4GBvYM
-	 W6Yc3PXtvsdyg==
-Date: Fri, 01 Jan 2027 13:46:26 +0000
-To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Arseniy Velikanov <me@adomerle.pw>, Matthias Brugger <matthias.bgg@gmail.com>, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH 6/8] arm64: dts: mediatek: Add initial MT6789 support
-Message-ID: <TZrxrWZiL_if6vXWTchMe30c6i7zAkdTvfxeKrM8a5P4AgUNvdCadc6u-mqpocTy7qDptasHsc8EXgrKOCjJvElaCSXN0CCqRxvGEFuyMGc=@protonmail.com>
-In-Reply-To: <20261231-mt6789-initial-v1-6-285a59087049@erikinkinen.fi>
-References: <20261231-mt6789-initial-v1-0-285a59087049@erikinkinen.fi> <20261231-mt6789-initial-v1-6-285a59087049@erikinkinen.fi>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 2f9866e09ed3b8e5711dc6678cf0695747d3ae75
+	id 1xjdGU-00000001YRm-31jE;
+	Fri, 01 Jan 2027 14:05:57 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=1T
+	LYoO6RuM9DMPpLasw5eNsp0Fp2cidF8ZhBtud77vc=; b=jTBSsIc5rQEI6ZQsU8
+	KZOeV4uVyic/1jMhcAmOKiuKhFB3pnllGCC37t0HkdtHANmWPUXDPsJBy+OKmR+o
+	D7mtAHV2+4B8UpE9IeYsEtzQLUBUD9lxrrf+EHXL8XI02oedzweVb6EXrd4ohr6C
+	7YDV2rfTIKIlQwLbvjmobsV4g=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3_ySPsjdrMLj2Sg--.64644S2;
+	Fri, 01 Jan 2027 22:05:04 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: richard@nod.at,
+	miquel.raynal@bootlin.com,
+	vigneshr@ti.com,
+	mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com
+Cc: chengzhihao1@huawei.com,
+	linux-mtd@lists.infradead.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] UBI: fastmap: reject fastmap with zero EC count PEBs
+Date: Fri,  1 Jan 2027 22:05:03 +0800
+Message-ID: <20270101140503.3171396-1-junlin_0118@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: _____wD3_ySPsjdrMLj2Sg--.64644S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tr1rtF4UuF4xAFWfZw4rAFb_yoW8Gw4DpF
+	ZY9rWI9ry8Jw1xJwnrJw1UuFZ8Xw48AFWIkFyft34Yvan8Zr4UCr4rtayUtFWDtFyvya42
+	qrnrW34Dur4kAr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jGPfdUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC+BB5DWs3spB4lQAA3P
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_054633_592039_2B58C877 
-X-CRM114-Status: GOOD (  11.14  )
-X-Spam-Score: -2.5 (--)
+X-CRM114-CacheID: sfid-20270101_060556_111439_4801E4A7 
+X-CRM114-Status: UNSURE (   8.63  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -67,147 +77,55 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Friday, January 1st, 2027 at 3:01 AM, Erik Inkinen <erik.inkinen@erikink=
-inen.fi> wrote:
+ubi_attach_fastmap() computes ai->mean_ec via div_u64(ai->ec_sum,
+ai->ec_count) without checking whether ai->ec_count is zero. A
+malformed fastmap image with a valid CRC32 but empty EC lists leaves
+ai->ec_count at zero and triggers a divide-by-zero oops during attach.
 
-...
+Guard the division by rejecting such fastmaps via fail_bad so UBI
+falls back cleanly to a full scan (drivers/mtd/ubi/attach.c already
+guards its mean_ec division with ai->ec_count).
 
-> diff --git a/arch/arm64/boot/dts/mediatek/mt6789.dtsi b/arch/arm64/boot/d=
-ts/mediatek/mt6789.dtsi
-> new file mode 100644
-> index 000000000000..96a5378586d1
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/mediatek/mt6789.dtsi
-> @@ -0,0 +1,434 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * MediaTek MT6789
+Found by LLM-assisted static analysis.
+Compile-tested with W=1 on x86_64 and verified on x86_64 QEMU with
+KASAN and lockdep against a crafted fastmap image on nandsim (not
+tested on real flash hardware).
 
-What's the point of this comment?
+Fixes: dbb7d2a88d2a ("UBI: Add fastmap core")
+Cc: stable@vger.kernel.org
+Signed-off-by: Junlin Li <junlin_0118@163.com>
+---
+ drivers/mtd/ubi/fastmap.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-> + * Copyright (c) 2025 Arseniy Velikanov <me@adomerle.pw>
-> + * Copyright (c) 2026 Erik Inkinen <erik.inkinen@erikinkinen.fi>
-> + */
-> +
-> +#include <dt-bindings/interrupt-controller/arm-gic.h>
-> +
-> +/ {
-> +=09#address-cells =3D <2>;
-> +=09#size-cells =3D <2>;
-> +=09interrupt-parent =3D <&gic>;
-> +
-> +=09clk13m: clock-13000000 {
-> +=09=09compatible =3D "fixed-factor-clock";
-> +=09=09#clock-cells =3D <0>;
-> +=09=09clocks =3D <&clk26m>;
-> +=09=09clock-div =3D <2>;
-> +=09=09clock-mult =3D <1>;
-> +=09};
-> +
-> +=09clk26m: clock-26000000 {
-> +=09=09compatible =3D "fixed-clock";
-> +=09=09#clock-cells =3D <0>;
-> +=09=09clock-frequency =3D <26000000>;
-> +=09};
-> +
-> +=09cpus {
-> +=09=09#address-cells =3D <1>;
-> +=09=09#size-cells =3D <0>;
-> +
-> +=09=09cpu0: cpu@0 {
-> +=09=09=09device_type =3D "cpu";
-> +=09=09=09compatible =3D "arm,cortex-a55";
-> +=09=09=09reg =3D <0x000>;
-> +=09=09=09enable-method =3D "psci";
-> +=09=09=09capacity-dmips-mhz =3D <383>;
+diff --git a/drivers/mtd/ubi/fastmap.c b/drivers/mtd/ubi/fastmap.c
+index 3f9fb7c18..5afc5d65e 100644
+--- a/drivers/mtd/ubi/fastmap.c
++++ b/drivers/mtd/ubi/fastmap.c
+@@ -685,6 +685,11 @@ static int ubi_attach_fastmap(struct ubi_device *ubi,
+ 			goto fail;
+ 	}
+ 
++	if (!ai->ec_count) {
++		ubi_err(ubi, "bad fastmap: no PEBs in EC lists");
++		goto fail_bad;
++	}
++
+ 	ai->mean_ec = div_u64(ai->ec_sum, ai->ec_count);
+ 	ai->bad_peb_count = be32_to_cpu(fmhdr->bad_peb_count);
+ 
 
-No dynamic-power-coefficient?
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+-- 
+2.43.0
 
-> +=09=09=09cpu-idle-states =3D <&cpuoff_l>, <&clusteroff_l>;
-> +=09=09=09i-cache-size =3D <32768>;
-> +=09=09=09i-cache-line-size =3D <64>;
-> +=09=09=09i-cache-sets =3D <128>;
-> +=09=09=09d-cache-size =3D <32768>;
-> +=09=09=09d-cache-line-size =3D <64>;
-> +=09=09=09d-cache-sets =3D <128>;
-> +=09=09=09next-level-cache =3D <&l2_0>;
-> +=09=09=09#cooling-cells =3D <2>;
-> +
-> +=09=09=09l2_0: l2-cache {
-> +=09=09=09=09compatible =3D "cache";
-> +=09=09=09=09cache-level =3D <2>;
-> +=09=09=09=09cache-size =3D <131072>;
-> +=09=09=09=09cache-line-size =3D <64>;
-> +=09=09=09=09cache-sets =3D <512>;
-> +=09=09=09=09cache-unified;
-> +=09=09=09=09next-level-cache =3D <&l3_0>;
-> +=09=09=09};
-> +=09=09};
-
-...
-
-> +=09=09idle-states {
-> +=09=09=09entry-method =3D "psci";
-> +
-> +=09=09=09/* Idle requires the platform low-power firmware handoff. */
-> +=09=09=09clusteroff_b: cluster-off-b {
-> +=09=09=09=09compatible =3D "arm,idle-state";
-> +=09=09=09=09entry-latency-us =3D <100>;
-> +=09=09=09=09exit-latency-us =3D <250>;
-> +=09=09=09=09local-timer-stop;
-> +=09=09=09=09min-residency-us =3D <1900>;
-> +=09=09=09=09arm,psci-suspend-param =3D <0x01010102>;
-> +
-> +=09=09=09=09status =3D "disabled";
-> +=09=09=09};
-> +
-> +=09=09=09clusteroff_l: cluster-off-l {
-> +=09=09=09=09compatible =3D "arm,idle-state";
-> +=09=09=09=09entry-latency-us =3D <100>;
-> +=09=09=09=09exit-latency-us =3D <250>;
-> +=09=09=09=09local-timer-stop;
-> +=09=09=09=09min-residency-us =3D <2100>;
-> +=09=09=09=09arm,psci-suspend-param =3D <0x01010101>;
-> +
-> +=09=09=09=09status =3D "disabled";
-> +=09=09=09};
-> +
-> +=09=09=09cpuoff_b: cpu-off-b {
-> +=09=09=09=09compatible =3D "arm,idle-state";
-> +=09=09=09=09entry-latency-us =3D <50>;
-> +=09=09=09=09exit-latency-us =3D <100>;
-> +=09=09=09=09local-timer-stop;
-> +=09=09=09=09min-residency-us =3D <1400>;
-> +=09=09=09=09arm,psci-suspend-param =3D <0x00010002>;
-> +
-> +=09=09=09=09status =3D "disabled";
-> +=09=09=09};
-> +
-> +=09=09=09cpuoff_l: cpu-off-l {
-> +=09=09=09=09compatible =3D "arm,idle-state";
-> +=09=09=09=09entry-latency-us =3D <50>;
-> +=09=09=09=09exit-latency-us =3D <100>;
-> +=09=09=09=09local-timer-stop;
-> +=09=09=09=09min-residency-us =3D <1600>;
-> +=09=09=09=09arm,psci-suspend-param =3D <0x00010001>;
-> +
-> +=09=09=09=09status =3D "disabled";
-> +=09=09=09};
-> +=09=09};
-
-Were these idle states actually tested on any board? If they're disabled
-because stock firmware breaks with them, then drop, unless you're using
-proper TF-A and not stock blobs which barely work outside of their
-downstream.
-
-Best regards,
-Roman
 
