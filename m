@@ -2,91 +2,104 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 125DE606A69F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 04:48:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EA4B606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 06:09:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CNlBi5Gn;
-	dkim=pass (1024-bit key, unprotected) header.d=retsim.com header.i=@retsim.com header.a=rsa-sha256 header.s=abaygg6onarqet2uti4t4yyiczbpngnf header.b=mC6ceaP1;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=rBpKksxJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vDQSwIIK;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eHzzQ+yV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=cEIoOD5MQLdt+lh4RYjTz3ps68hanZXFkWvZCnavDiY=; b=CNlBi5Gn6AwBXS
-	QHkhAF+4qNoEEppX7SI59uzTM4bL/byBSaonZWpW6OUaux2qaD9eeqRCES9ZxATZY4OyyB2T66UHT
-	qUPgCHZeszwt3hR3JgrqLLGdSRuUGee67KE2nlyTWuH1kS0UbYHxL29HoVOciCCISL0/Sln+F0ZmB
-	4iIq9L+VET5YkDXoJIK+karxZuFpaQ6pquMRTurgyDTBl0BhPio//+K9z4dEM7yItKq3YIumW4R3C
-	NlD/sidHXn/yC74Dt297XUkZya3Zd53fm+0CzFb7mpYqb4kpgDWQcXvepoTibf8tz5Dcm9Ogi4SgE
-	czwcC24YYLeVkpFBte6A==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=DN97GBLjUYCQk582wxQSXIdeeIdGHku6MRS4YaCKKSQ=; b=vDQSwIIK0jtUCWcOUOMfQo7aqK
+	5IhPS3ZyPSv4oIsM8bzwxrT5p1IQEzM3U+G3KIrEbMueMvCXDUEDH6xC8pRcpf9zdznEuQ0dc/8bU
+	+wz+ziysM9Fp8Huu4nTd0FphPSSfi11lRXWQUuk9a+YmGYYCHl9mkb8UtgqFGE7sTLhAhamxygTAn
+	CK7VIOLCCMwBLAcVw8ZTjjgMpK/F5i4lJ8sWLtfRb3Uj7l3cTWQaiy/OyvhGcvqqFthKnt1uEyI4V
+	pH1OGBQzMKp9FDSDJLj8clzzNlsbjaa24qBrNcybO1rLmomEnw8Wh7pSz5MFhxTRNOKfBCJp4wth9
+	YIm1/iMg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjUYu-00000000smp-4Bla;
-	Fri, 01 Jan 2027 04:48:21 +0000
-Received: from a27-34.smtp-out.us-west-2.amazonses.com ([54.240.27.34])
+	id 1xjVpP-00000000ubc-3y2y;
+	Fri, 01 Jan 2027 06:09:27 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjUYr-00000000smK-2a0F;
-	Fri, 01 Jan 2027 04:48:19 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=abaygg6onarqet2uti4t4yyiczbpngnf; d=retsim.com; t=1798778895;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=x+8OmYa3nrKyMKnEHkbuhfs7c83a4C5W3XOja189vnM=;
-	b=mC6ceaP1T3S3FO+N8Y/NHrRFTgzqtwA6NjBLVGe1wk71j6O5A4lURa7nNgGr8Zvc
-	mBwkcJ5hZYMOCixfza9kBBtH8AG8pHbm89U0xXzfcJnxfrjNESz1zB3AkYvoO3SGshe
-	bEuEhAZpjDmzXiKjoul9nox1UNzWAgZGUAC8BNXI=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798778895;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:Feedback-ID;
-	bh=x+8OmYa3nrKyMKnEHkbuhfs7c83a4C5W3XOja189vnM=;
-	b=rBpKksxJlCuQU1XUCZAh8kK/Aghd72rn0d0X77jT84dBnzfn+k4DfAyt3fbC8ggP
-	RP85V2uDXS2snVDHs+GrGd/x1ZMBq/gO0nVgtjB7kiomAUsKMlqnEKoW84zKvoAv/Gn
-	ZvDui768uuEHHHsvGfS1taYRWM+oOV6zPiCu55bg=
-X-Virus-Scanned: Debian amavis at 
-From: Lewis Lakerink <lewis@retsim.com>
-To: Kyrie Wu <kyrie.wu@mediatek.com>
-Cc: Lewis Lakerink <lewis@retsim.com>, 
-	Tiffany Lin <tiffany.lin@mediatek.com>, 
-	Andrew-CT Chen <andrew-ct.chen@mediatek.com>, 
-	Yunfei Dong <yunfei.dong@mediatek.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
-	Ricardo Ribalda <ribalda@chromium.org>, Kees Cook <kees@kernel.org>, 
-	Hans Verkuil <hverkuil+cisco@kernel.org>, 
-	Fei Shao <fshao@chromium.org>, Haoxiang Li <haoxiang_li2024@163.com>, 
-	Chen-Yu Tsai <wenst@chromium.org>, 
-	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>, 
-	Tomasz Figa <tfiga@chromium.org>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, 
-	Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
-	Qianfeng Rong <rongqianfeng@vivo.com>, 
-	Irui Wang <irui.wang@mediatek.com>, 
-	Jacopo Mondi <jacopo.mondi@ideasonboard.com>, 
-	Fan Wu <fanwu01@zju.edu.cn>, linux-media@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org, 
-	Sakari Ailus <sakari.ailus@linux.intel.com>
-Subject: Re: [PATCH v11 02/14] media: mediatek: vcodec: add driver to support vcp
-Date: Fri, 1 Jan 2027 04:48:15 +0000
-Message-ID: <010101a2cf93bccb-62873422-b9de-4fa3-bff7-42dbf75fe44c-000000@us-west-2.amazonses.com>
-X-Mailer: git-send-email 2.53.0.697.g625c4fb2daa
-In-Reply-To: <20261219093423.2468448-3-kyrie.wu@mediatek.com>
-References: <20261219093423.2468448-1-kyrie.wu@mediatek.com> <20261219093423.2468448-3-kyrie.wu@mediatek.com>
+	id 1xjVpO-00000000ubF-1THT
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 01 Jan 2027 06:09:26 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id B9D35444C0;
+	Fri,  1 Jan 2027 06:09:25 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798783765;
+	b=RET6okaEPVjfFyUV1dR8tlsgetDwEvYOZEI+to8Z61PPKfseZ26hVNB6A0co+OimK4at
+	 IDGA20spfczj2gFd+q+SiqtmevK7y108AkLr6vQ7jTzPAqDqFcZAErJybTxYXPkMIDpU1
+	 AT3LXudXq5WGajKf4Yp4SUJE0ouwE6nishNEKbcONKFw0dFnrbQGtv6F0JxQqTw9CV1xj
+	 vb/YwdxR66IsTowcRq5ougPmpccyqdZsYKw6IzVWibcsiPOm/SeX7IoV4vUa1be/HP4BS
+	 rdYkRDdDOvVNKeoIIzT+8vEObC+rsLTBq5lnl8fMIkQib6iZ6m+pv4X8oEk8cl841Ow==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798783765;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=DN97GBLjUYCQk582wxQSXIdeeIdGHku6MRS4YaCKKSQ=;
+	b=1JUmCvo6kQevaYAWivbXoAvVS/pr47iwO2CNsmaHXs2ry0sXgdjtujnPZ85BTzxRo8aA
+	 q33SShq+plA+vw6CslNRbdIP/zox2HHqn5Z9b2liO7zi8O+KGt0sEiSKzD/YzevzH4cK5
+	 BHoD0ekNz2OauQqTTFFNDL5IYR3QWH76V8hWCF+UDPsYd121jPYasIAo4MGJ7VoKMWhhT
+	 LNwvN2qArbxHBXti7U56LVNw+hvkIPuzgEJHnf5JIM3f6rLlmVFNY5HpdkI65TmYGOJjI
+	 CPOC9Vvmu1Eh9TKLzND/ogH2z4qnR4AOZb+F0ZtBHVMqGxxzk3uCRC9v1S9kvBWwnYA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2A6B71F000CA;
+	Fri,  1 Jan 2027 06:09:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798783765;
+	bh=DN97GBLjUYCQk582wxQSXIdeeIdGHku6MRS4YaCKKSQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=eHzzQ+yVq2X0ZXKbgPTDYN5ZZlFU5Sa+b2ahgZmI9haLRq8Qy58fXDRUhiNHEVDYZ
+	 dmPdputkugqBVwg9csv3cHkCLyC/A43bf+bJfz9xGm/NhkWaqR5tp56tkfWS20hakO
+	 6AA23v+juAd0/3ZDAiEHB/XclOm4CS9qNubMKRnvGEeBz5k+P0OCTaH2xsBj+9VjH8
+	 Nu59TYBkJV+lUHyNla6GzlOAHhS/m8E6yb+88W2iEMeLa7rZ7TyxQNnl20pMgJP9zl
+	 dA9tTxzAeg4/wngIiZVkAiFCyFdrEnrfSzBjRWHVjXXwdaDIJR9z6Q0U3+DPeMyeA6
+	 y6bv3oZmTrjog==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id AF1C754FC5;
+	Fri,  1 Jan 2027 06:09:24 +0000 (UTC)
+From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
+Date: Fri, 01 Jan 2027 14:09:24 +0800
+Subject: [PATCH v3 1/2] Input: stmpe-keypad - size the keymap for 12 rows
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Feedback-ID: ::1.us-west-2.jZ+gdeR9TqNTaB6Dq50UPG8S0IjuYZETsFsi7SlhF6Q=:AmazonSES
-X-SES-Outgoing: 2027.01.01-54.240.27.34
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_204817_719457_8BB1EF9D 
-X-CRM114-Status: GOOD (  17.87  )
-X-Spam-Score: -2.0 (--)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-stmpe-keypad-keymap-v3-1-62ca78e3e65d@gmail.com>
+References: <20270101-stmpe-keypad-keymap-v3-0-62ca78e3e65d@gmail.com>
+In-Reply-To: <20270101-stmpe-keypad-keymap-v3-0-62ca78e3e65d@gmail.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-stm32@st-md-mailman.stormreply.com, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Maoyi Xie <maoyixie.tju@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798783763; l=1822;
+ i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
+ bh=hLcXd4SQWtaS0Bfd8Wl23L4wi58bZWngytMgJIK4jo4=;
+ b=vkMMbAShLOqlW6Fv0VgQ56UDlPP7HXjvqmCX9OZ9YwK6ZH7yQDpWWT3wo8qPi/LX9vvh2hKIi
+ YqDadlYMMHGAmax9TtpYgLezugQbKMiWQVYT1WBfZoC3YaY0Fh2oEQO
+X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
+ pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
+X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
+ auth_id=1755
+X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -96,68 +109,69 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: maoyixie.tju@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, 19 Dec 2026 17:34:11 +0800, Kyrie Wu wrote:
-> +wait_ack:
-> +	/* wait for VCP's ACK */
-> +	ret = wait_event_interruptible_timeout(*msg_wq, *msg_signaled,
-> +					       msecs_to_jiffies(IPI_TIMEOUT_MS));
-> +	if (!ret) {
-> +		vcp->ipi_id_ack[id] = VCODEC_IPI_MSG_STATUS_FAIL;
-> +		dev_err(&fw->pdev->dev, "wait ipi ack timeout! %d %d\n", ret, vcp->ipi_id_ack[id]);
-> +	} else if (ret == -ERESTARTSYS) {
-> +		if (retry_cnt++ < 5)
-> +			goto wait_ack;
+From: Maoyi Xie <maoyixie.tju@gmail.com>
 
-Hi Kyrie,
+STMPE2401 and STMPE2403 support 12 rows, but keypad->keymap[] has room
+for 8. If the device tree has keys in rows 8 to 11,
+matrix_keypad_build_keymap() writes them past the end of the array at
+probe.
 
-Sashiko reported a problem with this wait on v11, and I can confirm that
-it happens on real hardware:
+Size the keymap for 12 rows, and reject a matrix larger than the chip
+supports. STMPE1801 has no entry in stmpe_keypad_variants[], so its
+keypad is now rejected at probe.
 
-https://lore.kernel.org/all/sashiko-outbox-279296@kernel.org/
+Reproduced in a userspace harness under AddressSanitizer. Not tested
+on hardware.
 
-If the calling process has a signal pending,
-wait_event_interruptible_timeout() returns -ERESTARTSYS immediately. The
-signal stays pending, so every retry fails the same way and the driver
-gives up without waiting for the ack.
+Fixes: a4164863e150 ("Input: stmpe - enforce device tree only mode")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/20260804151530.8D0881F000E9@smtp.kernel.org/
+Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
+---
+I used an LLM to help write the harness and this patch.
+---
+ drivers/input/keyboard/stmpe-keypad.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-I ran into this by killing ffmpeg while it was encoding. The deinit
-message is sent from the dying process, so the instance gets freed while
-the VCP can still reply. That happened on 18 out of 18 kills with
-SIGKILL, and the late ack after the last one caused an oops in
-vpu_enc_ipi_handler() as the next encode was starting.
+diff --git a/drivers/input/keyboard/stmpe-keypad.c b/drivers/input/keyboard/stmpe-keypad.c
+index c295caeecfe0..f58438bc77ec 100644
+--- a/drivers/input/keyboard/stmpe-keypad.c
++++ b/drivers/input/keyboard/stmpe-keypad.c
+@@ -43,7 +43,7 @@
+ #define STMPE_KEYPAD_MAX_DEBOUNCE	127
+ #define STMPE_KEYPAD_MAX_SCAN_COUNT	15
+ 
+-#define STMPE_KEYPAD_MAX_ROWS		8
++#define STMPE_KEYPAD_MAX_ROWS		12
+ #define STMPE_KEYPAD_MAX_COLS		8
+ #define STMPE_KEYPAD_ROW_SHIFT		3
+ #define STMPE_KEYPAD_KEYMAP_MAX_SIZE \
+@@ -365,6 +365,12 @@ static int stmpe_keypad_probe(struct platform_device *pdev)
+ 	if (error)
+ 		return error;
+ 
++	if (rows > keypad->variant->max_rows ||
++	    cols > keypad->variant->max_cols) {
++		dev_err(&pdev->dev, "invalid matrix size %ux%u\n", rows, cols);
++		return -EINVAL;
++	}
++
+ 	error = matrix_keypad_build_keymap(NULL, NULL, rows, cols,
+ 					   keypad->keymap, input);
+ 	if (error)
 
-Could you change the ack wait back to wait_event_timeout()? That's what
-v1 to v5 used. I think it was changed in v6 because Sashiko commented on
-v5 that the checks for negative return values were dead code, but those
-checks can just be dropped instead.
+-- 
+2.34.1
 
-I made that change locally and kept the 100 ms timeout. I also made the
-IPI handlers ignore acks for instances that are gone. With both, I
-killed ffmpeg 20 times while encoding and 20 times while decoding, with
-no lost acks, timeouts or crashes. I didn't try killing a decode without
-the wait change, so I've only seen this with the encoder, but decoding
-uses the same function.
 
-All of this was on a Lenovo Chromebook Plus 14 (MT8196) running v7.4
-with the cabochon/linux rauru-7.3 patches and some local ones. They
-include v10 of this series and Irui Wang's v8 encoder series. I haven't
-run v11, but this part is the same there.
-
-An ack that arrives after the timeout could still hit a freed instance,
-so the handlers need a fix as well. Your "harden stateless decoder
-handling" series already has one for the decoder, and Juntao Hu has
-posted checks for the encoder and decoder handlers:
-
-https://lore.kernel.org/linux-media/20261209192802.65789-1-hujt25@mail2.sysu.edu.cn/
-
-Thanks,
-Lewis
 
