@@ -2,91 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65ADE606A683
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 14:33:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E4EE606A689
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 14:47:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=StMdwTaq;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=InDrC9j3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OuiIqIDy;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m5lx/Fjw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=BhClU3mre/QbtvNZpcpd+SeTuWnVIRm4vI2UpZmgGNM=; b=StMdwTaqKwEbNXcm5NUad9YgTY
-	PCojYet4Qd1B25zbF/W80JDllrZ+yY41enie5cplYC62VnIAH4iG4pZumRBBCxsMpLDuKBWPxe7V5
-	zFm4PM/sE2oT63VOH2N5Cd4gqVf7FBKdLd3u9y/yzDfG1xrBrA/sQaie2fvEatn8VdOJRKDrUL4gO
-	+zOJJ+DO37w1Hehav9Gfkq0BPE+CbnOaFhJUyOQRgEdtpTLbErcDNRADrZKUbywXGF/gLELBwRNxc
-	+Sja/hyotb05+DP+owmMI0nGd0Ui3wsaaggYkpZUUjhZj1YxXkG5y5WMADphHC7s8hiPU3H8v+1Xt
-	hENNY1jQ==;
+	bh=CNPpxdonDjpWOIgcP1mba7XF8d0y1+UqPaJSM1wSOvQ=; b=OuiIqIDyjR18oIWtGWzk+Wbd5w
+	rCg4vD2EugfHO65BOpSMl9ts6fOgOlK0N86I1nJE2i+xVl2Sqphi/HWiiX2aZ/4+cpE9F0ZQ2aBGG
+	Sx04xoqFaYhgiOnifMlibgYXvcJol1QrESTS8bg6J9Qt3WXfgaYqEUbKm2gZIkACiAkuH/r/faEGJ
+	BTbCnHOzQBLFU29r7J1SertED4jOoBiQHclYck68Lq6UrEgVOdP42o3GJ4oCvz7w21divvmP0D1q2
+	DBZJ5dXwEnkM3gQ74r5q4Dxw1XZEIP+8rTtfi1vJNIq5xx5cbuj5l3DTl17CYmERfdfkL1vDyFpsq
+	SgUTku3w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjdgl-00000001ZEQ-46iM;
-	Fri, 01 Jan 2027 14:33:03 +0000
-Received: from azure-sdnproxy.icoremail.net ([4.193.249.245])
-	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjdgh-00000001ZE3-0njM
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 01 Jan 2027 14:33:02 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=BhClU3mre/QbtvNZpcpd+
-	SeTuWnVIRm4vI2UpZmgGNM=; b=InDrC9j3AmUt4RpPpff8ydRj1NosrPRMCAgRi
-	NI1KAlCqHM/WamSx/1TWJhOHfPZpwLi9hAdqmlzu/a6jW0tqiegbyvMTqcLn5Q9j
-	EYiBFR9ThH1clkWBdiyuwfNq8sMRt0HxSYbyD4HNYY0HwCgwq1nfFAazEhfnsfyj
-	nkFTKM=
-Received: from whu.edu.cn (unknown [10.1.14.8])
-	by app1 (Coremail) with UTF8SMTP id Bg4BCgAnGSEUuTdrIcvLAA--.24724S2;
-	Fri, 01 Jan 2027 22:32:52 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.181.6.113])
-	by mtasvr (Coremail) with SMTP id _____wDHAN0SuTdrZcwuAQ--.48187S2;
-	Fri, 01 Jan 2027 22:32:52 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Richard Cochran <richardcochran@gmail.com>
-Cc: Willem de Bruijn <willemb@google.com>,
- MD Danish Anwar <danishanwar@ti.com>, Roger Quadros <rogerq@kernel.org>,
- linux-arm-kernel@lists.infradead.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v2] net: ti: icss-iep: avoid deadlock when cancelling
- cap_cmp work
-Date: Fri, 01 Jan 2027 22:32:45 +0800
-Message-ID: <179881396505.30927.3971597717022347432@whu.edu.cn>
-In-Reply-To: <179879478467.8468.10726831305038035773@whu.edu.cn>
-References: <179879478467.8468.10726831305038035773@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	id 1xjduv-00000001Zl3-2coH;
+	Fri, 01 Jan 2027 14:47:41 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
+	id 1xjduu-00000001Zkq-2G47;
+	Fri, 01 Jan 2027 14:47:40 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 981E0609EB;
+	Fri,  1 Jan 2027 14:47:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78BED1F000CA;
+	Fri,  1 Jan 2027 14:47:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798814859;
+	bh=CNPpxdonDjpWOIgcP1mba7XF8d0y1+UqPaJSM1wSOvQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=m5lx/FjwWL6C/eipKDPCRH8aQ6+JOVT9lEnh44U42mv8W8ZQxYZ7LZQsjQgg4eu1k
+	 MUiENT62+aZ3GrIH7p8IUuagzN0SNStNAaYWlBL3vrAEsTc89HtqmudHnH4GJTw2Cx
+	 0Bt8d0K28QIDOBjIKKAIISbHni3UU3iP9HIYj5vF5fM/82YgewAL1Ak0VJNVZXTnAf
+	 LKI6MdD7tM5dcp1VBXKHK7OV2s07nP8YEv9/iq4rtKcNu9NgYK1WfMrlDrYdcDhN1j
+	 2SyFVcjYYmIyAJqUAU9p/CUBrfCVavQ/EHyfDLRO7/x2pekpWnvtjBPpdpSVaddUia
+	 NwQaZFVHn0Gcw==
+Date: Fri, 1 Jan 2027 15:47:35 +0100
+From: Lorenzo Bianconi <lorenzo@kernel.org>
+To: dev@miliangchuan.cn
+Cc: Felix Fietkau <nbd@nbd.name>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, bpf@vger.kernel.org
+Subject: Re: [PATCH net] net: ethernet: mtk_eth_soc: fix multi-frag XDP frame
+ leak on full ring
+Message-ID: <aze8h5apByAzZsyl@lore-qca>
+References: <20270101-xdp-leak-v1-1-d9cfe4068cc8@miliangchuan.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: Bg4BCgAnGSEUuTdrIcvLAA--.24724S2
-Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxJryrWw1rGw4xCryktF1UZFb_yoW8Xr18pF
-	WfJ34Yv397trW8KFZIqa18WFyrJrW8tr47GrW8Gw18Wa17CFyjgr4S93Z09Fn0vr1kJF42
-	v3Zaq3y5GF18ZF7anT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBFb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vE
-	x4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAaw2AFwI0_Jr
-	v_JF1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF
-	0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r4xMc
-	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCY02Av
-	z4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4IE7x
-	kEbVWUJVW8JwCFI7km07C267AKxVWUXVWUAwC20s026c02F40E14v26r1j6r18MI8I3I0E
-	7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcV
-	C0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF
-	04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7
-	CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jWeHgUUUUU=
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgUTCGs2djYYYgAEs-
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_063259_955035_E197C985 
-X-CRM114-Status: UNSURE (   5.82  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.8 (--)
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="yRkD54+AiWglhHLT"
+Content-Disposition: inline
+In-Reply-To: <20270101-xdp-leak-v1-1-d9cfe4068cc8@miliangchuan.cn>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -97,44 +79,111 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FROM_LOCAL_DIGITS,
-	FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Willem, Richard,
+--yRkD54+AiWglhHLT
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-While double-checking after posting v2, I noticed a gap in my assumption
-about ptp->pincfg_mux: unlike drivers/ptp/ptp_chardev.c, the sysfs
-handlers in drivers/ptp/ptp_sysfs.c (extts_enable_store(),
-period_store(), and pps_enable_store()) invoke ops->enable() without
-holding ptp->pincfg_mux.
+> From: Liangchuan Mi <dev@miliangchuan.cn>
+>=20
+> Unlike the regular transmit path, mtk_xdp_submit_frame() checks for free
+> TX descriptors before it takes page_lock. Suppose CPU A and CPU B both
+> pass the check when there is only room for one complete frame. CPU A
+> takes the lock first and uses up most of the free descriptors. CPU B is
+> waiting for the lock and does not check again once it gets it, so it
+> starts filling descriptors although its frame no longer fits.
+>=20
+> While mapping the fragments, CPU B reaches last_free and jumps to the
+> unmap label. err is still 0 at that point, because the earlier parts of
+> the frame were mapped successfully and nothing sets err to an error when
+> the descriptors run out.
+>=20
+> As a result, the frame is unmapped but reported as sent. The caller does
+> not free it because the return value is 0, and the driver has no record
+> of it because it was never fully queued, so its pages are leaked.
+>=20
+> Return -ENOMEM instead, as the check for the first descriptor already
+> does.
+>=20
+> I was trying to use XDP to make traffic between USB and the Ethernet
+> controller more efficient. This bug was found during that work. While
+> searching for related information, I saw that the netdev review bot had
+> also reported it, see the link below.
+>=20
+> The bug was reproduced in an arm64 QEMU guest with an emulated MT7988
+> Ethernet controller. A loadable kernel module called ndo_xdp_xmit() from
+> two and three CPUs, with two or three fragments per frame. It also slowed
+> down the reclaim of completed frames to simulate high load and keep the
+> ring nearly full. The driver itself was not modified to reproduce it.
+>=20
+> Before the fix, 433 of the 1.67 million frames reported as sent were
+> leaked. With the fix, no leak was seen in 1.61 million frames. This was
+> not tested on real hardware, and the kernel selftests were not run.
+>=20
+> An AI coding assistant found the bug and drafted the fix and the tests.
+> I reviewed the fix line by line. I wrote this commit message in Chinese.
+> An AI assistant translated it into English, and I checked every line of
+> the translation.
+>=20
+> Fixes: 155738a4f319 ("net: ethernet: mtk_eth_soc: introduce xdp multi-fra=
+g support")
+> Link: https://lore.kernel.org/179825201933.179043.249855429178679129@kern=
+el.org
+> Signed-off-by: Liangchuan Mi <dev@miliangchuan.cn>
 
-Because v2 releases iep->ptp_clk_mutex before calling synchronize_irq()
-and cancel_work_sync(&iep->work), a concurrent sysfs enable can race with
-a disable:
+Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
 
-  1. Disable clears iep->pps_enabled (or iep->perout_enabled), drops
-     iep->ptp_clk_mutex, and pauses before cancel_work_sync(&iep->work).
-  2. A concurrent sysfs pps_enable_store("1") or period_store() re-arms
-     CMP1 and sets the flag back to true.
-  3. The first thread runs cancel_work_sync(&iep->work), cancelling the
-     newly queued work item so icss_iep_cap_cmp_work() never advances
-     ICSS_IEP_CMP1_REG0/REG1 and future compare updates stall.
+> ---
+>  drivers/net/ethernet/mediatek/mtk_eth_soc.c | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/et=
+hernet/mediatek/mtk_eth_soc.c
+> index 2acadebb0..38746c184 100644
+> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> @@ -2057,8 +2057,10 @@ static int mtk_xdp_submit_frame(struct mtk_eth *et=
+h, struct xdp_frame *xdpf,
+> =20
+>  		if (MTK_HAS_CAPS(soc->caps, MTK_QDMA) || (index & 0x1)) {
+>  			txd =3D mtk_qdma_phys_to_virt(ring, txd->txd2);
+> -			if (txd =3D=3D ring->last_free)
+> +			if (txd =3D=3D ring->last_free) {
+> +				err =3D -ENOMEM;
+>  				goto unmap;
+> +			}
+> =20
+>  			tx_buf =3D mtk_desc_to_tx_buf(ring, txd,
+>  						    soc->tx.desc_size);
+>=20
+> ---
+> base-commit: a3aa9c4fb37098bc972a552399045aedb911300c
+> change-id: 20270101-xdp-leak-8fb5d7e21c97
+>=20
+> Best regards,
+> -- =20
+> Liangchuan Mi <dev@miliangchuan.cn>
+>=20
+>=20
 
-A concurrent sysfs disable can also see the flag already cleared and
-return early while &iep->work is still executing. The v2 commit message
-therefore overstates ptp->pincfg_mux coverage.
+--yRkD54+AiWglhHLT
+Content-Type: application/pgp-signature; name=signature.asc
 
-Before I respin v3 (after the 24-hour window), would you prefer:
-  1) Restoring iep->enable_lock in icss_iep.c so the fix stays
-     self-contained for net/stable, or
-  2) Acquiring ptp->pincfg_mux in ptp_sysfs.c (separately or together
-     with the driver fix)?
+-----BEGIN PGP SIGNATURE-----
 
-Best regards,
-Keqin Zhang
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaze8hwAKCRA6cBh0uS2t
+rJv3AQCvHAy1h1wxZGUsftsr2ce2Lq4xWRU9C5oeLiPlG8sKkgD9E5sFf1XRPTB3
+Hp9jrOZ1H/mnQhRFM7bR1HkfuLDuRAw=
+=ON82
+-----END PGP SIGNATURE-----
 
+--yRkD54+AiWglhHLT--
 
