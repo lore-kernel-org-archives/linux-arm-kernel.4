@@ -2,62 +2,92 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06BE4606A684
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 13:29:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17700606A683
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 13:36:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AU2y1SYH;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=FR9Tefmh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0HXgIevI;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yk72jUuT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
-	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Z1YjHqCnDrqzC5UDV77w68M4GZ3dxzkx4Zu595783Ys=; b=AU2y1SYHMYlnqX
-	WobHeTryK0M6Edseo9+DWJjcf4tg8N0LWunyJxU3A/jv8hGK6YWoxnY70yydVCdYBUUnIkRCgtukZ
-	kH6/jEWOoy0JSy9+wEsyv/1zyxyP0rmDNZdKlaKZWq/ifxOO5699GV+oSKMBesKyt1cypwNbJiXXG
-	tEHCGv2HH35bPJwRK83pphw+/tBvvD1bfKSf9o3SCLWzgyBttYv9nB8AI50q/qYvyGfW9m2svs+NZ
-	Q5m1fU91fzvgeXCJXjWJct+S9irJalCvkjsIYuoXuBXBUYYPCJuiNlBVOXz+LSMoaGReCFy2LcKkp
-	1wBQIJBZ+gxXHcwTr4hw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:Date:Subject:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=uzWWiE9e8Jv5LvdUtq38cTwk83IqI1wOTLj59JOq3kg=; b=0HXgIevI5vPp767pnmtFQ855Ah
+	dOvYMb3j4DOQwETlNVQaZ+6zSd0owLQCWiNQIUle022SBcxGK4Bm30DBHxEY8Y5b0hdhwPvTkMvDP
+	mCIi+1UQGXB52f8I4l/dv0GjuDfhoSlo8GPY5V4Q0vIOLMrGal82ddhY45LxEHtWXAvK57PMs8ECG
+	7HeTVyd36Od8jCaO3tavWfPGLYG5qO1huSQcsgCRoJj+NbV7gc3uhxKFsL+Gl8E+1eAKyr5cMvmIr
+	6Dt78SC6YURBZ/ClRRMNmavZmQlVg2fJ6OHbJfES9IdzEzA3WPtmuiWfVN5bB7xvm+Vsu+M4m5R4N
+	6E0B+MEw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjchU-00000001XDk-29aF;
-	Fri, 01 Jan 2027 13:29:44 +0000
-Received: from mail-43103.protonmail.ch ([185.70.43.103])
+	id 1xjcnq-00000001XUG-05dP;
+	Fri, 01 Jan 2027 13:36:18 +0000
+Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjchR-00000001XD3-1upK
+	id 1xjcnm-00000001XTb-3ra6
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 01 Jan 2027 13:29:43 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798810177; x=1799069377;
-	bh=Z1YjHqCnDrqzC5UDV77w68M4GZ3dxzkx4Zu595783Ys=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=FR9TefmhRmLTIky27plrScOtoPiTYvZBtyf4SO5aQ2J+bhNbH88Bd2NIFykz+z5EE
-	 bg4h+RI52cfFHubT0SnXWtb2+Fwj3MYhzEhFosWr7jLZD1cHoA3VygAKHtMFDVCDx6
-	 njoHQ3GaQJj4zfIKTyJ2I8T5XdKORa3T94KMrChVSVJygMThSN06cXb88F/XBCfjni
-	 ug9WdXbQiTGpeYOqWdIyn4e8YMN+hd0Vi8IGkRqfcIJcnlRNtID0+nQVFW54fjtrqy
-	 uArLxMMRxIbTVqrDffBqto/M2WPdiWpgDx6KTP0wLo9/4O7m9JTAWNC2fGmDP9B2Zu
-	 Jz2WGRDI8hCZA==
-Date: Fri, 01 Jan 2027 13:29:32 +0000
-To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-watchdog@vger.kernel.org
-Subject: Re: [PATCH 5/7] watchdog: mediatek: Add MT6877 support
-Message-ID: <n3ZjZVwia6HTCauc14Kxw3d0KOssz0H0xIEPkzgi-wUTdgqG0g96F-gUCy16QONYb7Hco_7w1Fq3Byb7bMYBBVBVJFXXKO_GEuW_GavmFqA=@protonmail.com>
-In-Reply-To: <20261231-mt6877-initial-v1-5-f92ca163cf21@erikinkinen.fi>
-References: <20261231-mt6877-initial-v1-0-f92ca163cf21@erikinkinen.fi> <20261231-mt6877-initial-v1-5-f92ca163cf21@erikinkinen.fi>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 3a9eb065d90ae96318821684833ad824445020b6
+	Fri, 01 Jan 2027 13:36:16 +0000
+Received: by mail-wm1-x332.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so51211685e9.3
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 01 Jan 2027 05:36:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798810573; x=1799415373; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uzWWiE9e8Jv5LvdUtq38cTwk83IqI1wOTLj59JOq3kg=;
+        b=Yk72jUuTTUeslRCSvNOaCTr8gdLa7miSos9GCRfP+vAfOaYbrjGmR9xb7pIQlSvhCN
+         oNO7cIc+dZft+0qqsq01KIIyWMnBBd6PmwkSIBNpMxpxARxCwQj1Mv+IPoZs5f67zGTR
+         HwTtL584d0K2sAdp0nucISi3Rg3Alr0ECmAwTq2WwEg3f2cBct6SuvpV2MDcLn/2AsAX
+         AHu4dVOccvOuEP03g5nhchrzzEw5T+IMA6XXXM0dvv2PyHVfKxecRUCHNlStAO3JHB/q
+         FWFXSzMt9FeyhrNFqzQ4dRveP7K4DtweQfQDAafrp56nAg5+9pi3fNJSf4sfnX9Qwtja
+         1Yig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798810573; x=1799415373;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=uzWWiE9e8Jv5LvdUtq38cTwk83IqI1wOTLj59JOq3kg=;
+        b=g40m6nlLliiZv+CaHBZHLc2+7NeQWJA9E8xgdRtCq+T+f6LN/LdU5zbCtMffxATLYN
+         TXPkNw9CGgYlxs009moemzX3EGebpY/5bqZcnwTrkMtAuBCpl76fe69iFFHxHw7EhvY0
+         CjPwMYaWAKQF/zJsuRe6CyS9HWQjm7gtnr59M67kAu53qRnSkd6qS+p99vADNYKrQP6H
+         EuFOrs/TNiIR5GPG0V62Htnnh0f7gZykNaeAvkW7PaoxEMJQQ3WU86b0B0bVL1WjEvgl
+         zpRZxABPEZM3Mwx8UJzZwJoutcMy2E7+WOcL9YkPHD1VTQpA1zhr6YSZARZiVZZJLlf4
+         bx9w==
+X-Forwarded-Encrypted: i=1; AL+hErFPhu1CTq/vrF7lQnzPeNwjf7bketaXPBnpTdimrYS6dqqaiDqS9K24Or0K5KoHO6ShtHyK1ld+j+JDvt0oTINf@lists.infradead.org
+X-Gm-Message-State: AB4q+uEA9/v3Qj3FJc04IowEJjud8GtUOU8ygfPTaTW76pDyUDcCoEnW
+	/qdylS5qU6RZwKrQZtcS2fDGQiRht+08qyPJYfnnX+LgwcFUEPYaBsb9
+X-Gm-Gg: AZFdTZeJhHgJn+zDMvAvZM8tInv/Sqj2fZJs7yvxyadWnXI9IEvI1r6cKxb9jcd7UfL
+	WSAZMojJiyL6WF4618wYk+/dtHNuBrJLkYxBDCZ5djHqNVb6sBOuWVyJzboSHq9zuxHVX20UkU6
+	1stPxHIHvCGT96RN2J36+slA70l3O38QYjldNoVqPeZdSrcgn5Ude8YqbTXIOfoUk3QuiCAW8tZ
+	ZNaHZEG3iMTHCTTl5ZYCoI7d9DlwpTRqYPe8cQsX5PlFyTyF9/nC0C4hz65uh4QHaspLL6pKeOf
+	bjZV3JHbHkQ4qrAbkdqK4vl8HjOwRAsbH+7mMnvIUICLCHLMZSzNQ77kS4TVSl4foiX/xmQJ4c1
+	SB6q4fTuOyjQhym4e/p28Ovcy4XflDliEw+AbjfBGWWhIAgfKrZGuyjfBqYF/OcUY4JcjvNWBpp
+	lGJUaGA2ErLrfgaxhnutJow1bNWjTF9EDNaNjjReoTkHM4Yb0IcUlSJiaEyTBiXqXJIZDjluyLJ
+	quowwHYLtxCrJyrwFnwHeKEuJhaozczGIQcjW5Qdlmes7TfOlinLcXhoYaGt5/yXOr/j9SdDba4
+	fBLqOPF29aZdQZkZ/0p221GrLvLVwee2pe4Kcf6RdTJPkVIb+WsYgbtej/kPNZFZnRbD27/iJPr
+	FdgerkUhFTeRY8Sa31Kw=
+X-Received: by 2002:a05:600c:a08b:b0:4bc:9068:fc5a with SMTP id 5b1f17b1804b1-4bdcf8d692bmr465285425e9.19.1798810572735;
+        Fri, 01 Jan 2027 05:36:12 -0800 (PST)
+Received: from DESKTOP-OSK5VOE ([2a01:e0a:d10:7e20:e1a8:a691:7fba:7056])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efae474099sm76961960f8f.1.2027.01.01.05.36.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 05:36:12 -0800 (PST)
+From: =?UTF-8?q?St=C3=A9phane=20ANCELOT?= <sancelot88@gmail.com>
+To: linux-media@vger.kernel.org
+Subject: [PATCH v2] media: meson: vdec: ignore the IRQ while a session is torn down
+Date: Fri,  1 Jan 2027 14:35:54 +0100
+Message-ID: <20270101133554.1956-1-sancelot88@gmail.com>
+X-Mailer: git-send-email 2.53.0.windows.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_052941_646981_64F57878 
-X-CRM114-Status: GOOD (  21.78  )
-X-Spam-Score: -2.5 (--)
+X-CRM114-CacheID: sfid-20270101_053614_998245_D073D5F6 
+X-CRM114-Status: GOOD (  28.12  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -67,198 +97,161 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Cc: neil.armstrong@linaro.org, nicolas.dufresne@collabora.com, martin.blumenstingl@googlemail.com, khilman@baylibre.com, linux-staging@lists.linux.dev, christianshewitt@gmail.com, linux-kernel@vger.kernel.org, doruk@0sec.ai, gregkh@linuxfoundation.org, linux-amlogic@lists.infradead.org, mchehab@kernel.org, sancelot88@gmail.com, linux-arm-kernel@lists.infradead.org, jbrunet@baylibre.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Friday, January 1st, 2027 at 2:58 AM, Erik Inkinen <erik.inkinen@erikink=
-inen.fi> wrote:
+vdec_poweroff() waits for 50 ms without an IRQ, then the codec and its
+buffers are freed. Nothing stops an IRQ from coming after that wait. Its
+thread then works on a codec that is being freed: it can take a CAPTURE
+buffer after the last drain and read sess->priv once it is NULL. With an
+HEVC stream stopped right after a seek:
 
-> On MT6877 the connectivity reset is at offset 0x200, bit 12, and
-> the GPU reset is at offset 0x208, bit 2. A table of bit numbers
-> relative to WDT_SWSYSRST cannot describe both registers.
->=20
-> Allow a reset ID to select a register, bit and settling time. Keep
-> a pointer to the SoC data instead of copying each reset field into
-> the device. Preserve the existing single-register paths.
->=20
-> Replace the high byte with the write key on each banked update.
-> Flush the GPU write before waiting 10 us after each edge, as required
-> by the vendor GPU reset sequence.
->=20
-> Link: https://github.com/HelloVolla/android_kernel_modules_volla_mt6877/b=
-lob/27187a69f78f08421d3d1c65e5f1ec24b6ec4fd5/connectivity/conninfra/conn_dr=
-v/connv2/platform/mt6877/include/mt6877_consys_reg_offset.h#L56-L57
-> Link: https://github.com/HelloVolla/android_kernel_modules_volla_mt6877/b=
-lob/27187a69f78f08421d3d1c65e5f1ec24b6ec4fd5/connectivity/conninfra/conn_dr=
-v/connv2/platform/mt6877/mt6877_pos.c#L1478-L1484
-> Link: https://github.com/xiaomi-mediatek-devs/android_kernel_xiaomi_mt687=
-7/blob/e01b96d7bb9312eb87f88d0fba118c26a0fc3484/drivers/gpu/mediatek/gpufre=
-q/v1/mt6877/mtk_gpufreq_plat.c#L3880-L3894
-> Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-> ---
->  drivers/watchdog/mtk_wdt.c | 73 +++++++++++++++++++++++++++-----------
->  1 file changed, 52 insertions(+), 21 deletions(-)
->=20
-> diff --git a/drivers/watchdog/mtk_wdt.c b/drivers/watchdog/mtk_wdt.c
-> index 45d56e8b5ef0..191e6a4df9a8 100644
-> --- a/drivers/watchdog/mtk_wdt.c
-> +++ b/drivers/watchdog/mtk_wdt.c
-> @@ -14,6 +14,7 @@
->  #include <dt-bindings/reset/mediatek,mt6768-wdt.h>
->  #include <dt-bindings/reset/mediatek,mt6795-resets.h>
->  #include <dt-bindings/reset/mediatek,mt6797-wdt.h>
-> +#include <dt-bindings/reset/mediatek,mt6877-wdt.h>
->  #include <dt-bindings/reset/mediatek,mt8167-wdt.h>
->  #include <dt-bindings/reset/mt7986-resets.h>
->  #include <dt-bindings/reset/mt8183-resets.h>
-> @@ -63,6 +64,7 @@
->  #define WDT_SWRST_KEY=09=090x1209
->=20
->  #define WDT_SWSYSRST=09=090x18U
-> +#define WDT_SWSYS_RST_KEY_MASK=09GENMASK(31, 24)
->  #define WDT_SWSYS_RST_KEY=090x88000000
->=20
->  #define WDT_SWSYSRST_EN=09=090xfc
-> @@ -85,13 +87,18 @@ struct mtk_wdt_dev {
->  =09struct reset_controller_dev rcdev;
->  =09bool disable_wdt_extrst;
->  =09bool reset_by_toprgu;
-> -=09bool has_swsysrst_en;
-> -=09const u8 *toprgu_sw_rst_tb;
-> -=09int toprgu_sw_rst_num;
-> +=09const struct mtk_wdt_data *soc;
-> +};
-> +
-> +struct mtk_wdt_reset {
-> +=09u16 reg;
-> +=09u8 bit;
-> +=09u8 delay_us;
+  videobuf2_common: driver bug: stop_streaming operation is leaving buffer 6 in active state
+  Unable to handle kernel read from unreadable memory at virtual address 0000000000000490
 
-This belongs in the consumer driver.
+0x490 is the offset of a list head in the private data of the codec.
 
->  };
->=20
->  struct mtk_wdt_data {
->  =09const u8 *toprgu_sw_rst_tb;
-> +=09const struct mtk_wdt_reset *reset_map;
->  =09const int toprgu_sw_rst_num;
->  =09const bool has_swsysrst_en;
->  };
-> @@ -157,6 +164,16 @@ static const struct mtk_wdt_data mt6797_data =3D {
->  =09.toprgu_sw_rst_num =3D ARRAY_SIZE(mt6797_toprgu_sw_rst_tb),
->  };
->=20
-> +static const struct mtk_wdt_reset mt6877_resets[] =3D {
-> +=09[MT6877_TOPRGU_CONN_RST] =3D { .reg =3D 0x200, .bit =3D 12 },
-> +=09[MT6877_TOPRGU_MFG_RST] =3D { .reg =3D 0x208, .bit =3D 2, .delay_us =
-=3D 10 },
-> +};
+Give the IRQ handlers their own session pointer. Clear it after the wait,
+then wait for a handler that may be running. Any later IRQ is ignored.
+cur_sess is still set until the end, so no other session can start before.
 
-Perhaps take a look at infracfg or mmsys reset mapping? It looks better
-than this implementation.
+The bug was found by a player stress test on a X96 Mini (Amlogic S905W).
+The analysis, the patch and this text were written with an AI assistant
+(Claude Code).
 
-> +static const struct mtk_wdt_data mt6877_data =3D {
-> +=09.reset_map =3D mt6877_resets,
-> +=09.toprgu_sw_rst_num =3D ARRAY_SIZE(mt6877_resets),
-> +};
-> +
->  static const struct mtk_wdt_data mt7629_data =3D {
->  =09.toprgu_sw_rst_num =3D MT7629_TOPRGU_SW_RST_NUM,
->  };
-> @@ -242,34 +259,49 @@ static void toprgu_reset_sw_en_unlocked(struct mtk_=
-wdt_dev *data,
->  static int toprgu_reset_update(struct reset_controller_dev *rcdev,
->  =09=09=09       unsigned long id, bool assert)
->  {
-> -=09unsigned int tmp;
-> +=09struct mtk_wdt_dev *data =3D container_of(rcdev, struct mtk_wdt_dev, =
-rcdev);
-> +=09const struct mtk_wdt_data *soc =3D data->soc;
-> +=09unsigned int reg =3D WDT_SWSYSRST;
-> +=09unsigned int delay_us =3D 0;
->  =09unsigned long flags;
-> -=09struct mtk_wdt_dev *data =3D
-> -=09=09 container_of(rcdev, struct mtk_wdt_dev, rcdev);
-> -
-> -=09if (data->toprgu_sw_rst_tb) {
-> -=09=09if (id >=3D data->toprgu_sw_rst_num) {
-> -=09=09=09dev_err(rcdev->dev, "Invalid reset ID: %lu (>=3D%u)\n",
-> -=09=09=09=09id, data->toprgu_sw_rst_num);
-> -=09=09=09return -EINVAL;
-> -=09=09}
-> -=09=09id =3D data->toprgu_sw_rst_tb[id];
-> +=09u32 tmp;
-> +
-> +=09if ((soc->reset_map || soc->toprgu_sw_rst_tb) &&
-> +=09    id >=3D soc->toprgu_sw_rst_num)
-> +=09=09return -EINVAL;
-> +
-> +=09if (soc->reset_map) {
-> +=09=09const struct mtk_wdt_reset *rst =3D &soc->reset_map[id];
-> +
-> +=09=09reg =3D rst->reg;
-> +=09=09delay_us =3D rst->delay_us;
-> +=09=09id =3D rst->bit;
-> +=09} else if (soc->toprgu_sw_rst_tb) {
-> +=09=09id =3D soc->toprgu_sw_rst_tb[id];
->  =09}
->=20
->  =09spin_lock_irqsave(&data->lock, flags);
->=20
-> -=09if (assert && data->has_swsysrst_en)
-> +=09if (assert && soc->has_swsysrst_en)
->  =09=09toprgu_reset_sw_en_unlocked(data, id, true);
->=20
-> -=09tmp =3D readl(data->wdt_base + WDT_SWSYSRST);
-> +=09tmp =3D readl(data->wdt_base + reg);
-> +=09if (soc->reset_map)
-> +=09=09tmp &=3D ~WDT_SWSYS_RST_KEY_MASK;
->  =09if (assert)
->  =09=09tmp |=3D BIT(id);
->  =09else
->  =09=09tmp &=3D ~BIT(id);
->  =09tmp |=3D WDT_SWSYS_RST_KEY;
-> -=09writel(tmp, data->wdt_base + WDT_SWSYSRST);
-> +=09writel(tmp, data->wdt_base + reg);
-> +
-> +=09if (delay_us) {
-> +=09=09/* Flush the write before timing the reset edge. */
-> +=09=09readl(data->wdt_base + reg);
-> +=09=09udelay(delay_us);
-> +=09}
->=20
-> -=09if (!assert && data->has_swsysrst_en)
-> +=09if (!assert && soc->has_swsysrst_en)
->  =09=09toprgu_reset_sw_en_unlocked(data, id, false);
->=20
->  =09spin_unlock_irqrestore(&data->lock, flags);
-> @@ -599,9 +631,7 @@ static int mtk_wdt_probe(struct platform_device *pdev=
-)
->=20
->  =09wdt_data =3D of_device_get_match_data(dev);
->  =09if (wdt_data) {
-> -=09=09mtk_wdt->toprgu_sw_rst_num =3D wdt_data->toprgu_sw_rst_num;
-> -=09=09mtk_wdt->toprgu_sw_rst_tb =3D wdt_data->toprgu_sw_rst_tb;
-> -=09=09mtk_wdt->has_swsysrst_en =3D wdt_data->has_swsysrst_en;
-> +=09=09mtk_wdt->soc =3D wdt_data;
->=20
->  =09=09err =3D toprgu_register_reset_controller(pdev,
->  =09=09=09=09=09=09       wdt_data->toprgu_sw_rst_num);
-> @@ -657,6 +687,7 @@ static const struct of_device_id mtk_wdt_dt_ids[] =3D=
+Fixes: 3e7f51bd9607 ("media: meson: add v4l2 m2m video decoder driver")
+Signed-off-by: Stéphane ANCELOT <sancelot88@gmail.com>
+---
+
+Notes:
+    v2: After the automatic review of v1:
+      - Ignore the IRQ instead of turning it off and on. In v1, cur_sess was
+        cleared before enable_irq(), so a late IRQ could reach a session that had
+        just started on another file. Now an IRQ that comes during the teardown
+        is delivered and ignored before cur_sess is cleared.
+      - No disable_irq()/enable_irq() on an IRQ that is already freed when the
+        device is unbound with an open file. The rest of the teardown already
+        uses freed data in that case; this patch does not change that.
+      - Not changed: two sessions that start at the same time can still race on
+        cur_sess in vdec_start_streaming(). That was there before.
+    v1: https://lists.infradead.org/pipermail/linux-amlogic/2026-December/032576.html
+    
+    The oops was seen once, after about 30 min of a stress run, on 6.12.122 with
+    local meson-vdec patches: seek fixes and the HEVC codec, which is not in
+    mainline. The teardown and the IRQ handlers are the same in mainline, and
+    the VP9 codec uses its private data in the IRQ thread in the same way, but I
+    have not seen this oops with a mainline codec.
+    
+    v2 was tested on 6.12.122 with those patches: 107 HEVC streams (1080p and
+    2160p) stopped 0 to 600 ms after a seek, and about 1 min of sessions started
+    while another one stops, gave no oops. An added message showed no late IRQ
+    in these runs, so the new check itself was not exercised. With v1, the same
+    HEVC test ignored 2 of them. I did not reproduce the oops with this test
+    before the change.
+    
+    On mainline (f69035c81d74), it was only built, for arm64 with W=1 and no
+    warning. It was not run there.
+    
+    Patch 04/19 of Anand Moon's series covers the same race, but calls
+    synchronize_irq() before vdec_poweroff(), so an IRQ can still come after it:
+    https://lore.kernel.org/linux-media/20260713120840.17427-5-linux.amoon@gmail.com/
+    This patch is independent of that series, and small enough to go in first.
+    Anand, feel free to take it into your series instead.
+
+ drivers/staging/media/meson/vdec/vdec.c | 21 +++++++++++++++++++--
+ drivers/staging/media/meson/vdec/vdec.h |  4 ++++
+ 2 files changed, 23 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/staging/media/meson/vdec/vdec.c b/drivers/staging/media/meson/vdec/vdec.c
+index c7c755ea9..e2562d132 100644
+--- a/drivers/staging/media/meson/vdec/vdec.c
++++ b/drivers/staging/media/meson/vdec/vdec.c
+@@ -119,6 +119,14 @@ static void vdec_poweroff(struct amvdec_session *sess)
+ 
+ 	sess->should_stop = 1;
+ 	vdec_wait_inactive(sess);
++
++	/*
++	 * An IRQ can still come. Its thread would run on what is freed from
++	 * here on: ignore it, and wait for the one that may be running.
++	 */
++	WRITE_ONCE(sess->core->irq_sess, NULL);
++	synchronize_irq(sess->core->vdec_irq);
++
+ 	if (codec_ops->drain)
+ 		codec_ops->drain(sess);
+ 
+@@ -343,6 +351,7 @@ static int vdec_start_streaming(struct vb2_queue *q, unsigned int count)
+ 
+ 	sess->status = STATUS_INIT;
+ 	core->cur_sess = sess;
++	WRITE_ONCE(core->irq_sess, sess);
+ 	schedule_work(&sess->esparser_queue_work);
+ 	return 0;
+ 
+@@ -951,7 +960,11 @@ static const struct v4l2_file_operations vdec_fops = {
+ static irqreturn_t vdec_isr(int irq, void *data)
  {
->  =09{ .compatible =3D "mediatek,mt6795-wdt", .data =3D &mt6795_data },
->  =09{ .compatible =3D "mediatek,mt6797-wdt", .data =3D &mt6797_data },
->  =09{ .compatible =3D "mediatek,mt6833-wdt" },
-> +=09{ .compatible =3D "mediatek,mt6877-wdt", .data =3D &mt6877_data },
+ 	struct amvdec_core *core = data;
+-	struct amvdec_session *sess = core->cur_sess;
++	struct amvdec_session *sess = READ_ONCE(core->irq_sess);
++
++	/* Raised while the decoder is being stopped */
++	if (!sess)
++		return IRQ_HANDLED;
+ 
+ 	sess->last_irq_jiffies = get_jiffies_64();
+ 
+@@ -961,7 +974,10 @@ static irqreturn_t vdec_isr(int irq, void *data)
+ static irqreturn_t vdec_threaded_isr(int irq, void *data)
+ {
+ 	struct amvdec_core *core = data;
+-	struct amvdec_session *sess = core->cur_sess;
++	struct amvdec_session *sess = READ_ONCE(core->irq_sess);
++
++	if (!sess)
++		return IRQ_HANDLED;
+ 
+ 	return sess->fmt_out->codec_ops->threaded_isr(sess);
+ }
+@@ -1048,6 +1064,7 @@ static int vdec_probe(struct platform_device *pdev)
+ 	irq = platform_get_irq_byname(pdev, "vdec");
+ 	if (irq < 0)
+ 		return irq;
++	core->vdec_irq = irq;
+ 
+ 	ret = devm_request_threaded_irq(core->dev, irq, vdec_isr,
+ 					vdec_threaded_isr, IRQF_ONESHOT,
+diff --git a/drivers/staging/media/meson/vdec/vdec.h b/drivers/staging/media/meson/vdec/vdec.h
+index 7a5d8e871..ecca719a0 100644
+--- a/drivers/staging/media/meson/vdec/vdec.h
++++ b/drivers/staging/media/meson/vdec/vdec.h
+@@ -66,6 +66,8 @@ struct amvdec_session;
+  * @v4l2_dev: v4l2 device
+  * @cur_sess: current decoding session
+  * @lock: video device lock
++ * @vdec_irq: decoder interrupt
++ * @irq_sess: session the decoder interrupt works on, NULL once it is torn down
+  */
+ struct amvdec_core {
+ 	void __iomem *dos_base;
+@@ -91,6 +93,8 @@ struct amvdec_core {
+ 
+ 	struct amvdec_session *cur_sess;
+ 	struct mutex lock;
++	int vdec_irq;
++	struct amvdec_session *irq_sess;
+ };
+ 
+ /**
+-- 
+2.43.0
 
-Note that this will conflict with the other platform series you've sent.
-
-Best regards,
-Roman
 
