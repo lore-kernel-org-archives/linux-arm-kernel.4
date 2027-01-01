@@ -2,120 +2,90 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47DC2606A683
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 03:03:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4AC5606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  1 Jan 2027 04:29:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LLqemC2i;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JsSuAe7C
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kR1yBWnX;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hKVebV6v
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=k/3+U5LU2geC+ccRKyUCkN4lLgroHJR1Y8gNhwu+ObQ=; b=LLqemC2i69cJGa
-	MR4b9nL3B0yGylqDTJA4aB4bxRLUFEOyIPRsZJh5Y1DaMJ8MMa/Qkr5eI7n+/J8cdQ1qs/KOFTZkU
-	wqrAa7M5zUWDalqrwkMCT94Clg0pytS4YL1w7SR+1XfQZHiCYeeB+Vu6AhXMb3udX2aKumSxFqy8l
-	DG747v6x67hM4jB9Y/q2ocwkHLDAsSsqVZLB4lRirB/gDByjjcJFxtbTNtII2W9aHOlWdHE43jxVy
-	RaSDu5y5yxHWZpT0rSpx2IgzMfFE1jEoVeD3F/ihcKX0qMDjazjfrQBWgMUXDqMOtDfWtyawcOZQR
-	VM/FR1grtHEb0YvbVf+A==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=qNJUkbETiVjOivUaP/rfeZjDssPttMUCYujp+a/kypc=; b=kR1yBWnXPcK49Fr0XFj0wo/Ua3
+	/9TLFUyRGp8uwjLlY1aCqBlc2HLEV+cMYfXxnHDeoUgY/UA04V9IBz1zNhC6Yr48J4h6ibqp6u4Z5
+	VpV0gZv8ZaM3pfC344/CofOZQUHY+0v+aQDQHvSY0NQmCJWOf3+7z6dpxyDD/bGEC3Mmjio2Pti6n
+	ozceZhrtiwREwzxb1dQXR9xhbW5u2fL8Y8BAxjNL5o7fSRZ5UYLJY/l/t1faKVr/8YnsHvIN4sBV5
+	TP9eU+i5fVKxUVvUfvcCxy17Hgl12DecliRS8IhDcfeizZ+BqTAHwrjsF3QcG1p8D8Q8wqTaxpu4f
+	nD4XBulw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjSuy-00000000qjL-3hh7;
-	Fri, 01 Jan 2027 03:03:00 +0000
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
+	id 1xjUGs-00000000sKi-0uqH;
+	Fri, 01 Jan 2027 04:29:42 +0000
+Received: from mgamail.intel.com ([192.198.163.14])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjSuw-00000000qj0-2hyj
+	id 1xjUGq-00000000sKL-00In
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 01 Jan 2027 03:02:59 +0000
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BVNVlxW2331912;
-	Fri, 1 Jan 2027 03:02:54 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=k/3+U5
-	LU2geC+ccRKyUCkN4lLgroHJR1Y8gNhwu+ObQ=; b=JsSuAe7CFO+4Sn/Sn/T72u
-	s38DUezSWnvmQWs6D1W7LkYY2DEhU+pTgnU8FFaEQVcz5ZOKBWCWRFmeYnirgfvF
-	5zrhP5FWmZBQk/I6FFDpMhlwe1sLrRxJ1cykF9FGaoxZRmtWGYT+2XkKTK6jv2wZ
-	hpH8HNJKAJPtJVGNQoolcu1AUcXNadAT8KHoSuUPSjRBImg8RsXpTvZfTtzDqTSY
-	IDNLDMjRGJP4Ye0NxoWFzZjfbs/ZDDpJRFzYTQMxYrc3HgWgY1EWdAPDToT+//Wm
-	10uQRzFCX8X8svjNIIjeUAGLYaFSpfzJ1i00H/u5+Hk3m2db+gfCfFRQjHidEoHw
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt5a4m1du-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 01 Jan 2027 03:02:54 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BVNJWHZ1390680;
-	Fri, 1 Jan 2027 03:02:53 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jvpquqtkp-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 01 Jan 2027 03:02:53 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 70132qVM18678502
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 1 Jan 2027 03:02:52 GMT
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id BE521580CC;
-	Fri,  1 Jan 2027 03:02:52 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 551B7580CD;
-	Fri,  1 Jan 2027 03:02:49 +0000 (GMT)
-Received: from [9.124.217.165] (unknown [9.124.217.165])
-	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Fri,  1 Jan 2027 03:02:48 +0000 (GMT)
-Message-ID: <07908855-0fef-43a9-ba2a-5e27b2caf35e@linux.ibm.com>
-Date: Fri, 1 Jan 2027 08:32:47 +0530
+	Fri, 01 Jan 2027 04:29:41 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798777780; x=1830313780;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=qNJUkbETiVjOivUaP/rfeZjDssPttMUCYujp+a/kypc=;
+  b=hKVebV6vn2uscHqzvJd1kGH9H/uTqnblvHNOH07Y9t7JF1spxAJH1J7A
+   FIiRz/FdcHqmO4YcCvxbsv2QH/Yhx5XihpahuXd3gEYvDElBtmwadBxK1
+   8n4w3wA3jjDJax7KBGT9hXs3GI1+nEG5PfpgDqAt2keDKJz6vjAQltO16
+   nuCVMpp+S1o908F3yCLf+h1wp/Vav7RYT4n45vw5iriDLMmxSN3tT1ujY
+   dKTjU8hkRARpIMgCJ3b6VNKTVknQnPc5UuwdQ5V65AgYrai0E5VQL+B9z
+   i5/9mX71DFcemROWr4teZEtnZHANqmtoBF3JJb/3OcXIyye6X+T6htnq7
+   g==;
+X-CSE-ConnectionGUID: VpdFAzraQiuRKCOa1U0KRQ==
+X-CSE-MsgGUID: x4wcxp8YQBqDWrYhVBWafw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7631607"
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="7631607"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 20:29:37 -0800
+X-CSE-ConnectionGUID: hcly0fw+Q8qCMXyF1w8Z8g==
+X-CSE-MsgGUID: NaFTgbKkQEiB5z6ZVMXA4w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="20858436"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by orviesa008.jf.intel.com with ESMTP; 31 Dec 2026 20:29:35 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjUGi-000000000nn-1O4l;
+	Fri, 01 Jan 2027 04:29:32 +0000
+Date: Fri, 1 Jan 2027 05:29:29 +0100
+From: kernel test robot <lkp@intel.com>
+To: Yuansheng Yang <0xbeac@gmail.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>
+Cc: oe-kbuild-all@lists.linux.dev, netdev@vger.kernel.org,
+	Corentin Labbe <clabbe.montjoie@gmail.com>,
+	linux-crypto@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3] crypto: atmel - quiesce hardware and free IRQ on
+ remove and probe error
+Message-ID: <20270101052838.stZWbflG-lkp@intel.com>
+References: <20261231073653.2236148-1-0xbeac@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] irqchip/gic-v3-its: Release LPIs with unused PCI device
- MSI domains
-To: Marc Zyngier <maz@kernel.org>, Zhuowen Chen <siakmun@amazon.com>
-Cc: Thomas Gleixner <tglx@kernel.org>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        Radu Rendec <radu@rendec.net>, linux-arm-kernel@lists.infradead.org,
-        linux-kernel@vger.kernel.org, nh-open-source@amazon.com
-References: <20261231012016.76912-1-siakmun@amazon.com>
- <87o6a1fldy.wl-maz@kernel.org>
-Content-Language: en-US
-From: Narayana Murty N <nnmlinux@linux.ibm.com>
-In-Reply-To: <87o6a1fldy.wl-maz@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDAxMSBTYWx0ZWRfXx6EEft1FORxl
- vUQ0YN/2tKTAIJb14kWKFuU2aN9fNPefC7kaYx28tSFdU2wTwtkwVlXxSsZyIf145rxPbgrMQ+v
- uY4p2Oh7XBPi8+7ICjVXNW21wnCIrN6xkl3e3JVl3n7PJQVJ/7nOix0/DkwwsNSJNoisWpp5xsU
- 7xhRkK69BXeMgjsp+sK1oZUf8YT/FzahRNRvvMacL7S+bjCv9yBFfeY2jnoPSwN5lbtKx1yfIGm
- /4mOdJGUqA8x9ia/EVnn/12u1HQDqWJUNG6xmZMeNlxPqk0xUouXe+CyIkQJwZizd1VtxwIKxod
- K3pCBfNhg+F4bzjMUf6KejxwPgRP7IgaviHNFeVzuRRfRnxvf6EqHxemU9N4QVjAMK1oLFl9Fn4
- KRtDWhjCcvthHyyL/j7sBYjJvJEMx3XrOQjVTzA3es+NJ+d/M9/iW+YhmhhypIO9Zp/gmjYwNfa
- zvOU8BM6gDsNGsovW+g==
-X-Proofpoint-GUID: hinVzzLa_EcutR_4nQHBU86O426TlZ4r
-X-Authority-Analysis: v=2.4 cv=epNKXYpX c=1 sm=1 tr=0 ts=6b37175e cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=YY_-XKmoFe4A:10 a=6gVrcd9FczAA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22
- a=vggBfdFIAAAA:8 a=ewfDf8hqEKdKegqj-p4A:9 a=QEXdDO2ut3YA:10
- a=NWVoK91CQySWRX1oVYDe:22
-X-Proofpoint-ORIG-GUID: hinVzzLa_EcutR_4nQHBU86O426TlZ4r
-X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDAxMSBTYWx0ZWRfXwafkJ4Jkzni2
- m6y/o/6VZcpPyllUOYh4aw5uaPmMjgqdd/xXYYL1lbTCxHqwbWcBA50871uoekUvpa5q+Cxz3ks
- D9DMLRi5OOze/KUv5Q9Nz3gkF/gtoGs=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-31_07,2026-12-30_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 lowpriorityscore=0 phishscore=0 suspectscore=0 bulkscore=0
- impostorscore=0 clxscore=1011 adultscore=0 priorityscore=1501 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701010011
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261231073653.2236148-1-0xbeac@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_190258_701523_1F61B245 
-X-CRM114-Status: GOOD (  22.86  )
-X-Spam-Score: -2.6 (--)
+X-CRM114-CacheID: sfid-20261231_202940_079329_052884BB 
+X-CRM114-Status: UNSURE (   9.55  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -6.0 (------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -126,61 +96,50 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Yuansheng,
 
+kernel test robot noticed the following build warnings:
 
-On 31/12/26 10:16 PM, Marc Zyngier wrote:
-> On Thu, 31 Dec 2026 01:20:15 +0000,
-> Zhuowen Chen<siakmun@amazon.com> wrote:
->> The ITS driver allocates the LPIs for the complete MSI/MSI-X table of a PCI
->> device when the per-device MSI domain is created and releases them when the
->> domain is torn down. PCI/MSI normally retains the domain after the vectors
->> are disabled, so a device which stays bound to its driver holds on to its
->> LPIs even when it is unused.
->>
->> When many VFs are bound to vfio-pci and assigned to guests one after the
->> other, this exhausts the LPI space and further VFs can't get interrupts.
->>
->> Require the removal of unused MSI device domains for the GICv3 ITS, so that
->> the LPIs are released when MSI/MSI-X is disabled. That was also the case
->> before the ITS driver was converted to the .msi_teardown() callback.
->>
->> GICv5 allocates LPIs per interrupt and is not affected.
-> Is there any scheme other than allocating one LPI per interrupt?
-> </eyeroll>
-> 
->> Fixes: 713335b6ee29 ("irqchip/gic-v3-its: Implement .msi_teardown() callback")
-> How can this Fixes: tag be accurate, given that the quoted commit is
-> not doing anything on its own? It merely introduces a helper that, at
-> that particular point, is unused.
-> 
-> Irrespective of that, how is that not breaking the nvme issue reported
-> in this commit changelog?
+[auto build test WARNING on f69035c81d74357401522b7e4275fa6d7f482a85]
 
-With MSI_FLAG_REMOVE_UNUSED_DOMAIN, the PCI/MSI core removes the device 
-domain itself after all vectors have been freed, rather than just 
-tearing down the ITS device while retaining the domain.
+url:    https://github.com/intel-lab-lkp/linux/commits/Yuansheng-Yang/crypto-atmel-quiesce-hardware-and-free-IRQ-on-remove-and-probe-error/20261231-153653
+base:   f69035c81d74357401522b7e4275fa6d7f482a85
+patch link:    https://lore.kernel.org/r/20261231073653.2236148-1-0xbeac%40gmail.com
+patch subject: [PATCH v3] crypto: atmel - quiesce hardware and free IRQ on remove and probe error
+config: hexagon-randconfig-r2100-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101052838.stZWbflG-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 98b2966e5ed3f91141d9dae4ebde87cb32d12a89)
 
-The subsequent allocation should therefore create a new device domain 
-and invoke .msi_prepare() again with a fresh allocation context.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101052838.stZWbflG-lkp@intel.com/
 
-I think this differs from the original issue where the ITS device was 
-torn down while the MSI domain remained instantiated.
+cocci warnings: (new ones prefixed by >>)
+>> drivers/crypto/atmel-aes.c:429:1-20: atmel_aes_is_quiesced() asserts &dd->lock is held but lacks __must_hold(&dd->lock) or __must_hold_shared(&dd->lock)
+--
+>> drivers/crypto/atmel-sha.c:290:1-20: atmel_sha_is_quiesced() asserts &dd->lock is held but lacks __must_hold(&dd->lock) or __must_hold_shared(&dd->lock)
 
-However, it would be good to validate the native NVMe initialization 
-path, particularly the transition from the initial single-vector 
-allocation to the multivector allocation, along with repeated controller 
-resets.
+vim +429 drivers/crypto/atmel-aes.c
 
-Thanks,
-Narayana Murty.
-> 
-> 	M.
+   426	
+   427	static bool atmel_aes_is_quiesced(struct atmel_aes_dev *dd)
+   428	{
+ > 429		lockdep_assert_held(&dd->lock);
+   430	
+   431		return dd->stopping && !dd->active &&
+   432		       !(dd->flags & AES_FLAGS_BUSY) &&
+   433		       !crypto_queue_len(&dd->queue);
+   434	}
+   435	
 
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
