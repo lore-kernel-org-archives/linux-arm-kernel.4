@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 012A0606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4521606A31F
 	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 10:01:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iT5uD9V/;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQqdZ7D8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eAmwehmp;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=am9iLLHK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,54 +14,54 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=kvNZWRGqxlo/UUKDb8vxhA4juFCNhAmuaF7/ENjhVdM=; b=iT5uD9V/gdIsjJDECLbG/YHsJV
-	6+thlHqzMCg3jpjxWfkwhZawrvOn7tIl7ljEBdKw2wMM3JrQvol5bG+lbJKVnhXNk6LuMEQMYEnrV
-	rIX+IYqfyJyEgmBKpGJybC4tvaoxL+57IfygyxMoRaZ4K7wp9vMwddrsKJrC48io3YA2cOsAr63bg
-	5Zjax/XuTfSABkaGMIs4GO2AUtOHaq6ndOL0aEZMPLlk+lY5e6qlNCo0rD2vYCl2fDYJKPw8ApNYW
-	1PvznVct28qhhuOgabBzqHY/srIq7Zrj3X3XkR2J9CaRcYeZ8V4uL7GrfHo0j8t8r4c8EUd+yH37L
-	fIaToR8A==;
+	bh=acxNCqdpEgZFu1jp2T3LyH4ewEXdPUc9ewANeSZTlK4=; b=eAmwehmpbSFMf7aXyA0Nyckwxt
+	QQ9xRmZ/IxT2Eo5LT19ss1fG6kUqNJkHeNhz9lLT/zbt335FLHpbmFA8SGE/ZphXEeCeVLHNXT2in
+	MVZV7K5kc5wExXIdrf/XiBmlSTYrCJvSkiSFo7O3LARadD4oCEmeT4/5QmZOsw/CDRPoTdMsaJBjo
+	y6m27jBCdHwljzmOl6xX/vbF+HDu22PM1ixul9LROEs7ywIKMTqOdbsAo0Ii/vz0oZha5Zk0+dJFc
+	oez8wZBxt1htYlnRoljpnuA6XN3AJyuoJYwo0xPcfi/mXevK9DQgIPaAGpL+mReuxXdLMKoCkKHOi
+	jCbS8E6g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjvvO-00000002KLa-2m5D;
+	id 1xjvvO-00000002KLl-3Bq7;
 	Sat, 02 Jan 2027 10:01:22 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjvvN-00000002KKp-0MHs;
+	id 1xjvvN-00000002KKs-1FEF;
 	Sat, 02 Jan 2027 10:01:21 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D530B438C5;
-	Sat,  2 Jan 2027 10:01:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A88C1F000CA;
+	by sea.source.kernel.org (Postfix) with ESMTP id 1478A43D9C;
+	Sat,  2 Jan 2027 10:01:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEEDE1F000D1;
 	Sat,  2 Jan 2027 10:01:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798884080;
-	bh=kvNZWRGqxlo/UUKDb8vxhA4juFCNhAmuaF7/ENjhVdM=;
+	s=k20260515; t=1798884081;
+	bh=acxNCqdpEgZFu1jp2T3LyH4ewEXdPUc9ewANeSZTlK4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oQqdZ7D8vkn5C3HfNieALagYuFs0WBcwWjlSSv30ryGzCFc+S/xfwo7RMJe1W4k0k
-	 3Rhduc8OzHITmDgMKY2gw1xmc33yeDnuGHuJT5qlz7xvbxxKeyvS3VL4+hNg5NQnAC
-	 W+moTdfn1SLDKCTMzPCrKMKmhEolHdmrh+ZazVjG0rfMUbg+1oSVoeTiGUH+Lm/hQw
-	 +n67jEYl8GpKkswIxAGYzABqUvg0rP9Fp+jx4YSzqEYpWPg+VYpnXgmB/P8q2RJnG+
-	 VBouXF+itENfcYMHjWJvULM6DXMfzlYd6OB4dSG4/Yy4sGiw2DNPYxUeeOs+4eMoy+
-	 LPfBeICI6tiAQ==
+	b=am9iLLHKU7hWTH52KWap0GYSnhf/nFtiEfZxrjkNFcSek7m9pOESJ8CobOYCipABn
+	 Fodf1jFjxb/RNNonodIJEJunugCJmLTowwtELIuQtGYZysmEt9COGKZOTgb0S0xADf
+	 wGqdHmFrpe1HYXbt05mXDHpdu/cQ7198jZlyKL4DyPGNUrAdfZVrO5yoWk+sJy876J
+	 fqYJyBKpAjSTu2mXRb7a5RB5Qw/yEg6J69WiZLYJAPK/G4KTdtcu6mevUgySUouxXM
+	 q0RZfHbCRUcGWQ2RHY4YcCDxsH3plH2DUFYdalOqanaGn6+BX7TfoZCfnk78s0C4s/
+	 VSmILKKXqTYGQ==
 Date: Sat, 2 Jan 2027 11:01:17 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-Cc: linux-arm-kernel@lists.infradead.org, 
-	Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	Thomas Gleixner <tglx@kernel.org>, linux-mediatek@lists.infradead.org, 
-	Radu Rendec <radu@rendec.net>, devicetree@vger.kernel.org, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>
-Subject: Re: [PATCH 04/10] dt-bindings: interrupt-controller: mediatek: Add
- MT6763 SYSIRQ
-Message-ID: <20270102-lean-bronze-terrier-bb78ce@quoll>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	Matthias Brugger <matthias.bgg@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>
+Subject: Re: [PATCH 06/10] dt-bindings: timer: mediatek: Add MT6763 system
+ timer
+Message-ID: <20270102-expensive-able-scallop-bf4bca@quoll>
 References: <20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi>
- <20261231-mt6763-initial-v1-4-5511d03af302@erikinkinen.fi>
+ <20261231-mt6763-initial-v1-6-5511d03af302@erikinkinen.fi>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261231-mt6763-initial-v1-4-5511d03af302@erikinkinen.fi>
+In-Reply-To: <20261231-mt6763-initial-v1-6-5511d03af302@erikinkinen.fi>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,15 +81,23 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Fri, 01 Jan 2027 01:45:56 +0200, Erik Inkinen wrote:
-> MT6763 splits its interrupt polarity controls across two register banks.
-> Require both ranges, as on MT6797, and use the MT6577 fallback for the
-> common SYSIRQ interface.
+On Fri, 01 Jan 2027 01:45:58 +0200, Erik Inkinen wrote:
+> The 13 MHz system timer on MT6763 uses the same register layout as
+> MT6765. Document the SoC-specific compatible with the MT6765 fallback.
 > 
 > Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
 > ---
->  .../interrupt-controller/mediatek,mt6577-sysirq.yaml         | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
+> 
+> The MediaTek timer binding uses both -timer (MT8183) and -systimer
+> (MT8365) for system timers. I used the more common -timer suffix for
+> the MT6763 system timer at 0x10017000.
+> 
+> MT6763 also has a general-purpose timer at 0x10008000. On MT6795,
+> -timer identifies the general-purpose timer and -systimer identifies
+> the system timer. Would you prefer that convention here?
+> 
+>  Documentation/devicetree/bindings/timer/mediatek,timer.yaml | 1 +
+>  1 file changed, 1 insertion(+)
 > 
 
 Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
