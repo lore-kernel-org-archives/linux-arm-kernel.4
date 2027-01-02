@@ -2,74 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FF08606A68C
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 00:42:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE271606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 00:57:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YiM7yD/W;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Yqazd31X
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=34V3Jcgr;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UGQJxZA+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-ID:Date:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:In-Reply-To:
+	Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=/BpLV0FTkf6IixG+xkX7cgZYrZq8vFTywhQrL7tl/ns=; b=YiM7yD/WtM+fN+QIOsZ0zOTcof
-	bp020PSbk4q4WYtP5tCIFr3IPLRK5S+V1njykasWXHH3stMFitU6qvGt/DII/t75Mu3MNdY5brfp5
-	cKfznyu9hTo6ONirTV0DvouItPqN9CP5QTtyiMZ1z3S1hV8ZnNEifz9hSESqpvUX9D/8zv1HTh1vp
-	dKGDahX5CWWzdpwBIQuMwRM7vyP3pQT4idSuWbWs+vXxBZf01zfVhqK82vot5eRePVOlLNhfRZk4y
-	ysAputOZPvhhg+HM03frRfT9csKOmCcJQmoTxQqWL9S4IryzrbxXbgjIqBJAZbqZ8/H43oxAye+uY
-	MiP6SrdA==;
+	bh=tttmDUv8MC3qC5sMCCwDeDngsCMXHV05+OS54elRaR4=; b=34V3Jcgrrz7ufvbBYunt8s84tW
+	MXKsOVW4AcTZPKIzZlGnqZtcnDETzg22eTFvHqzQAlWP+HwcCAd5pnPATUYA5ZgANmy5LvD2HdFQL
+	Xmy72G3Vq6Xjz6VJBrsltFQcxvs6nB4LvsEx6US8/3IyZOvomzQ33eCFKrU9lrteoLHZiTddib43e
+	Frmsicwl89233z7HLOUmFb12rLAqRYCiYukLYDKkXjFzxfT3BasuwzeDEqXMDrXcf8Pn2HKQmtEQd
+	hFhHregyeTtw+PHsHthFvPwUQxludb05A35GGhgOOhIsVT2txSbnVp0y2rLgJKKYMcEVl3lSTOCv7
+	uyUcVfSg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjnCM-000000021aj-11iy;
-	Sat, 02 Jan 2027 00:42:18 +0000
-Received: from sender6-op-o11.zoho.com ([165.173.180.11])
+	id 1xjnQt-000000021vq-27DM;
+	Sat, 02 Jan 2027 00:57:19 +0000
+Received: from mail-wr1-x42d.google.com ([2a00:1450:4864:20::42d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjnCJ-000000021aH-0jam;
-	Sat, 02 Jan 2027 00:42:16 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1798850504; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=GIfyiYnMJF3DAaNvX3dMH626bA1mUPdJMD8aqN/Mbo7JAMTi6nAbRPe3AgX7nIagzMPcH2FUDRMYP3XV4Y3wxlSbrycX/8aySOhMuhNJ6ASQ0Z+sWI/RGsQxJvM//lhxOWDs80gVXaAZShdSfJRRBU1INut2Lc/NJb1l06hv30Y=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798850504; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=/BpLV0FTkf6IixG+xkX7cgZYrZq8vFTywhQrL7tl/ns=; 
-	b=gYI1+WyfcsVDQVQkaILUeS0m7QPBK/AAlkEdU19gCtGqYRCaSoqIqEJxSU6djkpCf/CCmvERUX3Ow3JHooFySlBzG03JFLuGVnBDlA9szweHCB0qKLcQq3yVdHcmISIA44/JUVwHn7fS2xK7dUIGtYzrKJEqhKQTKzdhecMJ920=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
-	dmarc=pass header.from=<sebastian.reichel@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=Yqazd31XCeIyQfX23mQq1kSH0tZoPF8hjZlr7KLYfAm+yGsgsO1Ydto+PLm5jHxCGQquplxoC2YuvsZmOw2P2lSP057oWMO1567uChGaEHYtVf0D29agkbYo4KMlCYJKiusmaRwV3MIAv0zFKUanaqtPC4IMBnVq094Nbn4a35U=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=/BpLV0FTkf6IixG+xkX7cgZYrZq8vFTywhQrL7tl/ns=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798850502175639.5082549913736;
-	Fri, 1 Jan 2027 16:41:42 -0800 (PST)
-Received: by venus (Postfix, from userid 1000)
-	id 602ABDBA35A; Sat, 02 Jan 2027 01:41:37 +0100 (CET)
-Date: Sat, 2 Jan 2027 01:41:37 +0100
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Cole Munz <Munzzyy1@proton.me>
-Cc: Sandy Huang <hjc@rock-chips.com>, 
-	Heiko =?utf-8?Q?St=C3=BCbner?= <heiko@sntech.de>, Andy Yan <andyshrk@163.com>, 
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>, Damon Ding <damon.ding@rock-chips.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, alchark <alchark@flipper.net>, dri-devel@lists.freedesktop.org, 
-	linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] drm/rockchip: vop2: Clear stale sync polarity on RK3576
-Message-ID: <azhFPU90RrXSZd-G@saturn>
-References: <c76243af0047b8ae88158890309230145d0730e0.1798512978.git.Munzzyy1@proton.me>
+	id 1xjnQr-000000021vC-0WqA
+	for linux-arm-kernel@lists.infradead.org;
+	Sat, 02 Jan 2027 00:57:18 +0000
+Received: by mail-wr1-x42d.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso7982805f8f.1
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 01 Jan 2027 16:57:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798851435; x=1799456235; darn=lists.infradead.org;
+        h=message-id:date:content-transfer-encoding:content-type:mime-version
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tttmDUv8MC3qC5sMCCwDeDngsCMXHV05+OS54elRaR4=;
+        b=UGQJxZA+HwIWGfYKGjjNuSJZ4KKhhRvlKMkqIEpqyXtBn05NlJOky24CBqZAq4Ry1V
+         BEX9H/eLiZQobDLR5b0tyb6iyxNobOCKgwQcLAiHNwvZ4vmHljtCpDFTWgjTwngyo3/t
+         22Y1mILE7Qf8okSRO2FjfnN/NtGRA3Imz2z9nCnIDcM9cjfAiJCElnUNns5d3HwSiLco
+         lPZQf8ak8wackuTfn5yaAf0OXreEtXUXGG9EsYsY2PiPj2ks1mZLpgJf8UE6+SBcPiwA
+         A8BwW2XmLvo0htDoTDB7CiL6Y1fQs3Z7ODrhsj6FdKQUrcVcao5ELxOeDfHGmmWjTOys
+         eNpQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798851435; x=1799456235;
+        h=message-id:date:content-transfer-encoding:content-type:mime-version
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tttmDUv8MC3qC5sMCCwDeDngsCMXHV05+OS54elRaR4=;
+        b=vgdlMVJXt97koZ1u29V7Dl9Qn6vBQHzb9bA7aRFgcYgjD4hpaSDgarFOuQ9zk6kdQB
+         NceMDAWVA5nX6TCDWLWr+e+NKVVj29govnqhBzQJ0eQ8poWiug9Xb6eus4UFb4D3HQAV
+         1deSSULWWS0gq5hvXdjNnIDb2fkvECShQb53e6exSOJG3Sq0Gk4/HPKknvkPQetbZyEi
+         KFaTe2YTlR8rrhiWCvB0/gLoLMOGb5GsxE1iq66GPibwJeQ5cmWqvag1YG1ri03UY3SH
+         IixwVD8enw8z7auNyMfMsiTJiQqMvA6QGuS+r2wmR6eh0/URUQwv5v4KbQXEHASim3gg
+         6oFg==
+X-Forwarded-Encrypted: i=1; AL+hErHD0ubkXFEbQHPBadkpLi3Yia24peKQ6sbLOcqG4sQ0NnC7l1OWlKpeED1vtcbSYo54fsh/8UFwVGlUk42doW1E@lists.infradead.org
+X-Gm-Message-State: AB4q+uF4Ly4SUkmysL6tw0PzAvaJeTYwCCBGTHHiqq3wNC40YS7u6m40
+	2atW2O4eWnH8fqEsq5YvMl1gh+MchO+SFzy5fk6R7v5A/CTonmR1OiUnyfFz2XXbkoOQESvm
+X-Gm-Gg: AZFdTZdE4dRSxVmLtFWOA6tmKRziRk4W+GpB36atWVPUucGpoLDIsVAtsDHzr0ybyT2
+	dpBYnm3VK5pKNYP2DoSEICCFqS7iqcntwLo8VTNAnSEBQXSZLFSGd6kfqHFSHlZRqWQ5JMWXpEm
+	DKWo4YF5Qki/G6A6KseqXlmbZN83Di/TFtgI2MbJPDtp768mjbubuiw96wZh/q2GvD89DxtALwf
+	UfzfM/sw85JtRo36C9UD8JKKSSzKdxI5IbWvarrfd03x3IssFlgRBK66gEnvKE1EWleS3DkASSZ
+	LfM4/iFDO/F2lUHvwL2AQHnDGyDYiJcoKqfWwFCMwNJrEu7eGrr0FUIHUHVcoYblfokG10bJd5C
+	vKu3ixTjFi3Ad2j5RiRYdS5nsZY+Ie3bU6yTlWR5Jq8l6vdj2JcVk0AA+/fxYarnVYYfnL2M5md
+	xz9wrOVhudpQwmNL60t2DwjtNAC6r7O/Gc40fu38cXbBAfbkAs40rp15lqMIp0R3GCaR0sUxdkY
+	QhH40octCH4xrpjE6XO3hcAaB5UNIb+nWzGPbrhBDGdFZ5SPL6Jiyc66zZQ6Rtp2kOLRQl4DyoP
+	Mid0pTcdzRCqhk0LUuzHceEpMViP1rltca9i/rIo2H799Y6qNhd0RYGQF2wK9iupn8ohqQiKAZA
+	IbHS+JXHa/1XCpdm0oFgtl4kVteFZtsePrHenz7lizLQNIOGMXUYn0s++/3qnnqprkZ6qPtvMj7
+	4d08jadmSh+KWZSXL9FO1CW/AOWX7cicERK888PbBJ8mExsaFouyKAast4Aj7qMMGbOIehYUKIa
+	SVDRBksOzc=
+X-Received: by 2002:a05:6000:4402:b0:493:d5f0:4e68 with SMTP id ffacd0b85a97d-4f00deef6b2mr41771671f8f.36.1798851434617;
+        Fri, 01 Jan 2027 16:57:14 -0800 (PST)
+Received: from localhost (static.85-10-207-145.clients.your-server.de. [85.10.207.145])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa439c8b8sm85226326f8f.19.2027.01.01.16.57.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 16:57:13 -0800 (PST)
+From: Gleb Pesin <dormancygrace@gmail.com>
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Pablo Neira Ayuso <pablo@netfilter.org>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ netfilter-devel@vger.kernel.org, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH net 0/3] net: ethernet: mtk_eth_soc: fix stale and unbound offloaded flows
+In-Reply-To: <20261231-mtk-ppe-flow-fixes-v1-0-4db1d50e6e8e@gmail.com>
+References: <20261231-mtk-ppe-flow-fixes-v1-0-4db1d50e6e8e@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="5un4tvx5maxzpltx"
-Content-Disposition: inline
-In-Reply-To: <c76243af0047b8ae88158890309230145d0730e0.1798512978.git.Munzzyy1@proton.me>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/298.844.21
-X-ZohoMailClient: External
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Date: Sat, 02 Jan 2027 00:57:11 -0000
+Message-ID: <179885143186.1368188.13283738655713485273@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_164215_251869_4BDF42D3 
-X-CRM114-Status: GOOD (  27.40  )
+X-CRM114-CacheID: sfid-20270101_165717_161989_C1B87106 
+X-CRM114-Status: UNSURE (   6.18  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -81,114 +112,16 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Please do not apply this version. Patch 1 removes the flows too early
+for blocks bound by tc: destroying the filters then fails and their
+offload counters stay raised. I will send a v2 after testing it.
 
---5un4tvx5maxzpltx
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH] drm/rockchip: vop2: Clear stale sync polarity on RK3576
-MIME-Version: 1.0
-
-Hi,
-
-On Tue, Dec 29, 2026 at 02:56:31AM +0000, Cole Munz wrote:
-> rk3576_set_intf_mux() reads the interface control register back, clears
-> the fields it is about to program and ORs in the new values. It never
-> clears RK3576_DSP_IF_PIN_POL, so the sync polarity bits can be set but
-> not cleared again. After a mode with positive sync has run, a later mode
-> with negative hsync or vsync keeps the old positive polarity.
->=20
-> This matches a report on an RK3576 board where every switch from a +h+v
-> mode to one with a negative sync sends the monitor to standby, while
-> booting straight into the same mode works.
->=20
-> Clear the field first, as rk3568_set_intf_mux() already does.
->=20
-> I don't have RK3576 hardware, so this is not tested on a board. It is
-> build tested for arm64. I also ran the function in a userspace harness
-> over six boot and mode switch sequences: two ended with the wrong
-> polarity bits before the change, none after it.
->=20
-> An LLM coding assistant found the bug from the report and wrote the fix,
-> the harness and this changelog.
->=20
-> Link: https://github.com/flipperdevices/flipperone-linux-build-scripts/is=
-sues/198
-> Fixes: 944757a4cba6 ("drm/rockchip: vop2: Add support for rk3576")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Cole Munz <Munzzyy1@proton.me>
-> ---
-
-I can confirm this on RK3576 based Sige5 with USB-C DP AltMode
-(patches for that are pending on the mailing list). When switching
-the mode to a lower resolution offered by the display, the display
-failed to detect a signal in some cases. After this patch the
-problem is gone:
-
-Tested-by: Sebastian Reichel <sebastian.reichel@collabora.com> # Sige5
-
-Unfortunately the patch context is slightly too small and one has to
-look at the file, but the code change itself is quite obvious when
-looking at the whole block updating the control register:
-
-Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
-
-Greetings,
-
--- Sebastian
-
->  drivers/gpu/drm/rockchip/rockchip_vop2_reg.c | 1 +
->  1 file changed, 1 insertion(+)
->=20
-> diff --git a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c b/drivers/gpu/d=
-rm/rockchip/rockchip_vop2_reg.c
-> index c44648e1bc0d..ecf1b36e9d13 100644
-> --- a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
-> +++ b/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
-> @@ -1526,6 +1526,7 @@ static unsigned long rk3576_set_intf_mux(struct vop=
-2_video_port *vp, int id, u32
->  	ctrl &=3D ~RK3576_DSP_IF_DCLK_SEL_OUT;
->  	ctrl &=3D ~RK3576_DSP_IF_PCLK_DIV;
->  	ctrl &=3D ~RK3576_DSP_IF_MUX;
-> +	ctrl &=3D ~RK3576_DSP_IF_PIN_POL;
->  	ctrl |=3D RK3576_DSP_IF_CFG_DONE_IMD;
->  	ctrl |=3D if_dclk_sel | if_pixclk_div;
->  	ctrl |=3D RK3576_DSP_IF_CLK_OUT_EN | RK3576_DSP_IF_EN;
->=20
-> base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-> --=20
-> 2.56.1
->=20
->=20
->=20
-
---5un4tvx5maxzpltx
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAms4R70ACgkQ2O7X88g7
-+ppB4Q//cgDPM8v9cArMyTU7L1Xh4go9oErbxYOdvrtHkmQAF+qCyTfs1kxajvts
-y+A082wJ6b9mDfym4HS75d7+5CZpX9Ntp+YRwfVphHROTycl5y2PtLDIu6hLnjc6
-96LbbDf0fqWeqvHHmfPusdvsPijTKJphTRkErSzemM1DAooCQ6PZe6cObsUkmg7j
-r/5scyKg99kAQfWbXYAscCo+1wYNMo7eA9mXG2x5efR7iLiXZdy7vnkoYyIZFgdS
-ezExzNNkUPZG1eC6FcubljCrg4g/sP+2ItIed2XsxbBcHCLwnUhjNDV/EjRe5pEF
-33Y5eR+E6is50X0/L/v05hw3juNOgrRrENEl+QolP3bhfiSLi+ihKSk2GCqX//Ae
-agekDPHbs+d0PWZntLfIFaKcGWBp09fkVnhTrpHHoOCCPcIqf5+tsK86CCU6VofE
-Cc3aUZvxZKQdx9Cu1zr2w098uBknIgttbHWT5vua1YWZzNUb3qToCw7VOEYaiSG8
-9zfW8/EKjyREZG1Nc64N0q2ME4wHy+5iUg/hdaNgxvIBsOuGpOp8eJBtQx5u3fYp
-oB0RLw2hxfcbQrJtQBe0pPf2mTf3YmRY0V/NFrq9YEGLbk+2r7BRKWXA5ca6RdNr
-IB+EVxyIO8WWSnpsAbeQACeuIeVOvqhYQIa3f2CE5iQPCBc9BJQ=
-=biLx
------END PGP SIGNATURE-----
-
---5un4tvx5maxzpltx--
+pw-bot: changes-requested
 
