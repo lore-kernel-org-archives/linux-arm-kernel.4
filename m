@@ -2,97 +2,110 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72907606A683
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 14:27:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DE6E606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 14:34:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=c+v3PDyv;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xRkHrAfb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BYu/7t7r;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=teXu9+cG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=UND7f5PsDQqs8IR7YEnISa0dqcU2MrxUU6slNTjdSOE=; b=c+v3PDyvWiOS8nHV7SGR3LYXiG
-	pyXWKqjLF2wSrjI2Ma1CkmZRbqXxbNm6YiID5+NaW0MTeBj+mUPb38MxgMH9+fgP8IlWHDXQ/RcqW
-	ZqvuexwihHZj/Oy/SURyXNe2fUywm2yH1wiTrWSYae9LNpnGfM4Xg9aeM2r8mb0KI4uMFLZGmp3dQ
-	fYpg8UnHnSatvj9q1v3SWnvYr6tweMscwy9BkA4bvmu/JpPvVng9Mmbz8uiJeNaRwX305FK50lo4g
-	vOrtle+7EwCMofMYY4Cz5CYsIZsi0WOs/FL4XN6QrwEHljuQYLfuAGgatopbkalAlQzwWNpEpL6bi
-	ocoox7Iw==;
+	bh=tEmMRzMCfLefCpj/VxqYGs4gjk7nV7JraKiktlCZKI4=; b=BYu/7t7rJyhIAA10WhhDepzwk0
+	DpSPVDhrpEehV8HjxCcxQKtx4PVpnCoukp4adLcY0j/6kOkb97EmIAz5qAhpfG+gmsBYZ5xr2pgf7
+	awOrWK3lnzoASZSPfmEAC/pztDUWHV0/AoOU2MJmU/3l/arRZvcH6THVS+SrvKoC4Ud+wqolmnRZ8
+	k5url+UdWJWSiaHxEhAavtEowogzVCj6jO9zbSjaOZE4+cP2l8/5k0pUZG5zSP34V+l2oW7HyKVgD
+	M1C8Zoa5M9m0qCd/RQLy/mjKvNtoFQ8fznGo9mscJkZzAYgHY6Lzu4jbjwNRFs+QPfaGnImYNjgdW
+	Xzmngkiw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xk04Q-00000002dDp-049L;
-	Sat, 02 Jan 2027 14:26:58 +0000
-Received: from mail-wr1-x436.google.com ([2a00:1450:4864:20::436])
+	id 1xk0BI-00000002dmI-0Dw8;
+	Sat, 02 Jan 2027 14:34:04 +0000
+Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xk04N-00000002dCR-2KFS
+	id 1xk0BE-00000002dkF-1uyX
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 02 Jan 2027 14:26:56 +0000
-Received: by mail-wr1-x436.google.com with SMTP id ffacd0b85a97d-4f10ba7c9beso6903535f8f.0
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 02 Jan 2027 06:26:54 -0800 (PST)
+	Sat, 02 Jan 2027 14:34:02 +0000
+Received: by mail-wm1-x331.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so47671405e9.1
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 02 Jan 2027 06:33:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798900013; x=1799504813; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UND7f5PsDQqs8IR7YEnISa0dqcU2MrxUU6slNTjdSOE=;
-        b=xRkHrAfb40KVaRn1AkhLA2IDgEw87Bop+YIKHPRW0DiaZJ8KEa3glsjdZVJF8/LZvM
-         cUWZUtQkS5UNxQoIiRVxfoFwSlnO1VVT+JG+XSj5H10MN0slVTioTySWsrUHZJWdc2O3
-         YPL3Nx5YaLNBlT/w3KuHvrZBzRIaC88DBjKxfKcyK/vY464tBBIQ3ioPTkBRcMPukH8X
-         4vuU3HqlkafJogwOhCVojHdRCMTYmbKjvYd7Ty0DGJBvUhQYzoHAERkz8VZE+RqupD0U
-         bFZs7pT9xRSB6n1RMvhm9eT+g/lc1mRHPwlLU878wBqEs+LimQKRfLXHhp1osKJ5aMJ9
-         yegw==
+        d=gmail.com; s=20260707; t=1798900438; x=1799505238; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=tEmMRzMCfLefCpj/VxqYGs4gjk7nV7JraKiktlCZKI4=;
+        b=teXu9+cGQMYwqV2UFU0cNgKx+0UwMrwtPLypXSHdwQrFpr/VRd6lsW2wdJ94m4IOqc
+         7PIA3vWyrN6uZH+Y5kN16if3cB4nOKV5QPzTScy1a4T14PjRjg/x4rccn34xn33ujlPb
+         YNb66z1pziH36PKcsnDcURgwht0+BNVdCyglz9WwyUS3KXnAEuZEBuSaCHAOMrBJHyOk
+         gXqS1mU7DgKbq9E5IcTY1lQ1vY32cS5lNFgnO9Sec10QnN8fWI8bvlW/yhm3MYRJJV5M
+         fMJWSQFuersFErB3zHn2Rylaj85vpEdXYn4GZWtk1sRhL1EaGOIQXFDcsdoVSqUfZoyl
+         YKUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798900013; x=1799504813;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UND7f5PsDQqs8IR7YEnISa0dqcU2MrxUU6slNTjdSOE=;
-        b=S5lqAtXNYS3wf71eMltXkCBVRKegJjnSCXvapFlXQVXpCGlpNorvwO4Nc6cvgKtVEs
-         ZtwXIygjpUrFGkWEszH/SpgE2K9N/KOO/h0kX9xt6RQUOdtLPPHRp7kKNK8lS08CIwb8
-         byX2Lij9qxCH0Ltr+Sq/h2GialgZNWPa2XVvDYathTNbwF6nw/yQvBrPvva9tieLVV0+
-         qg9pdrTWtodW7S1vmMcQFyupRxOkUHReNXUuPIhRoqJ9/vsaMFQapVMbSRgyUSg9PDDl
-         +ZxzDEir/M/peWYnnI2zvsFeH0IZ3YW54nulxhcrFq+Ubls7jAqzR8t66vnlfhDoq/FC
-         tSPA==
-X-Forwarded-Encrypted: i=1; AL+hErFVYxRhSr0AOFRD2c95RQOQUfCfOl3lD8qCrdrledvCeB9LjxfhAO0MMT81wEc4Ok7wqgro8Y4dSE4lbv+0AOqJ@lists.infradead.org
-X-Gm-Message-State: AB4q+uFw8YSrw76Rg0T6TGDxiYZwAg795Ud4kYTUo+NMAITlJoaqFmLw
-	6ir8IvC5K1I3D5j1kNiYH23STTPmBn64g2gZ1hoerfaPV+IV81eFlxGX
-X-Gm-Gg: AZFdTZdriHSxznQlZMfSpjCuzH1II++dmKvWIsGTYExc2TsoIrD0DcX/LAq9r4iwAAY
-	mJQHCIt3oYaK/KepIwaZKkg7PVcs0LEB4lXbYhgQcIe7re6lH+zP07NWmpE40lV++WmTLx3tOV9
-	3Xc0NadqpzJ9Nbgzi/ubEwt3t8mG62Iws1jEYZeuzZCxTzfyfAf5u2RUXz/Cwq6Ko3HrClA8gPV
-	XkKIs5fZdHimlWBPfGkhZmFWwNXfoBpKRURSfNFVTd37gdk9m3llJwkSoDMWSM/5zdLJy9sWFga
-	4pDJr6f+MbmoJRNXVGKrcI/IfT0JMBeuHn+ciWvsYnaeRnFc+PLjP7MmPXNixdvpobEoAvb4mUR
-	LahEE/ycynWvO63v14K+8xRBtKjcxx+PlvydZkT/br+m536x2wlp39O7PtSOA4zT+n7Td4p6jue
-	vLK0jL9WYmMFT/szBsnjAydWOntTsk+oHmMQGQv/A9buXsqEVWmcMa++EQ6mT9W+k0nj4NK0CUm
-	a5077bQR+h47HfEE6zTygYHDMZxjk88TyiLawjGVWvLr3KtDWCeVOhng6keZuJQlKtQjFLS8bZ2
-	XYu1thjP36WPGIn6SI5Dbm2YVJRmqmnjguy3ki5/Gs+1lBYiqGzFfPsG6FVwBi8GqqK8JYc1wQ=
-	=
-X-Received: by 2002:a05:6000:2081:b0:4f1:6f40:9603 with SMTP id ffacd0b85a97d-4f16f409714mr27501634f8f.6.1798900013400;
-        Sat, 02 Jan 2027 06:26:53 -0800 (PST)
-Received: from localhost.localdomain ([89.16.219.173])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f16cdb738dsm35523323f8f.22.2027.01.02.06.26.52
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 02 Jan 2027 06:26:53 -0800 (PST)
-From: Stefan Dej <meteyou@gmail.com>
-To: heiko@sntech.de
-Cc: robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Stefan Dej <meteyou@gmail.com>
-Subject: [PATCH] arm64: dts: rockchip: Drop unused pwm-fan from BTT CB2 and Pi2
-Date: Sat,  2 Jan 2027 15:26:47 +0100
-Message-ID: <20270102142647.4250-1-meteyou@gmail.com>
-X-Mailer: git-send-email 2.55.0
+        d=1e100.net; s=20260707; t=1798900438; x=1799505238;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=tEmMRzMCfLefCpj/VxqYGs4gjk7nV7JraKiktlCZKI4=;
+        b=0JaHKW64GOomxGRDZl8VunTNGpY7tSf5gi1laU0SbiRWFrruV7NeKnQ0pQR9RxVHe0
+         LDxtWMNnYrEoj6iBTJgAka1qKz5NVznfYFt1pty3ld7rCPfg7+6BiToxhm7tx4+anHF5
+         Ifa0BthKwHcq7XWUyebtRfvhvLPntAenWPhkRwxJS7aP9tZiErvgVTnGErhtnlh09t7Q
+         TTAn5jSB181OltBBFXVnEsCmQv9YY1qCyKHwkLcfpSX5DImQgXLLGNQKkerfhaC4OfdW
+         6JX80rpj/y+XLB0P/wAWMiat1eTtkwwR6M3r24DWFyhefRTXXbFmD2cIDCPjzXNc3xFn
+         DcBg==
+X-Forwarded-Encrypted: i=1; AL+hErHXRP2H2WK5vjXAa4oPg4uviUKpD0awWT2emnCzsxZvXs0d0FIEPzzmncknNZUDFl/ehugOQDVGtkndFUGMqxNC@lists.infradead.org
+X-Gm-Message-State: AB4q+uH6Y3oFKH7crpSvXq9Biw57HFcH4v16hf0K83UN45TAQShmOcmp
+	WNSA18dE0ShJJkcMc5O54JRsZz+n6jupOi4mVsgwb0D/wiaigXSoUMFy
+X-Gm-Gg: AZFdTZcWNoxRkVxLtPmjlOeJjfnQP/vhO8SUezgcoYXT0zhBqT3kAU94bfd5gXmPXxR
+	N7WdEe5J/Isf1vKnUELZx+BoLFTNclHMYnE93lFEX4ckuTcQchqs9qxHfs1b8wvi1L34+JCpCZS
+	suw8Tgq5cnrkGdbQk1jbVRqRUi2dZsQE51GMsMAWTW2YBxf9pebO2ShJ+65Z04RizwtUlbjEc6y
+	9GaiXLZIInNiz1rc10HxvQf46RFxbANaAkajGNFA3ReyapMhaIAF20AUjQOO30bKUuwHjFJZVOv
+	h1a/kXjQrVLggt9QZ1P3mdhkMVtQMgBsu8J+AGe14o3bIBKgS/+anianu2Ss/wzLT4vcHlLQrOI
+	3amyP0fR6brmVAN1iwRdChUjWS49YJms0fNgzEPRwfH93mo2lXONZ0xPI9BgIpGlpIbHgBoNvZ5
+	lrtaJDhY9/JZbplnrH0rkXS2PI5DTLLdFcMmLJDszZZIzVuMU+Mga6q302mYMqreGARLUuUFzax
+	p9ldhEP1EZOhm2mpfH2apm2PYpaWWXzVZ6VKciDH5MwfvNcb8ZI+SMtB9gHuKzccs3DMd9r7cAI
+	qBK2LkSVAVazjHXevRkJ+2TLAAuBa8Myrz3O/VXfIIfOSkn6+Q==
+X-Received: by 2002:a05:600c:3b89:b0:4bd:cc48:250c with SMTP id 5b1f17b1804b1-4bdcf8a25f9mr480134755e9.15.1798900438221;
+        Sat, 02 Jan 2027 06:33:58 -0800 (PST)
+Received: from [127.0.1.1] ([79.117.201.4])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102b098sm916980685e9.7.2027.01.02.06.33.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 06:33:57 -0800 (PST)
+From: Jose Manuel Delgado <jomadeto@gmail.com>
+Subject: [PATCH v6 0/3] Add Magicsee C400 Plus support: vendor prefix,
+ board binding and DTS
+Date: Sat, 02 Jan 2027 15:33:44 +0100
+Message-Id: <20270102-magicsee-c400-plus-v6-0-e090d6a74d53@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6CMBBFr0Jm7ZhSoEZX3sOwKO0IY4CSDhAN4
+ e4C7l2+5P33FxCKTAK3ZIFIMwuHfgNzSsA1tq8J2W8MWmmT6kxhZ2t2QoQuVwqHdhIsrpVPbap
+ JewXbcIj05PcRfZQ/lql6kRv30m40LGOIn+N1Lnbv78FcoEJDJr9o77OM6F53ltuzCx2U67p+A
+ ZwfkGDGAAAA
+X-Change-ID: 20261230-magicsee-c400-plus-59bd1a12e2d0
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Jerome Brunet <jbrunet@baylibre.com>, Kevin Hilman <khilman@baylibre.com>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
+ Jose Manuel Delgado <jomadeto@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798900436; l=2116;
+ i=jomadeto@gmail.com; s=20270102; h=from:subject:message-id;
+ bh=dFv55BYZcKLowAVRWVZN3I69pyxOG37NCEz8VccaPEw=;
+ b=VvdzVA3tvIPktG8hT90DqIxMRzaZmDVnmAzYJvLPezIO2Rp6iBKCQw2F3XbGnq48L1fnMMLMb
+ 3Kp8WY+C+AaCmqsSHc1SQuDPjt5KB9drHFQkKqL8fIFovdlvhyNSxyI
+X-Developer-Key: i=jomadeto@gmail.com; a=ed25519;
+ pk=6rbeOYZ5L5xTv+UcgGvzqAev1CQDmqqEb+7hwO9nPJ4=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270102_062655_639372_681BF057 
-X-CRM114-Status: GOOD (  12.03  )
+X-CRM114-CacheID: sfid-20270102_063400_538893_22D458C5 
+X-CRM114-Status: GOOD (  13.99  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -112,50 +125,63 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The pwm-fan node uses PWM7, but PWM7 is disabled, so the driver never
-probes and the kernel prints this at every boot:
+This series adds support for the Magicsee C400 Plus, an Amlogic S912
+(GXM) based TV box. It includes:
+- a new vendor prefix entry for Magicsee
+- the board compatible in amlogic.yaml
+- the device tree source for the board
 
-  platform pwm-fan: deferred probe pending: pwm-fan: Could not get PWM
+The DTS has been tested on a physical device: Wi-Fi, Bluetooth,
+Ethernet, GPU (Panfrost) and SD card detection all work.
 
-Enabling PWM7 would be wrong. Its only pin is GPIO0_C6, which the
-vendor device tree uses for headphone detection. The vendor device tree
-has no fan.
-
-Drop the node. Nothing refers to it.
-
-Tested on a BIGTREETECH Pi 2 with Armbian kernels 7.3.11 and 7.4.0: the
-message is gone. Not tested on a CB2.
-
-The problem was found with the help of an AI coding assistant (Claude).
-It also wrote the change and a draft of this changelog.
-
-Fixes: bfbc663d2733 ("arm64: dts: rockchip: Add BigTreeTech CB2 and Pi2")
-Signed-off-by: Stefan Dej <meteyou@gmail.com>
+Signed-off-by: Jose Manuel Delgado <jomadeto@gmail.com>
 ---
- arch/arm64/boot/dts/rockchip/rk3566-bigtreetech-cb2.dtsi | 7 -------
- 1 file changed, 7 deletions(-)
+Changes in v6:
+- Use full name in From and Signed-off-by tags.
+- Add missing version changelog to the cover letter.
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3566-bigtreetech-cb2.dtsi b/arch/arm64/boot/dts/rockchip/rk3566-bigtreetech-cb2.dtsi
-index 04cf285e6..d094be4c9 100644
---- a/arch/arm64/boot/dts/rockchip/rk3566-bigtreetech-cb2.dtsi
-+++ b/arch/arm64/boot/dts/rockchip/rk3566-bigtreetech-cb2.dtsi
-@@ -66,13 +66,6 @@ led-1 {
- 		};
- 	};
- 
--	fan: pwm-fan {
--		compatible = "pwm-fan";
--		#cooling-cells = <2>;
--		cooling-levels = <0 50 100 150 200 255>;
--		pwms = <&pwm7 0 50000 0>;
--	};
--
- 	rk809-sound {
- 		compatible = "simple-audio-card";
- 		simple-audio-card,format = "i2s";
+Changes in v5:
+- Resend with the full list of maintainers in To/Cc (no code changes).
 
-base-commit: b26739a0015c6bf48c488be6965c86b4ae0e95b9
--- 
-2.43.0
+Changes in v4:
+- Fix alphabetical sorting in vendor-prefixes.yaml, amlogic.yaml and Makefile.
+- Clean up DTS formatting and comments based on review feedback.
+
+Changes in v3:
+- Split vendor prefix, board compatible and DTS into three separate patches.
+
+Changes in v2:
+- Add dt-bindings documentation for Magicsee vendor prefix and board compatible.
+
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+To: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+To: Jerome Brunet <jbrunet@baylibre.com>
+To: Kevin Hilman <khilman@baylibre.com>
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-amlogic@lists.infradead.org
+
+---
+Jose Manuel Delgado (3):
+      dt-bindings: vendor-prefixes: add Magicsee
+      dt-bindings: arm: amlogic: add Magicsee C400 Plus
+      arm64: dts: amlogic: add Magicsee C400 Plus
+
+ Documentation/devicetree/bindings/arm/amlogic.yaml |  1 +
+ .../devicetree/bindings/vendor-prefixes.yaml       |  2 ++
+ arch/arm64/boot/dts/amlogic/Makefile               |  1 +
+ .../dts/amlogic/meson-gxm-magicsee-c400-plus.dts   | 40 ++++++++++++++++++++++
+ 4 files changed, 44 insertions(+)
+---
+base-commit: 706f2c822c2e65b77d2be43618f8ad38e89ae495
+change-id: 20261230-magicsee-c400-plus-59bd1a12e2d0
+
+Best regards,
+--  
+Jose Manuel Delgado <jomadeto@gmail.com>
 
 
