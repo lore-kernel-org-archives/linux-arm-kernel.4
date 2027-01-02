@@ -2,112 +2,123 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 341EF606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 09:47:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68364606A683
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 09:53:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Zn8Vlc1d;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jb010wwP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X+7hiwML;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ga81/rBq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=gIAtF6qmdWaPpw/S7JdqOqyDrUuJuGVoYR0YGeEVX8I=; b=Zn8Vlc1db6MlInr+evXPF5aZAE
-	BxOUqnBLTHIwZfaBeunDH26RTw4ikI1ElZ2veBSzoUpPez/Te6ImXKaub+Bp3Rb46+HskTL8r4l9z
-	WSfc4Axi19lIX4NWu9XsOPWF8I9vTrZxb2TdqBwjULjs8leUUmsaOPi3TpkLHqN3wl0k3gayIWahS
-	tAfNUZQlKhslRZ4A5vvEcNl8SBz0nXilazQD5kQFrzX8Z4/2brOpOkaScWt86WG2xJEdJiotcKpD0
-	nXeNb9bpJ9K/uQ1K/NmMDOrWguEBv7Ud5L0alt6cn8uidxb3dz77tbpuIj9Y78e/tbLupf9Nsnv92
-	6ph7fQKQ==;
+	bh=5mQ4p/cSlp4SEUM0Qw+tEk0Eya1tlUqUkmeOw2AKk7Q=; b=X+7hiwMLRmpYdy/yoZIE4VA/Yp
+	E4ppUmtI2b+OwPIMooqPnbq99HD+8pr8VTNLyF3/AN3BpBaAVPabBbdD+f+NdN0y+XBSgREauaMj4
+	kqgHFznujYahpG16gjAR2gehJtvHOprLuQJ2t+CHJpBwno4G7qlOf0motWNuspWnRDaLS4NINUvtH
+	9RmKNu71qdFIxKktBackoTuWK+6WsfC/JDJjvNlJ0WJpOf5fDWZQjHx95CMucRSOE/Ipl0uxYypkd
+	dRM7PLw+eeFi19x4qthL9T8XlsMvJ0yXtUC1+APMlngCgVaSWo3CtIaF8GG6+x4MiFzxQ9N3hj3ZF
+	CH8Dafcw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjvi7-00000002ILU-3csi;
-	Sat, 02 Jan 2027 09:47:39 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xjvnW-00000002IX7-3Rnx;
+	Sat, 02 Jan 2027 09:53:14 +0000
+Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjvi5-00000002ILJ-38WM;
-	Sat, 02 Jan 2027 09:47:37 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E26F3601D5;
-	Sat,  2 Jan 2027 09:47:36 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798883256;
-	b=XFiMm0rrsMUVtdy8JHbO+qt7CTvMjfAEjYclf7s28opBPwcD+PDqChCzArByQbgK56x7
-	 u9nMzE0xFh1AveuhkM8ZTWKV0t6LqnIVciSQvt/ya3MCJevbYMRllSiwSkNRFVfbL7Qns
-	 Q43DfEE4DJQ7JdZOLKoh/ReECTJtvxK8ePAscxTq1SkTXurqVbsk/XzxqPy9wF4h55NDn
-	 fKrWhb/tBNwbu7G7o7rTYP3kr/T54MWVlqRuWOjueJ7S8g3eYYAb3jP2Hq8ax103CXGmK
-	 lWpSDbRKMiw9yMbrNf1dtODhkljOmAnJ8WYX/sYFn4FRpdvl54IGyPYa+npLjZfKbkQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798883256;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gIAtF6qmdWaPpw/S7JdqOqyDrUuJuGVoYR0YGeEVX8I=;
-	b=HpN+Fcm1/7dAMT1YoJwVOzSiaQHOM3RFlcLQBGp+Q9VoBZVySQou4rGzJ0Y8+4kTGlrv
-	 Cuf2MgsyPhGEfj9aAEz6fI+0lWqe5RTCxIzKwF/kzDnmWFLRqirG6aDF6EHC67Z9zHocX
-	 RnLPbvD2zOjeq4ENCBtijALT9wl+c8f1Dt+6G7URmZb70YOox9gRVjwRTdpQyUS0M8oyU
-	 9vcIVRVi8BL4yB0mCdZBUJhMh6UADTy8E+FPGF+Mo3pZXSdykBrUC/HlpkmGMozbje7bE
-	 I1Jj/gqZ8Y8b/0F5ciMvnf9Tlkegv1SWsmtkS1dkCcDiG52WzcclzDTLZ0hN2K+Q0iQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 17B961F000C4;
-	Sat,  2 Jan 2027 09:47:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798883256;
-	bh=gIAtF6qmdWaPpw/S7JdqOqyDrUuJuGVoYR0YGeEVX8I=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Jb010wwPETJAgweyGw41hG8m7CTGpio5zjwEc3sNVq5hlVNoq25ELtPiA6k3AxORE
-	 UCQcNVeO/TQmuj8WpeGVMB0pA+KbieAlQD9Ja6whNpp4rPi+UDJPsQUDovWbl3Qg4c
-	 +Vi/RBQ3sh1Z2CmAQnjiVPrMhyTVr7G4E4HuM0ocvK71sNaUQR+ehblsbNA7UrAoQG
-	 MMm3Xw8gauOfCJqt9H9husz6218K/bbodMlN787McD9TA2h5YHfoXf/Qz59+ls3XLZ
-	 dssGhwDS1xoE6iHCaH+fsQNaMcYx+CA1XWgenBiacmYM+jg8ttJyIxudm0iYGMc1RP
-	 hiaYNVBUtc1+w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9F7A059505;
-	Sat,  2 Jan 2027 09:47:35 +0000 (UTC)
-From: Liangchuan Mi via B4 Relay <devnull+dev.miliangchuan.cn@kernel.org>
-Date: Sat, 02 Jan 2027 17:47:32 +0800
-Subject: [PATCH] thermal/drivers/mediatek/lvts: Fix golden temp bit offset
- for MT7987
+	id 1xjvnU-00000002IWF-0C98
+	for linux-arm-kernel@lists.infradead.org;
+	Sat, 02 Jan 2027 09:53:13 +0000
+Received: by mail-wm1-x32a.google.com with SMTP id 5b1f17b1804b1-4bf3a271d7aso40587005e9.3
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 02 Jan 2027 01:53:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798883590; x=1799488390; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=5mQ4p/cSlp4SEUM0Qw+tEk0Eya1tlUqUkmeOw2AKk7Q=;
+        b=ga81/rBqOJc5DHKi5a9ZG05eZo3iwotIE69xCbVAVqgiNSeGtOeV2JyTU5rwikAIpZ
+         S75hBT8sb714PzNg/yLX1XY+VR6Xs9b68UK1HV0sao+LNs1yU0uK9DJOaGeX9dd5f4LT
+         U+VMsMhIGSFX5XnOfIfZvkPgOzpuKtt4O6oZdnpHMyrjiLAqSEpu8IzkqEZUuMHkMHLy
+         ZOO29SfhGg5ULeNsOGyuWifAEh7pocOOWtY8tH7lLji5MRGDEkiUaA72JNX3Au0kBR4+
+         PUVjtdQPLeEnp9g0EpfSJMl+4S1oPl3uXCeq+YjcSAA8wBLzRafQvJlUaMCjGop5ABY2
+         wSxA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798883590; x=1799488390;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=5mQ4p/cSlp4SEUM0Qw+tEk0Eya1tlUqUkmeOw2AKk7Q=;
+        b=GJnBYmeuSzywqUBGxnayj+Uhj3ZzbiU8M8LiIX8IJ/sEcOWgsbT478DSfzpjmmTh2R
+         6roituk1jRJuuYvUGhdV/MtduiR/fOpeI5CH++jLyazcMuokgJMyqkNCd19MYAKXF4qE
+         xr5Y7BdSuKtpoKHQowZN2XZFRN8wRY7G6ZVklQtBSJ2APNx2zKC2g8UzBuHRt1y/mFea
+         aD/UqlA72kpuvkboPHczw+fzQMmGealTsvKDsm0JpKNyPA/cApqB22rmBaHknfiIteww
+         jtT0ihn4mCHr/s1YZieYGF2WC6C9Pxhf+/HngF+csN1h0io5qXn9SDO071YYn5TOauYy
+         c3Bg==
+X-Gm-Message-State: AB4q+uEH1wC9iMWWfiqzJALD1iMSTeuM2HwJ6sy9/o9vck5GXCwInu1h
+	6N8koo4vRI3Vj6FdytMUNrBG1AJ2P90MKsLcaZwMhZLUALcrsiXe3brf
+X-Gm-Gg: AZFdTZdt2++B8IOVl5ZsSDzWbOf7R8qpXYT8RH2USldi155htgP3+fV3NJCyAR7Iqtf
+	sREoyvbQu5VzFFBXHqzpcr3Rvvj6qfEtkbI2FRpHlDE0FIhCJkS1+Zo/QKjAeqVAZo9gS5bEGDZ
+	76RHdM4c38xY8UH/iRgLc8+be6TrSpd5YVvRwSkY2U/b5rXO+vOABBeq83ZP6HXKoJ3b+YbdvNm
+	rlHFSnEyuM0cRoJ5LXRUpU5+p3LEZCO0GvMmlvb+EgloWxsiTHD1qlm8L8VM3qPrZB2BNC+jxIq
+	s7dQlfnn/hMW6fnGrx4PFW1kyBEKlOLfOWhKZG8o5Gbo0goinOuc01wlA9CRKN7m3D4fDmnnRQU
+	73+Wmd6pPOfQv5hm5jn4J2elXflh06bjWJwPyw3665O4G6X6gFLagoL9ydkp1DVp76yz29l/J5F
+	xQ9UMOfi25g5Y8mR6gb/dN2APK9jqB17StHk+mDRFqWMl4KTngGDp2wlnWvOJirveUN1aHfMqap
+	Ep/GOTJyIsGhLOA4dbucNq1ElNxOH44PkFW7QjIeygAG4DHvPafmVmTlWdG0yRyp/ChFh80Gxui
+	SUg7xyaSL5iHo8NESjIy4YU7690Ynf37uTDh4ZuEtYfxljytEmKyZvl1jMhl
+X-Received: by 2002:a05:600c:3111:b0:4bf:4458:fe7f with SMTP id 5b1f17b1804b1-4bf4459027dmr147348145e9.3.1798883589554;
+        Sat, 02 Jan 2027 01:53:09 -0800 (PST)
+Received: from [192.168.0.2] ([197.250.82.197])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm84163133f8f.58.2027.01.02.01.51.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 01:53:09 -0800 (PST)
+From: =?utf-8?q?Stefan_D=C3=B6singer?= <stefandoesinger@gmail.com>
+Subject: [PATCH v3 0/6] ZTE zx297520v3 USB support
+Date: Sat, 02 Jan 2027 12:51:26 +0300
+Message-Id: <20270102-zx29usb-v3-0-2faf7ef5fd8f@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-mt7987-golden-temp-v1-1-3ccb35602a3b@miliangchuan.cn>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/y2Oy27DIBBFf8Vi3YlgwHaxoqr/UWUxwDilCnZic
- BMpyr+HPFajI9175l5F5iVyFkNzFQv/xxznqYL6aIT/pWnPEENlgRJ7qSRCKr397GE/HwJPUDg
- dAVtGaRi71ihRi8eFx3h5Sn92L86r+2NfHqZ3YuHTWr+VV0w4ygx+TimWoQk0auoCW/K+c4pQW
- WsxGI1kNbuWesNStvqhSpwzPWcOzbau7KRWWK/ReqOttAgKDnFaL9/jGc7sNoG/xO52uwPbXdT
- G+gAAAA==
-X-Change-ID: 20270102-mt7987-golden-temp-25e204e26541
-To: "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Frank Wunderlich <frank-w@public-files.de>, 
- Daniel Golle <daniel@makrotopia.org>, Laura Nao <laura.nao@collabora.com>, 
- Liangchuan Mi <dev@miliangchuan.cn>
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/02Oyw7CIBREf6VhLQYuxT5W/odxAXi1GNsq0KZq+
+ u8iNepykjln5kk8Ooue1NmTOBytt30Xg1hlxDSqOyG1h5gJMNhwzgv6mKAavKZGqIopLSshcxL
+ bV4dHOyXTbr9kP+gzmvDGPw2HtyFOhKVGtPJITd+2NtRZh1OgaQY4J29FY33o3T19G3kilhvAv
+ jdGThnVLBcCZImS6+2pVfayjtbkGOHHAcCPg8hBrgsoi9wIlP/cPM8vNCJ6iRkBAAA=
+X-Change-ID: 20261117-zx29usb-c3a90ab59354
+To: =?utf-8?q?Stefan_D=C3=B6singer?= <stefandoesinger@gmail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+ Lee Jones <lee@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Agustin Santiago Isasmendi <isasmendi.agus@gmail.com>, 
+ Navid Ghahremani <ghahramani.navid@gmail.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, mfd@lists.linux.dev, linux-pm@vger.kernel.org, 
+ linux-phy@lists.infradead.org, linux-usb@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798883254; l=3602;
- i=dev@miliangchuan.cn; s=20270101; h=from:subject:message-id;
- bh=1Z1pOcOxryIuBp1wiYU19z+rW1aR8aTPqzy5xdZQPac=;
- b=pXi38WaeKFwwxnE+0GCLAPp63oSptcgvpCTL5wTD1BklJr2OnbCJC3G158uKgd2l3HYMzsGa8
- mQhrmoYYBmAAKchfNvSCosmzjlE7L3259V3V8HicNK/hKlvoJqHU0Y3
-X-Developer-Key: i=dev@miliangchuan.cn; a=ed25519;
- pk=+9Yjm0wuDRgNIPif15kZBhzWU2hx206ikhmnzqqKqYI=
-X-Endpoint-Received: by B4 Relay for dev@miliangchuan.cn/20270101 with
- auth_id=2073
-X-Original-From: Liangchuan Mi <dev@miliangchuan.cn>
-Content-Transfer-Encoding: 7bit
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5510;
+ i=stefandoesinger@gmail.com; h=from:subject:message-id;
+ bh=wR/FVaVxlxDH786yo8CJXTvR9zWjpozuFX7dATiNliQ=;
+ b=owEBiQJ2/ZANAwAIAT0TvMhUTxoiAcsmYgBrOMiwFgnnoJg4IRN9ahumCqJH+xy4EMiYgAvMj
+ U201szxrMeJAk8EAAEIADkWIQRDFvS2qgVbJ5UyXWw9E7zIVE8aIgUCazjIsBsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQPRO8yFRPGiJICBAAozGkMEcJP6hQqNFcuP3XDC26njE7NGs
+ HUHZGStpaDZmycz7FSqfaEf2naOSPZT2njT2fkk/EsznA1fJvankHK79WNx/zsYr+fhR9DFJHzM
+ CCBgafdlO2NXop82nkHBGqm7++/SjTJGb9teJpb9+fDFJUhTHZVlG+wVmFSSBEm4oO6ECmuGSYy
+ rYQtXIJWVBoChBt9jO8rEIIN0fOhYstuQjtPBR0ZR0UPKEew/oqwSATmh59qR8DYRNWSpG3klv0
+ Ydp3S3XdZcYOFiYs7Nf38rchZOts1I8+WNcEf85jvwwhIeKReSg82iuCMMCd/Ng7HAce7J4GAfV
+ 6K9SpHiZULpXzQ8IaasV87ezTbVoUlc4vcveChbpn994WsbufIBo2LycZB+i7sgU5eeNMJh/DYx
+ xEpA6jflYkd0Vp7Ir1EHavw730oLxJxdw9ztWbATkBPEj+TWIKSy7/RviR9TKsilXEJUjEm3gth
+ 2wazKg6l602QXyxlHpuaD8QSCYIQXXbArQIPFkPcO2mlUMygV7aI3VjwV+Nt4SNPQQLtUnnNbd4
+ bVx7skMHh5pOT15d8aEMT170/sm3DmmGDg8hEDoLLoVISKrGTVUrH7GDfWh66f8ifsFJpVvP3PV
+ jUyJ2ayo+1jvB65Ur6Ub226uiwTy7MYl2P3NDvH3LxhA2mz4UL1w=
+X-Developer-Key: i=stefandoesinger@gmail.com; a=openpgp;
+ fpr=4F9C2C8728019633893EBBB98CB81F9A72BBA155
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20270102_015312_174828_9D1A2255 
+X-CRM114-Status: GOOD (  29.20  )
+X-Spam-Score: 1.2 (+)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -117,92 +128,145 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: dev@miliangchuan.cn
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-25.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Liangchuan Mi <dev@miliangchuan.cn>
+Hi,
 
-The driver takes the golden temperature from the first 32-bit word of
-the factory calibration data. For MT7987 the bit offset is set to 32,
-which is past the end of that word, as it only has bits 0 to 31. C does
-not define what happens when a 32-bit value is shifted by 32 bits. I
-tested this on my MT7987B and got 0. The driver takes 0 to mean that the
-chip has no calibration data, so it uses the default values instead.
+This series expands the device tree and drivers for the zx297520v3 board
+enough to enable the DWC2 USB controller found on this board.
 
-I searched online and found that MediaTek's own 5.4 driver reads the
-golden temperature from bits 24 to 31. See the link below for the code.
-Set the offset to 24, the same as for MT7988.
+The individual patches contain a description of what they do and the 
+rationale for design decisions. Here is a quick overview:
 
-On this MT7987B router the first word is 0x3c000000, so the golden
-temperature value is 60. With an offset of 32, the driver prints "fake
-golden temp=50", which means that it uses the default value. In my tests
-at idle, the CPU reads about 4 degrees Celsius lower with 32 than with
-24, and the 2.5G PHY reads about 3 degrees lower.
+Patch 1: DT bindings for the node containing the necessary power controls
+Patch 2: The power domain driver
+Patch 3: A minimal USB PHY driver
+Patch 4: Add a specific .compatible for the board's dwc2 controller
+Patch 5, 6: Link it together in the DTS
 
-I tested the latest driver from the thermal tree together with Frank
-Wunderlich's patch for the missing MT7987 fields. It was built as a
-module and loaded on a 6.12 system. It was not tested on a full new
-kernel.
+Dependencies: The DTS patches (5, 6) depend on the DT binding patches
+(1, 4). The drivers (2, 3) are build time independent, but won't do much
+without the declarations in the DT.
 
-An AI coding assistant found the bug, drafted the fix and ran the tests.
-I reviewed the fix line by line. I wrote this commit message in Chinese.
-An AI assistant translated it into English, and I checked every line of
-the translation.
+The MAINTAINERS additions are going to cause issues though. Once the 
+patches have been reviewed I can either take them out or create an 
+immutable branch.
 
-Fixes: 78c24e67d6f8 ("thermal/drivers/mediatek/lvts_thermal: Add mt7987 support")
-Link: https://github.com/mediatek/mtk-openwrt-feeds/blob/01ca3d000fcf588d1ffd22778c64794080cfd26b/21.02/files/target/linux/mediatek/files-5.4/drivers/thermal/mediatek/soc_temp_lvts.c#L1673
-Signed-off-by: Liangchuan Mi <dev@miliangchuan.cn>
----
-This patch applies on top of Frank Wunderlich's v2:
-https://lore.kernel.org/r/20260312202433.39092-1-linux@fw-web.de
+The open questions:
 
-His patch adds the missing conversion callbacks and the number of
-calibration bytes. I tested his patch on my MT7987B router, and the
-driver does not crash. Without it, this change has no benefit on its
-own, and reading the temperature still crashes the kernel.
+1) How much documentation is appropriate in the binding .yaml?
 
-MediaTek's own 5.4 driver and the OpenWrt patch that adds MT7987 support
-to my 6.12 kernel both read the golden temperature starting from bit 24.
-Mainline has 32, so I believe that it should be 24.
+I want to document the identified registers *somewhere*, and since the 
+yaml lives in Documentation/ I put it there. I do understand though if 
+the Linux kernel doesn't want to be a backup SoC datasheet.
 
-The code that reads the golden temperature is shared by all chips that
-this driver supports. It has not changed in mainline since 6.12, and my
-test already used the latest driver. So I do not expect a different
-result on a newer kernel.
----
- drivers/thermal/mediatek/lvts_thermal.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+2) Power domain vs reset:
 
-diff --git a/drivers/thermal/mediatek/lvts_thermal.c b/drivers/thermal/mediatek/lvts_thermal.c
-index 5c5c63e65..75c9060a8 100644
---- a/drivers/thermal/mediatek/lvts_thermal.c
-+++ b/drivers/thermal/mediatek/lvts_thermal.c
-@@ -2101,7 +2101,7 @@ static const struct lvts_data mt7987_lvts_ap_data = {
- 	.num_init_cmd	= ARRAY_SIZE(mt7987_init_cmds),
- 	.temp_factor	= LVTS_COEFF_A_MT7987,
- 	.temp_offset	= LVTS_COEFF_B_MT7987,
--	.gt_calib_bit_offset = 32,
-+	.gt_calib_bit_offset = 24,
- 	.def_calibration = 19380,
- 	.num_cal_offsets = LVTS_NUM_CAL_OFFSETS_MT7988,
- 	.ops = &lvts_platform_ops_mt7988,
+The pm domain controller has a reset, isolation and power register for 
+each of the 5 (maybe more) devices it controls. My binding links them 
+together into #power-domain-cells.
+
+To start up the GSM controller, its driver will have to assert and 
+deassert the reset. The GSM controller (Derived from an Infineon 
+PMB8877) has a self-arming watchdog and after 2.5 ms it stops 
+responding. With the power domain it is somewhat awkward:
+
+devm_pm_runtime_set_active_enabled()
+pm_runtime_get_noresume()
+pm_runtime_put_sync_suspend()
+pm_runtime_resume_and_get()
+
+And hope nothing else is holding the device and that runtime PM is 
+actually compiled into the kernel.
+
+Life would be easier if I expose the GSM reset bits as #reset-cells. 
+Otoh, I'd prefer not to do that for USB, as USB already has 3 different 
+reset controls already and adding another is awkward. I could of course 
+also hide the USB reset and expose the GSM resets.
+
+For now I postponed the issue and don't add GSM related controls to the 
+bindings at all.
 
 ---
-base-commit: daf3a6de9acc6b1a219992d432a93eb5a74e0053
-change-id: 20270102-mt7987-golden-temp-25e204e26541
-prerequisite-message-id: <20260312202433.39092-1-linux@fw-web.de>
-prerequisite-patch-id: a32a28633d7ed7de4361993b7cf75d3e4f533a0a
+Changes in v3 (All Sashiko):
+- Drop the MFD device for now. It will be needed later when the reset
+driver for the Ethernet PHY is added.
+- Give the dwc2 node a specific .compatible in addition to the fallback
+one. No quirks are known at this point, so the driver will just use the
+fallback.
+- Unused dev member in the pmdomain driver removed
+- device_node_to_regmap instead of syscon_node_to_regmap in the phy
+driver
+- Enable the USB controller in board specific DTS files instead of
+globally. Sashiko suggested that, and after running into some more clues
+about what ZTE intended to do with the HSIC controller, I think that's a
+reasonable thing to do.
+
+Changes in v2:
+- Fixed issues pointed out by Sashiko
+- Removed the reset mfd child from the socsys MFD_CELLS list for now, 
+I'll add it when submitting the relevant consumers
+- Removed manual devlink to pmdomain consumers
+
+To: Stefan Dösinger <stefandoesinger@gmail.com>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Philipp Zabel <p.zabel@pengutronix.de>
+To: Lee Jones <lee@kernel.org>
+To: Ulf Hansson <ulfh@kernel.org>
+To: Vinod Koul <vkoul@kernel.org>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+To: Manivannan Sadhasivam <mani@kernel.org>
+To: Agustin Santiago Isasmendi <isasmendi.agus@gmail.com>
+To: Navid Ghahremani <ghahramani.navid@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: mfd@lists.linux.dev
+Cc: linux-pm@vger.kernel.org
+Cc: linux-phy@lists.infradead.org
+Cc: linux-usb@vger.kernel.org
+
+---
+Stefan Dösinger (6):
+      dt-bindings: soc: zte: Document zx297520v3 socsys controller
+      pmdomain: zte: Add a zx297520v3 power domain driver
+      phy: zte: Add a zx29 USB PHY driver.
+      dt-bindings: usb: dwc2: Add ZTE zx297520v3 usb
+      ARM: dts: zte: Declare nodes to enable the board's dwc2 controller
+      ARM: dts: zte: Declare the HSIC controller node
+
+ .../bindings/soc/zte/zte,zx297520v3-socsys.yaml    | 100 ++++++++
+ Documentation/devicetree/bindings/usb/dwc2.yaml    |   3 +
+ MAINTAINERS                                        |   4 +
+ arch/arm/boot/dts/zte/zx297520v3-dlink-dwr932m.dts |   4 +
+ arch/arm/boot/dts/zte/zx297520v3.dtsi              |  48 ++++
+ drivers/phy/Kconfig                                |  12 +
+ drivers/phy/Makefile                               |   1 +
+ drivers/phy/phy-zx29-usb.c                         | 183 ++++++++++++++
+ drivers/pmdomain/Kconfig                           |   1 +
+ drivers/pmdomain/Makefile                          |   1 +
+ drivers/pmdomain/zte/Kconfig                       |  17 ++
+ drivers/pmdomain/zte/Makefile                      |   2 +
+ drivers/pmdomain/zte/zx297520v3-pm-domain.c        | 269 +++++++++++++++++++++
+ include/dt-bindings/power/zte,zx297520v3-socsys.h  |  11 +
+ include/dt-bindings/reset/zte,zx297520v3-reset.h   |   2 +
+ 15 files changed, 658 insertions(+)
+---
+base-commit: aa03f4a2a38462d1f5efdf1b47f7b68b70388459
+change-id: 20261117-zx29usb-c3a90ab59354
 
 Best regards,
 --  
-Liangchuan Mi <dev@miliangchuan.cn>
-
+Stefan Dösinger <stefandoesinger@gmail.com>
 
 
