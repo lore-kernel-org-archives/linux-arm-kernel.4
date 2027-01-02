@@ -2,101 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC226606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 10:37:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23952606A683
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 10:37:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mEbt+lsM;
-	dkim=pass (2048-bit key, unprotected) header.d=astier.eu header.i=@astier.eu header.a=rsa-sha256 header.s=fm1 header.b=C5947nPV;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yxMDv18O
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I0BNUNV2;
+	dkim=pass (2048-bit key, unprotected) header.d=astier.eu header.i=@astier.eu header.a=rsa-sha256 header.s=fm1 header.b=gwFA2C35;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=dZy9v36v
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=l5PiqIYp0VFzjjwJCoWJqz4viCXSYyuH8/vfvDtsqU4=; b=mEbt+lsMvjurrZ8kSaHoYl2zOx
-	sKv2gu6le27cQheFB/6lQHKDzgDwmH0mTZtkFAGqhjzYyRqxysm7W1plNJXDaseA7r9GOqkFLfZ1l
-	aKcOWCpHEIOyQbKquS/CoEHBz6c2gWfmhEIVWAldRXgF2Q/5onxZEkVv7f2/iTVysXSus78QaU/dA
-	GKqI+7DJF6g9sFu4A43DZ3hI6pdpYrH99XXwIeX+UcqfxZ6+4pxpw/5NUYJoQF+taqISuX6IaE/tV
-	BN7UTbTja9i15mna7pK88u7Q7W8QlaLLn6wdCfBgu9WL//RTKmPFKJXWL5v1jRPuA4XSheEtNYgiK
-	LQbMiNbA==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=/Hfw6xruKVcvBFECZMqtc/e4Xg2P1RfvkX7fkiX1n4A=; b=I0BNUNV2YZyuIT
+	z1Cw3J+XcukMvBcHpicpbdbWbkQAhvD1XMWRXjvqNQ3L1SLoLkVgUJCx2YVKDs+HVnw2TdCjGuFJD
+	sequc1BI49bVK5BcGnWgfp3EnPKTX+bkvs+jJXvHfzL8PaYRwkTIcrq3IqW/RI5YUeb5ZeTjukiy4
+	/aL6vj4VIwVr8oFwqkcEmP0w+hPwOpehL7ptdUHPFjS1B0Wijl++r+UJXboptkVAv3uULsNDrzyEA
+	XJ75+pLKU/7WGlVSLfVC63OAketyxhhVl07sFaS9VPRHpMgYIFrbPNfFJqvCIZwkAskbhknaKXDrs
+	0liXHZ20JjmxepuMsHMQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjwTo-00000002PCK-2Cde;
-	Sat, 02 Jan 2027 10:36:56 +0000
-Received: from fhigh-a8-smtp.messagingengine.com ([103.168.172.159])
+	id 1xjwTp-00000002PCs-3iif;
+	Sat, 02 Jan 2027 10:36:57 +0000
+Received: from fout-a4-smtp.messagingengine.com ([103.168.172.147])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjwTl-00000002PBT-2mdc
+	id 1xjwTn-00000002PBq-0bZa
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 02 Jan 2027 10:36:55 +0000
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 7DAE114000E0
-	for <linux-arm-kernel@lists.infradead.org>; Sat,  2 Jan 2027 05:36:51 -0500 (EST)
+	Sat, 02 Jan 2027 10:36:56 +0000
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfout.phl.internal (Postfix) with ESMTP id D75EFEC02CE
+	for <linux-arm-kernel@lists.infradead.org>; Sat,  2 Jan 2027 05:36:53 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-06.internal (MEProxy); Sat, 02 Jan 2027 05:36:51 -0500
+  by phl-compute-05.internal (MEProxy); Sat, 02 Jan 2027 05:36:53 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=astier.eu; h=cc
 	:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to; s=fm1; t=1798886211; x=1798972611; bh=l5PiqIYp0VFzjjwJCoWJq
-	z4viCXSYyuH8/vfvDtsqU4=; b=C5947nPVh/AOXXKnFyDr5sTlUj4tb/fQrGsCx
-	9GO2SxPcv1uYaT0MIXjRM5Wr+oaSjxn0Jwxw/XoP1FktTn+4tTEjIs2JpXq9GMWt
-	jVCjkxbjkzUfJctksgH8LbKQLxrxaSzobY3NVSe6UUgXcFjKpHu5t7EsJMVozjr1
-	S+ofMVZo9tMTlo2Xlp+BbEo3oLSvetPVkda0IK0XiK9IzKRPHikoyvksSr9N7wJF
-	S6OYl1R3XJ5OVDlswEq7OAaRrwx33OTNW5fLq2qiBwM92dAqKsfXbR5pqoq5mAzn
-	HMIa2APC4lFayQ+GyUzPWD7JSMYYIXX2C3yBrMYSb6edXHXxg==
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm1; t=1798886213; x=
+	1798972613; bh=/Hfw6xruKVcvBFECZMqtc/e4Xg2P1RfvkX7fkiX1n4A=; b=g
+	wFA2C35ays1wD87WCwbt7PM2cVEqRfQl4h7vLEu1P01aWhBQiP0VydQhFdtyuJev
+	vX/W67t1pYHIBu6Cm+FtivhQYIxDnsHwyLU9detUEpFM0oqFeM2TRzhU26QKbUjN
+	QEtx71SX34yzMiJYkX277HESCEZwnACz0S/Bl/9f/Lr60YPJ98M7nlr4Izk6MnJK
+	3Hubtt2CSd9wB7sScweWhbXeQ1COmmNx9TzA/UjdbiZL4w+JTOfTHjrTkqNtbDL9
+	2V/YD5H2AnW+rLKANimPbGMCorayuz4HUpTjdEJ+9SzZhPSieNOH3GW78YY9HK7i
+	xEXVcKeoDPDGu8Hp3bqKg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798886211; x=1798972611; bh=l5PiqIYp0VFzjjwJCoWJqz4viCXSYyuH8/v
-	fvDtsqU4=; b=yxMDv18O7ZF7+ajFiSpE9Q7V3BQV4bW78Ad4ZKL8V5BP1uep6zb
-	sw3VzeNJIabcYBIbS/Oj/l2bqdXGODskY2wAWmdPWuEnCjTiQEptCf2j1v+7CxlM
-	Gp12zf5y79PR2H8ffszofT6KNHCX5xZYRHylQLjxZwKbk27zFpxh5SjnF1lEJ5Va
-	tqNQypijQ6ok+uaU2FrQzjlMWbtniqmYPdomrqwZ7eFBjfywUiYkIaLLjy8GBa6B
-	xxQ1i51OulgjEPQypR3wGG4iQLolqPixaF9xWEHr2OlQ+9PvbJkGol2JAxB8AAjd
-	uGh7fWCnQxDMjbG4NP9H+lzq+MTI2bW3uvw==
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1798886213; x=1798972613; bh=/
+	Hfw6xruKVcvBFECZMqtc/e4Xg2P1RfvkX7fkiX1n4A=; b=dZy9v36vtt9SENLIZ
+	TBHldyR2g73/k0asTdZOHHOlKRebRPiRyu0NwbGrOmdGJdH7jL/23ER7l1X38Jho
+	sMQgpSOrSwRda+gEyV+/3FdeqtjClDUCHMJ+SpadsKwwSfWOu+6+V6dpRTJl3azR
+	wh02pm30FLR425kq58lD+fwtzAPfq4zoCgeuLGgjarUhrv3X4DTEys7bAlUhL7ZE
+	HoTfDQKEjGxkjsKAAYsFUoEnCHT/IZxLYAK89mcT6toxXv6zEuv0nfJv0fA/BPeU
+	G5+BW7Kq8E3mvwrL1k4xTHCx4nXUdBlgHr5iRFoLw4GiByaW36c+KRsIKM5sv6/1
+	FQ9Sg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=astier.eu a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798886211; d=astier.eu;
+DKIM2-Signature: i=1; m=1; t=1798886213; d=astier.eu;
 	mf=PGFuaXNzZUBhc3RpZXIuZXU+;
 	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
-	s=fm1:rsa-sha256:XqI8LiLlG+cBPPqqCkJENg1jYZUHnaHL/+xuqj+RA99th0L
-	uxsuTLgPe8QVhBEO2Wx3QOoqmlNmtrRkWyJqrWwUsjj+eA/502/QWDVPiWxPRCb1
-	WKx0SNrDHfMJ+DPxs+1SzXoAYo2PWElJVWMoBnMlDB2mw+Bu8YRDLUZJiPBXWstG
-	WqdBaqr7iWk1lRsYz4E6EguZLYFp1xArzw5UWwdNV+WRVWeSOlSNqEVbK4A2Q9PP
-	e60GX8Fed0OPpPUsRAMw1ugfQYFPwQc7lrtNoT+YYEyVKwpM6vqkUA80Z1NK6c41
-	JaeNzJgu3MOxGc6R8umJ/YdxT6+QY5HIMgPOuYA==;
+	s=fm1:rsa-sha256:rO/nySR92OT78T4ACRJLTvC8wLs67xNR7fb1mIuAQUlAb7L
+	+qNvCO5WWq0FnKliTU6uY45g9YUHfQX7PmJZjJ7TfdEkOKncUgjCs2fovLRWQe6W
+	4mRYqftU60DODaaBghFWNIMhv0hl6J27rPLLXAJTVDqop7SRQKs5XsuabcidnjSs
+	pkRyp4FMgtWKrcfBcFASPvDzei211r/XyrwRnS7kM7y6Dv25LegwxyP2Rw53rAwo
+	JtnXSVkrOPAGjDbJcdiyHYt8WaUvEdAOF35vHB/QzwPOFK0xTiC5OBXXwn+D/Zpc
+	2YcdNUucWe1Zgm6/7rkiplE7HWj7tVlP+L/Sr1Q==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
+	action=mi-m=1; hc=11;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:jiNOkAQH5D07kpC+nDrxFbQCkUIdCCAmpyluTWnRpE4=:xvU/sLhI2vwvjzIt9TCxBQGAzq1axRXiAF/mKVi36Yc=;
-X-ME-Sender: <xms:QtM4a8d7ewFou0RVl31TMYObFaq-RaK_AvHMHGSSBAnbkMRQy-GlcQ>
-    <xme:QtM4a-oz3lHrTbpR6BfPLQ7YZ_PKiJZVnaK3qBe05o3rMWewGwn5HYXJQC4P3YBVX
-    rlOL0LellpJXbpB4ua1Zxl9Yq3Mk12yWv4WJCxPm1EdENTJgF15eK8>
-X-ME-Received: <xmr:QtM4a-NS_w5H7o6JaH3rb6-zQ7BtLaZP6olN_eijQnDyCDjghH5wyc0hGP4TmkN7m01r5439Ix-Btlmm5CXYPA>
-X-ME-Proxy-Cause: dmFkZTE5+dmw5Us461SWCm3hiSai4x+KBCD1GLSCIk3nwDXLuUtzI0yFAmc0T1mZ8BhEPe
-    jWkRjayFm1p8LF8n8E4X3LF3AIQ1MVj+Md96On1rRWQicQ28e2m7ydisgpUxkJ2lzN9/Hs
-    HkuIwwSDAm0steB1kOzvkKowQ2iMhU4hYjhkN0yz+3x3Ybf8Dt+6oFDeabWd/gXGASMbcm
-    wZJ2oW+BDqBpVi+YBU37yCky8E+LKkLnD7DaThwR9IQ3lMYEQ7u9YjxDCr5ZalAnVoZf+Y
-    zGwUFigZGrdRsDTIhzrEUnY4TDh6M71mOxAMddBadKiWoDwk1nAuj1GL4+pVl7WY5ZjySi
-    1Jjk7adVgwvBrX6BtYQTL4lke7VrTSIkVCLk4LDD/7wlXmBkhmJLo4HxndoFK7LIvN0U5+
-    bKH0PHWsxs7Q2vhFP9zN/3SWVCic88F6gMRX1Y9SyVKn7RY4+ca+AeysInjHW8WTpBbUQv
-    FMpQLQOg59/wrQRJQRSorxZgC8nnwxN5AW5Ac8jD9C7bRV7RddB0wSPWTZ1acORyBEu0xm
-    ZWzEkXWedHT060WIk9tZn28wd03P7kr10k/7J8WNaCyxewfPOOIZATvAeQy042VMhwRjaH
-    zmUYNWHFnwCyCJCAiPjGjkfmf3HLGPPW1S1r+ZmxVPX5a+Rx1Wo5m4cdxl1w
-X-ME-Proxy: <xmx:QtM4a5gjPoJdHBy2QQgKaNDV3A9J7_HEZd5reSdTKlvv-ims5H1Q1g>
-    <xmx:QtM4a5vwNVx0QRkCsrb92q6_Sn1PhrpzkGRxiP-pJrf1GvxjJeTKlA>
-    <xmx:QtM4a1i1eyLKcurVzWq2sLnQQunDpeHsHE48TfGKeMl0Li-5ntMDPw>
-    <xmx:QtM4a3Ye16wTGLztSa-Vnb9zTBTrYjD-cJON57jLTHVexYbdp-RTQQ>
-    <xmx:Q9M4awkpKoQPYzIwG7WMiXKSqaYH5vzfebsJu8dz2n_jBfC6_j_YgJPH>
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:2QSKjjZd+VrYFOjOpI64M5cIqLOCDfudsPaHbmjZelc=:fHxH4GrGME0nVbANTfpJKORm4ALxvZ2FH102Y5OsCIE=;
+X-ME-Sender: <xms:RdM4a4afWoCZliWsC9-c8RqlBjcZq9YxY8CHotPOcq45coE-nEeTCA>
+    <xme:RdM4awy5MOm6kyucqcrbzajlb5sDt8AnYiWS5YZELX2_O_QGXe_rQ6qXR57ZCPshn
+    ivw1LOSzuM0izJ8DhSpl0TRpM9Q1B4No_T4gU-ryRKv1xgFywJCAbc>
+X-ME-Received: <xmr:RdM4a8eigdEMKLDAMCtyIq1rFzDy0Pwc3g6F1NDmBybwZYP-qRBjykpDlv7p5wlJplXr7LkKTvw_eLvVnvZOUw>
+X-ME-Proxy-Cause: dmFkZTF9u2lbhuo5CwsYlMtkjK9t5VsRRKDR0XrhhaO/COcsOCKNXcoqazzxSrXIj8xwDr
+    wuoiic2C/mxHAsgEemspP2WevueFnMsaYOwXoH46w2xq7WdztsrnGONohscYIFJliRCuG3
+    XBoDJtwoKrpzBYt7FGGduv6tNqOdUbOP+jF2eYkZ3+dk2NeikdigSxg7w/nAOR5w7/9XVq
+    HrLWwWl22jghMx6gOIc3PUIzN9Ri4caXEk76jGXgt1EsnV7a9Db57K+YtqHLw+7XVCEcsz
+    6egfbNU8aJ3H4ugO7Og86bTKVnJoZ5Y4x3Zt3gx7Iaz1Y5m4m3kWKrd4phcXQU9arqphUp
+    LRq8Ebu1Vh/sSnewa9Be7sly6iw1kFL4E2Cq/5Hcyxp5x7nszzXgMEOWjtTBIUDP99gqA2
+    vZAdm16lgZp+DdeeksSJ2mpV4VkMj3ZVFZ9NkAQhUqw1/+i6H7MjdRcrAav9oy2CSyQe4/
+    sEHbmIfYAEoF5jilgYkb7kzy2zrjOqGgMXxYkp9weP3xgqdv9ig0VX4l9m5m6+UB0p0jdw
+    QiXWm/bVMSEu8h7WhBomaJdHj3xh2uD4vi4F9eG+/Ta3ATOQqarFvqKQgCMoY8ZYyYLbsW
+    GPSGH3/6gE7wEyiSzbgyorZWH8Zn+J/xTkO+AFBYKHTzpJVtRZL0poAA5QAw
+X-ME-Proxy: <xmx:RdM4a97aX9eZ7N_ajxoAv5fVSYw-C5fjG2uCRMJc7QzQnzkT6vSn_g>
+    <xmx:RdM4a5IqlH1d36UMo_y7AqUU8eZnS6OSV8-SwQKDXZzS_Q3_HOzXWg>
+    <xmx:RdM4a9yPO2hBFDDyFphmrxi_mOZnuqyEWHMFamvvvFSb2zcvCSNZww>
+    <xmx:RdM4a5K7UEL8ybABPQiyc2BKqPs11PixCrB6X2bZ-HKqautyg8jOCQ>
+    <xmx:RdM4axZA1XhZaQ88D_GOP2TSteufddz0W8ZvOZTCxatXJ_Zq_ry46wNf>
 Feedback-ID: iccec46d4:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
- 2 Jan 2027 05:36:49 -0500 (EST)
+ 2 Jan 2027 05:36:52 -0500 (EST)
 From: Anisse Astier <anisse@astier.eu>
 To: Sven Peter <sven@kernel.org>,
 	Janne Grunau <j@jannau.net>,
@@ -106,17 +107,20 @@ To: Sven Peter <sven@kernel.org>,
 Cc: asahi@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
 	linux-bluetooth@vger.kernel.org,
-	Anisse Astier <anisse@astier.eu>
-Subject: [PATCH 0/2] Bluetooth: hci_bcm4377: suspend and resume fixes
-Date: Sat,  2 Jan 2027 11:36:41 +0100
-Message-ID: <20270102103644.350119-1-anisse@astier.eu>
+	Anisse Astier <anisse@astier.eu>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Subject: [PATCH v2 1/2] Bluetooth: hci_bcm4377: fix completion ordering issue
+Date: Sat,  2 Jan 2027 11:36:42 +0100
+Message-ID: <20270102103644.350119-2-anisse@astier.eu>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20270102103644.350119-1-anisse@astier.eu>
+References: <20270102103644.350119-1-anisse@astier.eu>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270102_023653_909759_3DD068E7 
-X-CRM114-Status: GOOD (  10.52  )
+X-CRM114-CacheID: sfid-20270102_023655_254247_E00E24EF 
+X-CRM114-Status: GOOD (  14.26  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -128,38 +132,50 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The series fixes an issue with resume for my bcm4378; the bug is easier
-to reproduce with powersave or powersupersave ASPM policy, but should be
-reachable in default policy too.
+Update fields before waking any potential thread that will read them,
+and could (very unlikely) read a stale value.
 
-I'm hesitant to add Fixes: because this substantially changes the
-suspend/resume implementation and I'm not sure I'd want it to be picked
-in stable release too soon.
+This ordering issue was found through review of the surrounding code; I
+did not trigger it in practice.
 
-I don't have all the hardware this driver supports, so collecting
-tested-by here is particularly valuable.
+Looking a bit more at the history of the code, it evolved before
+submission, and initially the cached values were only for the interrupt
+handler, so ordering had no impact. Then they were also used elsewhere
+in the code to prevent costly MMIO reads, and that introduced a
+potential race.
 
-First patch in the series was sent earlier, and a reviewed-by has since
-been picked-up.
+Fixes: 8a06127602de ("Bluetooth: hci_bcm4377: Add new driver for BCM4377 PCIe boards")
+Signed-off-by: Anisse Astier <anisse@astier.eu>
+Reviewed-by: Sven Peter <sven@kernel.org>
+---
+Changes since v1:
+ - picked up reviewed-by
 
-Regards,
+ drivers/bluetooth/hci_bcm4377.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Anisse
-
-Anisse Astier (2):
-  Bluetooth: hci_bcm4377: fix completion ordering issue
-  Bluetooth: hci_bcm4377: add ack mechanism for sleeping
-
- drivers/bluetooth/hci_bcm4377.c | 70 ++++++++++++++++++++++++++-------
- 1 file changed, 56 insertions(+), 14 deletions(-)
-
+diff --git a/drivers/bluetooth/hci_bcm4377.c b/drivers/bluetooth/hci_bcm4377.c
+index ab5a593ec0ad..6a7d117cf23e 100644
+--- a/drivers/bluetooth/hci_bcm4377.c
++++ b/drivers/bluetooth/hci_bcm4377.c
+@@ -849,9 +849,9 @@ static irqreturn_t bcm4377_irq(int irq, void *data)
+ 			"bootstage = %d -> %d, rti state = %d -> %d\n",
+ 			bcm4377->bootstage, bootstage, bcm4377->rti_status,
+ 			rti_status);
+-		complete(&bcm4377->event);
+ 		bcm4377->bootstage = bootstage;
+ 		bcm4377->rti_status = rti_status;
++		complete(&bcm4377->event);
+ 	}
+ 
+ 	if (rti_status > 2)
 -- 
 2.98.0
 
