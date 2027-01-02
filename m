@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 110B3606A687
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 10:01:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CEDB606A684
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 10:01:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wN2yeKrC;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGt3UNek
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ajBgShVl;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hpUCWbZ9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,53 +14,53 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=WuoCk4KgMRoIdLBLEyevRXNTuvDtGhf/8qrvaKf3GZ8=; b=wN2yeKrCpSbqzYAsSyaE+prYYh
-	lKk6acwpRNGlPfazjcOVNz22tXWN1Ct/Jh/BNQOHNDBkG+HF5Uo0BRxPcSg/31wW7umYHXG7/MJ+3
-	nQE2ZLRFJJZnGHQNKf27YHDU3mQXLfb7NdavGm7ZR4G0d5OO4rT1Q5T7G0bxOdq7vU5Nl7bpWytJg
-	E7Pt3H05sIOh2pppDrLPpEXb/ljyksIRtdcPJx1gYWXDBVhpqUpIJSiWUVV2N7wzJpNeWvoPsh4j0
-	rkCnYwioDDlTBmsKaiFr3xLVNHL1nycFN9PSKj4E/fvyXnQiZExGpsHbD581MzeeZMU/z1ZOtMQ8r
-	pn6rXOaw==;
+	bh=Xa3yaVvccNtC0c2FLHpCCPHlYT57pwyXCVgugCOBlVo=; b=ajBgShVly+HW7a6lK/tF1uxxa1
+	t68TfIgFYvJmHs9MDW+1Rtg9Q1RnfO5fMURkZuMAupVNY6mIRqeXPaJ/PNS3VyAC9pYzzpetju560
+	BNN47EmDUiAWtFr4HCvAdHbnKWCx72RpfC3Ddno4qvrl7X5dxHsrT0Gq+furBzhda9FiWGnOS5A8e
+	N99B1uDXcm63vJhxjIKDqEESetmJA+oeLy1IP+8h3I8cptTEI+X/vPpxVqXZy63lIbOY/SLXejkxp
+	YKLOWOWR4vUYMvrt896E0VPyvG27OnOHlo64A0vXGeHoyh26TMeIvVSAIT5r8aZSjI4cOFaFXUu4h
+	Im6K09bQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjvv8-00000002KDd-3poF;
-	Sat, 02 Jan 2027 10:01:07 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xjvvP-00000002KMp-1Dc2;
+	Sat, 02 Jan 2027 10:01:23 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjvv4-00000002KCO-2kPB;
-	Sat, 02 Jan 2027 10:01:02 +0000
+	id 1xjvvN-00000002KKx-36as;
+	Sat, 02 Jan 2027 10:01:21 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0F56960E6D;
-	Sat,  2 Jan 2027 10:01:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1AA41F000CA;
-	Sat,  2 Jan 2027 10:01:00 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 0C11660E71;
+	Sat,  2 Jan 2027 10:01:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A85B1F000C4;
+	Sat,  2 Jan 2027 10:01:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798884061;
-	bh=WuoCk4KgMRoIdLBLEyevRXNTuvDtGhf/8qrvaKf3GZ8=;
+	s=k20260515; t=1798884080;
+	bh=Xa3yaVvccNtC0c2FLHpCCPHlYT57pwyXCVgugCOBlVo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EGt3UNekAyC1sjQIJ0yXOnxyNye3G6QQvPnctoMgE6cZRmqnw7PEH6pVfSufJ59Ag
-	 bt0iKAOXeEKDk8dUBeRgt332AiYyb4YSDXS79+NkjB8BJ4K0nCsl6rsz9qnP9pAutL
-	 e+v2+lO+S0o4qzJnihnJl5XS/QLWeJuFfJK4jMb1m/r8k4pJL1ugNqoiNb6trqD7nP
-	 KN+cuSofOzbvxmrslUgYlaqN/Bz/WCKgqpANOTFY04kphEb1waorczC0+wSelUmw+0
-	 //yoB/LiUl3M4m61eZCSFOGgQohcypbHFs3CIxaGf7Ofpg/+NgN8nGwwmZydeMkBxP
-	 WvmE3IvuZHMKw==
-Date: Sat, 2 Jan 2027 11:00:57 +0100
+	b=hpUCWbZ9er3HSQdBlCUqPrYgnxhk8eqepJ3rZSLrTkXDpEL9i46tDngstLY5BEC61
+	 LzVqlLRAUg8D9htZ1bzfsG2dBwUOZC1TFcvSKIxXJ/zlf7Cc/w0yyQcwdfzTe/V3Zn
+	 tTxlz9/yX+UBDN0fBB5lFg7LEuo/FSfpsnK45fc+kDY6JNtyCJR1Q8Za6NvgQ1xJD7
+	 wW+oW0bj7Yg7FbszCB9IOa/7nmWMvV7bSy8cUXDcDeBYzyO/lz92jwz3fMxOPr61iR
+	 7e0UTMvK+tuxDiYReM/cM+YnhXiyLtbRkoTRzk2pkMRTyJbw58LX3n7o48UV71wPXO
+	 4OJGsqr3laZ/w==
+Date: Sat, 2 Jan 2027 11:01:17 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Rob Herring <robh@kernel.org>, Sean Wang <sean.wang@mediatek.com>, 
-	linux-arm-kernel@lists.infradead.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	linux-mediatek@lists.infradead.org, Conor Dooley <conor+dt@kernel.org>
-Subject: Re: [PATCH 03/10] dt-bindings: arm: mediatek: Add Volla Phone and
- Phone X
-Message-ID: <20270102-orthodox-pronghorn-of-honeydew-add6fe@quoll>
+Cc: linux-serial@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Rob Herring <robh@kernel.org>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, linux-kernel@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
+	linux-mediatek@lists.infradead.org, Jiri Slaby <jirislaby@kernel.org>, 
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	Matthias Brugger <matthias.bgg@gmail.com>
+Subject: Re: [PATCH 05/10] dt-bindings: serial: mediatek: Add MT6763 UART
+Message-ID: <20270102-neon-adamant-boobook-19d39c@quoll>
 References: <20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi>
- <20261231-mt6763-initial-v1-3-5511d03af302@erikinkinen.fi>
+ <20261231-mt6763-initial-v1-5-5511d03af302@erikinkinen.fi>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261231-mt6763-initial-v1-3-5511d03af302@erikinkinen.fi>
+In-Reply-To: <20261231-mt6763-initial-v1-5-5511d03af302@erikinkinen.fi>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,17 +80,14 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Fri, 01 Jan 2027 01:45:55 +0200, Erik Inkinen wrote:
-> The Volla Phone and the Gigaset GS290 share one ODM design. The Volla
-> Phone X and the Gigaset GX290 share another.
-> 
-> List each Volla model first, followed by its Gigaset counterpart. Use
-> the MT6763 compatible for the MT6763V on both boards.
+On Fri, 01 Jan 2027 01:45:57 +0200, Erik Inkinen wrote:
+> Document the MT6763 UART with the MT6577 fallback so the existing 8250
+> driver can handle its baud rate generator and register layout.
 > 
 > Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
 > ---
->  Documentation/devicetree/bindings/arm/mediatek.yaml | 8 ++++++++
->  1 file changed, 8 insertions(+)
+>  Documentation/devicetree/bindings/serial/mediatek,uart.yaml | 1 +
+>  1 file changed, 1 insertion(+)
 > 
 
 Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
