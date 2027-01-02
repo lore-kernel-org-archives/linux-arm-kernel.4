@@ -2,162 +2,141 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FD0D606A683
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 07:19:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0C1B606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 08:16:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dUWepZ0P;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=j9Jzm6MO;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gOVcQbcM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rkk8TKNj;
+	dkim=pass (2048-bit key, unprotected) header.d=eastwillow.dev header.i=@eastwillow.dev header.a=rsa-sha256 header.s=fm2 header.b=MSIztdfK;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=nWl5Xmng
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=DP7GLdcGykmrg4m4TCDl+isysyxJ/xIR31h0qMacUHY=; b=dUWepZ0PMPWrU+
-	Qh3YgKfD95O2rIIz5rXso5j1lgiBdSKBuPJ28e6aPxZLuXekvgbklzJ0LlaabBYxuOD9rHYp7XQlP
-	RHGi1J0Q7BRAGkiJ2bGWDYXGEkYyfZiMdkJbwRUj626Kw8O2iHd8PgVm+xSqtWxDvOVaf6PF6ijsn
-	sydFkI09sshdJkP22OvVSf9OSQknWzlyOWcfn8lwNUQLe9gFWX/V9OlpT0Z5PELQFfyWrYNfk2mJ+
-	OfCtzCy4YIZeOOijAprb+j0cNXV6AQP5MM8t8RgCMNW2h1zAbJ1+XrSpYHi0WJGYUWEeR0Tb2GbtM
-	1Pc2ewbMClsQX+AVF6rg==;
+	List-Owner; bh=FakBrtLuyP9AqTrc038x17t2jcqBLhA5TJqjVAv8MSo=; b=rkk8TKNj/c66U2
+	wbiFK9Zp3W4suIPCEAT1n8F/CtOeTIOQdeZ57qh6W4P/R1Fnx6mQjqWsR7EqH0zQcL79pVbaY/6TL
+	/+aktXSmX42AdBYVwBIN5oF+97/yufSy8TR3abBMaPu9sx/RrGf5LjB9ShsUiEmlvd8O4fsWd2DSf
+	Kad5+DwJrxFYDoSxPKP7sgPys7OfkgACpfAkjQK25fAZ9Uem6DWwr4Ms2/JmgwO1JGfCPb4UoRNy/
+	yENu6d59qka/iu+uBlSwxgXRChhZJWMSq0J0gbRtrg1Ox0SO5irbgLE/MSZbCed4DgVQH/CX9phhm
+	nBcaxfXZgzy3CDmIkO6Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjtOP-00000002Ct8-0WqP;
-	Sat, 02 Jan 2027 07:19:09 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xjuHI-00000002F7f-3Wqr;
+	Sat, 02 Jan 2027 08:15:52 +0000
+Received: from flow-a2-smtp.messagingengine.com ([103.168.172.137])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjtOM-00000002CqB-1NGW
+	id 1xjuHF-00000002F6z-2DwL
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 02 Jan 2027 07:19:07 +0000
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 7026lmCK2111757
-	for <linux-arm-kernel@lists.infradead.org>; Sat, 2 Jan 2027 07:19:05 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	DP7GLdcGykmrg4m4TCDl+isysyxJ/xIR31h0qMacUHY=; b=j9Jzm6MOV9nONeMp
-	3H3cp0akeELOj4omT2XfIZs/FNC6YATbEAz7y0D2OppAXOiDGCsvDyA45Uj4a+Cs
-	IxSf2mc3CAVlfPxKWFuTIm3V6o/FqB60qD/wMZLCfgDTSDhcf0srQXPqASg0XYnW
-	tsNxZXImkJQq3LzUCPkTAaBWS9TTgzq5vQTQarCJfPF0xd3kMHPjAhqHyCLQTTIN
-	e7oA1h9ngJxm52TUkF6f5eSEgjqDsLzXfFzbEh7zO0LR8YnUaa8Ey3GuvnO4c4aj
-	uzPqGIZU/313NM+HhkkVAPQcS24xLc4TMeNOF+7y1QXPoyPtCDGYYpWJkJOGzaBH
-	Zooobg==
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jxr870cug-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Sat, 02 Jan 2027 07:19:05 +0000 (GMT)
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8f250928625so9135749b3a.0
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 01 Jan 2027 23:19:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798874344; x=1799479144; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DP7GLdcGykmrg4m4TCDl+isysyxJ/xIR31h0qMacUHY=;
-        b=gOVcQbcMr1naFlBUwCUEllS/BgqY0fgPXslp0x/Ye1w3QG2POUkTM7hzSenHITsJ44
-         7ffuWownXJT0EadFF6PIdTT1IYVEAxLk6CChUBeICkepwMxxYtSQZ3y+NZ73fcdU5Oow
-         N40GR5kaSiSQK4PeBYBaRzCnaRw8JciVnkSdY+KtAOuNeddf/oM4X8BF9ivt3TVsK2QY
-         byE8CXk3WEmVKiq6pQjF5sTVNTnaTJdtddBwet4xTS8Uq7jBNU/+8URh9rWsCXA5rJwM
-         h6+ImmWeBKEIFUNXM9TZ3JmFHaXNEAsVuj7ugGgmZl8wqo/krDk8o1Asb2LKn2B81Ksi
-         +5+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798874344; x=1799479144;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DP7GLdcGykmrg4m4TCDl+isysyxJ/xIR31h0qMacUHY=;
-        b=KdYP30qmC+UxPntQ5tHXFsKvgi+11OjVuhyRru5xBnmvGLUJChze0aXGrfHLqBo0SH
-         VUkuLOfxJwJsygpvhFK8c6vU9lflgWu5BaC7Hq9d2v2RcwAl95ORq2QlSJB8klaqiLrp
-         Y4U4tsi1ETk/Q10ecirAtbgTAopsl8voR6Qthk9DTWUyJcmYlGFpp43e7vlBRWjKhOvn
-         Z0Hd21a0i6vbJRuMJo1fW+/03eBdD8Eu1tk9ut3eyOvlQdd0v+o2exzpAX8+CCW+rwB2
-         E1pDzRVnPyTwNvAZ/BT10h0umlcILPGPPDIvxDqkgSjqxfK6sQntAh4bNTuco6SBOZ9A
-         zKgg==
-X-Forwarded-Encrypted: i=1; AL+hErFlFlmwHw70cB8cA5ZVEnqMRLJoa/di6sA+5F4nsj9lsLOAqIGR2qHYPI1Z7xceZugnQmBTjVwMuQGQfFVnjbtq@lists.infradead.org
-X-Gm-Message-State: AB4q+uETPergzIDCxN6FtT1UpTYRVtiUSlX5/RltlknjWOXV5nrLLyTJ
-	1B2xoYX9Vshq9340URmZEQJxvUOEfeFHpRGLWQF3NTKH9IBCJgCO9NVD00YM7SQIFXX8oCKKC4H
-	EvkEo4phRqMcGzc2GXgp1AIXYnSjW4boo5ReINuA2UQjn8lXDlC2Xma5cVFYRMy1HbaFyZfKiEI
-	Sh
-X-Gm-Gg: AZFdTZevxVRGMSoBNrkxepda8eK99Mh4ODfOGx7qck0rSWm/G6Mk8m1TNUDSM2a96eQ
-	IPGOzh5KLKA7otFX5d23jb76JxOIUwgjot+mDsevHUwhtK6QACVz55vQB4PVlmLBXYrzIBdbqy9
-	5H+obHT9vfcwJr16aK+YMinLxe0PobY0QNWn9Ad8s2R4vqM4Eq8J2EzJ4JdsgDKRk7x2GfV7cNy
-	4pDWI/XOwRT1k2ITHt9Zj2UZr6x7AD/s1kZTfAj+YMBqwT04vaGsUKN+oVqvzgS8t6jDywDxf6w
-	BcwVwnKNh54c3I/MjoABcQOcAGqMXiNl9e8/IFKCvziwxEqJk2pm8t7mfkt//nI1+haQ23svadu
-	CdkgRDtN1IsOcqg/NfUWnnfDjW1hwVQIclm4oszzcdwFeh1aqEN6IXjEB7UcgX0jgrhqiIpkkZM
-	Kvt7Sz8JHHfiLHPuTRog==
-X-Received: by 2002:a05:6a00:3392:b0:8e7:3a0:a7ff with SMTP id d2e1a72fcca58-8f274e00e67mr27383545b3a.35.1798874344180;
-        Fri, 01 Jan 2027 23:19:04 -0800 (PST)
-X-Received: by 2002:a05:6a00:3392:b0:8e7:3a0:a7ff with SMTP id d2e1a72fcca58-8f274e00e67mr27383506b3a.35.1798874343209;
-        Fri, 01 Jan 2027 23:19:03 -0800 (PST)
-Received: from hu-ffaruque-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628fc32sm29602822b3a.49.2027.01.01.23.18.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 23:19:02 -0800 (PST)
-From: Faruque Ansari <faruque.ansari@oss.qualcomm.com>
-Date: Sat, 02 Jan 2027 12:47:46 +0530
-Subject: [PATCH v18 6/6] Documentation: Add sysfs documentation for PSCRR
+	Sat, 02 Jan 2027 08:15:51 +0000
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailflow.phl.internal (Postfix) with ESMTP id 8B0A913806DF
+	for <linux-arm-kernel@lists.infradead.org>; Sat,  2 Jan 2027 03:15:45 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-04.internal (MEProxy); Sat, 02 Jan 2027 03:15:45 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eastwillow.dev;
+	 h=cc:cc:content-transfer-encoding:content-type:content-type
+	:date:date:from:from:in-reply-to:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=fm2;
+	 t=1798877744; x=1798881344; bh=FakBrtLuyP9AqTrc038x17t2jcqBLhA5
+	TJqjVAv8MSo=; b=MSIztdfKm8I3OIzMnC8DgdoUNVzL+evj6KX4T8i03zUXB1pD
+	N2NSt2s7umaZgSJZcD/yK7iz9AyW986IEyOgHzFCox6yiHI9WQGmjNRX8wg/pW7y
+	bIRauYxWZlCeFhAsh/FvvCHUp+QJoOqelgLu2h+/Mt9UlzZ+lZmdwgNYgXSd6BTe
+	1HfUW6GxupxXoJVkvWmKyQ4vSloEV795J+GMAQV3jsWyL4ecb035fm5W/zSZMXpX
+	bz+3z0xYPabWpYn43JR8zx8/qi5uY2yGx4/Lw7j7YwtsyNiACxrsE2Ifrun18Zp+
+	enBne03J8h2dMYjteXzgIrJ50H62OPsiTa7vRw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798877744; x=
+	1798881344; bh=FakBrtLuyP9AqTrc038x17t2jcqBLhA5TJqjVAv8MSo=; b=n
+	Wl5XmngtqWDBe7TP1f22f8nu+aqesdt63qDIUosy+yfBs2hfL/+CT3XTg/Wx67ft
+	Lw042pRoBy/7EUGfaemUvYaINGOxQoDzNazdQ0Tt3NXowFb5SY1uA531LratlBko
+	f87AtATMsuQM9zbNlISX6BKe0CM6nZDt0kMKOTVB+13CraHaVZ/NvmhSRHIwUHcm
+	XF4WujvZIRKrDsGdRyPWkDPQVjZU7Vt9+UDVLDj/O6FK/cuMDZm00bGfEf0Cng44
+	w/k+Jo+qz/DwUotk6quORNPIXIfS5U4FMS1I+3tRLxDRpUEHrqQO6kh0yOO/7+ua
+	M596HjugyCJis3zR0zYMQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=eastwillow.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798877744; d=eastwillow.dev;
+	mf=PHl1dGlAZWFzdHdpbGxvdy5kZXY+;
+	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
+	s=fm2:rsa-sha256:Oepu1Vi7o5u1W7wxGCGOOnEzYPZtJAZcoUspSinGqYTQYro
+	VX9tgZU6hq+8CLTwmwbeFi3ncsY8XS05Sf3vqt57KU6M8wUuZGBTNsGxb5LzdXgz
+	cnUM0x5p+z1PB5mwSjvxFQfJnHio8mu1wNpH7fCN+NJy4godsacx/CVWwfWvITtd
+	8z7wsAr0mcasidEx25Vn93yBoJUvGJDE9siyzqofQpQDNhd05/iHR9sX/yTAOkXZ
+	rjpzduTjqAABBVcgNokVieVOAd9xrLP1dAuLUOUX2IBvXyLpXuBVZu1MCEmtfAqJ
+	hlsXi/kGzATVkSSW+hdznCZSmAFkg1ifeJPZgBQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:+UKliWWW5y8S/voC3q3EwnNQcB3NXURYtsvhkbi4QQE=:FakBrtLuyP9AqTrc038x17t2jcqBLhA5TJqjVAv8MSo=;
+X-ME-Sender: <xms:LbI4a2Y1fSy2FWVru7QPNex5CnPs-hYZcw8cGjJqhjyGga-FxaMPJw>
+    <xme:LbI4a-RToh85RQtvFNbrYP-rnul_O7FQQDIDD2Z-hz3QXeK71UwnVxFWOiO68jTjb
+    nWuucuBYFEcSCf5vzT2iGggu9y-jBz3dGTlt3NCj2z55MZwXris9zw>
+X-ME-Received: <xmr:LbI4a-ig2LXEcbcBb60uGNeAOfISXL6wspMRJvdhe9br6DBJ4la0RmJNfmDXY1bjifwQpZVCncfw3ZwoGnadUaynZATdchlPC08k2JE>
+X-ME-Proxy-Cause: dmFkZTGeGA6LtAseNRowAzeHO0ul6hXzjKA/BdJMYqNkmwnX+3DnOlmXwIrjwH9MeJuxQV
+    aUztf2iaPCSsNEgGCImpkHx2Wf90vpClLnIoMBhWfwi+/byScX2pTvE3mXgB3wtDgsR1Qr
+    TkoyDRK+b0fBDXLdRwL1zbJ3jhi9UERpTOXQNpFbYq9I6P7NHLssOZM3rsYRqgRAW+7wRJ
+    yvqhya81S8V8cdWU7fQ422034vIWsVHY6rJYHx41kV3dQ0dOfxZu9st+CGLlMAC7RvlTd0
+    pV6kWRWiY5ChXlBOlK3vV7ngUKba9EsszuoEUvmsQ9mdZ5ztFG+9pR09Eetx1qUv8xOrEG
+    nM4w57CInziKxwhXqi24oMdoAkIH62zwrw8L/qdo8iCQwkVbcFUItLvvx+H6Di5jUaC01u
+    YXXl1vh1wfch7uwMj/kg45/87CTxBVzR0IQiFdmGseqNKNkre7zlQL2qp17J9tAnTRQLuh
+    nlIAlYBH3g5ZklXXuUoFEaA/5cd5Y5qbc4DTwbjobKeGEGF31SXGo8PG3RanzmIQmlzmuB
+    X0cpNMOR+2HLimXT9gt9f6GkXDGCIBayE397brIpgXLFPg+y57aSeYpVA4ssp/G3VN6rQT
+    avK2Fn27Mtw0vmbmPWeAiutBtZWewss57uxs89l0mD1Ze07pW4EwCdaWGP4Q
+X-ME-Proxy: <xmx:LbI4a6vCT6AbsvxAbw-5rDKdo9KFTZEbRqOi0lijMl7ZNeD5OfS2NA>
+    <xmx:LbI4awzex0ZK8yCFCqAcJA3ACcCXjGfaPEmlaKdO09qBju2C6dqAGg>
+    <xmx:LbI4a4Oa0p0qTuK1TM5kXSUsHPvyf5StbJsQsX7CvMq3lurVA8tW7w>
+    <xmx:LbI4a627_rxMwWYpc8B_UgHEgVfujGr4PGSpERnQVwJG43CZK4ZkAA>
+    <xmx:MLI4a2-Ss-rnU-rGs1h3B7aQ3PLiEBKWjS62QNL8X5hRbHqhoWpWLPIq>
+Feedback-ID: i2ab64a9a:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
+ 2 Jan 2027 03:15:35 -0500 (EST)
+From: Yu-Ti Kuo <yuti@eastwillow.dev>
+To: Alexey Charkov <alchark@flipper.net>
+Cc: Sandy Huang <hjc@rock-chips.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Andy Yan <andyshrk@163.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Damon Ding <damon.ding@rock-chips.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Robert Foss <rfoss@kernel.org>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	Algea Cao <algea.cao@rock-chips.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] drm/bridge: dw-hdmi-qp: Restrict register reads to readable registers
+Date: Sat,  2 Jan 2027 16:14:47 +0800
+Message-ID: <20270102081447.1085469-1-yuti@eastwillow.dev>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261222-dw-hdmi-qp-readable-v1-1-4dd8e015201d@flipper.net>
+References: <20261222-dw-hdmi-qp-readable-v1-1-4dd8e015201d@flipper.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20270102-pscrr-framework-v18-6-51cecce4faf5@oss.qualcomm.com>
-References: <20270102-pscrr-framework-v18-0-51cecce4faf5@oss.qualcomm.com>
-In-Reply-To: <20270102-pscrr-framework-v18-0-51cecce4faf5@oss.qualcomm.com>
-To: Sebastian Reichel <sre@kernel.org>, Benson Leung <bleung@chromium.org>,
-        Tzung-Bi Shih <tzungbi@kernel.org>,
-        Guenter Roeck <groeck@chromium.org>,
-        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-        Matti Vaittinen <mazziesaccount@gmail.com>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-        Oleksij Rempel <o.rempel@pengutronix.de>,
-        Pengutronix Kernel Team <kernel@pengutronix.de>,
-        Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>,
-        Neal Gompa <neal@gompa.dev>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, chrome-platform@lists.linux.dev,
-        avaneesh.dwivedi@oss.qualcomm.com,
-        Umang Chheda <umang.chheda@oss.qualcomm.com>,
-        Ulf Hansson <ulfh@kernel.org>,
-        Sebastian Reichel <sebastian.reichel@collabora.com>,
-        asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-        Faruque Ansari <faruque.ansari@oss.qualcomm.com>,
-        Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
-X-Mailer: b4 0.14.3
-X-Proofpoint-ORIG-GUID: plhWkrRW2wEZ05tXbUMDrbR-L6UmDme2
-X-Authority-Analysis: v=2.4 cv=MsLHeGae c=1 sm=1 tr=0 ts=6b38a4e9 cx=c_pps
- a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=YY_-XKmoFe4A:10 a=s4-Qcg_JpJYA:10 a=6gVrcd9FczAA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=eG3WmpGALsbKIvMRAg8A:9 a=QEXdDO2ut3YA:10
- a=OpyuDcXvxspvyRM73sMx:22 a=NWVoK91CQySWRX1oVYDe:22
-X-Proofpoint-GUID: plhWkrRW2wEZ05tXbUMDrbR-L6UmDme2
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAyMDAyOCBTYWx0ZWRfX14QgXFNwfxQc
- +l7Lu8Zplyu2nVK2rIDGSYxbeRIiR4t3Sh/HfN7ZjlbGG6f/k+NXHi7rrsY/2AHoFZXijyYt01F
- BziURKbusHz6dbfs8HFdR2+pkaODM10cR3IIyOJ0Gf798Ha5rSA2D8XjcMbdJavbulMDdwB02BA
- kX8F2w08iO+XfsrqUYmt6kqB4oZVdVcYC+p+yiwKjjG4LO3PNbk2ZtAOMaLc9zhBa2qrk3qZFky
- zSDVryqKB4i3HcDWYqSUWLmdRo17eHcXA2R7o5jV0lQEdivXDXt6uOeHc1EiEfnDz+CyW+0lBmX
- 98n4n+Ek6SOrWZ3pCDSpeggw1TDKbt2LVqyUCEyrdIqKX9ETVSH3efYob+ECRzGf+y7ZNT3q86u
- XKt864eroqqIY04x15upZyGgjfOnkD2jDH4JhCO23rK+4HSPzZHH8BTDZksCbOZfw1zFs3Lx2xz
- hNrEOtR6PahgyvDD6Mg==
-X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAyMDAyOCBTYWx0ZWRfX+d8tRnXuHrgO
- d+reppaHOPa+3sVsteWInERw7nMFPXUnDUv+xWmY+eXDmxNSHerSBghHKIcbiOO+euf8EcCffEY
- gJ76SwJ2kfGN69jSTQ/I0kn+lHGxnc0=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2027-01-02_01,2026-12-30_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 malwarescore=0 suspectscore=0 spamscore=0 impostorscore=0
- phishscore=0 clxscore=1015 priorityscore=1501 bulkscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701020028
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_231906_509111_E0206226 
-X-CRM114-Status: GOOD (  22.35  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20270102_001550_022102_8D898931 
+X-CRM114-Status: UNSURE (   7.08  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -168,163 +147,27 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Document the Power State Change Reasons Recording (PSCRR) sysfs interface
-under /sys/kernel/pscrr/: the per-provider directories and their name,
-device, reason, caps, supported_reasons and record_policy attributes,
-including the stable reason token values.
+I tested this patch in isolation on an Orange Pi 5 Plus (RK3588) on
+next-20261127 with fde80000.hdmi (HDMI-A-1) looped directly to the
+onboard snps_hdmirx (/dev/video0).
 
-Co-developed-by: Oleksij Rempel <o.rempel@pengutronix.de>
-Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
-Reviewed-by: Matti Vaittinen <mazziesaccount@gmail.com>
-Reviewed-by: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
-Signed-off-by: Faruque Ansari <faruque.ansari@oss.qualcomm.com>
+Without the patch, reading fde80000.hdmi/registers triggered a
+synchronous external abort at offset 0x10 in regmap_mmio_read32le()
+with irqs and preemption disabled.
 
-Changes v18:
-- Bump the ABI Date: fields to January 2027.
+With the patch applied, reading fde80000.hdmi/registers returned all
+504 registers (skipping 0x0010) cleanly without external aborts or
+dmesg warnings.
 
-Changes V17:
-- Add Reviewed-by tags from Daniel Lezcano
-Changes v15:
-- Add Reviewed-by tags from Matti Vaittinen.
-changes v12:
-- rewrite for the per-provider interface (providerN/ directories with
-  caps, supported_reasons and record_policy)
-- rename the file to sysfs-kernel-pscrr to match the sysfs path
-- refresh KernelVersion/Date
-- drop Reviewed-by: Matti Vaittinen; the documentation was rewritten
-changes v8:
-- simplify and clarify example sysfs value comments
-- add note that not all values are meaningful on every system
-changes v7:
-- document expected values
----
- Documentation/ABI/testing/sysfs-kernel-pscrr | 108 +++++++++++++++++++++++++++
- 1 file changed, 108 insertions(+)
+Note: on this RK3588 board, CONFIG_REG (0x000c) read back as 0x11e0d501
+and TMDS_FIFO_CONFIG0 (0x0970) read back as 0x00000001.
 
-diff --git a/Documentation/ABI/testing/sysfs-kernel-pscrr b/Documentation/ABI/testing/sysfs-kernel-pscrr
-new file mode 100644
-index 000000000000..6509f8e28037
---- /dev/null
-+++ b/Documentation/ABI/testing/sysfs-kernel-pscrr
-@@ -0,0 +1,108 @@
-+What:		/sys/kernel/pscrr/
-+Date:		January 2027
-+KernelVersion:	7.5
-+Contact:	Oleksij Rempel <o.rempel@pengutronix.de>
-+Description:
-+		Root directory of the Power State Change Reason Recording
-+		(PSCRR) framework. It contains one subdirectory per registered
-+		reason provider, named providerN (N is an arbitrary, stable
-+		index assigned at registration).
-+
-+		A provider is either a hardware reason source (a PMIC, SoC
-+		reset controller or watchdog exposing a reset cause) or a
-+		recorder that persists the current reason across a power cycle
-+		(e.g. an NVMEM or RTC scratch cell). The set of reasons is
-+		deliberately not collapsed to a single "winning" cause, since
-+		resets are often multi-causal.
-+
-+What:		/sys/kernel/pscrr/providerN/name
-+Date:		January 2027
-+KernelVersion:	7.5
-+Contact:	Oleksij Rempel <o.rempel@pengutronix.de>
-+Description:
-+		(RO) Human-readable label identifying the provider, e.g.
-+		"pca9450" or "nvmem".
-+
-+What:		/sys/kernel/pscrr/providerN/device
-+Date:		January 2027
-+KernelVersion:	7.5
-+Contact:	Oleksij Rempel <o.rempel@pengutronix.de>
-+Description:
-+		Symbolic link to the backing struct device of the provider.
-+		Present only for providers that are bound to a device.
-+
-+What:		/sys/kernel/pscrr/providerN/reason
-+Date:		January 2027
-+KernelVersion:	7.5
-+Contact:	Oleksij Rempel <o.rempel@pengutronix.de>
-+Description:
-+		The set of power state change reasons observed by this
-+		provider, as a space-separated list of reason tokens (an
-+		empty line means no reason is recorded).
-+
-+		The attribute is writable only for providers that can record
-+		a reason; for a pure hardware source it is read-only. A write
-+		records one reason and accepts either a reason token or its
-+		decimal index. The tokens and their stable numeric values are:
-+
-+		==  =================  ============================================
-+		0   unknown            Unknown or unspecified reason
-+		1   under-voltage      Supply voltage dropped below a safe level
-+		2   over-current       Excessive current draw / possible short
-+		3   regulator-failure  Voltage regulator failure
-+		4   over-temperature   Unsafe temperature detected
-+		5   ec-panic           Embedded controller (EC) panic
-+		6   power-on           Regular cold power-on
-+		7   watchdog           Watchdog timeout
-+		8   software           Software-initiated reset or reboot
-+		9   external           External reset input asserted
-+		10  rtc                RTC-triggered wake-up or power-on
-+		11  reset-button       User reset button
-+		12  cpu-clock-failure  CPU clock failure
-+		13  crystal-failure    Crystal oscillator failure
-+		==  =================  ============================================
-+
-+		The numeric order is stable ABI: new reasons are only ever
-+		appended. A provider may support only a subset of these; see
-+		"supported_reasons".
-+
-+What:		/sys/kernel/pscrr/providerN/caps
-+Date:		January 2027
-+KernelVersion:	7.5
-+Contact:	Oleksij Rempel <o.rempel@pengutronix.de>
-+Description:
-+		(RO) Space-separated list of the provider's non-default
-+		capabilities. Being readable and storing a single reason are
-+		the defaults and are not listed. Currently defined:
-+
-+		========  ==============================================
-+		writable  the provider can record a reason (see "reason"
-+		          and "record_policy")
-+		========  ==============================================
-+
-+		An empty line therefore denotes a read-only, single-slot
-+		provider.
-+
-+What:		/sys/kernel/pscrr/providerN/supported_reasons
-+Date:		January 2027
-+KernelVersion:	7.5
-+Contact:	Oleksij Rempel <o.rempel@pengutronix.de>
-+Description:
-+		(RO) Space-separated list of the reason tokens (see "reason")
-+		this provider is able to report or record. A provider that
-+		supports every reason lists them all.
-+
-+What:		/sys/kernel/pscrr/providerN/record_policy
-+Date:		January 2027
-+KernelVersion:	7.5
-+Contact:	Oleksij Rempel <o.rempel@pengutronix.de>
-+Description:
-+		(RW) Policy used when more than one reason is recorded during a
-+		single power cycle. Present only for providers that can record
-+		(see "caps"). Valid values are:
-+
-+		=====  =================================================
-+		first  keep the first reason recorded this cycle (the
-+		       root cause); this is the default
-+		last   overwrite with the most recently recorded reason
-+		=====  =================================================
-
--- 
-2.34.1
-
+Tested-by: Yu-Ti Kuo <yuti@eastwillow.dev>
 
