@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74577606A69A
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 13:02:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B6EA606A683
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 13:02:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KMPiRuSM;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vs5F0Scg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jGN49wfC;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wfmi9NPQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,57 +14,56 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=h2cJYoF+2LppMRu+LlQu6oVJqpkyO2Kg3Vynfoc8FJo=; b=KMPiRuSM8r/Nudbpf/o+AXwC5s
-	mbYnVMhi/J79NaT63Py6BldH5NLXP1BXCA+AdShfqMoneO53xGr6ylsNtPGgXndA5MV4sDnTeRHSu
-	O/8lygJp9OnuK/qmfqNTPeP+jXQVxlr4zvawQ2dQ+FgqC3KSwsM5yZXMrD3I+S2bOsSXPPUzQbG39
-	HwCxL2kRRGAz+lRQceu7iEQhHllGTuVwFaA3ELqrVEa0lTgS+gqj5KdN3hVeMbd5QLIlcLVeA600D
-	yrtKprp0uCKQdNRjU/mL3to1nWAHvB80mV935Kjwx1X2W3/ET+RgWba6+UWA3iqO9RlFwmuO0OKmf
-	fjD3gQDg==;
+	bh=QlaT1ERDl0pomjgJg3f51QJAuN0J4eKpZzIuDwat66o=; b=jGN49wfCbxaAc05Ori/QldTxwe
+	qPtFXQxVikJ0CoKlb2/kUdhwqM/YHNbj6+CtUZcVGEmD55jmtOgfwFn4j9ydF4qVzdev6Ihw+8E/H
+	JCiUeXqE1cgbVSuECAqET2DS/aHq0l0+RsVrGr6xv6FSnDDnGuwHYMWG3TruMNaJGmmYNlcdVl4ed
+	iAtxnMbg4IEqNdlFSBsMxCvIT/+OmnygFZGoQVj3yY0GbtRNx/cuRICS1jLDQV3tLtaMDfkGmsJiL
+	MwjmMNiSelHG+zHlbsaCgATU+l12zlUprFyvbRhSuRg7FKd7X7vvaiZuvLXQJY/NQH8PqecaltkHP
+	6ENc3wvQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjyke-00000002Xsl-4BCR;
-	Sat, 02 Jan 2027 13:02:29 +0000
-Received: from smtpout-04.galae.net ([185.171.202.116])
+	id 1xjykt-00000002XuU-0UwY;
+	Sat, 02 Jan 2027 13:02:43 +0000
+Received: from smtpout-02.galae.net ([185.246.84.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjykb-00000002XsP-3ARF
+	id 1xjykq-00000002Xti-35Cl
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 02 Jan 2027 13:02:27 +0000
+	Sat, 02 Jan 2027 13:02:42 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id B1CA2C63454;
-	Sat,  2 Jan 2027 13:02:21 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id E01441A0334;
+	Sat,  2 Jan 2027 13:02:37 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id BEE2F608CC;
-	Sat,  2 Jan 2027 13:02:22 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1A7F91155006C;
-	Sat, 02 Jan 2027 14:02:18 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id AC3CC608CC;
+	Sat,  2 Jan 2027 13:02:37 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0329211550051;
+	Sat, 02 Jan 2027 14:02:34 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798894942; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=h2cJYoF+2LppMRu+LlQu6oVJqpkyO2Kg3Vynfoc8FJo=;
-	b=vs5F0ScgetwPjRv+7SdjVlZTQKWXU1suqvPFdL0WhKEo+dn5Q2Hd+5t65nm3Em1f0X1M3V
-	JXMoCqylESOtJk+sCOyQqRRipm6VVpLREIai5AC3CMsbDS6fWmKxTBE/XKmSZVWM4jK3sE
-	XA3pkI6kh9IOLz2+KKvE7yOsN0s88fPJGO0u6qyY+WWwNqY59NGuHsl4G2TpjX9vbFEOw1
-	s5/z8DAJ89BWFwQABLb+hSmHzRUWSwgYPCKyreEAwIWi+EV+3VILeI2VwLZs5IwBA8q5wW
-	vX3TL8qwsNWyyzXIIy/d17mWGYXarHE3ZwOWq3VhUDIuHlnw/YN0FRgCnbxyFQ==
-Date: Sat, 2 Jan 2027 14:02:18 +0100
+	t=1798894957; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=QlaT1ERDl0pomjgJg3f51QJAuN0J4eKpZzIuDwat66o=;
+	b=wfmi9NPQYMsbGvA84UFUNibjgW/K+jVbGP9gK84APQdQAlsDtKLPa8njur9kFicO73ZKM6
+	n8KzO0d/IDQUalP/Z6KscN7f+LO6gITc7uIN5BQnoI26tYVXK5tcMMND5h8g2jX74IxkOQ
+	FZvuKH59iz9MR7O7lMYzB6SI+41IyuuN7E8eg567zn6LJFra7mlB9/Gcm5JER60b9jeyth
+	Y1pIfVuGCd1CK9Zo6om7UDMW+gU7YxlOlu4EaeDKGg4g9nuswMFuIT/24X5XJDdGhp1zN5
+	zhfpb2qf6Df8Td1j+nd35Zo3nXBMxbTTLH3rp9XneD/iz0HuE4UOWZpbNyMQPw==
+Date: Sat, 2 Jan 2027 14:02:34 +0100
 From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Matthias Brugger <mbrugger@suse.com>,
-	Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>,
-	Ciprian Costea <ciprianmarian.costea@oss.nxp.com>
-Cc: NXP S32 Linux Team <s32@nxp.com>, linux-arm-kernel@lists.infradead.org,
-	linux-rtc@vger.kernel.org, imx@lists.linux.dev,
-	Enric Balletbo <eballetb@redhat.com>
-Subject: Re: [PATCH] rtc: s32g: switch to devm_device_init_wakeup
-Message-ID: <179889490501.3079238.8132154307426390403.b4-ty@b4>
-References: <20261210103006.2030397-1-ciprianmarian.costea@oss.nxp.com>
+To: linux-rtc@vger.kernel.org, Rosen Penev <rosenp@gmail.com>
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] rtc: stmp3xxx: use devm_platform_ioremap_resource()
+Message-ID: <179889490505.3079238.9669085341843951541.b4-ty@b4>
+References: <20261004221327.416323-1-rosenp@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210103006.2030397-1-ciprianmarian.costea@oss.nxp.com>
+In-Reply-To: <20261004221327.416323-1-rosenp@gmail.com>
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270102_050225_979986_B951E118 
-X-CRM114-Status: UNSURE (   7.15  )
+X-CRM114-CacheID: sfid-20270102_050240_913832_CB063562 
+X-CRM114-Status: UNSURE (   9.27  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -84,14 +83,21 @@ X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 10 Dec 2026 11:30:06 +0100, Ciprian Costea wrote:
-> Switch to devres managed version devm_device_init_wakeup() to avoid a
-> possible memory leak as wakeup is never disabled.
+On Sun, 04 Oct 2026 15:13:27 -0700, Rosen Penev wrote:
+> Replace the open-coded platform_get_resource() plus devm_ioremap()
+> sequence with a single devm_platform_ioremap_resource() call, which folds
+> the resource lookup and mapping into one step and returns an ERR_PTR on
+> failure, checked with IS_ERR() and propagated via PTR_ERR().
+> 
+> Move the mapping ahead of the devm_kzalloc() so that an error or deferred
+> probe is handled before the rtc_data allocation, avoiding needless work.
+> 
+> [...]
 
 Applied, thanks!
 
-[1/1] rtc: s32g: switch to devm_device_init_wakeup
-      https://git.kernel.org/abelloni/c/d1cd6ff0fa5c
+[1/1] rtc: stmp3xxx: use devm_platform_ioremap_resource()
+      https://git.kernel.org/abelloni/c/447d732cf83e
 
 Best regards,
 
