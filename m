@@ -2,108 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B846F606A69B
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 16:57:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59205606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 17:07:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KM9DENKM;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRzOhHqx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L1SwrcYG;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=mail.grokbot.com header.i=@mail.grokbot.com header.a=rsa-sha256 header.s=chya7do5z2af6fu5nhnfk24jer43js4a header.b=bY6LvqOk;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=YB2tHHmR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=8VF6/lzfVX5ye7JGfP3M91HViUrq6pm83WrOv0Lr2sQ=; b=KM9DENKMOE4cZURoOabfecKucE
-	SKCMR/8ANJ2Iy+htqeOMVE22rQFw1zyfat0lnw9tN/5Se+YC7WgkMucG6D9uZEMip7oMTucqt3kg9
-	rdYMBRr6Ks5W/S1+uVjY/aD3KEykb950ZW7igYG4MMrWqrzog1wGcSFXlJqSVYX/EOrMyvAGY3W6w
-	PWpZSGGwP6MutgHueREGV0S/mr3xK0kAl1oQx6C57hWUUAreoOphUu4vZaNpscYtu6Za/bkp7kaz3
-	f1BY08ZFiDvJQ0PRuMz8CD3SXtJkHyfYxgFZb2gkFhEsog5Qp8gw/TzSF8i0RkrUSI7GS6F+8dUZM
-	0ZQzIElA==;
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	MIME-Version:Date:Content-Transfer-Encoding:Message-ID:Subject:Cc:To:From:
+	References:List-Unsubscribe-Post:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+	List-Owner; bh=jSRLk4kWOqthfL3eGCB8/zKPBOyycA5ih8h+CJcdH7Y=; b=L1SwrcYGsOKMSh
+	dZCkfADBAEq4aEd9XXEfoKqjbQe6Wnq2BUbYqInX7GRbebCJrcIJ9OiZ3rV1qOvaL52SUduPUJze7
+	i/YNlDDnqcx+BcArrkj8I4L5Mhkq9H5Y6uAtqqfoIWIcJaOP3g+7K2//V9m4/YTmdfuprcyEaNqm9
+	ToAg58q8720MyH++nKWcGCB371JXb/fhgzYFkmxVxbJr9ALlugyT0qPGNhF91izVWQHhE4rF8ApNK
+	ZbbZ0PrNeVdH4ZHXzCx57Ijg3ZJdmxdM8l70CLNRNhz9cWIcnBZmbZrgOG/EOh9rAVbjuQ9zQIeJm
+	79Y0pNPt6ooMbOVD3xgA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xk2Q5-00000002j9t-1XN3;
-	Sat, 02 Jan 2027 16:57:29 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xk2ZC-00000002jmz-2L4K;
+	Sat, 02 Jan 2027 17:06:54 +0000
+Received: from a9-35.smtp-out.amazonses.com ([54.240.9.35])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xk2Q2-00000002j8F-2VCT;
-	Sat, 02 Jan 2027 16:57:26 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 18C85443C1;
-	Sat,  2 Jan 2027 16:57:26 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798909046;
-	b=xlaav/qHdqhm+cXOM1achpXf9kcmPIcl8dIdvNIry0j5+SOrjFUywfMH1RF5UhfmKOIF
-	 Y9CqxMBRhK3PqHOMrm15XBA6H5e/PAv3Ds8vxSP+D5XlWISA5BOHNW6SCYb7UZqf3JwE0
-	 jhG8IoUe731KQe1gHYNUZ6TXdMGcWHVXZ35hbtPAlB7a+5lg4kM1N3rpVDzcpoBkrkinE
-	 JuXqXn/b3BryNFBgbMfeVN1eeMTtXOQP/p+lLmiN8XHecjz/Yf7auZQQuiuqPbHWmDGor
-	 +adnt4gGL1gimFgeedhX8/4/mVPjo83NfJUuFqOCsiamUS9BEFzQn2gB+lIWUMRYhEQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798909046;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8VF6/lzfVX5ye7JGfP3M91HViUrq6pm83WrOv0Lr2sQ=;
-	b=eRZcmldg8qBw/Lepk0zjHUi7zycF/XQzXsnOlWJg8f+cBIeawYrLpK5UaZR7wGgE+Fql
-	 rrsCL8lzZovAT0weKWR6p5q5IUNTLzrGk2uANqlmFNi+damafwzkkmV6jB5PInmza2fa5
-	 MQvQuMjcEMfJcVmA77N2FI7QV0gI8npFfwPzjyNmWBPcQBDfxVQPRN9juY0npkbuSWJIz
-	 LJLPR02xOw5IvFOsOAlwApcYb2I5QgF0nLofko3pR0Rdgx83+Q/ACQxVFm20NSPNrRoqY
-	 yw0a02lOFy0Km+BaVUaM5zDW6PPhtkwGe4jXEmfHeSbmJtcE1FHqCcufeNpY27FmuWw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 672441F000D4;
-	Sat,  2 Jan 2027 16:57:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798909045;
-	bh=8VF6/lzfVX5ye7JGfP3M91HViUrq6pm83WrOv0Lr2sQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fRzOhHqxFDJTZ/GS1nDAtoiJMjxUPivRayo3YhTTIwNvBCoabzHebW5IWdm+sWiOT
-	 BdFwveNsbp2ri2+XyK9iPxlJNeWAj1TPqHKx9YJN3TX5aDyhl//mB3bHNReVJAYrVD
-	 Lm4vLSLHdNx7h8gloOkgNkRojAfnPcOhK9Sj2Dnv8hGq2qwheq/UQGsQGBjckA3WIV
-	 05JayqZu4gvJXQOYaAlAD1uCvQH0BSQygQK3WcV7K7RQcDrAmq0+cVEOPeJ/MOVZNX
-	 FvrL+MaAJ5zj0I80PAssaxPFNNKr02TcJ/VL45YAygg2wrsmpLNTgZkWsSkPDKbdIt
-	 vOyZNPshavOag==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E6D975966B;
-	Sat,  2 Jan 2027 16:57:24 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Sat, 02 Jan 2027 16:57:22 +0000
-Subject: [PATCH net 2/2] net: ethernet: mtk_eth_soc: unmap the QDMA scratch
- buffers
+	id 1xk2ZA-00000002jmZ-0XyM
+	for linux-arm-kernel@lists.infradead.org;
+	Sat, 02 Jan 2027 17:06:53 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=chya7do5z2af6fu5nhnfk24jer43js4a; d=mail.grokbot.com;
+	t=1798909609;
+	h=List-Unsubscribe:List-Unsubscribe-Post:References:From:To:Cc:Reply-To:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=vJ0f2xd7YjX1snU4tIEoGMIoq3gVYynv4pYCkMuMu5A=;
+	b=bY6LvqOk5oiDY2hI5691S8IANA5izqn/98f3lDxwNNLGnUcELYujzOwDVTzTDcjx
+	Tpy4D3hjVox0GgnD8cKF5D6QRlCT8+Ztf71wPQPQNquZ8Zmi8JPJf5B00vGUs7doYa4
+	IRSiJu6dXB0KqsETcxg5x0vGh+dNkxEwRB9YnGOYfveZ/S4dO0I6vlMnSPtiBjGZItI
+	GPQ5yY5ZoVNgCc+8h3jc7lDEBNMEgx2qSJRMyL+r5My5NSUDZja8USB+4NJt4rKfvlK
+	n67fxrIk1p3COFFfNYEBZMwVyCAblCeWtPAJHNAbHZ/iZFi928aqtOVLdnzZqM/QZpl
+	Pphjg6WpYg==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1798909609;
+	h=List-Unsubscribe:List-Unsubscribe-Post:References:From:To:Cc:Reply-To:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=vJ0f2xd7YjX1snU4tIEoGMIoq3gVYynv4pYCkMuMu5A=;
+	b=YB2tHHmRw0O+L00768WVprmzr4gQ2c2KdyR+F+MIBR081+KNpWCzUx9T4MACJkJU
+	JvlkrDwf05PjUAXxKgV5icBIi+Ty3lYBdNRst7+EWaObnquf+3WuNTLPLfJ1a/K37h2
+	tCkGMPkIm3ZIm3QCmvyBGhVccdpFHIXjFzV23m7c=
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+References: <582945d9-7a7b-4cbf-94e6-a2d422600cda@mail.grokbot.com>
+From: mrlund@mail.grokbot.com
+To: maz@kernel.org, lpieralisi@kernel.org, tglx@kernel.org
+Cc: radu@rendec.net, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] irqchip/gic-v3-its: Set IRQCHIP_SKIP_SET_WAKE on ITS MSI
+ chips
+Message-ID: <010001a2d75e470d-694ce8dd-93f8-4c56-b948-5c71ea395d42-000000@email.amazonses.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 2 Jan 2027 17:06:49 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-mtk-dma-unmap-fixes-v1-2-8db25353f417@gmail.com>
-References: <20270102-mtk-dma-unmap-fixes-v1-0-8db25353f417@gmail.com>
-In-Reply-To: <20270102-mtk-dma-unmap-fixes-v1-0-8db25353f417@gmail.com>
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- John Crispin <john@phrozen.org>, Michael Lee <igvtee@gmail.com>, 
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Gleb Pesin <dormancygrace@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798909042; l=3406;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=PyjJf5tKQH+oPUbfWg+Bt5//7wGxAkk3XQvG/Z+t2HM=;
- b=2p4YOovnjhP60qo+2P2rAz/5GtQ831huTGSEWaC34PBW2zJqjtQk3f5cNSYTm2Ubznm6QU/Z7
- lYUo3x3zvXaCvnTS18Z204pvH5esxdSVYn90uubgjgGsUF4xO2jtZGC
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.us-east-1.MrbafTmzKi0tMqeAKqmwE33B0ZQrECBO1XzpUYmOqxtecv3V1WikJadTq/2zkNMXG91cQIm/6ZGaMqrd4iuWebXux3QQ/oQCv0nsWp0+MlE+YE6+szV7fZWKvoNjmoWC0TCDoW8P95eV4p0LzW3QeT/zoYc1RN9chqaz38vveJY=:1.us-east-1.6duzA/nfEyqJmYS7DZLtjVrpjz2pDnbKq2D1dAyqdPM=:AmazonSES
+X-SES-Outgoing: 2027.01.02-54.240.9.35
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20270102_090652_275227_18EEDA32 
+X-CRM114-Status: UNSURE (   7.97  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.0 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,102 +77,63 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: dormancygrace@gmail.com
+Reply-To: mrlund@mail.grokbot.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+From: Martin Lund <mrlund@hotmail.com>
 
-mtk_init_fq_dma() maps the scratch buffers with dma_map_single().
-mtk_dma_free() only frees them, so each open of the first MAC and each
-reset leaves their mappings behind.
+GICv3 ITS MSI irqchips do not =
+implement .irq_set_wake and do not set IRQCHIP_SKIP_SET_WAKE. =
+enable_irq_wake() therefore fails with -ENXIO.
 
-Keep the DMA addresses and unmap the buffers before freeing them. If
-the mapping fails, free that buffer right away, so that
-mtk_dma_free() only sees mapped ones.
+pcie_pme_suspend() treats =
+that failure as wakeup being unsupported and disables the Root Port PME =
+interrupt for the duration of suspend. An in-band PCIe PME then cannot wake=
+ the system.
 
-On a Zbtlink ZBT-Z8102AX (MT7981B) running the net tree with
-CONFIG_DMA_API_DEBUG, each close of both MACs left one more 4 MiB
-mapping behind, 21 after 21 closes, and reopening them triggered
+The GICv3 irqchip already sets IRQCHIP_SKIP_SET_WAKE, because=
+ the controller has no separate wakeup mask. Set the same flag on the ITS =
+MSI device chips in its_init_dev_msi_info(), so enable_irq_wake() succeeds =
+and PCIe PME stays armed across suspend.
 
-  DMA-API: exceeded 7 overlapping mappings of cacheline 0x00000000011a0000
+This applies to s2idle, where the=
+ ITS remains powered. It does not make an in-band MSI a wakeup source from =
+deep suspend, where the GIC and ITS are powered down.
 
-With this series applied no scratch mapping was left after any of the
-closes in two runs of 20, and the message did not appear.
+On a Qualcomm SM8750 OnePlus 13, with ath12k WoWLAN armed and the PCIe link=
+ kept in D3hot, a magic packet woke s2idle at t+19 s, 41 s before the 60 s =
+RTC alarm. /sys/power/pm_wakeup_irq was 238 (PCIe PME), and the Root Port =
+RootSta recorded PME ReqID 0100, the WCN7860 endpoint.
 
-Claude assisted with finding the cause, the fix, the board tests and
-the commit message.
+Signed-off-by: Martin Lund <mrlund@hotmail.com>
+Assisted-by: LLM
 
-Fixes: 656e705243fd ("net-next: mediatek: add support for MT7623 ethernet")
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 ---
- drivers/net/ethernet/mediatek/mtk_eth_soc.c | 15 ++++++++++++++-
- drivers/net/ethernet/mediatek/mtk_eth_soc.h |  2 ++
- 2 files changed, 16 insertions(+), 1 deletion(-)
+ drivers/irqchip/irq-gic-its-msi-parent.c | 2 ++
+ 1 file changed, 2 =
+insertions(+)
 
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index 5be8b89d7b49..ab63e2a6f5e2 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -1347,8 +1347,12 @@ static int mtk_init_fq_dma(struct mtk_eth *eth)
- 					  eth->scratch_head[j], len * MTK_QDMA_PAGE_SIZE,
- 					  DMA_FROM_DEVICE);
- 
--		if (unlikely(dma_mapping_error(eth->dma_dev, dma_addr)))
-+		if (unlikely(dma_mapping_error(eth->dma_dev, dma_addr))) {
-+			kfree(eth->scratch_head[j]);
-+			eth->scratch_head[j] = NULL;
- 			return -ENOMEM;
-+		}
-+		eth->phy_scratch_head[j] = dma_addr;
- 
- 		for (i = 0; i < len; i++) {
- 			struct mtk_tx_dma_v2 *txd;
-@@ -3365,6 +3369,15 @@ static void mtk_dma_free(struct mtk_eth *eth)
+diff --git a/drivers/irqchip/irq-gic-its-msi-parent.c =
+b/drivers/irqchip/irq-gic-its-msi-parent.c index b2b9d2068..1fdf12c92 =
+100644
+--- a/drivers/irqchip/irq-gic-its-msi-parent.c
++++ b/drivers/irqchip/irq-gic-its-msi-parent.c
+@@ -290,6 +290,8 @@ static =
+bool its_init_dev_msi_info(struct device *dev, struct irq_domain *domain,
+ 		return false;
  	}
- 
- 	for (i = 0; i < DIV_ROUND_UP(soc->tx.fq_dma_size, MTK_FQ_DMA_LENGTH); i++) {
-+		int len;
+=20
++	info->chip->flags |=3D IRQCHIP_SKIP_SET_WAKE;
 +
-+		if (!eth->scratch_head[i])
-+			continue;
-+
-+		len = min_t(int, soc->tx.fq_dma_size - i * MTK_FQ_DMA_LENGTH,
-+			    MTK_FQ_DMA_LENGTH);
-+		dma_unmap_single(eth->dma_dev, eth->phy_scratch_head[i],
-+				 len * MTK_QDMA_PAGE_SIZE, DMA_FROM_DEVICE);
- 		kfree(eth->scratch_head[i]);
- 		eth->scratch_head[i] = NULL;
- 	}
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.h b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-index 88a9b3b23bea..44e72fc29b7c 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-@@ -1284,6 +1284,7 @@ struct mtk_soc_data {
-  * @scratch_ring:	Newer SoCs need memory for a second HW managed TX ring
-  * @phy_scratch_ring:	physical address of scratch_ring
-  * @scratch_head:	The scratch memory that scratch_ring points to.
-+ * @phy_scratch_head:	DMA addresses of the scratch_head buffers
-  * @clks:		clock array for all clocks required
-  * @mii_bus:		If there is a bus we need to create an instance for it
-  * @pending_work:	The workqueue used to reset the dma ring
-@@ -1319,6 +1320,7 @@ struct mtk_eth {
- 	void				*scratch_ring;
- 	dma_addr_t			phy_scratch_ring;
- 	void				*scratch_head[MTK_FQ_DMA_HEAD];
-+	dma_addr_t			phy_scratch_head[MTK_FQ_DMA_HEAD];
- 	struct clk			*clks[MTK_CLK_MAX];
- 
- 	struct mii_bus			*mii_bus;
-
--- 
-2.53.0
-
-
+ 	return true;
+ }
+=20
+--=20
+2.56.1
 
