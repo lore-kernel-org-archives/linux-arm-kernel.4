@@ -2,65 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BC51606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 13:36:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F315E606A683
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 13:39:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hbQIrqxU;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WVzacVFu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MSD+LGwu;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PmB03H9z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=YhwOZut4I6ezWSOigKNpgb/dp5is9AuqkpVCLXj5p4o=; b=hbQIrqxUEILSA8
-	aaLz02C8CASfX/bYPqzbHubOtUD0HN6UwgRYliEnvh+yc3FITqO8Qv9Zb2Dh5u2TQGq4Cjr492sg/
-	/7orq9RIKZ7WAbVcDPrP1C9waImb/PV5206Bb5A78YGitpFHirLJjUFEQiIjN0y3vjLHZ01JkYS16
-	T7g31WsUNWjrwgk9AbwjbLJvAJXVpzAQZC5kpgGHsFPx3VpKGqPWhZrlbimz4VTs9UGYqKp/fb+KA
-	zVnyNsnHOxvd9GAjqVyPPs1qyxnARiTxGeXKFLTfNfVdMk2YgHh0pOpdJeziupCP52kdB858L8ngb
-	KiYq9RBPThu/pXP99Z4Q==;
+	List-Owner; bh=fwqDBSItOw2Hpmaa0AwAb7JdtjGq43QYjqwySVdpOyI=; b=MSD+LGwuxRJ5S2
+	yHd2KlOZEOtT55alr2WW/AsUSDxT2I7n08vIfhiexNf/OU7rOZVX3hyvt9NQPWtBYpyMVPRwyfAZ4
+	jBbZTDkYtzKgjfoW9MarsBaqEnJO8vWmqwJSakxacaf9Z2aXTMhUU/z0qtDczbqZLj9638lnrK4cj
+	SEWnTt785kfeaBeT9EYPV5IfyxIVV7l9uH+xPBNzJRAf/YaNudSptK+LNCHedpuAflbVwcpSI9Fgr
+	M8YeeS83DvsD81CfAv1pGINlpwRTS0bf6zD5+xvwDaA7lD8DW9X9ymRtcEYKcFreM770DcFP1oh1X
+	IsrEyqCiYAQ991OaSpGA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjzHM-00000002Z5p-3xYo;
-	Sat, 02 Jan 2027 13:36:16 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xjzKG-00000002ZJM-1JYs;
+	Sat, 02 Jan 2027 13:39:16 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjzHK-00000002Z5b-3Kc7
+	id 1xjzKF-00000002ZJG-0YSA
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 02 Jan 2027 13:36:14 +0000
+	Sat, 02 Jan 2027 13:39:15 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DE01A60F9E;
-	Sat,  2 Jan 2027 13:36:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2AD31F000C4;
-	Sat,  2 Jan 2027 13:36:11 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D537443A02;
+	Sat,  2 Jan 2027 13:39:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A7411F000C4;
+	Sat,  2 Jan 2027 13:39:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798896973;
-	bh=YhwOZut4I6ezWSOigKNpgb/dp5is9AuqkpVCLXj5p4o=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=WVzacVFu6Yiiaw7nccvIHPvP5eOzLg5PblAkLLTcU0VUwL4jrAzCp0KfxnNUD+kve
-	 hR7JTsaiywfscJs3GCPvSjIkMIcvFhCrd4k7sMSQXuxC81SqRYA1rlPuzz2Zih/5rZ
-	 uJ4n2qK1c38MN1w5fBwFz3r6kuWDo5LC1v5apJYfrsi16yly/W3o4UtbQ/0uKMMs7c
-	 cH4mpvjHgMW+qx2/AjNaTgWalJfW5zyvWLIlHOVnxTkZdKW1xpqaMpsiaKZitXlA2F
-	 2cnnD38+cMbxR/CVlNgY0CtsnY+CuFPGyGTLK1x4mR9czE69S9UXTlULNsNajsKgxW
-	 V7e+wQBeTW9/g==
-Message-ID: <4120bb28-3eed-4cf1-8947-d8bbf07c855b@kernel.org>
-Date: Sat, 2 Jan 2027 14:36:10 +0100
+	s=k20260515; t=1798897154;
+	bh=fwqDBSItOw2Hpmaa0AwAb7JdtjGq43QYjqwySVdpOyI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=PmB03H9zOHyi8cUTa592hkKA70WCpEJk13iAk4U6/nkbVs6yhm8x2pMKEdQpvO7Uj
+	 9M45SfjIcrPA53lqdnaDd0+Y0g0A7W39SuYTvCjYuo/cm/r24MhHWeEcZ3m2bTU3h2
+	 GLorL7MIMc+W+4+/hupBrucKhKMBzNSnXtTQXRJnb36wrG4Gu0FGLKb8JAK9gkW4ak
+	 Ll/UiuxZmLCw9f08+ZUrWp9iHP3Ld8r873V7vrvsCDNBOrzc9P7cwAmcv3juxnSPz+
+	 IHrpuLg2aWAp35YljrtKL5SmGHPIhHFqzkXZFNnpYqNfyplZ4F4EBJ3ceDMO2+L1mM
+	 sjHPE2mSzDffA==
+Date: Sat, 2 Jan 2027 13:39:04 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Jiawen Liu <liu1298662399@gmail.com>
+Cc: Haibo Chen <haibo.chen@nxp.com>, David Lechner <dlechner@baylibre.com>,
+ Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko
+ <andy@kernel.org>, Frank Li <Frank.Li@nxp.com>, Sascha Hauer
+ <s.hauer@pengutronix.de>, linux-iio@vger.kernel.org, imx@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH 1/2] iio: adc: imx93: handle runtime resume errors
+Message-ID: <20270102133904.0529b187@jic23-hlaptop>
+In-Reply-To: <20270101074555.110-2-liu1298662399@gmail.com>
+References: <20270101074555.110-1-liu1298662399@gmail.com>
+	<20270101074555.110-2-liu1298662399@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] Bluetooth: hci_bcm4377: add ack mechanism for
- sleeping
-To: Anisse Astier <anisse@astier.eu>, Janne Grunau <j@jannau.net>,
- Neal Gompa <neal@gompa.dev>, Marcel Holtmann <marcel@holtmann.org>,
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-bluetooth@vger.kernel.org
-References: <20270102103644.350119-1-anisse@astier.eu>
- <20270102103644.350119-3-anisse@astier.eu>
-Content-Language: en-US
-From: Sven Peter <sven@kernel.org>
-In-Reply-To: <20270102103644.350119-3-anisse@astier.eu>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -75,70 +74,170 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Fri,  1 Jan 2027 11:45:54 +0400
+Jiawen Liu <liu1298662399@gmail.com> wrote:
+
+> An SCMI IPG clock error can make the i.MX95 ADC runtime resume
+> fail. A raw read still starts a conversion, and remove still accesses
+> registers and releases resources that the failed resume may have
+> released already.
+> 
+> Enable runtime PM before IIO registration. Stop raw reads on resume
+> failure, and avoid a second powered-resource teardown in remove. On
+> registration failure, clear the PM active-child state after shutdown.
+> 
+> AI helped review and draft the changes. QEMU injected resume failure
+> into read and remove; no ADC was tested.
+
+This belongs below the ---
+
+Various comments below. Similar applies to the next patch so I'll leave
+reviewing that for v2.
+
+This runtime pm stuff is tricky and I keep meaning to try and write
+up some general notes on preferred patterns for typical IIO flows, but
+to much review to do so I never get time :(
 
 
-On 02.01.27 11:36, Anisse Astier wrote:
-> This fixes a race on wakeup, which is easier to reproduce when using
-> deeper PCIe ASPM powersave. Its symptom is that bluetooth becomes
-> unfunctionnal after a resume (until next suspend), and the following
-> message in dmesg:
 > 
->    Bluetooth: hci0: command 0x0c01 tx timeout
->    Bluetooth: hci0: Opcode 0x0c01 failed: -110
-> 
-> The observed race seems to be the following: in bcm4377_resume,
-> UNQUIESCE is written to bar0 SLEEP_CONTROL, then we get a call tree of:
-> hci_resume_dev() > hci_resume_sync() > hci_set_event_mask_sync() -> ...
-> post work, then workqueue thread continues
-> ... -> bcm4377_hci_send_frame() -> bcm4377_enqueue()
-> and the latter writes AWAKE to the same bar0 SLEEP_CONTROL register, a
-> few us later. Adding an msleep works around the race.
-> 
-> After some debugging on the unused peripheral info, a field seems to be
-> used to signal the readiness/sleep status of the device.
-> 
-> An IRQ is also sent when this happen. Use this field to synchronize
-> resume and suspend device sleep status, which fixes the race.
-> 
-> Using the debugging present in this commit, interrupts can be observed,
-> but no sleep_status change while: (dis)connecting headphones, playing
-> audio over bluetooth, sending play/pause commands, turning `bluetoothctl
-> power` off/on and BLE scanning. It reinforces the diagnosis that this
-> field is for {,UN}QUIESCE command synchronization.
-> 
-> Tested on J293 laptop / BCM4378 hardware.
-> 
-> Signed-off-by: Anisse Astier <anisse@astier.eu>
+> Fixes: 7d02296ac8b8 ("iio: adc: add imx93 adc support")
+> Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 > ---
->   drivers/bluetooth/hci_bcm4377.c | 68 ++++++++++++++++++++++++++-------
->   1 file changed, 55 insertions(+), 13 deletions(-)
 > 
-> diff --git a/drivers/bluetooth/hci_bcm4377.c b/drivers/bluetooth/hci_bcm4377.c
-> index 6a7d117cf23e..7d9c07765fec 100644
-> --- a/drivers/bluetooth/hci_bcm4377.c
-> +++ b/drivers/bluetooth/hci_bcm4377.c
-> @@ -36,6 +36,7 @@ enum bcm4377_chip {
->   
->   #define BCM4377_TIMEOUT msecs_to_jiffies(1000)
->   #define BCM4377_BOOT_TIMEOUT msecs_to_jiffies(5000)
-> +#define BCM4377_SLEEP_TIMEOUT msecs_to_jiffies(200)
+> diff --git a/drivers/iio/adc/imx93_adc.c b/drivers/iio/adc/imx93_adc.c
+> index 1ced0c59609c..e231da42129e 100644
+> --- a/drivers/iio/adc/imx93_adc.c
+> +++ b/drivers/iio/adc/imx93_adc.c
+> @@ -255,7 +255,10 @@ static int imx93_adc_read_raw(struct iio_dev *indio_dev,
+>  
+>  	switch (mask) {
+>  	case IIO_CHAN_INFO_RAW:
+> -		pm_runtime_get_sync(dev);
+> +		ret = pm_runtime_resume_and_get(dev);
+> +		if (ret < 0)
+> +			return ret;
+> +
+>  		mutex_lock(&adc->lock);
+>  		ret = imx93_adc_read_channel_conversion(adc, chan->channel, val);
+>  		mutex_unlock(&adc->lock);
+> @@ -314,6 +317,7 @@ static int imx93_adc_probe(struct platform_device *pdev)
+>  	struct imx93_adc *adc;
+>  	struct iio_dev *indio_dev;
+>  	struct device *dev = &pdev->dev;
+> +	bool pm_active = false;
+>  	int ret;
+>  
+>  	indio_dev = devm_iio_device_alloc(dev, sizeof(*adc));
+> @@ -379,20 +383,25 @@ static int imx93_adc_probe(struct platform_device *pdev)
+>  
+>  	imx93_adc_config_ad_clk(adc);
+>  
+> +	ret = pm_runtime_set_active(dev);
+> +	if (ret)
+> +		goto error_adc_power_down;
+> +	pm_active = true;
+> +	pm_runtime_set_autosuspend_delay(dev, 50);
+> +	pm_runtime_use_autosuspend(dev);
+> +	pm_runtime_enable(dev);
+This stuff is fiddly. Sashiko had some views
+https://sashiko.dev/#/patchset/20270101074555.110-1-liu1298662399%40gmail.com
 
-Are the 200 msec an educated guess here? IIRC we had to increase the 
-other timeouts for some of the hardware variants compared to M1 because 
-that chip's firmware seems to be much faster for some reason.
-Might be good to test this on the four(?) generations the driver 
-supports and/or bump the timeout a bit just to be sure.
-
-Either way,
-
-Reviewed-by: Sven Peter <sven@kernel.org>
+The first one about a plausible runtime suspend mid way through iio_device_register()
+seems unlikely but it is possible and the suggested status check would prevent
+it (better than holding a reference which was the other suggestion).
 
 
+> +
+>  	ret = iio_device_register(indio_dev);
+>  	if (ret) {
+>  		dev_err_probe(dev, ret,
+>  			      "Failed to register this iio device.\n");
+> -		goto error_adc_power_down;
+> +		goto error_pm_disable;
+>  	}
+>  
+> -	pm_runtime_set_active(dev);
+> -	pm_runtime_set_autosuspend_delay(dev, 50);
+> -	pm_runtime_use_autosuspend(dev);
+> -	pm_runtime_enable(dev);
+> -
+>  	return 0;
+>  
+> +error_pm_disable:
+> +	pm_runtime_disable(dev);
+>  error_adc_power_down:
+>  	imx93_adc_power_down(adc);
+>  error_free_adc_irq:
+> @@ -401,6 +410,8 @@ static int imx93_adc_probe(struct platform_device *pdev)
+>  	clk_disable_unprepare(adc->ipg_clk);
+>  error_regulator_disable:
+>  	regulator_disable(adc->vref);
+> +	if (pm_active)
+> +		pm_runtime_set_suspended(dev);
 
-Sven
+This ordering strongly + flag implies that the set active should be earlier in the probe()
+routine such that there is no need for the pm_active flag.
+
+>  
+>  	return ret;
+>  }
+> @@ -410,18 +421,25 @@ static void imx93_adc_remove(struct platform_device *pdev)
+>  	struct iio_dev *indio_dev = platform_get_drvdata(pdev);
+>  	struct imx93_adc *adc = iio_priv(indio_dev);
+>  	struct device *dev = adc->dev;
+> +	int ret;
+>  
+>  	/* adc power down need clock on */
+> -	pm_runtime_get_sync(dev);
+> +	ret = pm_runtime_resume_and_get(dev);
+> +	if (ret < 0)
+> +		dev_warn(dev, "Failed to resume ADC for removal: %d\n", ret);
+
+It's an error so dev_err() even though trying to muddle on.
+
+>  
+>  	pm_runtime_disable(dev);
+> -	pm_runtime_put_noidle(dev);
+> +	if (ret >= 0)
+
+I think we can drop these conditionals. The worst that should happen is
+an error print and things are already wrong...
+
+I don't really mind prints from this, or clk or regulator under those
+circumstances.  An alternative is to just check the status to see if it
+is runtime suspended or not.  It can get a bit fiddly but there have
+been recent IIO examples doing this and it ends up neater than this.
+Sashiko called out that this was probably the way to go as well.
+
+
+The clock one is the biggest pain here as in theory might disable a clock
+someone else is using.  If you want to keep this basic scheme then at least
+use a bool for is_resumed rather than using ret through so many lines of code.
+
+Jonathan
+
+
+> +		pm_runtime_put_noidle(dev);
+>  
+>  	iio_device_unregister(indio_dev);
+> -	imx93_adc_power_down(adc);
+> +	if (ret >= 0)
+> +		imx93_adc_power_down(adc);
+>  	free_irq(adc->irq, adc);
+> -	clk_disable_unprepare(adc->ipg_clk);
+> -	regulator_disable(adc->vref);
+> +	if (ret >= 0) {
+> +		clk_disable_unprepare(adc->ipg_clk);
+> +		regulator_disable(adc->vref);
+> +	}
+>  }
+>  
+>  static int imx93_adc_runtime_suspend(struct device *dev)
+> 
+
 
