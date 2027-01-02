@@ -2,124 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B878D606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 11:06:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99591606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 11:16:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R+ndMgaP;
-	dkim=pass (2048-bit key, unprotected) header.d=astier.eu header.i=@astier.eu header.a=rsa-sha256 header.s=fm1 header.b=rREz/X/a;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3DuDs2Jf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1wgRW+0W;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TtsYs+/C
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=5PrKx41H4m5OFkEOcbcA2jsOzwYhIGZGaSPnZ7l+Hik=; b=R+ndMgaP4KVm0L7ffrTebZqIs8
-	npxYfOuB/RDVQqoMEKqIVMkEis7ZGIG4otY1Abz05kApsizqZFIEPZ+kznPnamjyC52NVawI0TF/o
-	kIKo/tsPmNf6pFDG7VzAaVxCAPN4ZR2OojRmRXT5SVTybI52RzGaNPIO9r8vs+999qC4R7QlJekx9
-	FMkDLy3HMxZNX05RRKhBlSWAJ2V0EjiYSpykmOvNElpbtXI4Nh4XBqwYYw0VRM77L1crOSiL2JYrX
-	MoMBTK3+MCQMmbXkQVbw7bn+BZ1f+DzFRdlQ/9zQGIAlVufp0Uof/5jD2ha0iGV7UbfiBbNsrAmrp
-	BDUaXbXQ==;
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=bBJ0hC3/GVDmOfyC4a1yMkEiAJg0+aWvF18HlJfMKVA=; b=1wgRW+0Wiyu12P
+	JnhRrcggXcEP/7cyltv+cCdxrSJeEPIHPEx2GQzk+5AVDTfsYtGrSg8ZFbG6/qsIC1a1iddmWJfL7
+	adzgPF77G4hK6pakwcw3mMi5AmhtlFJYpZWepNS8nMmnmmPD5XO7L4xjUYI6trawVsYBo+96Vc83M
+	QRdNM46ziCYeyTObENCAzjDzml7a4wy2n4gSW4TWxpvRnI8g9qV3wjMDCKbzEJ5ahA/oEZ4QrJr3q
+	pVgPOFObSP6pAFhDF6x+CCVztFYwOg6nOrVYiSt4qy4hJ+tEodIMb2w4HaLJ5BXGnDkoxQBbKBK1O
+	42knzsI+4PrRGmlkz77A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjwwH-00000002QyC-3Ivq;
-	Sat, 02 Jan 2027 11:06:21 +0000
-Received: from fout-a4-smtp.messagingengine.com ([103.168.172.147])
+	id 1xjx5c-00000002RVF-2wdM;
+	Sat, 02 Jan 2027 11:16:00 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjwwF-00000002Qxq-1WcX
-	for linux-arm-kernel@lists.infradead.org;
-	Sat, 02 Jan 2027 11:06:20 +0000
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.phl.internal (Postfix) with ESMTP id 1B10FEC02E7
-	for <linux-arm-kernel@lists.infradead.org>; Sat,  2 Jan 2027 06:06:18 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Sat, 02 Jan 2027 06:06:18 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=astier.eu; h=cc
-	:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to; s=fm1; t=1798887978; x=1798974378; bh=5PrKx41H4m5OFkEOcbcA2
-	jsOzwYhIGZGaSPnZ7l+Hik=; b=rREz/X/ayGx9/CFyehOedyk+3PbbINcL1bUGG
-	tFBBb9edh2kAyHXa8ZM2hOZzh6KnNFmduWaqKKYYkVxoHAgQ4e8TvVD0BZvEECLK
-	hfBLwdxpJADII/zLMILquB7hixFlzok3w9hg2+uMkPOenl2HcrGIT+8uA4pIGCIT
-	BYB1GOtLcM2faXsaaFOYYMgwzc5Btfh48qw9a+1tH5Jz6CXmRhGeOV/BkR2ANiUG
-	rLatS7w/mPfQ4ul0V0Q9LA2rtvoQ4IBFmyGg93gjJMj/wlobXwkKQPD/UKXqik92
-	s3b1rM7trrjs+Bw9+hYPznf/uaCvUa2FR3ov3ILC1FYRWL36g==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798887978; x=1798974378; bh=5PrKx41H4m5OFkEOcbcA2jsOzwYhIGZGaSP
-	nZ7l+Hik=; b=3DuDs2JfVFDigqnYmJj8DvfoUKgiWJ+TPbzhUtZ+//b3MPeQPh5
-	mhg8mHPFIIjviOTktL7XtgJ8L+cv/vrImwWT4alW6UoBLwuBufMUZxyDh9f+R9Mz
-	NePHZ0vXnMExWTeaisWBqdD6aSKADMk2N29ihFjo4i0CeyrIt+pDnyFV+/pJGQ9a
-	M76wtfwHpAB+8d0C8rvrkOF4wFhXVk4XbA4+LESqzfYcCbp/gOUx6vnOTNJAcC/h
-	d8Lun2A5Nh/MgL8oo6JSCcPPklhjQ0l+qRKCKR6/XTVHC8wx54DpZT5HsJVYhaur
-	zaovYy9FOBNzzTUkWqy71qlegkThRScee/A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=astier.eu a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798887978; d=astier.eu;
-	mf=PGFuaXNzZUBhc3RpZXIuZXU+;
-	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
-	s=fm1:rsa-sha256:YRbsbYMBscB4Y8KlHx6Mz0iDSfz8jtjNBB7Hy1zDgzQ2UPb
-	HyO4FdbxRQwuXyFEdnwrIzmDVzu++1RQtM/xJV49rCEC0laGvXxgHEFKQyoTffdP
-	kyM6WHKmZJ9H++uvjWvxsMOi7h5fNZi+rxzQ6PdvouS5/MBWp7bKnD7U6NVX2oWd
-	ztYznAM3+rf1Im13iohm2a+vQlYrlymxkWvnx+76HPmw6obacobGt3WUygLu3WUA
-	Dlk1nnIyr5z6l1/fQM8ah9uxBbmvmtav0nl+hr0lTiYbxAwh8+pcNYMHzbL2uZwq
-	a9ea1XhZwoVXT6utF4/Kj4Zv96RRocLSmEG0png==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:rkjaP0dPVoK91JEqpGCK70eHavj7GMTBCji7ZxlCKMg=:RIChVURi+S58IQb7IRAnMbp+S95AeWV8kD5JClAk3wY=;
-X-ME-Sender: <xms:Kdo4a4ludveZCp5ZntbRUErc2Ce5LZKe49MmEDaveT8Bq9gvNI1dTQ>
-    <xme:Kdo4azqROTb29BiJRx4uM0oJmFh-y08k3hsReyk0bdNAy58NDiildsu5sHqVJyN3i
-    DZfN9MTVUtnEUzq27p1ju7x9A6fWQBwX1dFzyF3drjTq2slx4McwWU>
-X-ME-Received: <xmr:Kdo4ayArxsS71ssxNJfWvgjauVlaWygLdvqOHTzBSKUaXDKdcN-OA1yR5RZ4MurVGnB2h7Iz4Kz3QQLRCqJDJA>
-X-ME-Proxy-Cause: dmFkZTGqt5zlphJnWHBgLoM4idXM6z7WMs/V14jPatDUsjGSsT6HeJwbwuAf21i9XywRKX
-    vJ8fGNtCKtz5jRoVFXo8WjCw61BbA0LJ/LftIZsiucm0V3159gCC6nK+lW8uXZtRXgZuV/
-    SKCJCiM5I3szCO/HhFqOEkGqGAv2EvRfBBCvqEVVE+bdBXi+ombF5OqfpbDsKAzJi2AopN
-    g7f2omJq1oskq/tlvcGDR85DBUJbokUKVwFAA8QtWM5U//Udl7PrsdB5+EehWM2SDzfgWI
-    uejj0VkSO2DWCBC5x4DjcM8kNNAYhmKR0URp9ycdVS2AQPv52p18g+IbHvtIVMcGv2QJri
-    +OUgVOPeQv93/S5E8bSYwK309fEs/8/gTh0dnenprWPtIDWUs7BiazKoLCrCAteplB5kHl
-    SZdSEBriSqsBdNN6+zMGVpRqOFbxo77ds678AM3WlMCYkzUjG85XYlvP5T4UTTLKGq33zC
-    z6OKkoGT3BoYpiAnVu3hZNmBvh0ZAAsEPBpocM3n3hui769hzZeY1O1vRbwWNRYuLCC7sn
-    /1vvLEz8Gv1EIxKV9RVTx4pPdPB+IASGl615Dm5sF+rIwmg6n0sgRnl9aWrAC50yAUaYaQ
-    ZLbR0VD7M4SE+mTKUQkTJp4gNV6seipMwaeuyYzEwF3jhcliARQ2XuVEgidw
-X-ME-Proxy: <xmx:Kdo4a-FZTYcCHPk0LDNnJAleyfNlPS94nDc2sC4dRdAp0yjy7wAx3g>
-    <xmx:Kdo4a00Bplpzq-GReSuwE-xgn8JTlqPzxAcBVes9_MssQ3NtriafVg>
-    <xmx:Kdo4a3ON1OE9k-O_e8QkJQ3Si8ZoZqJQiiCGc69UOuZ109TnXmXbfA>
-    <xmx:Kdo4a8aZMgiUKVIujQcdNc5deVpcQwI9q3snyIc1V_7OO5-0S1WoZg>
-    <xmx:Kto4a83XEV6jobkI3oPNhHVM9hmH4MBAa-xaukQQabzgfwWWO3D_A6DJ>
-Feedback-ID: iccec46d4:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
- 2 Jan 2027 06:06:16 -0500 (EST)
-From: Anisse Astier <anisse@astier.eu>
-To: Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>,
-	Neal Gompa <neal@gompa.dev>,
-	Sebastian Reichel <sre@kernel.org>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Cc: Satya Benson <satya@benson.earth>,
-	Anisse Astier <anisse@astier.eu>,
-	stable@vger.kernel.org,
-	asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-pm@vger.kernel.org
-Subject: [PATCH v3] power: supply: macsmc-power: fix unit of charge counter
-Date: Sat,  2 Jan 2027 12:05:43 +0100
-Message-ID: <20270102110544.354762-1-anisse@astier.eu>
-X-Mailer: git-send-email 2.98.0
+	id 1xjx5Z-00000002RV3-0Adc;
+	Sat, 02 Jan 2027 11:15:57 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 2CF4C600D6;
+	Sat,  2 Jan 2027 11:15:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C53F81F000C4;
+	Sat,  2 Jan 2027 11:15:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798888555;
+	bh=bBJ0hC3/GVDmOfyC4a1yMkEiAJg0+aWvF18HlJfMKVA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=TtsYs+/CRuDYslJ8gkmojFl/FFRRu82SF4jgGdzTR8gEy5PS0yCRtCu4KtiVo7hL0
+	 h6VhySeOfp/2WpclsFD3+y10biqemWYmsGppeqTfLI0WpjSW/7NOXj/oChYMR54N3R
+	 o78zo0k/5uzAqdgEj9MERcfZ1B2YIKCzqWvtYG4piBz1eYFcfKjtE3iSX4zKy+X5/q
+	 3gqKj91c1zb4iPFiKKTC4NTsob6qGsIZlfxIVHpGoa0GmkSDqR7mv8QRkm/SoTlzXu
+	 76fR8x5pZaF5w5f2FK9YxM9K/OG1/YYib2Wr24rcVABaZuGeTjZwho+BrOSCvwcDdL
+	 4llAyjeZNHTUw==
+Message-ID: <2eedbef2-8d66-4816-913e-e23fbe773b71@kernel.org>
+Date: Sat, 2 Jan 2027 12:15:48 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270102_030619_595212_9F31F97D 
-X-CRM114-Status: GOOD (  15.10  )
-X-Spam-Score: -2.1 (--)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/3] arm64: dts: rockchip: rk3399-firefly: split out
+ common dtsi
+To: HaiFeng Zhang <3168522529@qq.com>, Heiko Stuebner <heiko@sntech.de>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <tencent_47070491E6971AA3FB1CE1609B4D9359B207@qq.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
+ cFgcqTTuNHjAvxtUG8pQgGTHAObYs6xeYJtjUH0ZX6ndJ33FJYf5V3yXqqjcZ30FgHzJCFUu
+ JMp7PSyMPzpUXfU12yfcRYVEMQrmplNZssmYhiTeVicuOOypWugZKVLGNm0IweVCaZ/DJDIH
+ gNbpvVwjcKYrx85m9cBVEBUGaQP6AT7qlVCkrf50v8bofSIyVa2xmubbAwwFA1oxoOusjPIE
+ J3iadrwpFvsZjF5uHAKS+7wHLoW9hVzOnLbX6ajk5Hf8Pb1m+VH/E8bPBNNYKkfTtypTDUCj
+ NYcd27tjnXfG+SDs/EXNUAIRefCyvaRG7oRYF3Ec+2RgQDRnmmjCjoQNbFrJvJkFHlPeHaeS
+ BosGY+XWKydnmsfY7SSnjAzLUGAFhLd/XDVpb1Een2XucPpKvt9ORF+48gy12FA5GduRLhQU
+ vK4tU7ojoem/G23PcowM1CwPurC8sAVsQb9KmwTGh7rVz3ks3w/zfGBy3+WmLg++C2Wct6nM
+ Pd8/6CBVjEWqD06/RjI2AnjIq5fSEH/BIfXXfC68nMp9BZoy3So4ZsbOlBmtAPvMYX6U8VwD
+ TNeBxJu5Ex0Izf1NV9CzC3nNaFUYOY8KfN01X5SExAoVTr09ewARAQABzSVLcnp5c3p0b2Yg
+ S296bG93c2tpIDxrcnprQGtlcm5lbC5vcmc+wsGPBBMBCgA5AhsDBgsJCAcDAgYVCAIJCgsE
+ FgIDAQIeAQIXgBYhBJvQfg4MUfjVlne3VBuTQ307QWKbBQJp2mE8AAoJEBuTQ307QWKbeaIP
+ /ihHTkTW4KsN/DQ945JJbyu5tI0J80Wue7QyyLPglyKfhgb5cLLNPpOC8cCIJsc7+W3i2P38
+ s2c1cOH6CYGE7E9ur3Vfme8NW2S2I/Z8VC7bZnzyS23wT17LrsdS/qCpx4o8U+pt/xdXDKph
+ EGRYrIEmMpUWvyYzyYKGIe25FtaayIIKpq8eZYyFcp2f/sG5IkOW5uZzHPMPdcm87jU7fyuQ
+ rAU2vx9r+ulUfQ/q9Z2roC/ode3l7t2pN7BCBCsUDp6JCrUyZrtT1e7EbA0ZRP3aOBNk2P2E
+ DQOgJGjGdO5Yx2Y9LFtltu6JbsBJHi1syGRX3AtQYOMc4Y1WGoeZJmMlvKj2ZqqXNkcWi2DS
+ IQEWB0uW6CqFsBBIMGDa+6OzdaVO/uAVXWDWml02Men3CILdI1MbVjoh8ECqYUY7OQ+JJvNN
+ vnliuq5WM3Ghd3jg/LZZrxXjdIginRHFQCjIJYLKpLZWm1/iDFedcfzqRNYmTtqscdCNHW41
+ oT3Z7BmO9xwdjuwBS6nmS6JJwkbf5Ot2QR4pB/DRU7ZwjT1qHe+9r9gF32wXVQatHNGK/VVu
+ sfwOnkdxCWkp/qb2gdQRmZh+SedStWshigH6sNfuHBloF/q+hjMRc8b2m326OZdrbSHwY1Sz
+ vti8Hn7n8NjdHO9LKB7BIdjkA9DA5WsqOuVCzsFNBFVDXDQBEADNkrQYSREUL4D3Gws46JEo
+ Z9HEQOKtkrwjrzlw/tCmqVzERRPvz2Xg8n7+HRCrgqnodIYoUh5WsU84N03KlLueMNsWLJBv
+ BaubYN4JuJIdRr4dS4oyF1/fQAQPHh8Thpiz0SAZFx6iWKB7Qrz3OrGCjTPcW6eiOMheesVS
+ 5hxietSmlin+SilmIAPZHx7n242u6kdHOh+/SyLImKn/dh9RzatVpUKbv34eP1wAGldWsRxb
+ f3WP9pFNObSzI/Bo3kA89Xx2rO2roC+Gq4LeHvo7ptzcLcrqaHUAcZ3CgFG88CnA6z6lBZn0
+ WyewEcPOPdcUB2Q7D/NiUY+HDiV99rAYPJztjeTrBSTnHeSBPb+qn5ZZGQwIdUW9YegxWKvX
+ XHTwB5eMzo/RB6vffwqcnHDoe0q7VgzRRZJwpi6aMIXLfeWZ5Wrwaw2zldFuO4Dt91pFzBSO
+ IpeMtfgb/Pfe/a1WJ/GgaIRIBE+NUqckM+3zJHGmVPqJP/h2Iwv6nw8U+7Yyl6gUBLHFTg2h
+ YnLFJI4Xjg+AX1hHFVKmvl3VBHIsBv0oDcsQWXqY+NaFahT0lRPjYtrTa1v3tem/JoFzZ4B0
+ p27K+qQCF2R96hVvuEyjzBmdq2esyE6zIqftdo4MOJho8uctOiWbwNNq2U9pPWmu4vXVFBYI
+ GmpyNPYzRm0QPwARAQABwsF2BBgBCgAgAhsMFiEEm9B+DgxR+NWWd7dUG5NDfTtBYpsFAmna
+ YUkACgkQG5NDfTtBYptX+BAApg32CkxwNucNEi8WfWA8oKkW0y8YDuY6ORMo9FWNGiT/OTy0
+ vyJrLocrpn86zwfjVp+eCrssPYh8eqJfnWqmYv6ACQtHPYzPZQ3mSo8H97Z01oUxITzCxpXm
+ ZkLgPIqtDPcC2E3dPM/fVxcyowM8XsaMA9wcsaUYrta8toOq2b9tKcjleKMfMrm0gQ9u7wUc
+ QbLkwj6TCLOwucb07GXzLTNF9PZmaDUpKAZjMjmrW+le+SFvQbhamx0rxLWPR0NWntXpbCn+
+ +ACch03p/JyTBVktxFsFyCt7pTPE1kEaeuXBTe/a2D9iQvRxRW19LvuO2e59/u1wYUiH/orz
+ wbIC2S4dBsPAPihL3ztOU1yE86GPyQtSE0kU+/7snnLt4QGi6PChf3t5gnNjAzjUUovO8rgI
+ c+5yN5heq5loYHgK6OQ9OlHzsPHO9e9MOQcKlFycs1pyijFGzDwdNUm/SchK8iWT2QApTx4A
+ K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
+ n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
+ qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
+In-Reply-To: <tencent_47070491E6971AA3FB1CE1609B4D9359B207@qq.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -130,64 +113,25 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This unit seems to be in mA*s and not uAh, as it should be in kernel
-uapi.
+On 02/01/2027 05:27, HaiFeng Zhang wrote:
+> The Firefly-RK3399 and the AIO-3399C share most of the board design.
+> Move the common board description into a dtsi file so that the
+> AIO-3399C board can be added on top of it.
+> 
+> No functional change.
+> 
+> Signed-off-by: HaiFeng Zhang <3168522529@qq.com>
 
-This can be seen easily with a simple test:
+This should be generated with proper -M/-B/-C flags.
 
-    cat /sys/class/power_supply/macsmc-battery/{capacity,charge_counter}
-
-With 70 minutes of discharge (sleeping, mostly), I lose about 2% of
-battery capacity, and charge_counter reduces by "333170"; if it were
-uAh, it would mean I have a ~16Ah battery, while the current charge_full
-of my battery is 4.2Ah. As mA*s, I get an estimated battery size of
-4.6Ah instead (FYI: design size 5.1 Ah according to charge_full_design).
-
-On a charge cycle of 10 minutes, I see capacity increasing by 10% and
-"charge_counter" by "1591643"; and I get the same result: ~15.9Ah
-battery as uAh, and ~4.4Ah as mA*s.
-
-After this patch, the reported unit is now coherent with document kernel
-uapi.
-
-Fixes: 8a06127602de ("Bluetooth: hci_bcm4377: Add new driver for BCM4377 PCIe boards")
-Cc: stable@vger.kernel.org
-Signed-off-by: Anisse Astier <anisse@astier.eu>
-Reviewed-by: Sven Peter <sven@kernel.org>
----
-Thank you Sven for the review!
-
-Changes since v2:
- - added Fixes + Cc stable
- - picked up reviewed-by
-Changes since v1:
-    - fixed typos in commit message
-    - rewrite mA/s -> mA*s
-
- drivers/power/supply/macsmc-power.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/power/supply/macsmc-power.c b/drivers/power/supply/macsmc-power.c
-index ad2c4dea0334..d97adc89c686 100644
---- a/drivers/power/supply/macsmc-power.c
-+++ b/drivers/power/supply/macsmc-power.c
-@@ -442,7 +442,7 @@ static int macsmc_battery_get_property(struct power_supply *psy,
- 		break;
- 	case POWER_SUPPLY_PROP_CHARGE_COUNTER:
- 		ret = apple_smc_read_s64(power->smc, SMC_KEY(BAAC), &vs64);
--		val->intval = vs64;
-+		val->intval = vs64 * 5 / 18; /* mA*s to uAh */
- 		break;
- 	case POWER_SUPPLY_PROP_CYCLE_COUNT:
- 		ret = apple_smc_read_u16(power->smc, SMC_KEY(B0CT), &vu16);
--- 
-2.98.0
-
+Best regards,
+Krzysztof
 
