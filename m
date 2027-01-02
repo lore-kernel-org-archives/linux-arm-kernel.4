@@ -2,102 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23952606A683
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 10:37:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6522A606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 10:37:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I0BNUNV2;
-	dkim=pass (2048-bit key, unprotected) header.d=astier.eu header.i=@astier.eu header.a=rsa-sha256 header.s=fm1 header.b=gwFA2C35;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=dZy9v36v
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bqq9g1ln;
+	dkim=pass (2048-bit key, unprotected) header.d=astier.eu header.i=@astier.eu header.a=rsa-sha256 header.s=fm1 header.b=RlCdbpGF;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Wqtj2SS3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=/Hfw6xruKVcvBFECZMqtc/e4Xg2P1RfvkX7fkiX1n4A=; b=I0BNUNV2YZyuIT
-	z1Cw3J+XcukMvBcHpicpbdbWbkQAhvD1XMWRXjvqNQ3L1SLoLkVgUJCx2YVKDs+HVnw2TdCjGuFJD
-	sequc1BI49bVK5BcGnWgfp3EnPKTX+bkvs+jJXvHfzL8PaYRwkTIcrq3IqW/RI5YUeb5ZeTjukiy4
-	/aL6vj4VIwVr8oFwqkcEmP0w+hPwOpehL7ptdUHPFjS1B0Wijl++r+UJXboptkVAv3uULsNDrzyEA
-	XJ75+pLKU/7WGlVSLfVC63OAketyxhhVl07sFaS9VPRHpMgYIFrbPNfFJqvCIZwkAskbhknaKXDrs
-	0liXHZ20JjmxepuMsHMQ==;
+	List-Owner; bh=mFN7gnoaI3eCWDxzdz6bAxHr9rSA6hRr8LCR0BkAUEE=; b=bqq9g1lndRQwmy
+	rxwYKk5XNZP2CpqMftN+TMEBDD0BoIbwALe3FzcnqPq8X+6X+SjmXiPe6QRAHGv8POGr7jlhIt/00
+	/DJi0ulcP3u4ocaSOaFaV5k5Ps2VLp3pL7J5DsUF6N2ZJ1NAZJmOPi425/wkqVLixXaC8qWje9Oj4
+	vecB1s5iYP7kRERmtqJ1WAeufi7YShlWor912k0WrfHjtzk+8coCE7W1xTVly6Q6+js0E1Q8qQ406
+	muLv645NPSj8fQ9lA9w/z0E4MHuh137lBssIV8JB3sTYWDBVXHzrgEFLz/B3pr12cD2l8favDVi/B
+	AC3Zuoj2z3K9JXmrh4qA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjwTp-00000002PCs-3iif;
-	Sat, 02 Jan 2027 10:36:57 +0000
-Received: from fout-a4-smtp.messagingengine.com ([103.168.172.147])
+	id 1xjwTs-00000002PDj-0Pp4;
+	Sat, 02 Jan 2027 10:37:00 +0000
+Received: from fhigh-a8-smtp.messagingengine.com ([103.168.172.159])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjwTn-00000002PBq-0bZa
+	id 1xjwTo-00000002PCH-2GEa
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 02 Jan 2027 10:36:56 +0000
+	Sat, 02 Jan 2027 10:36:58 +0000
 Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfout.phl.internal (Postfix) with ESMTP id D75EFEC02CE
-	for <linux-arm-kernel@lists.infradead.org>; Sat,  2 Jan 2027 05:36:53 -0500 (EST)
+	by mailfhigh.phl.internal (Postfix) with ESMTP id C245914002A5
+	for <linux-arm-kernel@lists.infradead.org>; Sat,  2 Jan 2027 05:36:55 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-05.internal (MEProxy); Sat, 02 Jan 2027 05:36:53 -0500
+  by phl-compute-05.internal (MEProxy); Sat, 02 Jan 2027 05:36:55 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=astier.eu; h=cc
 	:cc:content-transfer-encoding:content-type:date:date:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1798886213; x=
-	1798972613; bh=/Hfw6xruKVcvBFECZMqtc/e4Xg2P1RfvkX7fkiX1n4A=; b=g
-	wFA2C35ays1wD87WCwbt7PM2cVEqRfQl4h7vLEu1P01aWhBQiP0VydQhFdtyuJev
-	vX/W67t1pYHIBu6Cm+FtivhQYIxDnsHwyLU9detUEpFM0oqFeM2TRzhU26QKbUjN
-	QEtx71SX34yzMiJYkX277HESCEZwnACz0S/Bl/9f/Lr60YPJ98M7nlr4Izk6MnJK
-	3Hubtt2CSd9wB7sScweWhbXeQ1COmmNx9TzA/UjdbiZL4w+JTOfTHjrTkqNtbDL9
-	2V/YD5H2AnW+rLKANimPbGMCorayuz4HUpTjdEJ+9SzZhPSieNOH3GW78YY9HK7i
-	xEXVcKeoDPDGu8Hp3bqKg==
+	:reply-to:subject:subject:to:to; s=fm1; t=1798886215; x=
+	1798972615; bh=mFN7gnoaI3eCWDxzdz6bAxHr9rSA6hRr8LCR0BkAUEE=; b=R
+	lCdbpGFxQBT9VHBgQ7fX+JNGJLf6tH+eRHthuZt5ofPI0WjJikZ/UyANoHpn+Myl
+	9dv1AIP0jNDKhuJKUAP0n1ztnuhzwKhHUE6EHQ+funR+kqfTmYF3wld6wDnH2Cxj
+	KPHZzM8em/EhwxBFyzPy51JLl1DzALbHKWatfrD96cXIWvQwUR4jG0rhDJPhXLNt
+	xEgraBDFxqlvHYMqG9zXOQ0AKVHUIEGjlgPFqiMEjuHVyzgG1at3rsBAtm/PSmVU
+	owziZo7zoY9jnwa/NX2GoZxZdsMuTueudgr30HsWcVLVXz14lbXmiBLpc/L/qf/q
+	XVrY65ybxMLV5edO80ihw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1798886213; x=1798972613; bh=/
-	Hfw6xruKVcvBFECZMqtc/e4Xg2P1RfvkX7fkiX1n4A=; b=dZy9v36vtt9SENLIZ
-	TBHldyR2g73/k0asTdZOHHOlKRebRPiRyu0NwbGrOmdGJdH7jL/23ER7l1X38Jho
-	sMQgpSOrSwRda+gEyV+/3FdeqtjClDUCHMJ+SpadsKwwSfWOu+6+V6dpRTJl3azR
-	wh02pm30FLR425kq58lD+fwtzAPfq4zoCgeuLGgjarUhrv3X4DTEys7bAlUhL7ZE
-	HoTfDQKEjGxkjsKAAYsFUoEnCHT/IZxLYAK89mcT6toxXv6zEuv0nfJv0fA/BPeU
-	G5+BW7Kq8E3mvwrL1k4xTHCx4nXUdBlgHr5iRFoLw4GiByaW36c+KRsIKM5sv6/1
-	FQ9Sg==
+	:x-me-sender:x-sasl-enc; s=fm1; t=1798886215; x=1798972615; bh=m
+	FN7gnoaI3eCWDxzdz6bAxHr9rSA6hRr8LCR0BkAUEE=; b=Wqtj2SS3pGpIe2wNW
+	n8bJcETgGuB+yaMyOK0GoUCjZ8/MxRSen0AxrKm/vw6UYCui8Z/Af3OQM8LNl1u4
+	cKMiXJ84lp+0ueCW/ihS7/BrDjnkIrBpOibL7npekFQUurB9BykzaRrHPaTDBYqQ
+	6nFk7UsCmNmdhG2Bl2lVXiSN0Ntd76jLpSlSqyzjpIU3CYIsPZL9nAA8Xntxy88v
+	eFO1J9LgGUaGWH9gQ08LgF87bWH8d3q8eSg7Fp/E9O/6FxCfdVJFKtN/3zyUDQ6Y
+	xqGqvuXXMJVX8JB+yPkXaYL8KZBRpqZ788mj5GYPAouDa/X7zERg1gesTGqhXTbJ
+	LZPtA==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=astier.eu a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798886213; d=astier.eu;
+DKIM2-Signature: i=1; m=1; t=1798886215; d=astier.eu;
 	mf=PGFuaXNzZUBhc3RpZXIuZXU+;
 	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
-	s=fm1:rsa-sha256:rO/nySR92OT78T4ACRJLTvC8wLs67xNR7fb1mIuAQUlAb7L
-	+qNvCO5WWq0FnKliTU6uY45g9YUHfQX7PmJZjJ7TfdEkOKncUgjCs2fovLRWQe6W
-	4mRYqftU60DODaaBghFWNIMhv0hl6J27rPLLXAJTVDqop7SRQKs5XsuabcidnjSs
-	pkRyp4FMgtWKrcfBcFASPvDzei211r/XyrwRnS7kM7y6Dv25LegwxyP2Rw53rAwo
-	JtnXSVkrOPAGjDbJcdiyHYt8WaUvEdAOF35vHB/QzwPOFK0xTiC5OBXXwn+D/Zpc
-	2YcdNUucWe1Zgm6/7rkiplE7HWj7tVlP+L/Sr1Q==;
+	s=fm1:rsa-sha256:CGB0YCgPny4ETOudcVWb6FuJfzxxruJcvw5dguJksekXycr
+	398+DWooShHn2URR6N76+vSmoqvtvUUt0PDiBWjtmXyFHzzIOAcHrdPdch6TMMl3
+	aoGr8tUZQHQtGDoJBRIVpEbiNm/9dE/JYnhsUNLuDF+NclLcpAFLQxkmOq048Wlh
+	xI8UQLfQnRHiQKQw5u6I+fIqc1qvuOTiZ0hmT1CH2b0xVCFpao6nVXMpCx3XTAqX
+	VaKq9ryAK5RjCfSoV4HdvOAD8/gqQ4O8Fa1G2coQi0OlHP58jeOoC077OzXoEu38
+	N3ZBBdtnJLLjVtwjq6x8Ba4WRLpxlh2nDITNYDg==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=11;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:2QSKjjZd+VrYFOjOpI64M5cIqLOCDfudsPaHbmjZelc=:fHxH4GrGME0nVbANTfpJKORm4ALxvZ2FH102Y5OsCIE=;
-X-ME-Sender: <xms:RdM4a4afWoCZliWsC9-c8RqlBjcZq9YxY8CHotPOcq45coE-nEeTCA>
-    <xme:RdM4awy5MOm6kyucqcrbzajlb5sDt8AnYiWS5YZELX2_O_QGXe_rQ6qXR57ZCPshn
-    ivw1LOSzuM0izJ8DhSpl0TRpM9Q1B4No_T4gU-ryRKv1xgFywJCAbc>
-X-ME-Received: <xmr:RdM4a8eigdEMKLDAMCtyIq1rFzDy0Pwc3g6F1NDmBybwZYP-qRBjykpDlv7p5wlJplXr7LkKTvw_eLvVnvZOUw>
-X-ME-Proxy-Cause: dmFkZTF9u2lbhuo5CwsYlMtkjK9t5VsRRKDR0XrhhaO/COcsOCKNXcoqazzxSrXIj8xwDr
-    wuoiic2C/mxHAsgEemspP2WevueFnMsaYOwXoH46w2xq7WdztsrnGONohscYIFJliRCuG3
-    XBoDJtwoKrpzBYt7FGGduv6tNqOdUbOP+jF2eYkZ3+dk2NeikdigSxg7w/nAOR5w7/9XVq
-    HrLWwWl22jghMx6gOIc3PUIzN9Ri4caXEk76jGXgt1EsnV7a9Db57K+YtqHLw+7XVCEcsz
-    6egfbNU8aJ3H4ugO7Og86bTKVnJoZ5Y4x3Zt3gx7Iaz1Y5m4m3kWKrd4phcXQU9arqphUp
-    LRq8Ebu1Vh/sSnewa9Be7sly6iw1kFL4E2Cq/5Hcyxp5x7nszzXgMEOWjtTBIUDP99gqA2
-    vZAdm16lgZp+DdeeksSJ2mpV4VkMj3ZVFZ9NkAQhUqw1/+i6H7MjdRcrAav9oy2CSyQe4/
-    sEHbmIfYAEoF5jilgYkb7kzy2zrjOqGgMXxYkp9weP3xgqdv9ig0VX4l9m5m6+UB0p0jdw
-    QiXWm/bVMSEu8h7WhBomaJdHj3xh2uD4vi4F9eG+/Ta3ATOQqarFvqKQgCMoY8ZYyYLbsW
-    GPSGH3/6gE7wEyiSzbgyorZWH8Zn+J/xTkO+AFBYKHTzpJVtRZL0poAA5QAw
-X-ME-Proxy: <xmx:RdM4a97aX9eZ7N_ajxoAv5fVSYw-C5fjG2uCRMJc7QzQnzkT6vSn_g>
-    <xmx:RdM4a5IqlH1d36UMo_y7AqUU8eZnS6OSV8-SwQKDXZzS_Q3_HOzXWg>
-    <xmx:RdM4a9yPO2hBFDDyFphmrxi_mOZnuqyEWHMFamvvvFSb2zcvCSNZww>
-    <xmx:RdM4a5K7UEL8ybABPQiyc2BKqPs11PixCrB6X2bZ-HKqautyg8jOCQ>
-    <xmx:RdM4axZA1XhZaQ88D_GOP2TSteufddz0W8ZvOZTCxatXJ_Zq_ry46wNf>
+Message-Instance: m=1; h=sha256:tn3TRsqnUoe9lNfGBhRnxyw5Ivp8Ja+KqXl6j3n2YWY=:1XP15Hu6m0Zb2NadSgQkTHdkxd7MIj2zxm/l25k9kjc=;
+X-ME-Sender: <xms:R9M4a1FQmzTGDw80sLMo7Hfsbo0YPnFyb6p7TMpWiNSVM_UvdNKduA>
+    <xme:R9M4a6yul0oQhUht2mQuZhv26CkPAKhuY5BCs8uAyDbr7tnqAsrYiopXPIZowFPdk
+    lsygWEvxII_Oo1sb5a_yWocNIECv332cY7gy9I1fUm0mHLRP6ntqNc>
+X-ME-Received: <xmr:R9M4a33jGgHNjXflWhcDNPly7jyyI-es3lCWDIxsu4O0HRFwMLoDvPDxhkN_20bdLHgIISZ3r-e05svCxdXNcg>
+X-ME-Proxy-Cause: dmFkZTFahc36rmM4WaxGvnMURsvkqpVej69nOlOwa71uS2Dzt8sDxGut7ENx8j5HigWnOb
+    iQUH/3OTBcsKkHxl20mrZiMak3MAtjXLE3LAGHzrIP224R/+tI3Q5+pXaxBf1AzOS2ypJe
+    yjHabrAf2Z8rfExgfJPR5GPqDpkO+OPAuAL2l86jiaLe9FCNNbCAthjK+REQnzEgYaVcfs
+    sVf/ixJqay3qN/R1O+h6unWvky0ZJROWe3AMy9WlC93pXMKJmb/86nOJJBnsabl1rha9mu
+    gYOy2ERvc+YVvf4I+wSG81rtxB9LvalaDKFO0EUTpw98ebTNFFXoeWRhw+xe6ePZ034dM3
+    x9N2X98fN8gDqClVlSdko6epx+ZAgbYTPCUhLkXkB8cn5Izm6ozDr2Bawn5z6sBFAWj6rI
+    adhwyMAmS7UPeCkRGCcr5AfGt8SN4+6pKpmhtda9WsO7Y63z3plwmxu4UgaPYCFqjzCUsN
+    OygK4Nf4iVgJ4WH9Qnxg+TDbexwMDHrS756cewoJI9x2+E6vuDRcC0vsJntr431SH2en/A
+    GdW/Ox4vA15wUPkjGUEbw76sWbZtOBuxpHh0hMDjyDM4dvYaXYifKxFHT+VmQJ8ZxTjWiy
+    KLp28Ff/xmMluBVZDRqKUbX52nP47jicLC0FTf3XrgYZBeqopoXaLvsew3TA
+X-ME-Proxy: <xmx:R9M4ayoR3TXzL82fpNsVpBhuQmG_qI0X-fflJizS1SJh9X5kzNziyw>
+    <xmx:R9M4a8VD6j78gf9f_qryoLw1DEM9CuxzO4bBH5Z56fyTRcom6FACSg>
+    <xmx:R9M4azrassLZEYI66PFVu81oyz8wgb0h0-AFCfS8BBhxz0o6qetOOA>
+    <xmx:R9M4a7DezGu6czNjX5-tysyVFZaFxd6esE9Bv-LhEux3wvcejp8_aQ>
+    <xmx:R9M4a3vm1db3T2OE8-1dUuYfQn50Fa79DSQb0-Tnj6oIbplpsBue9Pvk>
 Feedback-ID: iccec46d4:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
- 2 Jan 2027 05:36:52 -0500 (EST)
+ 2 Jan 2027 05:36:54 -0500 (EST)
 From: Anisse Astier <anisse@astier.eu>
 To: Sven Peter <sven@kernel.org>,
 	Janne Grunau <j@jannau.net>,
@@ -107,11 +107,10 @@ To: Sven Peter <sven@kernel.org>,
 Cc: asahi@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
 	linux-bluetooth@vger.kernel.org,
-	Anisse Astier <anisse@astier.eu>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Subject: [PATCH v2 1/2] Bluetooth: hci_bcm4377: fix completion ordering issue
-Date: Sat,  2 Jan 2027 11:36:42 +0100
-Message-ID: <20270102103644.350119-2-anisse@astier.eu>
+	Anisse Astier <anisse@astier.eu>
+Subject: [PATCH 2/2] Bluetooth: hci_bcm4377: add ack mechanism for sleeping
+Date: Sat,  2 Jan 2027 11:36:43 +0100
+Message-ID: <20270102103644.350119-3-anisse@astier.eu>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20270102103644.350119-1-anisse@astier.eu>
 References: <20270102103644.350119-1-anisse@astier.eu>
@@ -119,8 +118,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270102_023655_254247_E00E24EF 
-X-CRM114-Status: GOOD (  14.26  )
+X-CRM114-CacheID: sfid-20270102_023656_728505_034036AE 
+X-CRM114-Status: GOOD (  26.88  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -139,43 +138,203 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Update fields before waking any potential thread that will read them,
-and could (very unlikely) read a stale value.
+This fixes a race on wakeup, which is easier to reproduce when using
+deeper PCIe ASPM powersave. Its symptom is that bluetooth becomes
+unfunctionnal after a resume (until next suspend), and the following
+message in dmesg:
 
-This ordering issue was found through review of the surrounding code; I
-did not trigger it in practice.
+  Bluetooth: hci0: command 0x0c01 tx timeout
+  Bluetooth: hci0: Opcode 0x0c01 failed: -110
 
-Looking a bit more at the history of the code, it evolved before
-submission, and initially the cached values were only for the interrupt
-handler, so ordering had no impact. Then they were also used elsewhere
-in the code to prevent costly MMIO reads, and that introduced a
-potential race.
+The observed race seems to be the following: in bcm4377_resume,
+UNQUIESCE is written to bar0 SLEEP_CONTROL, then we get a call tree of:
+hci_resume_dev() > hci_resume_sync() > hci_set_event_mask_sync() -> ...
+post work, then workqueue thread continues
+... -> bcm4377_hci_send_frame() -> bcm4377_enqueue()
+and the latter writes AWAKE to the same bar0 SLEEP_CONTROL register, a
+few us later. Adding an msleep works around the race.
 
-Fixes: 8a06127602de ("Bluetooth: hci_bcm4377: Add new driver for BCM4377 PCIe boards")
+After some debugging on the unused peripheral info, a field seems to be
+used to signal the readiness/sleep status of the device.
+
+An IRQ is also sent when this happen. Use this field to synchronize
+resume and suspend device sleep status, which fixes the race.
+
+Using the debugging present in this commit, interrupts can be observed,
+but no sleep_status change while: (dis)connecting headphones, playing
+audio over bluetooth, sending play/pause commands, turning `bluetoothctl
+power` off/on and BLE scanning. It reinforces the diagnosis that this
+field is for {,UN}QUIESCE command synchronization.
+
+Tested on J293 laptop / BCM4378 hardware.
+
 Signed-off-by: Anisse Astier <anisse@astier.eu>
-Reviewed-by: Sven Peter <sven@kernel.org>
 ---
-Changes since v1:
- - picked up reviewed-by
-
- drivers/bluetooth/hci_bcm4377.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/bluetooth/hci_bcm4377.c | 68 ++++++++++++++++++++++++++-------
+ 1 file changed, 55 insertions(+), 13 deletions(-)
 
 diff --git a/drivers/bluetooth/hci_bcm4377.c b/drivers/bluetooth/hci_bcm4377.c
-index ab5a593ec0ad..6a7d117cf23e 100644
+index 6a7d117cf23e..7d9c07765fec 100644
 --- a/drivers/bluetooth/hci_bcm4377.c
 +++ b/drivers/bluetooth/hci_bcm4377.c
-@@ -849,9 +849,9 @@ static irqreturn_t bcm4377_irq(int irq, void *data)
- 			"bootstage = %d -> %d, rti state = %d -> %d\n",
+@@ -36,6 +36,7 @@ enum bcm4377_chip {
+ 
+ #define BCM4377_TIMEOUT msecs_to_jiffies(1000)
+ #define BCM4377_BOOT_TIMEOUT msecs_to_jiffies(5000)
++#define BCM4377_SLEEP_TIMEOUT msecs_to_jiffies(200)
+ 
+ /*
+  * These devices only support DMA transactions inside a 32bit window
+@@ -58,6 +59,9 @@ enum bcm4377_chip {
+ 
+ #define BCM4377_PCIECFG_SUBSYSTEM_CTRL 0x88
+ 
++#define BCM4377_SLEEP_STATUS_ACTIVE	0
++#define BCM4377_SLEEP_STATUS_QUIESCED	0x3
++
+ #define BCM4377_BAR0_FW_DOORBELL 0x140
+ #define BCM4377_BAR0_RTI_CONTROL 0x144
+ 
+@@ -301,7 +305,7 @@ static_assert(sizeof(struct bcm4377_destroy_transfer_ring_msg) ==
+  * size: Size of this structure, must be 0x68.
+  * enabled_caps: Enabled capabilities. Unknown bitfield but should be 2.
+  * peripheral_info_addr: DMA address for a 0x20 buffer to which the device will
+- *                       write unknown contents
++ *                       write mostly unknown contents
+  * {completion,xfer}_ring_{tails,heads}_addr: DMA pointers to ring heads/tails
+  * n_completion_rings: Number of completion rings, the firmware only works if
+  *                     this is set to BCM4377_N_COMPLETION_RINGS.
+@@ -529,6 +533,18 @@ struct bcm4377_hw {
+ 			const struct firmware *fw);
+ };
+ 
++/*
++ * Chip struct to which the device writes; most fields are unknown.
++ *
++ * sleep_status: doorbell that signals readiness after sleep command
++ */
++struct bcm4377_peripheral_info {
++	__le32 unk1[2];
++	__le32 sleep_status;
++	__le32 unk2[5];
++};
++static_assert(sizeof(struct bcm4377_peripheral_info) == 0x20);
++
+ static const struct bcm4377_hw bcm4377_hw_variants[];
+ static const struct dmi_system_id bcm4377_dmi_board_table[];
+ 
+@@ -541,7 +557,9 @@ static const struct dmi_system_id bcm4377_dmi_board_table[];
+  * bar1: iomem pointing to BAR2
+  * bootstage: Current value of the bootstage
+  * rti_status: Current "RTI" status value
++ * sleep_status: Status of the sleep doorbell
+  * hw: Pointer to chip-specific struct bcm4377_hw
++ * peripheral_info: Pointer to DMA area to which the device writes
+  * taurus_cal_blob: "Taurus" calibration blob used for some chips
+  * taurus_cal_size: "Taurus" calibration blob size
+  * taurus_beamforming_cal_blob: "Taurus" beamforming calibration blob used for
+@@ -550,7 +568,8 @@ static const struct dmi_system_id bcm4377_dmi_board_table[];
+  * stepping: Chip stepping read from OTP; used for firmware selection
+  * vendor: Antenna vendor read from OTP; used for firmware selection
+  * board_type: Board type from FDT or DMI match; used for firmware selection
+- * event: Event for changed bootstage or rti_status; used for booting firmware
++ * event: Event for changed bootstage, rti_status or sleep_status; used for
++ *        booting firmware and sleep state machines.
+  * ctx: "Converged IPC" context
+  * ctx_dma: "Converged IPC" context DMA address
+  * ring_state: Shared memory buffer containing ring head and tail indexes
+@@ -571,9 +590,12 @@ struct bcm4377_data {
+ 
+ 	u32 bootstage;
+ 	u32 rti_status;
++	u32 sleep_status;
+ 
+ 	const struct bcm4377_hw *hw;
+ 
++	struct bcm4377_peripheral_info *peripheral_info;
++
+ 	const void *taurus_cal_blob;
+ 	int taurus_cal_size;
+ 	const void *taurus_beamforming_cal_blob;
+@@ -838,19 +860,22 @@ static void bcm4377_poll_completion_ring(struct bcm4377_data *bcm4377,
+ static irqreturn_t bcm4377_irq(int irq, void *data)
+ {
+ 	struct bcm4377_data *bcm4377 = data;
+-	u32 bootstage, rti_status;
++	u32 bootstage, rti_status, sleep_status;
+ 
+ 	bootstage = ioread32(bcm4377->bar2 + bcm4377->hw->bar2_offset + BCM4377_BAR2_BOOTSTAGE);
+ 	rti_status = ioread32(bcm4377->bar2 + bcm4377->hw->bar2_offset + BCM4377_BAR2_RTI_STATUS);
++	sleep_status = le32_to_cpu(READ_ONCE(bcm4377->peripheral_info->sleep_status));
+ 
+ 	if (bootstage != bcm4377->bootstage ||
+-	    rti_status != bcm4377->rti_status) {
++	    rti_status != bcm4377->rti_status ||
++	    sleep_status != bcm4377->sleep_status) {
+ 		dev_dbg(&bcm4377->pdev->dev,
+-			"bootstage = %d -> %d, rti state = %d -> %d\n",
++			"bootstage = %d -> %d, rti state = %d -> %d, sleep = %d -> %d\n",
  			bcm4377->bootstage, bootstage, bcm4377->rti_status,
- 			rti_status);
--		complete(&bcm4377->event);
+-			rti_status);
++			rti_status, bcm4377->sleep_status, sleep_status);
  		bcm4377->bootstage = bootstage;
  		bcm4377->rti_status = rti_status;
-+		complete(&bcm4377->event);
++		bcm4377->sleep_status = sleep_status;
+ 		complete(&bcm4377->event);
  	}
  
- 	if (rti_status > 2)
+@@ -1620,13 +1645,10 @@ static int bcm4377_init_context(struct bcm4377_data *bcm4377)
+ 	bcm4377->ctx->size = cpu_to_le16(sizeof(*bcm4377->ctx));
+ 	bcm4377->ctx->enabled_caps = cpu_to_le32(2);
+ 
+-	/*
+-	 * The BT device will write 0x20 bytes of data to this buffer but
+-	 * the exact contents are unknown. It only needs to exist for BT
+-	 * to work such that we can just allocate and then ignore it.
+-	 */
+-	if (!dmam_alloc_coherent(&bcm4377->pdev->dev, 0x20,
+-				 &peripheral_info_dma, GFP_KERNEL))
++	bcm4377->peripheral_info =
++		dmam_alloc_coherent(dev, sizeof(*bcm4377->peripheral_info),
++				    &peripheral_info_dma, GFP_KERNEL);
++	if (!bcm4377->peripheral_info)
+ 		return -ENOMEM;
+ 	bcm4377->ctx->peripheral_info_addr = cpu_to_le64(peripheral_info_dma);
+ 
+@@ -2428,6 +2450,16 @@ static int bcm4377_suspend(struct device *dev)
+ 	iowrite32(BCM4377_BAR0_SLEEP_CONTROL_QUIESCE,
+ 		  bcm4377->bar0 + BCM4377_BAR0_SLEEP_CONTROL);
+ 
++	if (!wait_for_completion_timeout(&bcm4377->event,
++					  BCM4377_SLEEP_TIMEOUT))
++		dev_warn(dev,
++			 "timed out waiting for QUIESCE ack, status = %d\n",
++			 le32_to_cpu(READ_ONCE(
++				 bcm4377->peripheral_info->sleep_status)));
++
++	if (bcm4377->sleep_status != BCM4377_SLEEP_STATUS_QUIESCED)
++		dev_err(dev, "device not ready, suspend might have failed\n");
++
+ 	return 0;
+ }
+ 
+@@ -2439,6 +2471,16 @@ static int bcm4377_resume(struct device *dev)
+ 	iowrite32(BCM4377_BAR0_SLEEP_CONTROL_UNQUIESCE,
+ 		  bcm4377->bar0 + BCM4377_BAR0_SLEEP_CONTROL);
+ 
++	if (!wait_for_completion_timeout(&bcm4377->event,
++					 BCM4377_SLEEP_TIMEOUT))
++		dev_warn(dev,
++			 "timed out waiting for UNQUIESCE ack, status = %d\n",
++			 le32_to_cpu(READ_ONCE(
++				 bcm4377->peripheral_info->sleep_status)));
++
++	if (bcm4377->sleep_status != BCM4377_SLEEP_STATUS_ACTIVE)
++		dev_err(dev, "device not ready, resume might have failed\n");
++
+ 	return hci_resume_dev(bcm4377->hdev);
+ }
+ 
 -- 
 2.98.0
 
