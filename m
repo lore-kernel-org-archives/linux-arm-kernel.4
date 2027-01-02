@@ -2,147 +2,123 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A5FF606A6B6
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 15:31:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F57D606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 15:51:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BDMwzSvh;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bN0G+yOy;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=b3fTR3CA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kjnPmr3k;
+	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm3 header.b=MVVJXRhz;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=mjcsIEFp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=/7eC+IbDpX5noZ9ipWOreAFlrwpFQkIfTD3rjtATCsE=; b=BDMwzSvhAhePcL5xaAkqT4YE8o
-	ji1VRXwQjHAMRhwa1lsz6KrQcgebmkBWbUrI3CRKeaCep+hiVLC670wsgVzQ5WBRCuIegiaOt7gpE
-	PNmPOyvgJYZsNH0UDovIAc4vMGZr7cdfMJJAFJj04zYfXOA9lSUwBhKdxYyQ+CJgX/cXRevwv3PDY
-	F3HdO9bGAWAzKHwfqZaJq4mynbs3mET+k/urK4syD1uNGqiQZZH7Se+4tHDCY//ByaRDKM8lssXPj
-	8TuoQVEXa/JKR9k1XYYJVIjqJMNvnFymdNDEyv+77USj26p76zYxadMOFvvpbHHBSpdw9tomgwN2r
-	QGNj6b6g==;
+	bh=ek6l4Yx7NBUoqCAojLgDxFIuBFN0XON8FrX6Vp+QqQ8=; b=kjnPmr3ktNjkyQh0X6elSM+W2K
+	pB30rcByLmIlLPdNdDnXYxakoooSLP7jNv5lROwn+upbiwnfJOmZf1wajcN2Qg2mlclqMeZNhvmae
+	S1QyChotmgQGkNAShLG4EYYuRDYzz6Lq/6WeP1zXVOB2nIb2v6yi5OUZrBDO/T8nR5e5a7nFUwTaP
+	CSxa5k4tvd4dNX6qeqa3pj9Crd0qgG79+PlwXrc/FMrjZjt0MzUjRFQGryaLoCwcJQF9Cm7zuD2tW
+	eMBS8j7mA/lYgi2nELnL3Qi4nidHd+qJ+eihn0e5w62QbTf2TBUjjoazlTuSU6fMCuYqGDgvBilrP
+	SSFY2+yw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xk14N-00000002fnh-10Hw;
-	Sat, 02 Jan 2027 15:30:59 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xk1Nh-00000002gkq-1wt3;
+	Sat, 02 Jan 2027 15:50:57 +0000
+Received: from fout-a3-smtp.messagingengine.com ([103.168.172.146])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xk14K-00000002fmE-1cDt
+	id 1xk1Ne-00000002gjy-0FjD
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 02 Jan 2027 15:30:57 +0000
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 702FQEW62186288
-	for <linux-arm-kernel@lists.infradead.org>; Sat, 2 Jan 2027 15:30:55 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=/7eC+IbDpX5noZ9ipWOreA
-	FlrwpFQkIfTD3rjtATCsE=; b=bN0G+yOyoTRaECZe/EvyiBLceqkuon2XlRhfRA
-	rFhUc8pSil8k33lChH0LUrNx7FLwAslBckI/n/IYRpef0tIvSgnz3roHxnqC9q3c
-	ACCZSwQSBOOV0ZFT/uMZd0Wx2E/PR8dtEUEWPk95KMVLzqzmD1l8+EUkiR32MRIW
-	0f8v8azK95juHuK0MIpsaV4hKkO8ZbjzPIh6/t2JjH++SXnHrzP7s3W4IrC3LV1N
-	ejsgk4fpVSpFhnzR4iqNEzxiObn5QRdXrBcjlK2OY9ymHtfpcshflNyEnKp+gZWS
-	d4BSOUbXbWwfNlNRYvrrcCQ0yafajbwlj0Ba0GVkN1DMmp1Q==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jxsf311fm-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Sat, 02 Jan 2027 15:30:54 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-9538d0fc59aso1866980885a.1
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 02 Jan 2027 07:30:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798903854; x=1799508654; darn=lists.infradead.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=/7eC+IbDpX5noZ9ipWOreAFlrwpFQkIfTD3rjtATCsE=;
-        b=b3fTR3CA9Ron21TaIbhQOD/L7VWUHAdQhzpl20zEfd63G0yuHUfRXP61Zzwqzcadis
-         +EJETYRP3vgpNJw9SeAV4Ox2sl3fPmOTOrTCir41ts6Gubm1/16fWKHEhdv4nlqJdc9O
-         MDqKawMih98Ku3XUngV/oTQZKX3BNhfn2VEK/t0E6h4P1kVGvAJjKyrtLWr8BLURCH26
-         ni8GJHLFPtkQVimCbnhox+eOonYVTIxJzy4kj8eXjq0+fbmkRSu8L059+0Lz2CDGloxF
-         BGp7lxeVIWXd57ALAVBZaUHBi1rhDDW4eSM1TG6T8QnRXbqyGZJjh2RyrV+u19Z4gmnc
-         DNqw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798903854; x=1799508654;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=/7eC+IbDpX5noZ9ipWOreAFlrwpFQkIfTD3rjtATCsE=;
-        b=qknIlxYZsuEFInV5EP1TKpb+6T0wEnGPNmZ8F9OzOfQg7m44ap7rV1tvtE1KL/Dz8E
-         N5NSWDjBRZJzHo2VLkXDwJ/OG9oM3Jx/4EZ/PuyeHd+WZprYe1hVMauLLSRY0IrdpKdB
-         i1OTkaB4joenmWuYUoywG8toMNSmVOIXY+Qqs9v0l5EYM188CCZ20e0s3pJC9FqdxmQG
-         9tSCEmiEO1mOPunN+FhbKRTQ4pJM+rTehqEgYwHSsBjGsjexw2uXvBMTlsg3OqHWDQAV
-         F/vIPQU/v2sXz8j9X3YlxBFyTs7CXwDcBoDZ2w4HfPVcE6jvU2gSHoMie21XlkEXwwna
-         8ihw==
-X-Forwarded-Encrypted: i=1; AL+hErHilRymROsThfmmN0wwXw65S+Thp5ygB3Em7MEjk4Bz9JeTUqHWaVQp6igoBbaNjadcj+O6AdpAO81ulXsZXz7N@lists.infradead.org
-X-Gm-Message-State: AB4q+uGhYPT07jnx2sbLB98tXyplIe2/AyyOGrzdVoCMamk+jOBQn80h
-	r9+cwIsV7zFkO6aaSF86gXjGXgksaZXHXrvhCUA/Ub+rRt6XJhSq2ZxFTDUzaDjPcz8OSsbeIRS
-	3MDXkPzuROE3wa8Q72RNRBvxezwQCJhRDvRaH8ezhiH12+Vty+NTFsfL/STH8OCQTq6vSOGTX3T
-	mM8Q==
-X-Gm-Gg: AZFdTZfY/aRmc+EMkze/EV7DbBB5SaXau+G8YjJwCST1X8427VlPjPPrCWC/NyHZEvc
-	qXSIFpbvRIKsh8zv0FRo4R9RAmrU4nOv3K1gePynzWPAqdpbP8FYNBAmtGOLPXatj0xnHKBmSGi
-	kWX6IY6MoI3Fzxs9BQOuPhNmZawTg+eKG77MPivYHv/xUlVTUQdHaaCo8SICr4+hnTEe2diGI7x
-	WdiibcJBk4MushrDCs5wvzNioTOUaK51T6rvzRM6wB4UUJD4FZsCG+bvQGi9QpM7lwDpoPp/8Vo
-	BlWfGSJ+ZunCU9ZBtxBh6WkAQiA6oqZfo1uNzjuUcG7ITbLc7a0isuplhkI0PSPS8Vs5hFUnIE/
-	zw3fBvQRcQ7kCocEXLrvGJcJ37zTn6REpXKzKHu4ucaSwCY4YJG4WeVcsPpNcTSuXfyUJXw==
-X-Received: by 2002:a05:620a:2a12:b0:949:8106:3ee3 with SMTP id af79cd13be357-9562c4d96efmr6202395485a.69.1798903853700;
-        Sat, 02 Jan 2027 07:30:53 -0800 (PST)
-X-Received: by 2002:a05:620a:2a12:b0:949:8106:3ee3 with SMTP id af79cd13be357-9562c4d96efmr6202386285a.69.1798903852941;
-        Sat, 02 Jan 2027 07:30:52 -0800 (PST)
-Received: from localhost ([5.30.7.13])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6e0988b0b9csm3604042a12.20.2027.01.02.07.30.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 07:30:52 -0800 (PST)
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Date: Sat, 02 Jan 2027 16:30:23 +0100
-Subject: [PATCH net] net: airoha: hold flow_offload_mutex in
- airoha_ppe_set_xmit_frame_size()
+	Sat, 02 Jan 2027 15:50:55 +0000
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfout.phl.internal (Postfix) with ESMTP id E8224EC02F4
+	for <linux-arm-kernel@lists.infradead.org>; Sat,  2 Jan 2027 10:50:49 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Sat, 02 Jan 2027 10:50:49 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1798905049; x=1798991449; bh=ek6l4Yx7NB
+	UoqCAojLgDxFIuBFN0XON8FrX6Vp+QqQ8=; b=MVVJXRhz6r4Ni666/PeYZtEp89
+	b9rw/dYoCGStkzBdhJE2KByGC1waoDDF1CnD4eHJQec4RJ3CtVRfUfPIMv9KZzP5
+	DOYxyMtBOuAIZxx4wfnmTlxAlY/oxbZTUFs+B8yxJSQ5AB5AhKQY1rgeY5bVybMB
+	G2hxnC0L+ukSKejtexmoOrx7ryc7tORqF2/691FC8/WRzP1ch4q50fa0ShJ5Af5L
+	9do8gFL9v1rZx1unl6LZza/JMPNCAC260BAerrQIPHdYEHAJiqCOi0hQsqHNrUzI
+	g3Jz8Dx4LVsIElxoMFKYchTvHLa3Hry1k0YXn/PBMWJNmDPfYc6yRckmNj6g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1798905049; x=1798991449; bh=ek6l4Yx7NBUoqCAojLgDxFIuBFN0XON8FrX
+	6Vp+QqQ8=; b=mjcsIEFpTGzEN71OCFrRaj95dH8BA3Lg4FrTBhDr7ugK7aeI5oe
+	6QrqefWec5iIIi71Kos+Iy2cWt2AbvRZTipLXTiZGY+Z5jIJ7Ffj4sGMYwLfIjh0
+	Inls5kYyoehp480uWAlkjDkZkI1BAIrtja3qzoXfLzAQNQWqgS5u2ZN7W6hzyfOH
+	gKeBhb7M7q7tXQHZooYyTxLYVlOXPQ0MoxJuuOEe/UnPL15p6pKHfg0rJurwd/CS
+	vhUOYSBUHpkRwLGS0OQ/tQCei8jcdOcl3eJ7+VBBBjCzhnGh8+iWq+XpdjUrkRY1
+	wm4FdiKjqJtyZw08qZTfKytmx8jNz3SesaQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=jannau.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798905049; d=jannau.net;
+	mf=PGpAamFubmF1Lm5ldD4=;
+	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
+	s=fm3:rsa-sha256:NwcZbFvklH9rLruFr0yQNgWmSj6PNvMFCsRxwvPc/TeN/fu
+	Mrv7Lzu5VaX6jW6Ieur5TJnHKuyc40a4hWXZ2MNjnloSvNmVblXu9megDZ80TbLG
+	vmuic29Mmd99TaAjSgMx1yg9PG7D+QJIq7DReoMRmZ6Y2VsCCfWO+gysPRnFLuaW
+	xZMIunvL7kJwIhMexilP6Yk6o1JY7+I8SwZ3FOoAU2UuMVD3yoz/WF6pvStMvtNP
+	rcJv5AfO9oe2hJV4szqgrgdBzwXbUniV49XFum/YZr2fmbs7Vnq9ucRwZ5N2ARc7
+	zhGifuMKe5CG6qM7VzuRfbq6gJE+HhMg0YzzrIw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:4GdABiSHDzy/X2tmiO1IeiWMQNO35yCLal0zQnwNF9k=:0Is/+BULCiBJstpoeZcMek+IgU/ntdWwx2gLfIpzMNI=;
+X-ME-Sender: <xms:2Rw5a6NiDM9cAvSF1-xxH_1Q5Q9TqfekHOpxz_HjQ03UWiPKGFZfAA>
+    <xme:2Rw5a09v4HEu13xeIwON4Qt1ZTcbz_rwSPiWL25Zt4jsD9U3jWwPluna_0m5dFP9k
+    78ymB7q4KJrDs6t5l9ApXNEWQWXmRHxBvbGaD5BnyPO5lOOHOEGKA>
+X-ME-Received: <xmr:2Rw5azevJ8IZcbzXKvgRGZx89L93w97UHFyI-hp2KEGZ6l7JMtwxQflwz28o50Db7hac3KsoFMnlo0eISl5Y3dDT5KbGOCJkmj8>
+X-ME-Proxy-Cause: dmFkZTGT/UhGhR+uBvXHnauK4LphMDYg9N4EMRpD+DCZGHsegK0NIFtIG9MVKqHItMrdlE
+    NG0WFwjwKbh9WECDWoJD7xJFqGhlnQ9NVYyCMzF1aD084a3qEKLTt6IsZIfBrynDeLEgyF
+    WvNN3Bu6bCwKGpdAfa0dHh7lJDKO4qSpsfO46tg/JOL1vbrhPjoIqixfLz9q53X4mgTCjy
+    DszeW9qfGDuwpzI3+Zzn9OKp1MvKXdUNBMDFnXrQirEhUiBjBNlwOhTwOJNk4/euf4nkeY
+    bWfMAvS2OkNgnsxD0BMPBfHuBmvBMeqzgBiSRF9X8Jymls65nGcj8L37zeffxIVtPIa0Z9
+    /q2s5r512asRUfnuM2NwqGXHUCFSuPFuvBfsbKkc9p5mci+GUhlSpFyunTyWbrmuWSXflY
+    5rzGb8jGg9FsBID9lnJFj7VKQrsyja/o9+f6VTh2NkIeu7Vh4egUuyjcty0gyxNsJhrsaR
+    4k7zfb0AkQ5dnD8x20ovr9wY6opwS+Pic8u56Fj4AtMGCweY/tR0VnLg8ITSC0BIn5lir4
+    CcVCZXQak4ozFdQhVYwInEEj2ZFrjNExXkQytN3V4V5MZXmXjGK3fX2KPRBMhXuEfCT8oG
+    PY1XnhK1ER0B0Xl0thkcZ5WZTK3kRtUqyqliT/zA4z1DxFok9bFmc4Ym/i0g
+X-ME-Proxy: <xmx:2Rw5a7zkuL3ieDWk73yhLr2QFUSbKSs4yhXWdCXq0jMLd_heI0RJuQ>
+    <xmx:2Rw5awIhqFEnXuB6896FnksGDT6x-mk0bvf4jSH4P9niEGCAb9d46A>
+    <xmx:2Rw5a1GPognvWR8iF9VXyhe9EFxCt7PR8ieT-E2gZnpQcRn44C_cEQ>
+    <xmx:2Rw5a0_7JQX2VpWADF2LWdIfDPCUr3LRvJ2bwSoU2aYs3uAvo34Z4g>
+    <xmx:2Rw5axqLtecLmBVoCrw9L_nxEkfBm81y2mOJfbt1g11MTxPcGwHD2kCd>
+Feedback-ID: i47b949f6:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
+ 2 Jan 2027 10:50:48 -0500 (EST)
+Date: Sat, 2 Jan 2027 16:50:47 +0100
+From: Janne Grunau <j@jannau.net>
+To: Anisse Astier <anisse@astier.eu>
+Cc: Sven Peter <sven@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-bluetooth@vger.kernel.org
+Subject: Re: [PATCH 2/2] Bluetooth: hci_bcm4377: add ack mechanism for
+ sleeping
+Message-ID: <20270102155047.GA1841365@robin.jannau.net>
+References: <20270102103644.350119-1-anisse@astier.eu>
+ <20270102103644.350119-3-anisse@astier.eu>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20270102-airoha-ppe-mtu-mtx-v1-1-1567c3670c33@oss.qualcomm.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqDMBAF0KsMf+1AkloCuUrpYtBRZ2EMSVoE8
- e6FvgO8C02raUOiC1W/1uzISOQHwrRJXpVtRiIEF6LzLrBYPTbhUpT3/uG9nyx+iv7xFBnjgoF
- Qqi52/tMXsna87/sHS42pB2kAAAA=
-X-Change-ID: 20270102-airoha-ppe-mtu-mtx-a1c7135aa47f
-To: Lorenzo Bianconi <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>
-Cc: Yanghan Ye <yyh94306@gmail.com>, linux-arm-kernel@lists.infradead.org,
-        linux-mediatek@lists.infradead.org, netdev@vger.kernel.org,
-        Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-X-Mailer: b4 0.14.3
-X-Proofpoint-ORIG-GUID: Cu-fmdJxZwSpG0rRwvrJxHpbrg3VrFdx
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAyMDA2MSBTYWx0ZWRfXzIGm5XxwU8+x
- tTEdr+ACMDReKtnL2DARFlF0u71SpJxqIHL0QoVS39vVldR7QgVHDO77juSFzU3xu59kdzINzF9
- yfUtWROMWzdq4dIYjFVzsgK8T0xy2ujSq5a3hkfe8NCOH9l23UsQrQei9CEtob4ZYaAgksaQEIh
- y1USot/A2h7l+Hr0ZtaTIwrrzEdStJBTlDJKopTOwdjqhS0m7OCihw+FelRjITCgjdwb+Kd6NmU
- KzhLR+6iVlLumm1Y+Ere3JT2uyIZYsZOPJyxL/wYen2OV4YdvScbNzY4VvGJ8m0xV7vBeX69com
- pa4YHDR/Lyw7W/8bWuVJnWwT2wE7Up84ZvMkiGQ2wWjO3iv04cZHNGq20yquOmjeb7mX1YylCJ0
- 9v+JpsNtBNGpd4Q6kYAeOe06LT7Pzg5+qIWBxUODAxsd5LpTAxhslcNJTDnFBYwoGzs1yBX+Y8N
- EdOWbFM1iGXwt7V4o4A==
-X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAyMDA2MSBTYWx0ZWRfX3X2uLm/3Lycm
- 5CS9NZ3grMUjR6BrpujkapCj42yKPQa0QM9iX/JJz8uzYpBqykq+EvFVnurwkWAcXOFXqgjjY7Y
- agq1ud/6o+d0qOH44Wyp8+qL14UK4yg=
-X-Authority-Analysis: v=2.4 cv=INSXmQvG c=1 sm=1 tr=0 ts=6b39182f cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=V7fhSTsUpYQqxhHPvmxt+Q==:17
- a=IkcTkHD0fZMA:10 a=YY_-XKmoFe4A:10 a=s4-Qcg_JpJYA:10 a=6gVrcd9FczAA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=tZ8jdbSLTkposvPx3f4A:9 a=QEXdDO2ut3YA:10
- a=PEH46H7Ffwr30OY-TuGO:22 a=NWVoK91CQySWRX1oVYDe:22
-X-Proofpoint-GUID: Cu-fmdJxZwSpG0rRwvrJxHpbrg3VrFdx
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2027-01-02_03,2026-12-30_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0 bulkscore=0
- lowpriorityscore=0 spamscore=0 phishscore=0 suspectscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701020061
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20270102103644.350119-3-anisse@astier.eu>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270102_073056_427954_622177B4 
-X-CRM114-Status: GOOD (  20.90  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20270102_075054_450658_A505A3D3 
+X-CRM114-Status: GOOD (  18.20  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -153,152 +129,57 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-airoha_ppe_set_xmit_frame_size() does a read-modify-write of the shared
-REG_PPE_MTU register. It computes the egress frame size from the MTU and
-the running state of every net_device on the same GDM port.
-The routine runs from airoha_ppe_hw_init() with flow_offload_mutex held.
-That path is the flowtable offload one, and RTNL is not held there. The
-routine also runs from ndo_open(), ndo_stop() and ndo_change_mtu(), where
-only RTNL is held. So the two paths can race on the REG_PPE_MTU
-read-modify-write and program a stale egress MTU for the port.
+On Sat, Jan 02, 2027 at 11:36:43AM +0100, Anisse Astier wrote:
+> This fixes a race on wakeup, which is easier to reproduce when using
+> deeper PCIe ASPM powersave. Its symptom is that bluetooth becomes
+> unfunctionnal after a resume (until next suspend), and the following
+> message in dmesg:
+> 
+>   Bluetooth: hci0: command 0x0c01 tx timeout
+>   Bluetooth: hci0: Opcode 0x0c01 failed: -110
+> 
+> The observed race seems to be the following: in bcm4377_resume,
+> UNQUIESCE is written to bar0 SLEEP_CONTROL, then we get a call tree of:
+> hci_resume_dev() > hci_resume_sync() > hci_set_event_mask_sync() -> ...
+> post work, then workqueue thread continues
+> ... -> bcm4377_hci_send_frame() -> bcm4377_enqueue()
+> and the latter writes AWAKE to the same bar0 SLEEP_CONTROL register, a
+> few us later. Adding an msleep works around the race.
+> 
+> After some debugging on the unused peripheral info, a field seems to be
+> used to signal the readiness/sleep status of the device.
+> 
+> An IRQ is also sent when this happen. Use this field to synchronize
+> resume and suspend device sleep status, which fixes the race.
+> 
+> Using the debugging present in this commit, interrupts can be observed,
+> but no sleep_status change while: (dis)connecting headphones, playing
+> audio over bluetooth, sending play/pause commands, turning `bluetoothctl
+> power` off/on and BLE scanning. It reinforces the diagnosis that this
+> field is for {,UN}QUIESCE command synchronization.
+> 
+> Tested on J293 laptop / BCM4378 hardware.
 
-Fix the issue by always running airoha_ppe_set_xmit_frame_size() with
-flow_offload_mutex held. Rename the current implementation to
-__airoha_ppe_set_xmit_frame_size(), add a lockdep assertion to it, and
-add an airoha_ppe_set_xmit_frame_size() wrapper that takes the mutex.
-Do the same for airoha_dev_set_xmit_frame_size(), which also configures
-REG_WAN_MTU0. Callers that already hold flow_offload_mutex
-(airoha_ppe_hw_init(), airoha_enable_qos_for_gdm34() and
-airoha_disable_qos_for_gdm34()) now use the unlocked variants.
+Tested on j314c and j414s with BCM4387 and BCM4388 which leaves only
+BCM4377 for testing.
 
-The issue has been reported by Sashiko in
-https://lore.kernel.org/netdev/179848081444.179043.8055272419892769938@kernel.org/
-The fix has been tested on an Airoha AN7581 reference board.
+Tested-by: Janne Grunau <j@jannau.net>
 
-Fixes: a7c6debfec17 ("net: airoha: fix max receive size configuration")
-Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
----
- drivers/net/ethernet/airoha/airoha_eth.c | 17 +++++++++++++----
- drivers/net/ethernet/airoha/airoha_eth.h |  9 ++++++++-
- drivers/net/ethernet/airoha/airoha_ppe.c |  6 ++++--
- 3 files changed, 25 insertions(+), 7 deletions(-)
+Janne
 
-diff --git a/drivers/net/ethernet/airoha/airoha_eth.c b/drivers/net/ethernet/airoha/airoha_eth.c
-index 044ad0302ef3..d3f2996d59c3 100644
---- a/drivers/net/ethernet/airoha/airoha_eth.c
-+++ b/drivers/net/ethernet/airoha/airoha_eth.c
-@@ -2160,17 +2160,26 @@ static void airoha_update_netdev_features(struct airoha_gdm_dev *dev)
- 	}
- }
- 
--static void airoha_dev_set_xmit_frame_size(struct net_device *netdev)
-+static void __airoha_dev_set_xmit_frame_size(struct net_device *netdev)
- {
- 	struct airoha_gdm_dev *dev = netdev_priv(netdev);
- 
--	airoha_ppe_set_xmit_frame_size(dev);
-+	lockdep_assert_held(&flow_offload_mutex);
-+
-+	__airoha_ppe_set_xmit_frame_size(dev);
- 	if (!airoha_is_lan_gdm_dev(dev))
- 		airoha_fe_rmw(dev->eth, REG_WAN_MTU0, WAN_MTU0_MASK,
- 			      FIELD_PREP(WAN_MTU0_MASK,
- 					 VLAN_ETH_HLEN + netdev->mtu));
- }
- 
-+static void airoha_dev_set_xmit_frame_size(struct net_device *netdev)
-+{
-+	mutex_lock(&flow_offload_mutex);
-+	__airoha_dev_set_xmit_frame_size(netdev);
-+	mutex_unlock(&flow_offload_mutex);
-+}
-+
- static int airoha_dev_open(struct net_device *netdev)
- {
- 	struct airoha_gdm_dev *dev = netdev_priv(netdev);
-@@ -3525,7 +3534,7 @@ static void airoha_disable_qos_for_gdm34(struct net_device *netdev)
- 	airoha_dev_set_qdma(dev);
- 
- 	airoha_set_macaddr(dev, netdev->dev_addr);
--	airoha_ppe_set_xmit_frame_size(dev);
-+	__airoha_ppe_set_xmit_frame_size(dev);
- 
- 	if (netif_running(netdev))
- 		airoha_set_gdm_port_fwd_cfg(dev->eth,
-@@ -3574,7 +3583,7 @@ static int airoha_enable_qos_for_gdm34(struct net_device *netdev,
- 	if (err)
- 		goto error_disable_loopback;
- 
--	airoha_dev_set_xmit_frame_size(netdev);
-+	__airoha_dev_set_xmit_frame_size(netdev);
- 	if (netif_running(netdev)) {
- 		u32 pse_port;
- 
-diff --git a/drivers/net/ethernet/airoha/airoha_eth.h b/drivers/net/ethernet/airoha/airoha_eth.h
-index d270729e22ff..b40c12238954 100644
---- a/drivers/net/ethernet/airoha/airoha_eth.h
-+++ b/drivers/net/ethernet/airoha/airoha_eth.h
-@@ -757,7 +757,14 @@ airoha_qdma_deref(struct airoha_gdm_dev *dev)
- 					 lockdep_is_held(&flow_offload_mutex));
- }
- 
--void airoha_ppe_set_xmit_frame_size(struct airoha_gdm_dev *dev);
-+void __airoha_ppe_set_xmit_frame_size(struct airoha_gdm_dev *dev);
-+static inline void airoha_ppe_set_xmit_frame_size(struct airoha_gdm_dev *dev)
-+{
-+	mutex_lock(&flow_offload_mutex);
-+	__airoha_ppe_set_xmit_frame_size(dev);
-+	mutex_unlock(&flow_offload_mutex);
-+}
-+
- void airoha_ppe_set_cpu_port(struct airoha_gdm_dev *dev, u8 ppe_id, u8 fport);
- bool airoha_ppe_is_enabled(struct airoha_eth *eth, int index);
- void airoha_ppe_check_skb(struct airoha_ppe_dev *dev, struct sk_buff *skb,
-diff --git a/drivers/net/ethernet/airoha/airoha_ppe.c b/drivers/net/ethernet/airoha/airoha_ppe.c
-index e1f7a90ec560..13430c03fa3e 100644
---- a/drivers/net/ethernet/airoha/airoha_ppe.c
-+++ b/drivers/net/ethernet/airoha/airoha_ppe.c
-@@ -100,13 +100,15 @@ void airoha_ppe_set_cpu_port(struct airoha_gdm_dev *dev, u8 ppe_id, u8 fport)
- 		      __field_prep(DFT_CPORT_MASK(fport), fe_cpu_port));
- }
- 
--void airoha_ppe_set_xmit_frame_size(struct airoha_gdm_dev *dev)
-+void __airoha_ppe_set_xmit_frame_size(struct airoha_gdm_dev *dev)
- {
- 	struct airoha_gdm_port *port = dev->port;
- 	struct airoha_eth *eth = dev->eth;
- 	int i, ppe_id, index;
- 	u32 len = 0;
- 
-+	lockdep_assert_held(&flow_offload_mutex);
-+
- 	for (i = 0; i < ARRAY_SIZE(port->devs); i++) {
- 		struct airoha_gdm_dev *d = port->devs[i];
- 		struct net_device *netdev;
-@@ -215,7 +217,7 @@ static void airoha_ppe_hw_init(struct airoha_ppe *ppe)
- 				 airoha_ppe_is_enabled(eth, 1);
- 			fport = airoha_get_fe_port(dev);
- 			airoha_ppe_set_cpu_port(dev, ppe_id, fport);
--			airoha_ppe_set_xmit_frame_size(dev);
-+			__airoha_ppe_set_xmit_frame_size(dev);
- 		}
- 	}
- }
-
----
-base-commit: a3aa9c4fb37098bc972a552399045aedb911300c
-change-id: 20270102-airoha-ppe-mtu-mtx-a1c7135aa47f
-
-Best regards,
--- 
-Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+ps: b4 is confused by the per patch versioning (v2 for Patch 1/2 and
+without version for Patch 2/2). Please drop this. I believe the
+versioning is for the series itself. It's perfectly fine to integrate
+the patch into this series as dependency and abandon the older "series".
+Mentioning this in the cover letter (could be more explicit) and as
+reply to the "v1" "[PATCH] Bluetooth: hci_bcm4377: fix completion
+ordering issue" would be appropriate.
 
 
