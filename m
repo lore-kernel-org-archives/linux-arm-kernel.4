@@ -2,63 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E6D6606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 11:48:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95D0E606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 11:49:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LkrnygNM;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkhF1k7U
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D/OLaFch;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lXJgoqMe
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=9JqCkucpyqY4o4yKOpzL03hjPnkn6lkvDlwK9QtSpsU=; b=LkrnygNMec5PAw
-	vMZiaBKQMVflO/gwFArYZfvw/GPUMbiWMsMYLsyvggV9gzoy+pWKT0slTReuVGh8Lglxv1Q5HQ+qL
-	eIVz9qhAymlFfin7UU0ZEblLHAAIyIx0KyTlMKYqst5yVa4qcorYqaIvgvrP2FvkiOvBApOpEJsnt
-	oFjtXrLKaZfGbEUaOdkGmOCZDqh1pzgXt9O0065pxgQZwLYHSWh7HgOcAg381g50Q0Xieo+PqjnD+
-	3z8fHYbou7LeU4X0ezKkdV2mOzC2NwzJmFJtJUlBvGrzJ153E2LH9EbVlzgK15iuwz0kiTNLioSpz
-	Ma+HbLWdFrEo0RFYTfBQ==;
+	List-Owner; bh=unQieuWzDsauw9xtpPhUa25cyCKYvz5LqL7g+u5Ndjc=; b=D/OLaFchiXursR
+	ImywPbd2WO6R4xRmemgc8e+gXXSgepnMSmvqmtDOwtcnvMfOoWAgYbo2Hk/Z682lwfR0CFh3BlRhl
+	ToHN36f0KZ/D+1ViOwlSpNWFamTsI7DPNTIB4odc4s5sQ/SBBYzNwEjcPoNfW92u5TL8OgywCPMIa
+	jR1uRjbTZr6QlYhxAC0CyjqqbrF+d7ZcBIHQd5OlFE+PEfy3SOMoZb6uOrvm1wHvkErvEdt5OOfWp
+	OIoSMe4KV9WOghIBVuOXFOecmQ4SD+uNBo9N8sCUqbanfQP7DZaOfJAR3JWNJFTalQPx5hAIlF3m8
+	EUSfUkbcpEsoYkKUn7ew==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjxaf-00000002TSh-1jWT;
-	Sat, 02 Jan 2027 11:48:05 +0000
+	id 1xjxbX-00000002TYj-2ro4;
+	Sat, 02 Jan 2027 11:48:59 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjxae-00000002TSa-2jha
+	id 1xjxbV-00000002TYd-486K
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 02 Jan 2027 11:48:04 +0000
+	Sat, 02 Jan 2027 11:48:58 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0A30A42F4B;
-	Sat,  2 Jan 2027 11:48:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CA4E1F000D0;
-	Sat,  2 Jan 2027 11:47:59 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id BC30143D30;
+	Sat,  2 Jan 2027 11:48:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5A381F000C4;
+	Sat,  2 Jan 2027 11:48:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798890483;
-	bh=9JqCkucpyqY4o4yKOpzL03hjPnkn6lkvDlwK9QtSpsU=;
+	s=k20260515; t=1798890537;
+	bh=unQieuWzDsauw9xtpPhUa25cyCKYvz5LqL7g+u5Ndjc=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=jkhF1k7UrT72xGEuSezTbSUE07d+kW9V0IUuQQzPJmiSfBRMob16dVVJtq7Hh9jvu
-	 ojjbl2ctcMDclmEq1vaGhupHZH5WXDW1esmcSO6vXDMrutu6AdUiQSv6ZuJHCkA44T
-	 AHM/KsQGaGbb11qfFI5Q2L/ISkzoOoHGE+RLVAR17WXQL8omaRoewtuNRh+6QdVXvX
-	 UOLZb836hzQK8ePWvNcMGYRr9gIeIamVCK5JRh/4KPhU+/UeHy2FYNXrXEl9wZc+jv
-	 5xEHMlFERhmfv/3oHdUgScJURVgVYW5c3BSTWbNAwixfk4RKZroc6LsSMhQzSZLUYO
-	 uvq8E0jQxcOpw==
-Message-ID: <3fbc9e8d-053e-44f8-812a-14b06e755e8b@kernel.org>
-Date: Sat, 2 Jan 2027 12:47:57 +0100
+	b=lXJgoqMeRBvVzV94XEyPpgpj4cUEGzNdF8fcUJs4fJwjF0FS9T0FMhTI0xtihh/2V
+	 00fnLmqGfqSquK0pHofbCB1FQ44bQM5cAiraYeUoDQni7fIgs6vTdMARD1dk7rwJU+
+	 bxRbX4FLij4GHxVEOe1uZJi4EOBOd38ot4HEpJzG69v4x9vlFVsxJ5Cxp7fXAtATHr
+	 kBlcRdAQQ3wIm/09r8JbdadZPn1GOLM/C0zgOkReYP4o8CoQtdabmkNrM87nqsG8QP
+	 nuB1OspdcCEQoyCGZA4x1Ed3LEvKdzWVkVmuuHuJO9kuphOoQKN44M6PaSi+kGn24s
+	 +CbZ5iJzBYoSA==
+Message-ID: <f63aa22b-bef8-497f-8e47-0b177b336961@kernel.org>
+Date: Sat, 2 Jan 2027 12:48:50 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 3/6] ARM: dts: sunplus: add PWM, watchdog and MMC nodes
- to SP7021 DTSI
+Subject: Re: [PATCH v7 0/6] ARM: sunplus: add Tibbo LTPP3G2 board support
+Content-Language: en-US
 To: Andrew Gaylard <ag@ffroot.co.za>, Qin Jian <qinjian@cqplus1.com>,
  Qin Jian <qinjian@sunmedia.com.cn>, soc@kernel.org
 Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Conor Dooley <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>,
  linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
-References: <20261229135107.209293-1-ag@ffroot.co.za>
- <20261229135107.209293-4-ag@ffroot.co.za>
+References: <20261229130311.189856-1-ag@ffroot.co.za>
 From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
  xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
  cFgcqTTuNHjAvxtUG8pQgGTHAObYs6xeYJtjUH0ZX6ndJ33FJYf5V3yXqqjcZ30FgHzJCFUu
@@ -102,7 +100,7 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261229135107.209293-4-ag@ffroot.co.za>
+In-Reply-To: <20261229130311.189856-1-ag@ffroot.co.za>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -115,40 +113,24 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 29/12/2026 14:51, Andrew Gaylard wrote:
-> Add device nodes for the peripherals that have upstream drivers:
-> - PWM controller
-> - Watchdog controller
-> - eMMC controller
+On 29/12/2026 14:03, Andrew Gaylard wrote:
+> The Tibbo LTPP3G2 is a board based on the Sunplus SP7021 SoC:
+> https://tibbo.com/store/tps/ltpp3g2.html
+> It is the platform that underpins Tibbo's industrial IoT products.
 > 
-> Move the memory node from the DTS into the DTSI; this chip has the RAM
-> integrated and it's not possible to add external RAM.
-> 
-> Remove three board-specific pinmux nodes that do not belong in the DTSI:
-> - emac_pins: Ethernet pinmux, unreferenced in any upstream board DTS.
->   Will be defined in board DTS files that enable ethernet.
-> - emmc_pins: eMMC pinmux, moved to the LTPP3G2 board DTS.
-> - sdcard_pins: SD card pinmux; the SD driver is not yet implemented.
-> 
-> Move the gpio-leds node and its leds_pins pinmux, which are board
-> hardware, to the Demo V3 board DTS, and rename its LED node from
-> system-led to led-0, the node name the gpio-leds binding expects. Add
-> color and function (the LED is red), and keep its label, so that the
-> LED keeps its sysfs name system-led.
-> 
-> Signed-off-by: Andrew Gaylard <ag@ffroot.co.za>
-> ---
+> This series adds board support:
 
-Why are you sending this to soc@? Was the address produced by
-get_maintainers.pl?
+You need to slow down, that's second series sent the same day. That
+would not be correct even during normal development cycle, but you sent
+it during merge window.
 
 Best regards,
 Krzysztof
