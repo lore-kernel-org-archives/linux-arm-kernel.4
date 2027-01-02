@@ -2,86 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEB43606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 11:34:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BED8F606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 11:46:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WzAk0kDe;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=DzTnG4df
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=za9samYN;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pdx54hGs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=9o70cqjfmJ+ILtoWZJMZhj92oUXzpWYuf4LZOIdoOdY=; b=WzAk0kDeaLi9KPq46oSdQy/xDv
-	vp3HfdW7her/BHztuTbrNSeDRIdmMoa+xpwzzoZR555TK6ydtPOxZtwmCb+dVX7dySkCq7ZGdVMbU
-	+s5DApiHTKBcgW+pD3QooPINeEbxJEDgDFRJe9Ax8EsRVb4JoVG0K5vVm+lKDRUVJm59EGsQK0ICg
-	9WRREFLvjRxTQ7xpCn9SlpWBl5e58B6Gyo6vc1gvcbXVft76vbNCnNYLLavGke1UtINzKyKcd1MxV
-	P0V1W2S/lYIau/TG9UHUT1RFi2kxrHAtj6I+JGSmLOb8cUddLbRIdZTtntXKZR1Ia88uWCKywSpsn
-	F5ad4/zQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=I0hK0DAu1Y392W7j7HkLY+ItrrBwrF12MDjRdWA0tHU=; b=za9samYNCFQH1a
+	4aQR4DbRtKDgdyT3E+wH4DfobH0FLVJx7wZ2R56O3jGPvUnnxU2xLSaZw6fEWjuxTEF8zUx4N/DA+
+	l4HFn3KtsAq37HDkRRwbMfXV+e7A4rOtGfw+YSiT5DaAp2cOFQqMVHRE0GAGpVYJfCBXqO1ngbSgd
+	y56T6w01wvjoLVHAHQqY91bmzGzbgilkk/eIjV5QZPYj1a24cBa8jp+GXP2/DCH9VG14daCLI/0t2
+	ECQavudTAl7Jn57FrHL3Hb4lBx2WbOKccl/fuX3z/cXI5CPzGTZd4xCoy3nEpe7xu01B/GAIwIjZR
+	kvByx0AmN58v2TQ4jlCw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjxNZ-00000002Svm-3DIo;
-	Sat, 02 Jan 2027 11:34:33 +0000
-Received: from pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com ([44.246.68.102])
+	id 1xjxZM-00000002TJt-01JK;
+	Sat, 02 Jan 2027 11:46:44 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjxNW-00000002Suf-2Pik
+	id 1xjxZJ-00000002TJn-4BfT
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 02 Jan 2027 11:34:32 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1798889670; x=1830425670;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=9o70cqjfmJ+ILtoWZJMZhj92oUXzpWYuf4LZOIdoOdY=;
-  b=DzTnG4df+UUm8OUtM0QfXyGcHiCOQA9cCAchkTT9mi6oDSlFes0vHoaK
-   FsTA8Nk3aINoVLw4CVg+yBPgKwO9+EgZyRZxHmrP1xe1xuNVQPBZZNmzh
-   umYFpgVpiLYM/Q2TFVVBpzBTFC9rqx5rcZlkGnAGG2/e2pM0P7I2MK8vk
-   HnLlX+CaUb2xsIMd+5sOYuvJmi448xeZ9D7udapdrtdlt1/l86W9ZyAEU
-   e5UXVa/OdHrBy3SKp0ICn1QkjC3613zQyikRgl4k2vPMSvnHENif34wbf
-   Kxj9rakAl7eVP7FCB4L33oi+KrOoBlKoCsLluN3yx3kqZVzYzxB40ji+Y
-   Q==;
-X-CSE-ConnectionGUID: RckKQI26Th2JKe1fjiMdgA==
-X-CSE-MsgGUID: 1IDKzM6SSBemiLQmqh2Xkw==
-X-IronPort-AV: E=Sophos;i="6.29,142,1794873600"; 
-   d="scan'208";a="38543308"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Jan 2027 11:34:26 +0000
-Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:9626]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.27.171:2525] with esmtp (Farcaster)
- id 7a1424c9-b1a1-46e3-a498-aed49f8d2225; Sat, 2 Jan 2027 11:34:26 +0000 (UTC)
-X-Farcaster-Flow-ID: 7a1424c9-b1a1-46e3-a498-aed49f8d2225
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Sat, 2 Jan 2027 11:34:26 +0000
-Received: from dev-dsk-siakmun-60002.pdx1.corp.amazon.com (10.191.224.191) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Sat, 2 Jan 2027 11:34:25 +0000
-From: Zhuowen Chen <siakmun@amazon.com>
-To: Marc Zyngier <maz@kernel.org>
-CC: Thomas Gleixner <tglx@kernel.org>, Lorenzo Pieralisi
-	<lpieralisi@kernel.org>, Radu Rendec <radu@rendec.net>, Narayana Murty N
-	<nnmlinux@linux.ibm.com>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <nh-open-source@amazon.com>
-Subject: Re: [PATCH] irqchip/gic-v3-its: Release LPIs with unused PCI device MSI domains
-Date: Sat, 2 Jan 2027 11:34:15 +0000
-Message-ID: <20270102113415.95954-1-siakmun@amazon.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <87o6a1fldy.wl-maz@kernel.org>
-References: <20261231012016.76912-1-siakmun@amazon.com> <87o6a1fldy.wl-maz@kernel.org>
+	Sat, 02 Jan 2027 11:46:42 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 10BFB60102;
+	Sat,  2 Jan 2027 11:46:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C57591F000D0;
+	Sat,  2 Jan 2027 11:46:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798890400;
+	bh=I0hK0DAu1Y392W7j7HkLY+ItrrBwrF12MDjRdWA0tHU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Pdx54hGsQ4QJyl37QcxPqA9IjVAfIHnvs0v9bJ8Tin21tbmIqdP7cpOGblmrEvHnq
+	 EWY7w1E8Qq2UdGtzj9R4mXHCcgeLfJ2PYSWGEBowJKdnVq0xobCeTXM1fSOlEaqLEs
+	 DX1wplThGu6Mv5pVLGcEXkqPg6QnDNQDZimArxaEOwh8pCxs8DjIiMTJQyTpu0zOAu
+	 TigT8BlTy14JnsmowdyJ9dKhBTmBUcxb+HtDZ+gAQ5GPP9nd6xPBd1rkyhvrsKmjMI
+	 26e9VJEoQ0g6xxocWFyC5EqXVhKnK6HDis8MAVmKkzoyLtAEEeUymRzcwqGfHST9LT
+	 lr7aJg2MYDhXg==
+Message-ID: <1717c249-0edc-4603-96c2-5f98ff800630@kernel.org>
+Date: Sat, 2 Jan 2027 12:46:35 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270102_033430_675492_CCE1F98D 
-X-CRM114-Status: GOOD (  18.71  )
-X-Spam-Score: -13.0 (-------------)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 4/6] ARM: sunplus: enable SMP via PSCI on SP7021
+To: Andrew Gaylard <ag@ffroot.co.za>, Qin Jian <qinjian@cqplus1.com>,
+ Qin Jian <qinjian@sunmedia.com.cn>, soc@kernel.org
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>,
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
+References: <20261229135107.209293-1-ag@ffroot.co.za>
+ <20261229135107.209293-5-ag@ffroot.co.za>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261229135107.209293-5-ag@ffroot.co.za>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -92,69 +114,33 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 31 Dec 2026 16:46:49 +0000, Marc Zyngier <maz@kernel.org> wrote:
-> > GICv5 allocates LPIs per interrupt and is not affected.
+On 29/12/2026 14:51, Andrew Gaylard wrote:
+> The SP7021 firmware implements PSCI 0.2 via SMC. Add the psci node
+> and enable-method = "psci" on each CPU node to allow the kernel to
+> bring up all four Cortex-A7 cores.
 > 
-> Is there any scheme other than allocating one LPI per interrupt?
-
-Sorry, that was badly worded. I meant to say that the GICv5 driver
-allocates an LPI only when the interrupt is allocated. The v3 ITS driver
-reserves LPIs for the whole MSI-X table from the beginning. I will reword
-this in v2.
-
-> > Fixes: 713335b6ee29 ("irqchip/gic-v3-its: Implement .msi_teardown() callback")
+> Verified by boot log: "psci: SMC Calling Convention v1.0" and
+> "smp: Brought up 1 node, 4 CPUs".
 > 
-> How can this Fixes: tag be accurate, given that the quoted commit is
-> not doing anything on its own? It merely introduces a helper that, at
-> that particular point, is unused.
+> Acked-by: Qin Jian <qinjian@cqplus1.com>
+> Signed-off-by: Andrew Gaylard <ag@ffroot.co.za>
 
-The callback is unused at that point, but the same commit also removes the
-code in its_irq_domain_free() which released the LPIs when the last
-interrupt was freed. Since 03c298760ed9, they are released with the domain,
-but PCI/MSI retains that domain when MSI-X is disabled.
+Inconsistent subject.
 
-I reproduced the regression in QEMU with 40 vfio-pci functions with a
-2048-entry MSI-X table each. For each function in turn, I enabled four
-vectors and then disabled MSI-X:
+Please use subject prefixes matching the subsystem. You can get them for
+example with `git log --oneline -- DIRECTORY_OR_FILE` on the directory
+your patch is touching. For bindings, the preferred subjects are
+explained here:
+https://www.kernel.org/doc/html/latest/devicetree/bindings/submitting-patches.html#i-for-patch-submitters
 
-  28026cf2dd84 (parent)   all 40 work
-  713335b6ee29            fails from the 29th on
-  with this patch         all 40 work
-
-So I think the Fixes: tag is correct.
-
-> Irrespective of that, how is that not breaking the nvme issue reported
-> in this commit changelog?
-
-The issue there was that the ITS driver freed the its_device with the last
-LPI, while the MSI domain stayed. As Narayana explained, the MSI core now
-removes the whole per-device domain, which calls .msi_teardown(). A
-subsequent allocation creates a new domain and invokes .msi_prepare()
-again.
-
-I ran the test Narayana suggested with this patch and an nvme device using
-5 MSI-X vectors in QEMU: 200 idle resets, 100 resets with reads running and
-30 driver rebinds. There were no I/O errors and no lockdep or KASAN
-reports, and the device got all 5 vectors each time.
-
-But I do see a downside: Now we free the LPIs when nvme is being reset. If
-another device takes the last ones in between, nvme may get fewer queues,
-or the reset fails without INTx. This is the same as before 713335b6ee29.
-
-It may also trigger the WARN_ON_ONCE in 713335b6ee29 earlier (when MSI is
-disabled), if the number of MSI vectors is not a power of two. Thomas'
-patch [1] avoids that.
-
-Thanks,
-Zhuowen
-
-[1] https://lore.kernel.org/all/87ik14kdrf.ffs@fw13/
+Best regards,
+Krzysztof
 
