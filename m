@@ -2,54 +2,54 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 382A0606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 08:29:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C28606A683
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 08:42:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=odvX+tqx;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D7ZmDdgk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=b0D5/qEW;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mqti+b8b
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=5EaQTdsYxE5qJAR7cvcJSCbQr4Pl0nsyCkzcUxbjx8k=; b=odvX+tqxqFjMDV
-	7pfHqNLAyO8vD8zZuqJwTb6scq2YLVrPIqEMGVWrqZlMDRZEaPFF5Ttx8Lnu2i9k/vcQbK5/u+Jb3
-	s5iCwg7Sx8pCrKZhTxq2k2dKkxG+BNsacSay+6PBDZaDEyZjbyPAkfhHOscLOID3arpJ8nqpoYhop
-	fVvuuM4RLkyTuDWEpc9IPzxIhBHpnjKRLRnF9y4gjPmzr5S/cqsmyKb7rItYGWMJbDBvvedIbtkAP
-	XDlGPx+7aR8bk7PTIadGlr2CTFgksYJoA8CicGjRYqV0puem68SmgYDbq10Ju0Y+P2ZmSSJPNkphJ
-	hXM2gE/sIi4jOOAH8vEQ==;
+	List-Owner; bh=/DCc45/yT0iKYY3PAGgJN3PQknPvyN19B/BQ6tD6aS4=; b=b0D5/qEWVgLThe
+	yypSlZfLolyDrGpNLvuIOjZU7fNY6FWPrTKP7/41XEYrL6uM8hZfxN+Vc1qMwgfzuNmz8d4SRl+So
+	c9nqlGRYjWmP5qyP0eHCO+bdmEHcojqHSkoqqjKpemkV8u4zlznWNLuywWkjh95XWGPqYrgozhRcA
+	WbdCKnaJyWUaEWokdQWWXt/zcDUyu1u72WNkIatEjT5IvZ9tcrQqjEO7jpHobjRCanSr6oIwm5l5E
+	ACjlQWxND2b3815Bp1qdSBHAAC21DhJPWcOZLJCJ1Zj0JFbjhqZzd/Jog3ZVeBThB2qGmXYZ1rttw
+	5lP4CvpkjzQRR302g8HA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjuUl-00000002FcU-3Ovx;
-	Sat, 02 Jan 2027 08:29:47 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xjuh7-00000002G6X-1Kgn;
+	Sat, 02 Jan 2027 08:42:33 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjuUl-00000002FcN-150l
+	id 1xjuh5-00000002G6Q-1HbI
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 02 Jan 2027 08:29:47 +0000
+	Sat, 02 Jan 2027 08:42:31 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 67D19609D8;
-	Sat,  2 Jan 2027 08:29:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B5351F000C4;
-	Sat,  2 Jan 2027 08:29:39 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8928940BBC;
+	Sat,  2 Jan 2027 08:42:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2173B1F000C4;
+	Sat,  2 Jan 2027 08:42:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798878586;
-	bh=5EaQTdsYxE5qJAR7cvcJSCbQr4Pl0nsyCkzcUxbjx8k=;
+	s=k20260515; t=1798879350;
+	bh=/DCc45/yT0iKYY3PAGgJN3PQknPvyN19B/BQ6tD6aS4=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=D7ZmDdgksB8zLZI90bTL2+Bx4aFlmfWYA6yGeu1pgpLHUGvVn0VR9dgYJNygSla5l
-	 niO3YVbGDM381IrtZ51LDDjykzHiK+GO3g94epGzLoEZpuM2PtYOqoFAB7y9Uv0zKV
-	 zzhVMcG4FaOnB0sY0siQg+A5z3y43maPWX/zhkV+5krVptIlycBWFAHHmkjji6xAuS
-	 PKlRiHRWPo4S8IXYIg+bGEuSaFNFtvplNbUCD8/Fdc2b52hpT+vnualy2fyGqlyaMW
-	 uw+7oTFRdEDQZDzrs6aIG/uhpnACMCg057EhG6ZB/fTl33WkJ+ypGdNez2I7ph/2Lc
-	 NXWeLv/2/dRUw==
-Message-ID: <05ca02d5-5c45-4006-81e1-6bdd9787b1d4@kernel.org>
-Date: Sat, 2 Jan 2027 09:29:35 +0100
+	b=Mqti+b8bbi29gJuCqKwuTupvO57SfsMgrW/LlNYh4BdKTfB3BY0xhgijv0F6nlPy0
+	 jdGwJcCCZVwjZCHbgCeNeNjyYfkxyfGQ1dYzFUrvRTAVYGl5bSdkeNE1nd5OGh4Yfw
+	 hPFeJeVKenZtoMRYJfMyjT+uGHc5rSdK2mjBLCUkQfvSnCxY5z+N9QU0e0nMHQw5UO
+	 j3dZcBhIpUR+IFffI+n+kPCK1LxY6/WRAwEMQzmCebu1L42Efh80d7dMPkJSFVJ6PN
+	 8qdGd5ZMe8Ou5IuZIvGthFObgj2dID6JtE2Y1PQggmwlGP6Sdv2OiIl5v5aHxyLqot
+	 CCUPCmOQ/5njw==
+Message-ID: <4cab71ac-4585-4b8d-85b8-7fde65487a98@kernel.org>
+Date: Sat, 2 Jan 2027 09:42:21 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6/7] arm64: dts: hisilicon: hi3660-hikey960: add USB hub
- and HS switch
+Subject: Re: [PATCH 4/7] dt-bindings: usb: add GPIO-controlled 2:1 USB HS
+ switch
 To: Yating Zhou <tingsyscl@icloud.com>,
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
  Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
@@ -62,7 +62,7 @@ Cc: Michal Simek <michal.simek@amd.com>,
  linux-usb@vger.kernel.org, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
 References: <20261231100313.16933-1-tingsyscl@icloud.com>
- <20261231100313.16933-7-tingsyscl@icloud.com>
+ <20261231100313.16933-5-tingsyscl@icloud.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -108,7 +108,7 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261231100313.16933-7-tingsyscl@icloud.com>
+In-Reply-To: <20261231100313.16933-5-tingsyscl@icloud.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -130,27 +130,16 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 31/12/2026 11:03, Yating Zhou wrote:
-> Describe the HiKey960 USB board circuitry per the HiKey960 rev A
-> schematics (sheets 17-18):
-> 
-> - Add regulator-typec-vbus (U1701, GPIO_202_VBUS_TYPEC) and wire it to
->   rt1711h@4e vbus-supply.
-> - Add regulator-usb-hub-vdd (U1802 3.3V LDO, GPIO_046_HUB_VDD33_EN) and
->   regulator-usb-hub-vdd12 (U1801 always-on 1.2V LDO), and describe the
->   onboard Microchip USB5734 hub (hub@1 / hub@2) under &dwc3.
-> - Add usb-hs-switch (U1702 onsemi FSUSB30, GPIO_206_USBSW_SEL) between
->   &dwc3 (port@0) and rt1711h connector port@0 (port@1).
-> - Drop the unused usb_con_ss / dwc3_ss endpoints, since the Type-C
->   receptacle J1701 has no SuperSpeed pins wired (SoC SS lanes route
->   directly to USB5734).
+> Add DT bindings for GPIO-controlled 2:1 USB 2.0 High-Speed (D+/D-) analog
+> switches such as the onsemi FSUSB30, which multiplex a dual-role USB
+> controller between an external USB connector and an alternate USB path
+> while relaying USB role changes.
 > 
 > Signed-off-by: Yating Zhou <tingsyscl@icloud.com>
+> ---
 
-DTS cannot be combined in this patchset and must be split. Don't mix
-patches from independent subsystems when you send something explicitly
-targeting only one subsystem.
-See also: Documentation/devicetree/bindings/submitting-patches.rst
-
+Looks like doing the same as:
+20261229032908.1239380-2-xiaqinghuan@mail.ustc.edu.cn
 
 Best regards,
 Krzysztof
