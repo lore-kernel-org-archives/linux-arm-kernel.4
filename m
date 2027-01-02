@@ -2,139 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7A31606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 16:16:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89D2E606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 16:39:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZhQMhtvE;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RYYWWy/X;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fbd2OnOC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P3a5Hc60;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SNOd+v4V
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-ID:Date:References:
-	In-Reply-To:Subject:Cc:To:From:Reply-To:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=hWqBghDbk2+4QPb6cPZFRKbnxUxg2m9hERnvQBzsSM0=; b=ZhQMhtvE5FowuaGo6TJuZlgJZT
-	bcwlmY5KWARa6EmmJJIHdrnOIgiDtjRMnNK9a+nGdwrjGj8X15ZF/SR1lfUMRnr5B5AhFljsr1Qgv
-	zlUCi/2KmDRcgkvUw4XzggXinIQx10ocKo/iLDgOMRlCD+G2HrGNLMdhBR0iIfwm7umnmpHKEhlUc
-	34hvGKppyyV8APqotCMABjq25eTg+GbIUNo8c7yOD1cTgMXg7bS88llBeAiqjCm8EvswqfSpdNq76
-	M1EVz5uqAb3bxRM5F8by7Nk45WqyUfwXpMS+q6YR651/g4ig0HW8zZIK4Byon3K3MQ9hyInIynjVb
-	HgTJMPqg==;
+	bh=drfyrpi/WWJPojo+dky8YksfF5FeXS8AtZ9KjCtoFkU=; b=P3a5Hc60OMUW+Ce3h78LnGT3cN
+	RicWYJRPTNAHEgAr6f1bOPkGmrArxgQtg8IRQNMVDWs/EfBtFCqk6TzLkv447AcqwStA6dHnLu78t
+	ao/04VfJjpR34QiZyJ9pfCG+l0NtXywQSnL0rGCtP2YKpMY6taxrXRqxkC4iERjnVORm1n16tXZEU
+	vZEdN6MLHIBJ1uh3QHGfI/rFdUsMqi5PK0SqYuVdgXBW+nDNHZLQtLNJAHBu9/7H1GsU9w3O4eJKE
+	RsG8gSriyddfvCUJICvKaQbv544ldJSPJq9xn9NwkLX/H4t7aqAZToBPFsiOFqTsxIP38BGhRp6yy
+	qqwCYCOw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xk1mK-00000002i7M-3Zaf;
-	Sat, 02 Jan 2027 16:16:24 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xk288-00000002ilu-0hEs;
+	Sat, 02 Jan 2027 16:38:56 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xk1mI-00000002i70-2hhi
+	id 1xk286-00000002iln-0I8a
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 02 Jan 2027 16:16:24 +0000
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 702FQZML3193563
-	for <linux-arm-kernel@lists.infradead.org>; Sat, 2 Jan 2027 16:16:21 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:date:from:in-reply-to:message-id:references:subject:to; s=
-	qcppdkim1; bh=hWqBghDbk2+4QPb6cPZFRKbnxUxg2m9hERnvQBzsSM0=; b=RY
-	YWWy/Xstkk+oEbSo9vg6ho/MfaLUi8topl5bqR96Qwhu5xA23N/2EguUf/+CjdYX
-	MCLi5zdDvnoxAUwRAG6HtVLx/VwIL9kcQ3QsjdOIk0jcuEq4QwABTMmdHNIg/C3/
-	hFw+1nuTlvjnRzevQdiZcgSic9T4g+M4fjKjXvhpwB2yp2Qkbugzxky+ugHL0cOg
-	KdkExhJL3lkWIcfVmeYVYHibo25im6UTCB8g+upO8nUpdxeYni9Hgm9fPaNaQXGh
-	acGcJwkw+RzVeRNCViyaOPQBBQP7M7y9ctR8YfV5ZQt3VI98FLJ2lDk4NS9tdnrj
-	D587TS19Epa7EXluWYfA==
-Received: from mail-yw1-f198.google.com (mail-yw1-f198.google.com [209.85.128.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jxr8715mh-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Sat, 02 Jan 2027 16:16:20 +0000 (GMT)
-Received: by mail-yw1-f198.google.com with SMTP id 00721157ae682-8b8e513e3ffso141476137b3.3
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 02 Jan 2027 08:16:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798906580; x=1799511380; darn=lists.infradead.org;
-        h=message-id:date:references:in-reply-to:subject:cc:to:from:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=hWqBghDbk2+4QPb6cPZFRKbnxUxg2m9hERnvQBzsSM0=;
-        b=fbd2OnOCwsU/C0yr08GSjbfQbPIK3V3QFp1zOqMFOZVzsydO8hE/A4EzXI0HLuNGTz
-         5WM5jhKTXb3TJqmKqnOcsTRGCmC9Awgc3sgd+kfjEYcUGbGjo0aGxrUBqxMGw1BvogpX
-         3lOsEvFj4EUTyYv3JvfwbPxok6no5oeWau6eXWHqLi7c8niLpJmQU/ycJ9UEcfkkgGCb
-         oxIVVWsT50HYWZ6+xBRqd7820N9X9eJgO09nc9vMPdZPjuXlBeU/vjFh9HDwgzZeafQa
-         bbmpkbZuFaGTQRfsPZIzbfQkQfIOIf4zIJV50n90yaM2KcuwJjJi/ReniqzBySTR7yyi
-         2VzA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798906580; x=1799511380;
-        h=message-id:date:references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hWqBghDbk2+4QPb6cPZFRKbnxUxg2m9hERnvQBzsSM0=;
-        b=H+IlaRg9QrxrAYEL9G3+VivwvK+BgfHrZF/BMNKGA1RKfBQC9Byll6o3ryLpY/EG2N
-         shlCSCzhKpm0Qt0r2cBQ0hNMXll5iupE/bf/lQ7lzgpbmwqT8J0P7uXiRXTI/9h+zRrx
-         2YNPxcz3iZqAhvhD3E0LGX5xJWffikBeaL+fyCEDYD7B0MFORKW938KYJMPFzurXvWBh
-         U4ub6xovgoMGlAItoXf7pTm3UfTx2cbAGMudU8JHCgQSCQB17mcjgOhH01TdubOhP6rm
-         Ohn88VJ3UtyMbmydssIHViPbBirhR/o09gs4Aj/fqY/K5ClogkOqxU/5AGoUtrqfKRFc
-         1m0A==
-X-Forwarded-Encrypted: i=1; AL+hErF1kRh+3ugedeGolVJxJpamhpu6P0LW43ypSktLD8oN3xnEkFLuH6LltS2xSrU5aotg1p+AW6hK4PpW9lA1fN1v@lists.infradead.org
-X-Gm-Message-State: AB4q+uFPj0fIYQqAso0Ioa5Yrvj4HXj/RaxbUYax/CptOFwlMp2w1GEw
-	cZ6LyfmoKaq//PjTGNN96JyRCPmLvKAtvQ7iYcKqEPR5MH4q9QCLTjzg5ERuwLMZGz5HJ7+pyrn
-	qEPZQiDzvjvKn4JGc43hx0qpAveeS4UU4RbPkDZAaFoPtWGnP3qU1cfaRGVPidecgKPZYQX8IsO
-	DhaA==
-X-Gm-Gg: AZFdTZeLE7LMAenMHN6NJujJ9BfLW0Ds98sDRkBwuVHzNShx/ZGa6RsBN/0CXbxyCSK
-	/wFjpvRUzDN21dLQHlO9nNQYAJrWNMU1fk/v2v4PFh+jLZwCIWYdSOk0K5QNfiElmBIAVVzGWO/
-	2wfu9QMzdjOkpbmMTUFdU4Kekt8232LXfpoyNCaDK7XDoUEydmv35V0f1TgDCKbRRQnXLrNIkKL
-	1XT7AUcx3YwEmT9SavO/pgr+9MISZVvDtwcMvRTAz9AbNo+dqe5SB81baLXtrxc2uoRP5hph1Lk
-	OUoH43HZ7T8jeLsTdUwgUTPMmT7nMl2ZjyJN0MhOx5LFkJuO5XMAf6NZOD7uHHMt5v7DKhE+05I
-	GW+gaZx3hQ9M1p8iUoW8TCTL2V1IaxK++HqdpWlbQAMoyhpPF4LCCZL70fp8U+gjHu+00u1jKku
-	bbV3Zx46aEOD/meEBzZREJuL8RWhBc5UyK7rX9P19+ZeVbU8p0KHkaKUXZ4w==
-X-Received: by 2002:a05:690c:a594:b0:8b1:6740:6e7b with SMTP id 00721157ae682-8b919307c20mr70335487b3.27.1798906580291;
-        Sat, 02 Jan 2027 08:16:20 -0800 (PST)
-X-Received: by 2002:a05:690c:a594:b0:8b1:6740:6e7b with SMTP id 00721157ae682-8b919307c20mr70335407b3.27.1798906579716;
-        Sat, 02 Jan 2027 08:16:19 -0800 (PST)
-Received: from [100.117.202.52] (108-208-224-205.lightspeed.gnbonc.sbcglobal.net. [108.208.224.205])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2ed0864sm188209387b3.26.2027.01.02.08.16.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 08:16:18 -0800 (PST)
-From: Tyler Baker <tyler.baker@oss.qualcomm.com>
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>,
-        Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org,
-        iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH] iommu/arm-smmu-qcom: apply the TLBIVAL workaround on Seca
-In-Reply-To: <20261217-seca-tlbival-v1-1-9400c86cda15@oss.qualcomm.com>
-References: <20261217-seca-tlbival-v1-1-9400c86cda15@oss.qualcomm.com>
-Date: Sat, 02 Jan 2027 11:16:12 -0500
-Message-ID: <179890657281.1521463.10309148548301365217@oss.qualcomm.com>
-X-Proofpoint-ORIG-GUID: vBhgkwWX7InEebXtE1H9zRdfyjYs2nUt
-X-Authority-Analysis: v=2.4 cv=MsLHeGae c=1 sm=1 tr=0 ts=6b3922d4 cx=c_pps
- a=g1v0Z557R90hA0UpD/5Yag==:117 a=PFxtTy0squD/fJwW5Be2sw==:17
- a=YY_-XKmoFe4A:10 a=s4-Qcg_JpJYA:10 a=6gVrcd9FczAA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=EUspDBNiAAAA:8 a=xgRM2_kAg71RLUzspwIA:9 a=MFSWADHSvvjO3QEy5MdX:22
- a=NWVoK91CQySWRX1oVYDe:22
-X-Proofpoint-GUID: vBhgkwWX7InEebXtE1H9zRdfyjYs2nUt
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAyMDA2NCBTYWx0ZWRfXw2O+PriDbsbc
- YoGbs9ICs6hDwlWhakXZr6q1SjYkOjIFky1UEE2nEJJb8kXC1ca4HSZdXlKIUH4Us5xUU9Uih+h
- oriadFYCJ4kK6tK8/myYiXEd+ocuesmjx9SKOrJ/j4om4TtVj+XrMNg//HCMPYj2t5x/QKzf72j
- +quqai6cH2v8ViwhH1w5UQt85E0s1Z8oZZeYLBFUnQdleYLUFJb526vBeQO/N7Ky3hlhgrt2zbm
- cAxU9JVM6V2dNANiUhDG6tmFiVvfaNCeP6aVsVsUQ30JQkghJRCwvH7mQeGbt5QWdXg/7O+cACk
- +Jwtg4TqV5T7yD8mn5bu+dU69M4xJYh4Hozv8aVk6BmiUYSjOKj5FSfXwLhQ6M2ZHbGO3UcxAi3
- cxxNWHBw0U9VW/PYoGoaB2nvp+1pHza18nvElrjmkd8vTB6JsHXgNjbfKjUQqXtx//MXDtHn723
- HGup781SMqvN3+bJeDA==
-X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAyMDA2NCBTYWx0ZWRfX7qsquwrpGjcZ
- sH3LvSG+GI6GDjCBDY8eKya8MyCx8nl+U8UlZ5daZeAJV8D13M/RSsP/sNzztX3A39MeKXAbT5a
- VKu4QmiKsQ7gLn1pi+Cp7rKdDty3Znw=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2027-01-02_03,2026-12-30_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 malwarescore=0 suspectscore=0 spamscore=0 impostorscore=0
- phishscore=0 clxscore=1015 priorityscore=1501 bulkscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701020064
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270102_081622_822117_59C3C96F 
-X-CRM114-Status: GOOD (  11.32  )
-X-Spam-Score: -2.8 (--)
+	Sat, 02 Jan 2027 16:38:54 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 062BB60D4D;
+	Sat,  2 Jan 2027 16:38:53 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798907932;
+	b=jU0yPeOdn0YFPcO9unI/JDsFsAEMWP8V9A6C0vf5FIweb0iqZDiBOpsVbPHGeZKwKSEk
+	 UMGjCdSOfmBN4pTnE6ErfItYTwJcWVI/SAI4Q4iPYYw6TiUd7IrGB1R9XYVMVFPHT1y4A
+	 zQYOLt3Lky7p1GRw76yZcYLDlWN0ypHe8WBisDywdMXuMn5jJd9JqgXFizIligliDNmeg
+	 HpQXUacIQMeIuN09CzXJCdBJEimdRqtdKs6l7src0lJkF1xoh2hl0ztBd2EDFH+YncP4O
+	 ODsA/o4l32Zg/KkmwEWze8wNrT+RZlI7XH63/rDYTRaIadz7dsVs0JzZKA3BMLiKpng==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798907932;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=drfyrpi/WWJPojo+dky8YksfF5FeXS8AtZ9KjCtoFkU=;
+	b=efB4R9fr6ev/T2S3IHwo2xOM92CwwGF0tWtjBb2ZihFOPY+vtjvOQjmSU3X/GNWZQ95d
+	 KCprYIwS8P7Fkdkc7D74V2IgCBoggDreK0P0mtsPi6GRA3dWZSwCN9fkljuncUht+eeFU
+	 HQ6zPwaV8/B3IqN5FehJ76He6GgVa191VQ/XlU+m+dnIBAVYidXHJao296YQ8J8V9DFQI
+	 x+ekjswwT0yhM24wpegoYEn+A1LqzvJ/dPLIcac7+V5in9MVZ9Bdoz2tsCEyq2gxwhvmY
+	 SycQkbjxQNWfWovUP9bIyAeJw3jgABBXpwMdJeEg0QyskpGk3remChg1bDfAj7F59Pg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C07301F000CA;
+	Sat,  2 Jan 2027 16:38:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798907932;
+	bh=drfyrpi/WWJPojo+dky8YksfF5FeXS8AtZ9KjCtoFkU=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=SNOd+v4VLoRmgkXIiAsu7RNfbbq6vzFAXsqIj+QC4s+RpcQIsL89HkQoXxPcXs6XR
+	 uG5KJJbD1aUMZuzHurtElkOFrmIGeDlOo2nAyC9VVdpIjx7wZbg9Fn8hW1Qkf3WT8L
+	 49+PxlSytafnuJwkI6B7UbeG1c+SXNhSilDm8LOUdzd21CVdBBGwRamifLHdRDpqT4
+	 az74rHudW0WUyYempjVNtVJE4+GjiDjHZR8HqTZEMcrnLApe3N2x+p6ivSwXFuVZpA
+	 XPFt+5VM8byn7KP3HLHLfbkpGYnBy2GMYCeEgOy//14D5unzMtQlp0IEo1zjtL7NTN
+	 9ZeGXhE0vGsSg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 15B545965B;
+	Sat,  2 Jan 2027 16:38:51 +0000 (UTC)
+From: Peter Favrholdt via B4 Relay <devnull+linux.how.dk@kernel.org>
+Date: Sat, 02 Jan 2027 17:38:51 +0100
+Subject: [PATCH] irqchip/gic-v3-its: preserve Redistributor LPI tables and
+ caches across hibernation
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270102-gic-v3-its-hibernation-v1-1-4cc0f2d896ce@how.dk>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMMQ6DMAxA0asgz7WUhCGIq6AOxHXADKGKU1QJc
+ XcCjG/4fwflLKzQNztk3kRlTRX21QDNY5oY5VMNzjhvrHE4CeHWohTFWQLnNJaaIMVIxnc2UvB
+ Q42/mKP97PLwf6y8sTOW6wXGc+mSCsHoAAAA=
+X-Change-ID: 20270102-gic-v3-its-hibernation-cffc0781fcb7
+To: Marc Zyngier <maz@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>, Radu Rendec <radu@rendec.net>, 
+ Jiangtao Liu <liujiangtao@uniontech.com>, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Peter Favrholdt <linux@how.dk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798907930; l=18544;
+ i=linux@how.dk; s=20261224; h=from:subject:message-id;
+ bh=TYN2zlqLGGtR7b+TWdlJbjKXne9uUXd+dbv5cCoyTro=;
+ b=cYRwal+JkMg21cFUk285EAWelY0n04LetaOoCrkWg+DwNuJ/Vj93s76D6TuCib6OlyCoao3Yu
+ fGJi1EkfermCBGbZFRR65SxaxWRQph5gccwZvX5wgApX7P1mJYiO6Ky
+X-Developer-Key: i=linux@how.dk; a=ed25519;
+ pk=cbkfs6tFdODedO7bUx/BY9J8nSjRKU9ajNzIcwblsC8=
+X-Endpoint-Received: by B4 Relay for linux@how.dk/20261224 with
+ auth_id=1987
+X-Original-From: Peter Favrholdt <linux@how.dk>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -144,27 +112,587 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: linux@how.dk
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-On Thu, Dec 17, 2026 at 04:38:35PM +0100, Bartosz Golaszewski wrote:
+From: Peter Favrholdt <linux@how.dk>
 
-> The Seca SMMU-500 is the same r2p4 revision as the one on Nord, which
-> needs the TLBIVAL granule workaround. Without it, unmapping a large
-> buffer leaves stale TLB entries behind.
+Across hibernation restore on arm64, the resume kernel initializes all
+GICv3 Redistributors with its own LPI property and per-CPU pending table
+physical addresses and sets GICR_CTLR.EnableLPIs before jumping into the
+hibernated image.  Mainline its_restore_enable() restores GITS_*
+registers, but leaves Redistributors pointing at the resume kernel's LPI
+tables, skips INVALL for external collections (CID >= HCC), and does not
+restore GICv4 GICR_VPROPBASER.
 
-[...]
+Furthermore, ARM GICv3 permits GICR_CTLR.EnableLPIs to be RES1 once set
+(as on ARM GIC-700), preventing software from reprogramming
+GICR_PROPBASER or GICR_PENDBASER after the resume kernel has enabled
+LPIs.
 
-Tested on a Seca Ride SX with next-20261229 plus the Seca patches that are
-still pending, with page poisoning enabled. Without this patch the ADSP
-writes into memory fastrpc has already freed and the kernel crashes. With
-it the FastRPC tests pass.
+Fix hibernation across both RES1 and clearable-EnableLPIs GICv3/v4
+implementations:
 
-Tested-by: Tyler Baker <tyler.baker@oss.qualcomm.com> # Seca Ride SX
+1. Probe MADT/DT early in setup_arch() when an ITS is actually present,
+   read GICD_TYPER to size the LPI property and per-CPU pending tables,
+   reserve a deterministic bottom-up memblock range before
+   KASLR-dependent allocations so both boots use identical table PAs,
+   and register the range in LINUX_EFI_MEMRESERVE_TABLE for kexec.
+2. Reconcile GICR_PROPBASER and GICR_PENDBASER on the local CPU in
+   its_restore_enable() and on secondary CPUs in its_cpu_init_lpis(),
+   reprogramming them when EnableLPIs is clearable if PAs ever differ.
+3. Flush the restored LPI property table to PoC, issue INVALL for valid
+   external boot-CPU collections (CID >= HCC), and restore GICv4.0/v4.1
+   GICR_VPROPBASER across all CPUs.
+
+Signed-off-by: Peter Favrholdt <linux@how.dk>
+---
+ arch/arm64/kernel/setup.c          |   2 +
+ drivers/irqchip/irq-gic-v3-its.c   | 358 +++++++++++++++++++++++++++++++++----
+ include/linux/irqchip/arm-gic-v3.h |   6 +
+ 3 files changed, 331 insertions(+), 35 deletions(-)
+
+diff --git a/arch/arm64/kernel/setup.c b/arch/arm64/kernel/setup.c
+index a707deba6..c764326c7 100644
+--- a/arch/arm64/kernel/setup.c
++++ b/arch/arm64/kernel/setup.c
+@@ -33,6 +33,7 @@
+ #include <linux/sched/task.h>
+ #include <linux/scs.h>
+ #include <linux/mm.h>
++#include <linux/irqchip/arm-gic-v3.h>
+ 
+ #include <asm/acpi.h>
+ #include <asm/fixmap.h>
+@@ -357,6 +358,7 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
+ 	init_bootcpu_ops();
+ 	smp_init_cpus();
+ 	smp_build_mpidr_hash();
++	its_init_hibernation_lpi_reserve();
+ 
+ #ifdef CONFIG_ARM64_SW_TTBR0_PAN
+ 	/*
+diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v3-its.c
+index 86222ce8b..7d80991b5 100644
+--- a/drivers/irqchip/irq-gic-v3-its.c
++++ b/drivers/irqchip/irq-gic-v3-its.c
+@@ -38,6 +38,7 @@
+ #include <linux/irqchip/arm-gic-v4.h>
+ 
+ #include <asm/cputype.h>
++#include <asm/early_ioremap.h>
+ #include <asm/exception.h>
+ 
+ #include "irq-gic-common.h"
+@@ -2281,6 +2282,8 @@ static struct page *its_allocate_prop_table(gfp_t gfp_flags)
+ 
+ static void its_free_prop_table(struct page *prop_page)
+ {
++	if (PageReserved(prop_page))
++		return;
+ 	its_free_pages(page_address(prop_page), get_order(LPI_PROPBASE_SZ));
+ }
+ 
+@@ -2319,6 +2322,170 @@ static int gic_reserve_range(phys_addr_t addr, unsigned long size)
+ 	return 0;
+ }
+ 
++#ifdef CONFIG_HIBERNATION
++static phys_addr_t its_hib_lpi_pa __initdata;
++static phys_addr_t its_hib_lpi_size __initdata;
++static phys_addr_t its_hib_prop_sz __initdata;
++static phys_addr_t its_hib_pend_sz __initdata;
++static unsigned int its_hib_lpi_nr_cpus __initdata;
++
++#ifdef CONFIG_ACPI
++static phys_addr_t its_hib_gicd_pa __initdata;
++
++static int __init its_hib_madt_its_cb(union acpi_subtable_headers *header,
++				      const unsigned long end)
++{
++	struct acpi_madt_generic_translator *its =
++		(struct acpi_madt_generic_translator *)header;
++
++	return its->base_address ? 0 : -EINVAL;
++}
++
++static int __init its_hib_madt_gicd_cb(union acpi_subtable_headers *header,
++				       const unsigned long end)
++{
++	struct acpi_madt_generic_distributor *dist =
++		(struct acpi_madt_generic_distributor *)header;
++
++	if (dist->version >= ACPI_MADT_GIC_VERSION_V3 && dist->base_address)
++		its_hib_gicd_pa = dist->base_address;
++
++	return 0;
++}
++#endif
++
++static phys_addr_t __init its_hib_find_gicd_pa(void)
++{
++#ifdef CONFIG_ACPI
++	if (!acpi_disabled) {
++		if (acpi_table_parse_madt(ACPI_MADT_TYPE_GENERIC_TRANSLATOR,
++					  its_hib_madt_its_cb, 0) <= 0)
++			return 0;
++
++		its_hib_gicd_pa = 0;
++		acpi_table_parse_madt(ACPI_MADT_TYPE_GENERIC_DISTRIBUTOR,
++				      its_hib_madt_gicd_cb, 0);
++		return its_hib_gicd_pa;
++	}
++#endif
++#ifdef CONFIG_OF
++	for (struct device_node *np __free(device_node) =
++		of_find_compatible_node(NULL, NULL, "arm,gic-v3-its");
++	     np; np = of_find_compatible_node(np, NULL, "arm,gic-v3-its")) {
++		struct resource res;
++
++		if (!of_device_is_available(np) ||
++		    !of_property_read_bool(np, "msi-controller") ||
++		    !np->parent)
++			continue;
++
++		if (!of_address_to_resource(np->parent, 0, &res))
++			return res.start;
++	}
++#endif
++	return 0;
++}
++
++void __init its_init_hibernation_lpi_reserve(void)
++{
++	phys_addr_t gicd_pa, prop_sz, pend_sz, align, size;
++	phys_addr_t start, end, cand, pa = 0;
++	unsigned int nr_cpus;
++	void __iomem *gicd;
++	u32 typer, id_bits;
++	u64 i;
++
++	if (is_kdump_kernel())
++		return;
++
++	gicd_pa = its_hib_find_gicd_pa();
++	if (!gicd_pa)
++		return;
++
++	gicd = early_ioremap(gicd_pa, 16);
++	if (!gicd)
++		return;
++
++	typer = readl_relaxed(gicd + GICD_TYPER);
++	early_iounmap(gicd, 16);
++
++	if (!(typer & GICD_TYPER_LPIS))
++		return;
++
++	if (cpumask_empty(cpu_possible_mask))
++		return;
++	nr_cpus = cpumask_last(cpu_possible_mask) + 1;
++
++	id_bits = min_t(u32, GICD_TYPER_ID_BITS(typer), ITS_MAX_LPI_NRBITS);
++	prop_sz = ALIGN(BIT(id_bits), SZ_64K);
++	pend_sz = ALIGN(BIT(id_bits) / 8, SZ_64K);
++	size = prop_sz + (phys_addr_t)nr_cpus * pend_sz;
++	align = max_t(phys_addr_t, prop_sz, SZ_64K);
++
++	/*
++	 * On GICv3 implementations where GICR_CTLR.EnableLPIs is RES1 once set
++	 * (such as ARM GIC-700), the resume kernel locks GICR_PROPBASER and
++	 * per-CPU GICR_PENDBASER before swsusp_arch_resume() restores the
++	 * hibernated image. Reserve a deterministic bottom-up memblock range
++	 * before KASLR-dependent allocations so both boots use identical PAs.
++	 */
++	for_each_free_mem_range(i, NUMA_NO_NODE, MEMBLOCK_NONE, &start, &end, NULL) {
++		cand = ALIGN(start, align);
++		if (cand < end && end - cand >= size) {
++			pa = cand;
++			break;
++		}
++	}
++	if (!pa || memblock_reserve(pa, size))
++		return;
++
++	its_hib_lpi_pa = pa;
++	its_hib_lpi_size = size;
++	its_hib_prop_sz = prop_sz;
++	its_hib_pend_sz = pend_sz;
++	its_hib_lpi_nr_cpus = nr_cpus;
++}
++
++static struct page * __init its_hib_alloc_prop_table(void)
++{
++	struct page *page;
++
++	if (!its_hib_lpi_pa || its_hib_prop_sz != LPI_PROPBASE_SZ)
++		return NULL;
++
++	page = phys_to_page(its_hib_lpi_pa);
++	gic_reset_prop_table(page_address(page));
++	WARN_ON(gic_reserve_range(its_hib_lpi_pa, its_hib_lpi_size));
++	return page;
++}
++
++static struct page * __init its_hib_alloc_pending_table(unsigned int cpu)
++{
++	struct page *pend_page;
++
++	if (!its_hib_lpi_pa || cpu >= its_hib_lpi_nr_cpus ||
++	    its_hib_prop_sz != LPI_PROPBASE_SZ ||
++	    its_hib_pend_sz != LPI_PENDBASE_SZ)
++		return NULL;
++
++	pend_page = phys_to_page(its_hib_lpi_pa + its_hib_prop_sz +
++				 (phys_addr_t)cpu * its_hib_pend_sz);
++	memset(page_address(pend_page), 0, LPI_PENDBASE_SZ);
++	gic_flush_dcache_to_poc(page_address(pend_page), LPI_PENDBASE_SZ);
++	return pend_page;
++}
++#else
++static struct page * __init its_hib_alloc_prop_table(void)
++{
++	return NULL;
++}
++
++static struct page * __init its_hib_alloc_pending_table(unsigned int cpu)
++{
++	return NULL;
++}
++#endif
++
+ static int __init its_setup_lpi_prop_table(void)
+ {
+ 	if (gic_rdists->flags & RDIST_FLAGS_RD_TABLES_PREALLOCATED) {
+@@ -2338,7 +2505,9 @@ static int __init its_setup_lpi_prop_table(void)
+ 		lpi_id_bits = min_t(u32,
+ 				    GICD_TYPER_ID_BITS(gic_rdists->gicd_typer),
+ 				    ITS_MAX_LPI_NRBITS);
+-		page = its_allocate_prop_table(GFP_NOWAIT);
++		page = its_hib_alloc_prop_table();
++		if (!page)
++			page = its_allocate_prop_table(GFP_NOWAIT);
+ 		if (!page) {
+ 			pr_err("Failed to allocate PROPBASE\n");
+ 			return -ENOMEM;
+@@ -2346,8 +2515,9 @@ static int __init its_setup_lpi_prop_table(void)
+ 
+ 		gic_rdists->prop_table_pa = page_to_phys(page);
+ 		gic_rdists->prop_table_va = page_address(page);
+-		WARN_ON(gic_reserve_range(gic_rdists->prop_table_pa,
+-					  LPI_PROPBASE_SZ));
++		if (!PageReserved(page))
++			WARN_ON(gic_reserve_range(gic_rdists->prop_table_pa,
++						  LPI_PROPBASE_SZ));
+ 	}
+ 
+ 	pr_info("GICv3: using LPI property table @%pa\n",
+@@ -3015,6 +3185,7 @@ static int allocate_vpe_l1_table(void)
+ 
+ out:
+ 	gicr_write_vpropbaser(val, vlpi_base + GICR_VPROPBASER);
++	gic_data_rdist()->vpropbaser = val & ~GICR_VPROPBASER_4_1_Z;
+ 	cpumask_set_cpu(smp_processor_id(), gic_data_rdist()->vpe_table_mask);
+ 
+ 	pr_debug("CPU%d: VPROPBASER = %llx %*pbl\n",
+@@ -3054,6 +3225,8 @@ static struct page *its_allocate_pending_table(gfp_t gfp_flags)
+ 
+ static void its_free_pending_table(struct page *pt)
+ {
++	if (PageReserved(pt))
++		return;
+ 	its_free_pages(page_address(pt), get_order(LPI_PENDBASE_SZ));
+ }
+ 
+@@ -3101,7 +3274,9 @@ static int __init allocate_lpi_tables(void)
+ 	for_each_possible_cpu(cpu) {
+ 		struct page *pend_page;
+ 
+-		pend_page = its_allocate_pending_table(GFP_NOWAIT);
++		pend_page = its_hib_alloc_pending_table(cpu);
++		if (!pend_page)
++			pend_page = its_allocate_pending_table(GFP_NOWAIT);
+ 		if (!pend_page) {
+ 			pr_err("Failed to allocate PENDBASE for CPU%d\n", cpu);
+ 			return -ENOMEM;
+@@ -3153,39 +3328,42 @@ static u64 its_clear_vpend_valid(void __iomem *vlpi_base, u64 clr, u64 set)
+ 	return val;
+ }
+ 
+-static void its_cpu_init_lpis(void)
++static void its_cpu_restore_vpe_table(void)
+ {
+-	void __iomem *rbase = gic_data_rdist_rd_base();
+-	struct page *pend_page;
+-	phys_addr_t paddr;
+-	u64 val, tmp;
++	u64 expected = gic_data_rdist()->vpropbaser;
++	void __iomem *vlpi_base;
++	u64 cur, vpend;
+ 
+-	if (gic_data_rdist()->flags & RD_LOCAL_LPI_ENABLED)
++	if (!gic_rdists->has_vlpis)
+ 		return;
+ 
+-	val = readl_relaxed(rbase + GICR_CTLR);
+-	if ((gic_rdists->flags & RDIST_FLAGS_RD_TABLES_PREALLOCATED) &&
+-	    (val & GICR_CTLR_ENABLE_LPIS)) {
+-		/*
+-		 * Check that we get the same property table on all
+-		 * RDs. If we don't, this is hopeless.
+-		 */
+-		paddr = gicr_read_propbaser(rbase + GICR_PROPBASER);
+-		paddr &= GENMASK_ULL(51, 12);
+-		if (WARN_ON(gic_rdists->prop_table_pa != paddr))
+-			add_taint(TAINT_CRAP, LOCKDEP_STILL_OK);
++	vlpi_base = gic_data_rdist_vlpi_base();
++	cur = gicr_read_vpropbaser(vlpi_base + GICR_VPROPBASER);
++	vpend = gicr_read_vpendbaser(vlpi_base + GICR_VPENDBASER);
++	if (gic_rdists->has_rvpeid)
++		cur &= ~GICR_VPROPBASER_4_1_Z;
+ 
+-		paddr = gicr_read_pendbaser(rbase + GICR_PENDBASER);
+-		paddr &= GENMASK_ULL(51, 16);
++	if (!(vpend & GICR_VPENDBASER_Valid) && cur == expected)
++		return;
+ 
+-		WARN_ON(!gic_check_reserved_range(paddr, LPI_PENDBASE_SZ));
+-		gic_data_rdist()->flags |= RD_LOCAL_PENDTABLE_PREALLOCATED;
++	if (vpend & GICR_VPENDBASER_Valid)
++		its_clear_vpend_valid(vlpi_base, 0,
++				      gic_rdists->has_rvpeid ?
++				      GICR_VPENDBASER_PendingLast : 0);
+ 
+-		goto out;
++	if (gic_rdists->has_rvpeid && (cur & GICR_VPROPBASER_4_1_VALID)) {
++		gicr_write_vpropbaser(0, vlpi_base + GICR_VPROPBASER);
++		dsb(sy);
+ 	}
+ 
+-	pend_page = gic_data_rdist()->pend_page;
+-	paddr = page_to_phys(pend_page);
++	if (expected)
++		gicr_write_vpropbaser(expected, vlpi_base + GICR_VPROPBASER);
++	dsb(sy);
++}
++
++static void its_rd_program_lpi_tables(void __iomem *rbase, phys_addr_t pend_pa)
++{
++	u64 val, tmp;
+ 
+ 	/* set PROPBASE */
+ 	val = (gic_rdists->prop_table_pa |
+@@ -3216,7 +3394,7 @@ static void its_cpu_init_lpis(void)
+ 	}
+ 
+ 	/* set PENDBASE */
+-	val = (page_to_phys(pend_page) |
++	val = (pend_pa |
+ 	       GICR_PENDBASER_InnerShareable |
+ 	       GICR_PENDBASER_RaWaWb);
+ 
+@@ -3236,6 +3414,101 @@ static void its_cpu_init_lpis(void)
+ 		val |= GICR_PENDBASER_nC;
+ 		gicr_write_pendbaser(val, rbase + GICR_PENDBASER);
+ 	}
++}
++
++static void its_cpu_reconcile_lpi_tables(void)
++{
++	void __iomem *rbase = gic_data_rdist_rd_base();
++	struct page *pend_page = gic_data_rdist()->pend_page;
++	u64 timeout = USEC_PER_SEC;
++	phys_addr_t pend_pa;
++	u64 prop, pend;
++	u32 ctlr;
++
++	if ((gic_rdists->flags & RDIST_FLAGS_RD_TABLES_PREALLOCATED) ||
++	    !(gic_data_rdist()->flags & RD_LOCAL_LPI_ENABLED) ||
++	    !rbase || !pend_page)
++		return;
++
++	pend_pa = page_to_phys(pend_page);
++	prop = gicr_read_propbaser(rbase + GICR_PROPBASER);
++	pend = gicr_read_pendbaser(rbase + GICR_PENDBASER);
++	ctlr = readl_relaxed(rbase + GICR_CTLR);
++
++	if (!(pend & GICR_PENDBASER_SHAREABILITY_MASK))
++		gic_flush_dcache_to_poc(page_address(pend_page),
++					LPI_PENDBASE_SZ);
++	else
++		dsb(ishst);
++
++	if ((ctlr & GICR_CTLR_ENABLE_LPIS) &&
++	    (prop & GENMASK_ULL(51, 12)) == gic_rdists->prop_table_pa &&
++	    (pend & GENMASK_ULL(51, 16)) == pend_pa &&
++	    (prop & GICR_PROPBASER_IDBITS_MASK) == (LPI_NRBITS - 1))
++		return;
++
++	if (ctlr & GICR_CTLR_ENABLE_LPIS) {
++		writel_relaxed(ctlr & ~GICR_CTLR_ENABLE_LPIS, rbase + GICR_CTLR);
++		dsb(sy);
++		while (readl_relaxed(rbase + GICR_CTLR) & GICR_CTLR_RWP) {
++			if (!timeout--) {
++				pr_err("GICv3: CPU%d: RWP timeout reconciling LPIs\n",
++				       smp_processor_id());
++				return;
++			}
++			udelay(1);
++		}
++		if (readl_relaxed(rbase + GICR_CTLR) & GICR_CTLR_ENABLE_LPIS) {
++			pr_err("GICv3: CPU%d: LPI table PA mismatch with RES1 EnableLPIs\n",
++			       smp_processor_id());
++			return;
++		}
++	}
++
++	its_rd_program_lpi_tables(rbase, pend_pa);
++	writel_relaxed(readl_relaxed(rbase + GICR_CTLR) | GICR_CTLR_ENABLE_LPIS,
++		       rbase + GICR_CTLR);
++	dsb(sy);
++}
++
++static void its_cpu_init_lpis(void)
++{
++	void __iomem *rbase = gic_data_rdist_rd_base();
++	struct page *pend_page;
++	phys_addr_t paddr;
++	u64 val;
++
++	if (gic_data_rdist()->flags & RD_LOCAL_LPI_ENABLED) {
++		its_cpu_reconcile_lpi_tables();
++		its_cpu_restore_vpe_table();
++		return;
++	}
++
++	val = readl_relaxed(rbase + GICR_CTLR);
++	if ((gic_rdists->flags & RDIST_FLAGS_RD_TABLES_PREALLOCATED) &&
++	    (val & GICR_CTLR_ENABLE_LPIS)) {
++		/*
++		 * Check that we get the same property table on all
++		 * RDs. If we don't, this is hopeless.
++		 */
++		paddr = gicr_read_propbaser(rbase + GICR_PROPBASER);
++		paddr &= GENMASK_ULL(51, 12);
++		if (WARN_ON(gic_rdists->prop_table_pa != paddr))
++			add_taint(TAINT_CRAP, LOCKDEP_STILL_OK);
++
++		paddr = gicr_read_pendbaser(rbase + GICR_PENDBASER);
++		paddr &= GENMASK_ULL(51, 16);
++
++		WARN_ON(!gic_check_reserved_range(paddr, LPI_PENDBASE_SZ));
++		gic_data_rdist()->flags |= RD_LOCAL_PENDTABLE_PREALLOCATED;
++
++		goto out;
++	}
++
++	pend_page = gic_data_rdist()->pend_page;
++	paddr = page_to_phys(pend_page);
++
++	its_rd_program_lpi_tables(rbase, paddr);
+ 
+ 	/* Enable LPIs */
+ 	val = readl_relaxed(rbase + GICR_CTLR);
+@@ -3257,6 +3530,7 @@ static void its_cpu_init_lpis(void)
+ 		pr_debug("GICv4: CPU%d: Init IDbits to 0x%llx for GICR_VPROPBASER\n",
+ 			smp_processor_id(), val);
+ 		gicr_write_vpropbaser(val, vlpi_base + GICR_VPROPBASER);
++		gic_data_rdist()->vpropbaser = val;
+ 
+ 		/*
+ 		 * Also clear Valid bit of GICR_VPENDBASER, in case some
+@@ -5055,8 +5329,19 @@ static void its_restore_enable(void *data)
+ 	struct its_node *its;
+ 	int ret;
+ 
++	if (gic_rdists->prop_table_va) {
++		if (gic_rdists->flags & RDIST_FLAGS_PROPBASE_NEEDS_FLUSHING)
++			gic_flush_dcache_to_poc(gic_rdists->prop_table_va,
++						LPI_PROPBASE_SZ);
++		else
++			dsb(ishst);
++	}
++	its_cpu_reconcile_lpi_tables();
++
+ 	raw_spin_lock(&its_lock);
+ 	list_for_each_entry(its, &its_nodes, entry) {
++		struct its_collection *col =
++			&its->collections[smp_processor_id()];
+ 		void __iomem *base;
+ 		int i;
+ 
+@@ -5099,15 +5384,18 @@ static void its_restore_enable(void *data)
+ 		writel_relaxed(its->ctlr_save, base + GITS_CTLR);
+ 
+ 		/*
+-		 * Reinit the collection if it's stored in the ITS. This is
+-		 * indicated by the col_id being less than the HCC field.
+-		 * CID < HCC as specified in the GIC v3 Documentation.
++		 * Reinit the collection if it's stored in the ITS (CID < HCC).
++		 * External collections survive in the restored BASER table and
++		 * only need INVALL to reload the boot Redistributor's LPI cache.
+ 		 */
+-		if (its->collections[smp_processor_id()].col_id <
+-		    GITS_TYPER_HCC(gic_read_typer(base + GITS_TYPER)))
++		if (col->col_id < GITS_TYPER_HCC(gic_read_typer(base + GITS_TYPER)))
+ 			its_cpu_init_collection(its);
++		else if (col->target_address != ~0ULL && valid_col(col))
++			its_send_invall(its, col);
+ 	}
+ 	raw_spin_unlock(&its_lock);
++
++	its_cpu_restore_vpe_table();
+ }
+ 
+ static const struct syscore_ops its_syscore_ops = {
+@@ -5489,7 +5777,7 @@ static int its_cpu_memreserve_lpi(unsigned int cpu)
+ 	if (gic_data_rdist()->flags & RD_LOCAL_PENDTABLE_PREALLOCATED) {
+ 		its_free_pending_table(pend_page);
+ 		gic_data_rdist()->pend_page = NULL;
+-	} else {
++	} else if (!PageReserved(pend_page)) {
+ 		phys_addr_t paddr = page_to_phys(pend_page);
+ 		WARN_ON(gic_reserve_range(paddr, LPI_PENDBASE_SZ));
+ 	}
+diff --git a/include/linux/irqchip/arm-gic-v3.h b/include/linux/irqchip/arm-gic-v3.h
+index ea5fd2374..40e2a2a7b 100644
+--- a/include/linux/irqchip/arm-gic-v3.h
++++ b/include/linux/irqchip/arm-gic-v3.h
+@@ -621,6 +621,7 @@ struct rdists {
+ 		u64             flags;
+ 		cpumask_t	*vpe_table_mask;
+ 		void		*vpe_l1_base;
++		u64		vpropbaser;
+ 	} __percpu		*rdist;
+ 	phys_addr_t		prop_table_pa;
+ 	void			*prop_table_va;
+@@ -636,6 +637,11 @@ struct rdists {
+ 
+ struct irq_domain;
+ struct fwnode_handle;
++#if defined(CONFIG_ARM_GIC_V3_ITS) && defined(CONFIG_HIBERNATION)
++void __init its_init_hibernation_lpi_reserve(void);
++#else
++static inline void its_init_hibernation_lpi_reserve(void) { }
++#endif
+ int __init its_lpi_memreserve_init(void);
+ int its_cpu_init(void);
+ int its_init(struct fwnode_handle *handle, struct rdists *rdists,
+
+---
+base-commit: 7161004595a766697526af856704f9cebad77ff6
+change-id: 20270102-gic-v3-its-hibernation-cffc0781fcb7
+
+Best regards,
+--  
+Peter Favrholdt <linux@how.dk>
+
+
 
