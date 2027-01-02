@@ -2,107 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0502606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 02:55:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5C22606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 03:23:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rd7AHvk5;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RZvy2zmG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Zpxxc3Tg;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K0Tax+Uy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Zu9GKdE1zf8W1+DOYFGkHYJN9kmglgJlKQcIggRFEbQ=; b=rd7AHvk5fJ2Rfvf+FyeC83yC4G
-	9vlevWnX5mjKlxOOhhcpn+fCtHRGvJRcf62WiW83XVmcePWxF7dbRiWDW85WAVxhaIRK4w1e/6J0K
-	UMTjIH4ZWOtweWyDSskgR8LAeahqm/AMgtIkABMHSqPk77Jk/Tl2amnvBXRQqCIQ4I/wiKeNXvqqa
-	XZLKLpVR7paEezse6YFj9vwOJ24VNXCptmjBrKCHDXcGmtRlHTRUkJYm66HNGuzAMpeUwQOUBGoJb
-	RKqQWTJ+C+YTyNhqXardiwmmsBLsANMXb6YKvLBkXbYfuQHOfuKGo8/2kmfTUtwNciuAT+ANTXlpv
-	KjO5GL/Q==;
+	bh=IC09q0bmlbbwdT0eMPLTWXqkD3QQBNJZWn7bG76JqDM=; b=Zpxxc3Tg7OLxkMiShORCunuByG
+	x+sG0g2b33zVd6a8em0aCuVC/bLyqFq0zhiFI3p52gApeUoPQmYjN3AmejcZDZ86xIQ/VkncC+v3R
+	ndFRkLNlsJeYT1PGF650hnhcR5lZDVPlaFksiR7nYBxwFG4wp7EP6JzrMYTtaO1CGyjDBjL2rBjCJ
+	scFOHobpnMQfE1yVX/4PD5ODvgjHLzLm1DOo20bvqPmbakB5/8q84uYl52Ag/VWWbOA1bwUBG0OG6
+	peybAtg/KNs0oYB6Ylep9MX5QRiZbFsDP1A+uQNKWBTH5efkwxNVwaLpgk+oQpMyeD/stnL/GK3R3
+	PqhKXCVg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjpHD-000000025CH-0jF1;
-	Sat, 02 Jan 2027 02:55:27 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xjpi3-0000000266r-3WhE;
+	Sat, 02 Jan 2027 03:23:11 +0000
+Received: from mgamail.intel.com ([198.175.65.20])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjpHB-000000025C9-2ZRZ
+	id 1xjpi0-0000000265w-3XuD
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 02 Jan 2027 02:55:25 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id BAEF360CA9;
-	Sat,  2 Jan 2027 02:55:24 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798858524;
-	b=u4FD1y+QiF/nPghmoeYvxKkcmVvvGmhg4CFqMDaBp/IWo5IpmuRDf6XPyConDdolFkNV
-	 yDvOp9ortVS0T33EBWn2uMymeR6JWHXkwQ4ZwSR58ZKKaLXdx20rJXKBbjhEl4Q7MJcpj
-	 wRKfAuOTTFmRWnqMejuT6ocNRj+FgiEGV6ONTXuUqAHHO6VvApIrAkGpNcO52zPnQpXYx
-	 ow190uGxlWk36b7EQh2zvkljmuXMnZw0jFkHmYXsu9XdJbrLmUg+M4EbE1gt7lpbfbj8e
-	 W1SGh/bTZv6CoDPDO+gprxxbgGLphu6iwarDqY85Cqwy2UEau7GmLRFesLqqQZARaPg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798858524;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Zu9GKdE1zf8W1+DOYFGkHYJN9kmglgJlKQcIggRFEbQ=;
-	b=1VU9QxM7NY2T2iHA55/o5r/mgCiwcw5kF5gSz+0XhY6+Ewcg4EA+Sk9e2forbdZp9O4d
-	 jSLjUrXuXUI1cYZ/xU7HHZG+mH8w6OEPA36pRKoq3SelVbKere+ZNVEpNUYM4Issi4QQd
-	 FJTFWhwN8eB58OF9MVV4n9HrDc+n1AFSeAOidFCxe+mQENRHaxwlOpo847i225HrrGEYs
-	 4mzcdjXdHhn/nl/84HrGjj1HhVtvxI5BrtaYSz1B/Xs3TNePwUSGXPWykEdwl/WHGiD95
-	 rBEHkyeu0+qLkpP7td7xbUQqGD3D/1Xiatk6fKUCneKZqvSPIjS15hMuxIXn8RuHmSQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F18891F000C4;
-	Sat,  2 Jan 2027 02:55:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798858524;
-	bh=Zu9GKdE1zf8W1+DOYFGkHYJN9kmglgJlKQcIggRFEbQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=RZvy2zmGO6cj5aiTrTRbKmoUKW2fbvSGNhytXZgRr6St1I9xWxxb4p2Oj2A8pT7Ze
-	 HOW4cIHzj/GDdW0CWpykz7nluO6ICRwQdL+b6jE88v1Ihk845VfOA0i4ltmAOCeu6l
-	 vIyyscQYF1+OQoFXM17y/+zke9katR2pHUsFw3/gNXxjKMBJONEcP0lqYNx1lkpet8
-	 UW3alKA8dXKwZDWHKtdku15pehMmoKM+/az2IZqYKSuoxFeBJDRErz5vhqtrqgbRvm
-	 o7XZ9+2vTzvhtV22yb8Jx6JZfW3cF1aX/5Kt1IQXhn+fTrJvbL9ovKUQYK0B0FRfwV
-	 ZlL0Zzz8348XA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4DBF8593DB;
-	Sat,  2 Jan 2027 02:55:23 +0000 (UTC)
-From: Edward Jessen via B4 Relay <devnull+edwardjessen.gmail.com@kernel.org>
-Date: Fri, 01 Jan 2027 20:55:23 -0600
-Subject: [PATCH] iommu/arm-smmu-qcom: Fix A2NOC SMMU context bank count on
- SDM630
+	Sat, 02 Jan 2027 03:23:10 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798860189; x=1830396189;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=IC09q0bmlbbwdT0eMPLTWXqkD3QQBNJZWn7bG76JqDM=;
+  b=K0Tax+Uyd+URcmAqoHR+iqH1aUz442xjAGORpkkBUqUt6pUNS49VZgXk
+   Efgs4ha33L8fU6s2VPY+5iUuM01tso2z/UkIduqozxIRpuepiD9/ZpfYb
+   rMQV4EW2pC3UOL3/8ivP+i9QVuJPv5IR5uNj9kwbYHk+GjkNbsvbJjyRl
+   p4UD91riyuo48njAhxpnmsvCSRfR3BcpEPFc5JJiukL4iEeoazAJ6zKEb
+   IHvrtw4ACohsFKjNNVH55SyIntDvJqNQeHiIsUJyp9liUGQAUMn/RZl5R
+   dPAY5q3B+ayuYHkr3pA/XMq6PukIzl4iKmyDWC2HC9l2/JeRCjkcfIukc
+   g==;
+X-CSE-ConnectionGUID: mZFwjVQmRheSS9Fnk0pCNg==
+X-CSE-MsgGUID: epP8anwaRNuLGcUPbwK5Bg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7738394"
+X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
+   d="scan'208";a="7738394"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 19:23:08 -0800
+X-CSE-ConnectionGUID: /4UMTlLhSHqO9mh3MP6/6Q==
+X-CSE-MsgGUID: Q1d/j+SKTf+73hxohTK7Sg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
+   d="scan'208";a="19028131"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by orviesa009.jf.intel.com with ESMTP; 01 Jan 2027 19:23:02 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjphr-00000000183-21E6;
+	Sat, 02 Jan 2027 03:22:59 +0000
+Date: Sat, 2 Jan 2027 04:22:43 +0100
+From: kernel test robot <lkp@intel.com>
+To: Hongyu Xie <xiehongyu1@kylinos.cn>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>, Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: oe-kbuild-all@lists.linux.dev,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>, Juergen Gross <jgross@suse.com>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-watchdog@vger.kernel.org, kvmarm@lists.linux.dev,
+	virtualization@lists.linux.dev, linux-perf-users@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: Re: [PATCH v4 6/7] watchdog: add cross-CPU idle diagnostics and
+ nohz_full heartbeat monitor
+Message-ID: <20270102041214.5k9PbMXI-lkp@intel.com>
+References: <20261229063607.31193-7-xiehongyu1@kylinos.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-sdm630-a2noc-smmu-cb-v1-1-ef7b412e1618@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBCF4avIrB1IomjxKsVFHMd2CokloyKId
- ze2y4/H+w9QTsIKXXFA4k1U5phhywLo7eOLUcZscMa1xhqLOoamMuhdnAk1hBVpQKa8uto/pqa
- FfP0mnmT/ZZ/937oOH6blbsF5XmXOfCV4AAAA
-X-Change-ID: 20270101-sdm630-a2noc-smmu-cb-ec27024a8f67
-To: Rob Clark <robin.clark@oss.qualcomm.com>, Will Deacon <will@kernel.org>, 
- Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
- Dmitry Baryshkov <lumag@kernel.org>, Bjorn Andersson <andersson@kernel.org>
-Cc: iommu@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, 
- Edward Jessen <edwardjessen@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798858523; l=2566;
- i=edwardjessen@gmail.com; h=from:subject:message-id;
- bh=BqWeCQ6EYzL2xn284OVBYJRki6Oq+uk0F3l90pw5LEU=;
- b=9PEjiT6/NQR1kr8/gV6xRsxfq1gZ0emnz+npjUoU74LVaADKUMHVgEc3YeDnpphLAjrWKKxSE
- 7ZRACiqb5huDTqghx+jEZZSyHk1sKfuNbn5Xh9KTvHv+QvU2andnpgC
-X-Developer-Key: i=edwardjessen@gmail.com; a=ed25519;
- pk=i/CaLjB/3M5LmIrYjEEcl4NadtmQXb5CS2fgn8A5PkQ=
-X-Endpoint-Received: by B4 Relay for edwardjessen@gmail.com/default with
- auth_id=2081
-X-Original-From: Edward Jessen <edwardjessen@gmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261229063607.31193-7-xiehongyu1@kylinos.cn>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20270101_192308_952740_EF4CE0DE 
+X-CRM114-Status: GOOD (  14.36  )
+X-Spam-Score: -5.5 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,74 +110,64 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: edwardjessen@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Edward Jessen <edwardjessen@gmail.com>
+Hi Hongyu,
 
-On actual Qualcomm SDM630 silicon (tested on Motorola Moto X4 / payton),
-the A2NOC SMMU (16c0000.iommu, compatible "qcom,sdm630-smmu-v2") reports
-11 context banks in IDR1.NUMCB rather than the 21 context banks reported
-on SDM660 / SDM636.
+kernel test robot noticed the following build warnings:
 
-Inspection of the QHEE hypervisor (hyp.mbn) Stage-2 MMIO page tables on
-SDM630 confirms that, just like SDM660, only the first 7 context banks
-(CB 0..6, 0x016e0000..0x016e6fff) are mapped to HLOS, while CB 7..10
-(0x016e7000..0x016eafff) are unmapped/protected.
+[auto build test WARNING on linus/master]
+[also build test WARNING on next-20261229]
+[cannot apply to groeck-staging/hwmon groeck-staging/hwmon-next groeck-staging/watchdog groeck-staging/watchdog-next arm64/for-next/core v7.4]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Because qcom_smmu_cfg_probe() previously only checked for
-num_context_banks == 21, SDM630 fell through unclamped and selected
-bypass_cbndx = 10 (11 - 1) for the S2CR bypass quirk, causing an
-immediate CPU hard-lockup on the first write to CB 10's SCTLR register
-during arm_smmu_init.
+url:    https://github.com/intel-lab-lkp/linux/commits/Hongyu-Xie/watchdog-add-touch-budget-limit-to-detect-touch_nmi_watchdog-livelocks/20261229-143601
+base:   linus/master
+patch link:    https://lore.kernel.org/r/20261229063607.31193-7-xiehongyu1%40kylinos.cn
+patch subject: [PATCH v4 6/7] watchdog: add cross-CPU idle diagnostics and nohz_full heartbeat monitor
+config: powerpc-randconfig-r2100-20261231 (https://download.01.org/0day-ci/archive/20270102/20270102041214.5k9PbMXI-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
 
-Clamp num_context_banks to 7 when num_context_banks == 11 as well,
-allowing all four SDM630 SMMUs (A2NOC, KGSL/Adreno 508, LPASS, and MMSS)
-to probe cleanly.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270102041214.5k9PbMXI-lkp@intel.com/
 
-Fixes: 19eb465c969f ("iommu/arm-smmu-qcom: apply num_context_bank fixes for SDM630 / SDM660")
-Signed-off-by: Edward Jessen <edwardjessen@gmail.com>
----
-Tested on Motorola Moto X4 (XT1900-1, SDM630): all four SDM630 SMMUs
-(A2NOC, KGSL, LPASS, MMSS) probe cleanly without hard-locking on
-bypass_cbndx = 10.
+cocci warnings: (new ones prefixed by >>)
+>> kernel/watchdog.c:562:1-20: watchdog_nohz_arm_mon_locked() asserts &watchdog_nohz_mask_lock is held but lacks __must_hold(&watchdog_nohz_mask_lock) or __must_hold_shared(&watchdog_nohz_mask_lock)
 
-Tool-Generated Content Disclosure: Patch analysis and commit message
-drafted with assistance from Google Antigravity and reviewed,
-hardware-tested, and signed off by Edward Jessen.
----
- drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+vim +562 kernel/watchdog.c
 
-diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
-index 795e8ec7e8fa..714c28e470a1 100644
---- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
-+++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
-@@ -464,7 +464,8 @@ static int qcom_smmu_cfg_probe(struct arm_smmu_device *smmu)
- 	    smmu->num_context_banks == 13) {
- 		smmu->num_context_banks = 12;
- 	} else if (of_device_is_compatible(smmu->dev->of_node, "qcom,sdm630-smmu-v2")) {
--		if (smmu->num_context_banks == 21) /* SDM630 / SDM660 A2NOC SMMU */
-+		if (smmu->num_context_banks == 21 ||
-+		    smmu->num_context_banks == 11) /* SDM630 / SDM660 A2NOC SMMU */
- 			smmu->num_context_banks = 7;
- 		else if (smmu->num_context_banks == 14) /* SDM630 / SDM660 LPASS SMMU */
- 			smmu->num_context_banks = 13;
+   559	
+   560	static void watchdog_nohz_arm_mon_locked(void)
+   561	{
+ > 562		lockdep_assert_held(&watchdog_nohz_mask_lock);
+   563	
+   564		if (watchdog_nohz_mon_armed)
+   565			return;
+   566	
+   567		/*
+   568		 * Queue onto the unbound system_dfl_long_wq so monitoring respects
+   569		 * HK_TYPE_DOMAIN (isolcpus=domain and dynamic cpuset isolation) and
+   570		 * cannot be starved if a monitored CPU stops preempting kworkers.
+   571		 * The work item re-arms the unpinned global timer via mod_timer()
+   572		 * from a housekeeping CPU.
+   573		 */
+   574		watchdog_nohz_mon_armed = true;
+   575		queue_work(system_dfl_long_wq, &watchdog_nohz_mon_work);
+   576	}
+   577	
 
----
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
-change-id: 20270101-sdm630-a2noc-smmu-cb-ec27024a8f67
-
-Best regards,
---  
-Edward Jessen <edwardjessen@gmail.com>
-
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
