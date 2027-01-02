@@ -2,110 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36B28606A689
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 07:18:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 005AF606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 07:18:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rde8ar+l;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mJnXmweJ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XqytqSkQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=V2pcpRGI;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iqPNCAL0;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KSrKwjab
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=qJ1NwRPe2ZeRfeCGHHwyKpvvDvv6sq9JQITxmgnlq9c=; b=rde8ar+lQovb4gLg6fJs+I9WHG
-	kxv7Tltx9lYc4EMV6v/p/LZjV3DrH3ukhGYVpPSLLLW/+Usc7Tw1sMcXsgXmmy+L2AUM/aut1ov09
-	hB13iZZPuOwpJPyjqKTfVlAL6e+VCgOKEwxvH/JP0zmvM/PJwZ+JefiMozLuNhUs0rvVJn0uaAq2R
-	7OiYdNvSPYCJ4psL2ygS/MYMlP135guEOEhe+gfciTXmW5Wkvw0O0lqpOjiiYSpQssipEAWuaUGEJ
-	+ir919W/G2Uj4j3qM/15AEosDPaMfSZRzMskBK77b0MMroJMePqBvQVUHWO1w3uyf9o4JPIuOCGLA
-	Jveg4hgg==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=OlKUE9ylFAD8NCtlw73fnFqtcH/esRsqk0VoFtGwfZs=; b=V2pcpRGI0opd/k
+	eLZ9QuSI4qBtCW0p6AjFaODp+j/Uqrd7yyTSDj8M9VBP2hHSn9LP8nb0pcBFK2rGY46yFKBoOfJXZ
+	h+34YFeqxOgOtv/a2R2PIfrUCPxNvc5r/VpAlpHAILTZ9hXR5VK+oqFsfEIWPRuXwnxufXdPHQSMS
+	M45rGueyFDVY/Xh+Th+rF+fWc/AdppRioKjw9GNgJ4rn4OG7/3ti2NVMtkSxVhqD1GRQu2UODZ6pQ
+	x08BZgryFqkAeaDYzqhYRftOx0rbdMRTbIIwsT3NEBXSWczsTZesSbeOXfjfGVCfWhLPny+7CFxNK
+	M9yR6sXBBgj+RFkO1bLQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjtNa-00000002CR7-2jKa;
-	Sat, 02 Jan 2027 07:18:18 +0000
+	id 1xjtNg-00000002CTK-41ac;
+	Sat, 02 Jan 2027 07:18:24 +0000
 Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjtNX-00000002CQk-28Qs
+	id 1xjtNe-00000002CSG-3R2j
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 02 Jan 2027 07:18:17 +0000
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 7026kEKY2845327
-	for <linux-arm-kernel@lists.infradead.org>; Sat, 2 Jan 2027 07:18:14 GMT
+	Sat, 02 Jan 2027 07:18:24 +0000
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 7026kHnM2108973
+	for <linux-arm-kernel@lists.infradead.org>; Sat, 2 Jan 2027 07:18:22 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=qJ1NwRPe2ZeRfeCGHHwyKp
-	vvDvv6sq9JQITxmgnlq9c=; b=mJnXmweJ/TvPw73Qpc8Y/nKzM1afjgwhk/N58r
-	av/AwQpb1xtHXYZnUZ1UfMfU4wqVVOUQ4DAVrSCuG7AKxNHAmuEoIhyfq41GdiV4
-	XtT/+4qFzb5xulanVfULKZLCqaj/Xo+SIbM7e+7VgaDiTKYZO6WADCwcl2MzWfMf
-	aB06c+55z6ntCXcUnGzSXDOdz1txjoHm+Rha7wM7VZRqH0/Qp9e4DQ7pEvy0DCem
-	LMTLL7GDQa+J4KdGgHLEaYp1vQlD+6pc8Gd2Kz8rMTrfreMTnXmy0je9gwkAHk7M
-	E5UzVu0ILuOz+kPfg2RvacxGrqbKQgt5Zp7goGjJuie5LQZQ==
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jxrtygb2c-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	OlKUE9ylFAD8NCtlw73fnFqtcH/esRsqk0VoFtGwfZs=; b=iqPNCAL0EOXPVH3Z
+	h+S0m77SAnMBT0PYHj0K29MycLz5RtW1K5FynOmRDPJVAguYYbAOwgnwyPhDvA1D
+	Gp47Kn930V2krNv8YGSAkd4gFVvF/W6gtsiZ//UW5uUKC4vtwjr41kmN+LHucvhs
+	v5SdoHURbl2dQ66i+6vHE/iiBGzUDySB8V1p4+QB3IImwVyAze8VquabCy5fIStq
+	QU4Jt8f3gO/gcrMqvPvpoELaYBhWStShtjc4U+YHuA6hXMH26d1zYMGfF3vufxMn
+	8M5ILsDXhM6dVKifQ/QsFY8d1vAc6XpP/ToUf/xoQj6PsLKInUKttEP2UcLjHMKU
+	9Je+dg==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jxr870cqh-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Sat, 02 Jan 2027 07:18:13 +0000 (GMT)
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8eab13d75efso5170006b3a.3
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 01 Jan 2027 23:18:13 -0800 (PST)
+	for <linux-arm-kernel@lists.infradead.org>; Sat, 02 Jan 2027 07:18:21 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3bb813188f1so7833156a91.3
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 01 Jan 2027 23:18:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798874293; x=1799479093; darn=lists.infradead.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=qJ1NwRPe2ZeRfeCGHHwyKpvvDvv6sq9JQITxmgnlq9c=;
-        b=XqytqSkQ2++RqQUusy4EklXIE/ipdsSHdbRk5cFy9Y1tZz0U+j4e/tuH0huF8GoF8O
-         sABwY/EHqre3iA9uXcTCxKEQYUV12beMZh2YPiiQHztc9/G1PfCAcpujXJYyey391Sln
-         5Km/HTDJZPQExHVSYT+wmy0mD7rKc3PqW59yB0h5eNvPDbsmBN+QJyzugRVLgxo+d0t7
-         fna5whFdhI5Ldc+z7U8xgls68pnF+wMzw/H7L7RD54d7SMArbUL96QhgFR2pjUS40FLi
-         tvFrsV1iS5LGNoJn8wo/4dAkjZIZeMgYV/WkS14lUMIafi+h9uHIqwT3jp3VncZzOFpb
-         X+PA==
+        d=oss.qualcomm.com; s=google; t=1798874301; x=1799479101; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OlKUE9ylFAD8NCtlw73fnFqtcH/esRsqk0VoFtGwfZs=;
+        b=KSrKwjab2WQuXhP0UIuDaBp0IszXK0eX6KA02i6utC0Hp/C312zBS86/ospqgvuFp7
+         1mJRNHK+5gkMeWJUWmgnnHn3GU/ckAUixfPFkopFnFlPNaeadpC20/BD2sDyNxGTo/AP
+         AX9MlhKD9J1/Vk8zWvJPVcYN4pRFpUE8PWRY3+EMw6ihUL9NFenOFRuCtiK9bminYIZz
+         nISVS8TtM+Ef90bEyq2BQuxqVxAXD2rWviLu6CPO9/h4fstNPXqGY4phL+QVAP2l9bps
+         HfBYbw/B3fGMYCHNjUzD05Qzz9E3SWqL6nzCEZPIVY4V2izupw0Hb1LuLvchAGlbAQRI
+         kKLA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798874293; x=1799479093;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=qJ1NwRPe2ZeRfeCGHHwyKpvvDvv6sq9JQITxmgnlq9c=;
-        b=zGnm+O/OjIag+DfOosDjJmEp3zsnKUKObCmaiSRT13SjoWcx7+IL4nsUc4KYpL4+t4
-         LLd9YBYJFzFgo2Pdqxo+li9czvtydweqJNyfwjPu1cFiD0PMv8DeXuobMoc/qiwfStLT
-         OQDB/9T4J1XDdm3YJlxXTx/ocBtlTw5NOZAELF2TXfcLDcgYZCPEnkZg8+/A3RguSGHd
-         PmGFRBRnwS+VPE3ZXSTPVNunNFpds2A3EJHhF1iFyp8enxiY8ySmOCPBuspAPZHhS2WH
-         2jRm66vYO+/IrCgGqxmcxEKqNK0bcyWzudj4TxIp04SzPbg0AyHanqREEpFoog/JhHVr
-         PRTw==
-X-Forwarded-Encrypted: i=1; AL+hErE1rq85IV4znmkVOkVJ2xfN+po0w72h6ugZl2DThoKg0LhuiQ0Z3WYfJohP7+bupKq9ZH2JxJa1jYYwyTOaZjhe@lists.infradead.org
-X-Gm-Message-State: AB4q+uGHU60cYB57hTmWENwj3qiCex5FQJRb/7TmYX+6K5hjRa1fy3A+
-	i9d9tYQXyMhKJV3jzSiK+deDdH+aOZFun3ye3BEqmnVnjDxrEcyIedxwCDjK7AX+QsIiNlLueAe
-	LEBkAQtI011hmFLZqSYPUDK1Yl3Wahk8ACkUfVES5ADJdv32spA2eIbqXpefMxmrFgjWrn3ZcI4
-	GJ
-X-Gm-Gg: AZFdTZciaS2xOfbogLxPpnN8MMVuFsKT42hG6HIOtBRfYhmLryZDccBVpEtaJtMAlWf
-	ImBo78x1Z9l3OwYL8OaSnjeYnDDFkowMXLzsaQ7s2rBeTCWT2vpHx/lqDaPiwJVbtioOMeHF+Sj
-	tWf2aScoJeoxKRhO3t5Q+Cq28819hdfaey7qkzr2iaDzkFPl5PfaedaVlI+SYtwaV0oODDJopbP
-	6sibxVy1KtIDOqeHwhkUOxYgdUmmgshcTj+S1Q2CnQIBaqqUoks6O/lAd1F+VRVf0AjcQ6V5U13
-	V/sBtKxWmn+qfmKSzjv4N+cyRFeVsbIGYrfz6PyVjGVhYxw9GPqBLh8ePboC8tNQh/P/ADvNHFr
-	dAwDbfBLXt84cO0/L5loFn252uUin6WsukPtJofPWMWtnDI70S93z65c7dsgg6VZkSEsQk1Gb+E
-	VxuKwdJ7jP07Nihyrnag==
-X-Received: by 2002:a05:6a00:a1b:b0:8dc:cd0c:9197 with SMTP id d2e1a72fcca58-8f274bc8144mr25909742b3a.8.1798874292500;
-        Fri, 01 Jan 2027 23:18:12 -0800 (PST)
-X-Received: by 2002:a05:6a00:a1b:b0:8dc:cd0c:9197 with SMTP id d2e1a72fcca58-8f274bc8144mr25909726b3a.8.1798874291831;
-        Fri, 01 Jan 2027 23:18:11 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798874301; x=1799479101;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OlKUE9ylFAD8NCtlw73fnFqtcH/esRsqk0VoFtGwfZs=;
+        b=Ja61n3UnA+KI+zANvC77p3lEJXpeW1K8G1kjwefgdWYGvNjEIf/6YtoYmJCEnWxtBp
+         /BK0vUXueYxoG26KkQfZmUy0jWWYxLplml1urz24dmv7sLxU6y6TJbjFNmYDAyA30n2/
+         8vaxNe5OuEXiD10IPkxOBbS/cQf4pDFPUJJ/YEOvazhC7L1NpVeIgFhvHyesz/qzYU7G
+         Ynvd2LhiqSwIlCJHagKMO1AiqAodjx5e2rhswaDUpXnSqzWeuX8+XnbPrsY6pExTwrnN
+         PUUriJgGZPeoCl3TWe9Ttg5G2zAbjCYKOtOdPiZGVURGMKD4kVieoukgGvk3vGw6WVcz
+         Y0Kg==
+X-Forwarded-Encrypted: i=1; AL+hErFAMRdGTiHg/JCbBxcHxL/XE5r9voZWi7YDs/mWoJ0jMjRcoo58j/cw7TxddwVYwipN9MWA1Zd7uaJEr3rtHWMa@lists.infradead.org
+X-Gm-Message-State: AB4q+uH4R+3+MGgu99oIc/O7JG0rw08+3oy99a+XJQxHqjIM+fv/Y3Oj
+	PkrubGtf1xFQHxqlKEgIZ+siIy4MeR20IbfMAU2HrF6vZSCLflOmeGsopQRqM0GjNBDLiicysyG
+	5qqUl4b2SXh/Foez3AxpABK/ShUO7PnZW4K75+m8FrCtcgRsmXT0tHFejJon9X9pfz5ozVQZv4l
+	XG
+X-Gm-Gg: AZFdTZfDMPkJhDyUtnKCZuqZFGmKK3PEfcWbkmCPq3R3gJ2v9nyQX4vj2m2Mjx6EOqA
+	f39LpYCyONMCSkvPu1NrKy5hUh9zN8dLlX4qLfH6Zc3X6XGmIJ0DCWNp+qSMhztdGPLibpw3hIL
+	H2GiJLowSnKmWTDkcfgZrUxX8biWTZzHqpyalPZFVreAJ8vVvgmMEQH8ndjFWLCizE43LxjoPMR
+	/X8YK835bDUInHZHaRtvD4G3Jv07i/PfPoek4+g090JON0MEdZgurdQM0KG3BIyyjViHFWjwRkn
+	DqZTN/vi+CIJpf7SLIE6/TFWlPRYP0paOxA7WFBcMmVstll4tQhYnxVVQGcuUZBZ8+Rk4GGKUY5
+	lPvZCXhV2RWhnJa1t0CgaDtADGXR86dwzdgksxLR4YD1tibA+sgrcESXc94LyASpnbLqbpI0lIw
+	1OIzpVOa393i4fsT836w==
+X-Received: by 2002:a17:90b:5584:b0:3b5:29e:11b3 with SMTP id 98e67ed59e1d1-3bbbb7b6fe1mr28680933a91.61.1798874300718;
+        Fri, 01 Jan 2027 23:18:20 -0800 (PST)
+X-Received: by 2002:a17:90b:5584:b0:3b5:29e:11b3 with SMTP id 98e67ed59e1d1-3bbbb7b6fe1mr28680919a91.61.1798874300154;
+        Fri, 01 Jan 2027 23:18:20 -0800 (PST)
 Received: from hu-ffaruque-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628fc32sm29602822b3a.49.2027.01.01.23.18.03
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628fc32sm29602822b3a.49.2027.01.01.23.18.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 23:18:11 -0800 (PST)
+        Fri, 01 Jan 2027 23:18:19 -0800 (PST)
 From: Faruque Ansari <faruque.ansari@oss.qualcomm.com>
-Subject: [PATCH v18 0/6] power: reset: Introduce the Power State Change
- Reasons Recording (PSCRR) framework
-Date: Sat, 02 Jan 2027 12:47:40 +0530
-Message-Id: <20270102-pscrr-framework-v18-0-51cecce4faf5@oss.qualcomm.com>
+Date: Sat, 02 Jan 2027 12:47:41 +0530
+Subject: [PATCH v18 1/6] power: Extend power_on_reason.h for upcoming PSCRR
+ framework
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAJSkOGsC/23NQQ6CMBAF0KuQri3pFJiKK+9hXLSllUah2CpqC
- He3sDKRzST/Z+bNRKIJzkRyyCYSzOii830KsN9lRLeyvxjqmlQQzjiympd0iDoEaoPszMuHK21
- soQERKqwUSVdDMNa9V/J0Trl18eHDZ/0wAi71igFj4g9LC5TRAkuuuRDKKHX0Meb3p7xp33V5G
- mRBRxA/ENQbkEgQ1kaibmwpCtiA5nn+AgClucQBAQAA
-X-Change-ID: 20260924-pscrr-framework-df3c1661565b
+Message-Id: <20270102-pscrr-framework-v18-1-51cecce4faf5@oss.qualcomm.com>
+References: <20270102-pscrr-framework-v18-0-51cecce4faf5@oss.qualcomm.com>
+In-Reply-To: <20270102-pscrr-framework-v18-0-51cecce4faf5@oss.qualcomm.com>
 To: Sebastian Reichel <sre@kernel.org>, Benson Leung <bleung@chromium.org>,
         Tzung-Bi Shih <tzungbi@kernel.org>,
         Guenter Roeck <groeck@chromium.org>,
@@ -128,43 +126,39 @@ Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
         Sebastian Reichel <sebastian.reichel@collabora.com>,
         asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
         Faruque Ansari <faruque.ansari@oss.qualcomm.com>,
-        Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
-        kernel test robot <lkp@intel.com>,
-        Francesco Valla <francesco@valla.it>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        Bradley Morgan <bradley.morgan@linux.dev>
+        Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
 X-Mailer: b4 0.14.3
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAyMDAyOCBTYWx0ZWRfX+pUXo/mOh72v
- rk0IhxjjoSYko1nHm+JeoPUo9H3xXgjAgYmKEkA5EJ0JIkINwOaYiLQctnet/bAyO6yBq16Q/xn
- /16/15mUVLGC0vEjGrigDcWPwsdUdAZbhsmLX/WEODlHVLuTXKC0cuuYvOFXZQV38yocqX97EME
- t3JERHh7b2HFU5qcvXLX8QJ8/1xd4N0D076dF7atFOoeq7NB/1YtgDomKhGzDeQcknAze1un6nD
- KfZG6kMw9eYH+0wQmCazsmtCcmqpVudN92tOHaXOMwn3ympQRaMEzrYhLNLOAZIq9VG5dhtgSaK
- Ztn1B98Wq865bYoPF4hCKVplEMO8AvSyIAkfqdUro/y4rreiwOOLA3bOEkANPF23uIIHtokELUM
- xBwROJhSZyUPbgEmmsAh82JVG2+okHMZec3SlEnGXgah7aWQyM1vF7fgMzxa3wQ/vHNcPYPca5X
- ocubviXYWX+BcdrImfg==
-X-Proofpoint-GUID: YO_mn9gMVjN1nIcrTIxfPgCyPgZUqh5r
-X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAyMDAyOCBTYWx0ZWRfXw/cXnOVwxIGv
- GU7LwEoSaotGAb8MOSq9o/2Dyb8xi6hJYbcjfeHQqld/a3nYYbt4l6imGy/KyKntX01hN9ya8tj
- X/49nyewIUjUx3hlf2Xx81bqp9sksiY=
-X-Proofpoint-ORIG-GUID: YO_mn9gMVjN1nIcrTIxfPgCyPgZUqh5r
-X-Authority-Analysis: v=2.4 cv=K9W3jCWI c=1 sm=1 tr=0 ts=6b38a4b5 cx=c_pps
- a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-ORIG-GUID: IDq5vAxCAwaA9zYERKv9Y4Qv7g-5B5Kb
+X-Authority-Analysis: v=2.4 cv=MsLHeGae c=1 sm=1 tr=0 ts=6b38a4bd cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=YY_-XKmoFe4A:10 a=s4-Qcg_JpJYA:10 a=6gVrcd9FczAA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=NEAV23lmAAAA:8 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=QyXUC8HyAAAA:8
- a=CLK3zoHpSqvGHLCE9XYA:9 a=QEXdDO2ut3YA:10 a=OpyuDcXvxspvyRM73sMx:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=QX4gbG5DAAAA:8 a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=7kjejDXy1mYeYQkWB3oA:9
+ a=QEXdDO2ut3YA:10 a=rl5im9kqc5Lf4LNbBjHf:22 a=AbAUZ8qAyYyZVLSsDulk:22
  a=NWVoK91CQySWRX1oVYDe:22
+X-Proofpoint-GUID: IDq5vAxCAwaA9zYERKv9Y4Qv7g-5B5Kb
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAyMDAyOCBTYWx0ZWRfX3LqQNqH+52Rp
+ sh3597rCKPVkefUIFiAl3+UJNl2XQONd0dDQzWf7g8CAlpwF+ZGZy5PcI1W00x8Z1tzPD+sJbbY
+ 1nnMNnWBFy/PA37lsbJpsvaHCzd2Gd1QQJbeEl36tFn+VpCqvkATjmGvBWkeFK3Iw1HDNt/kv8l
+ +LmdspUnSboTB+afzBrTkIU0oIvUzAu7MaM6EbJvaQ23L3UX2lvguAiLBM8/R2F6tTRyg6spu4/
+ NtjyWu/MPzUiGMI4FCIEsfLBblCoBmfTvzLvCWOUFrX9rbGO2qwCXE8kacwRGijDIZdBaVwUk1f
+ ZnwA89v1qgkBXaJoh9vX/J3SKP/SLjRxGaHUTdln8GgrV2EEl9k4bK+RbtPVoqkp8IlVs0G5PHM
+ 6LoK2ABiG9Fn7ZHNcGwoWAgIpj5ImP1RV1P9WJFg+5Oc62oYwQzcOprmRN1hVNtmQ8B7hBHyqIr
+ al6Vvwg1XyV0oOVLhfw==
+X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAyMDAyOCBTYWx0ZWRfX5RMvpFQTVzc8
+ sbKEGPufDIrpuXToztSckMgUwURiCsJjP5ggG7vAQ/5QLs8tNJloZslgAhId88TwD0FjBBrfbeN
+ 0Bqav+u3qbrizpQb5hTcgyqhsxoGjKw=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2027-01-02_01,2026-12-30_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 priorityscore=1501 malwarescore=0 clxscore=1011 phishscore=0
- bulkscore=0 impostorscore=0 lowpriorityscore=0 adultscore=0 suspectscore=0
+ lowpriorityscore=0 malwarescore=0 suspectscore=0 spamscore=0 impostorscore=0
+ phishscore=0 clxscore=1015 priorityscore=1501 bulkscore=0 adultscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701020028
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_231815_673386_8D795B2B 
-X-CRM114-Status: GOOD (  25.64  )
+X-CRM114-CacheID: sfid-20270101_231823_005606_61CA060C 
+X-CRM114-Status: GOOD (  14.78  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -176,168 +170,58 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-25.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello all,
+Prepare for the introduction of the Power State Change Reason Recorder
+(PSCRR) framework by expanding the power_on_reason.h header. This
+extension includes new power-on reasons:
+- POWER_ON_REASON_OVER_CURRENT for over-current conditions.
+- POWER_ON_REASON_REGULATOR_FAILURE for regulator failures.
+- POWER_ON_REASON_OVER_TEMPERATURE for over temperature situations.
+- POWER_ON_REASON_EC_PANIC for EC panics.
+- POWER_ON_REASON_EXTERNAL for an external reset source.
 
-A system power-state transition - a shutdown or a reboot - rarely has a
-single, unambiguous cause, and no one component sees the whole picture: the
-PMIC, the watchdog, the SoC reset registers, the bootloader and software each
-only know their own part, so there is no single source of truth.
-
-PSCRR gives these sources one central place to report side by side. Every
-provider keeps its own view - several providers, and several reasons within a
-provider, can be reported at once and are deliberately not collapsed into a
-single "winning" cause (a bit of a minority report). On top of that it adds a
-software-backed recorder, so software-detected reasons - under-voltage,
-over-temperature, a watchdog pretimeout, a panic, a controlled reboot - are
-captured too and survive into the next boot.
-
-The NVMEM-cell binding a recorder needs to pick its storage is still
-deadlocked, and several projects already need the framework, so this v13
-posts the framework, its reboot/reason infrastructure and the sysfs
-documentation only; the provider drivers (NVMEM, PMIC, ...) and the tests
-follow separately once the binding is resolved. One built-in provider,
-reporting the bootloader's device-tree /chosen/reset-source, is kept so the
-framework is useful on its own without a new binding.
-
-For followup drivers, see:
- https://github.com/olerem/linux-2.6/tree/v7.2/topic/pscr-v12
-
-Changes in v18:
-- regulator: core: fix regulator_handle_critical() triggering an emergency
-  shutdown on non-fatal events, default case now returns (Sashiko).
-- reboot: latch psc_first_reason atomically with try_cmpxchg() (Sashiko).
-- Documentation: ABI: bump Date: fields to January 2027 (Sebastian Reichel).
-- Update copyright years to 2025-2027 (Sebastian Reichel)
-- Link to v17: https://lore.kernel.org/r/20261019-pscrr-framework-v17-0-69ea6cdf4731@oss.qualcomm.com
-
-Changes in v17:
-- Fix macsmc-power build failure reported by Kernel Test Robot due to
-  hw_protection_trigger() API change.
-- Add Reviewed-by tags from Bradley Morgan and Daniel Lezcano on the
-  PSCRR framework patch.
-- Link to v16: https://lore.kernel.org/r/20261007-pscrr-framework-v16-0-3642c277bebb@oss.qualcomm.com
-
-Changes in v16:
-- Add Reviewed-by tags from Bradley Morgan (patches 2-4) and Daniel
-  Lezcano (patches 1-3).
-- Drop the unused PSCR_MAX_REASON macro - Daniel Lezcano.
-- Rename from "Invalid" to "Invalid reason" - Daniel Lezcano.
-- Link to v15: https://lore.kernel.org/r/20260924-pscrr-framework-v15-0-7af87107e0d3@oss.qualcomm.com
-
-Changes in v15:
-- Add static_assert() to keep psc_reason_descs and PSCR_REASON_COUNT in sync.
-- Fix pscrr error codes: use -EOPNOTSUPP for unsupported recording and -EINVAL
-  for unsupported reasons.
-- pscrr: add comments explaining safe lockless provider access in sysfs
-  callbacks (Matti Vaittinen)
-- Add Reviewed-by tags from Matti Vaittine.
-- Link to v14: https://lore.kernel.org/r/20260921-pscrr-framework-v14-0-a16290003b7c@oss.qualcomm.com
-
-Changes in v14:
-- Ignore v13, it was mistakenly posted as a reply to Oleksij's v12
-  patch series.
-
-Changes in v13:
-- Rework pscrr_provider_register() based on review feedback from Francesco Valla:
-  move the pscrr_root check before allocation and narrow pscrr_lock scope.
-- Carry the series forward with Faruque Ansari as author and Oleksij
-  Rempel as co-developer, and vice versa where required.
-- Link to v12: https://lore.kernel.org/r/20260731095959.296056-1-o.rempel@pengutronix.de
-
-Changes in v12:
-- Drop all provider drivers and their tests; post the framework alone. The
-  NVMEM-cell binding a recorder needs to pick its storage is still
-  deadlocked, and several projects already need the framework - so unblock
-  the core now and let the providers (NVMEM, PMIC, ...) follow separately.
-- Rework into a multi-provider design (per-provider /sys/kernel/pscrr/
-  directories); add reason tokens and a built-in /chosen/reset-source
-  provider.
-
-Changes in v11:
-- add missing break reported by kernel test robot <lkp@intel.com>
-
-Changes in v10:
-- add some add Reviewed-by tags
-- regulator_handle_critical: set pscr = PSCR_UNKNOWN for default case
-- make g_pscrr static
-
-Changes in v9:
-- Remove redundant pr_crit() messages before hw_protection_trigger()
-- Replace psc_reason_to_str() switch with static const string array
-- Mark psc_last_reason as static
-
-Changes in v8:
-- Use DEFINE_GUARD() and guard(g_pscrr) for scoped locking of the global
-  pscrr_core struct
-- Replace manual mutex_lock/unlock with automatic cleanup-based guard() usage
-- Centralize backend and locking state in struct pscrr_core
-- Prepare for future multi-backend support with clean encapsulation
-- Improve sysfs documentation
-
-Changes in v7:
-- document expected values in sysfs documentation
-- make write support optional
-
-Changes in v6:
-- add sysfs documentation
-- push core part of the reset reason into kernel/reboot.c
-
-Changes in v5:
-- fix compile with NVMEM=n and potential issues with NVMEM=m
-
-Changes in v4:
-- fix compile with CONFIG_PSCRR=n
-
-Changes in v3:
-- rework to remove devicetree dependencies
-- extend NVMEM to search devices and cells by names
-
-Changes in v2:
-- rename the framework from PSCR to PSCRR (last R is for Recorder)
-- extend the power-on reason header and reuse it for the detected reason
-- rebase on top of v6.8-rc1
-
+Co-developed-by: Oleksij Rempel <o.rempel@pengutronix.de>
+Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
+Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+Reviewed-by: Matti Vaittinen <mazziesaccount@gmail.com>
+Reviewed-by: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
 Signed-off-by: Faruque Ansari <faruque.ansari@oss.qualcomm.com>
----
-Faruque Ansari (6):
-      power: Extend power_on_reason.h for upcoming PSCRR framework
-      reboot: hw_protection_trigger: use standardized numeric shutdown/reboot reasons instead of strings
-      reboot: add parsable tokens for power state change reasons
-      reboot: extend psc_reason with power-on and reset causes
-      power: reset: Introduce PSCR Recording Framework for Non-Volatile Storage
-      Documentation: Add sysfs documentation for PSCRR
 
- Documentation/ABI/testing/sysfs-kernel-pscrr | 108 +++++
- MAINTAINERS                                  |  10 +
- drivers/platform/chrome/cros_ec_lpc.c        |   2 +-
- drivers/power/reset/Kconfig                  |   2 +
- drivers/power/reset/Makefile                 |   1 +
- drivers/power/reset/pscrr/Kconfig            |  33 ++
- drivers/power/reset/pscrr/Makefile           |   2 +
- drivers/power/reset/pscrr/pscrr.c            | 640 +++++++++++++++++++++++++++
- drivers/power/supply/macsmc-power.c          |   2 +-
- drivers/regulator/core.c                     |  16 +-
- drivers/regulator/irq_helpers.c              |   9 +-
- drivers/thermal/thermal_core.c               |   3 +-
- include/linux/power/power_on_reason.h        |   5 +
- include/linux/pscrr.h                        | 108 +++++
- include/linux/reboot.h                       | 108 ++++-
- kernel/reboot.c                              | 172 ++++++-
- 16 files changed, 1198 insertions(+), 23 deletions(-)
+changes v12:
+- add POWER_ON_REASON_EXTERNAL
+changes v10:
+- add Reviewed-by: Sebastian Reichel ...
+changes v6:
+- add POWER_ON_REASON_EC_PANIC
+- s/POWER_ON_REASON_OVERTEMPERATURE/POWER_ON_REASON_OVER_TEMPERATURE
 ---
-base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
-change-id: 20260924-pscrr-framework-df3c1661565b
+ include/linux/power/power_on_reason.h | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Best regards,
+diff --git a/include/linux/power/power_on_reason.h b/include/linux/power/power_on_reason.h
+index 95a1ec0c403c..13e61ace14f5 100644
+--- a/include/linux/power/power_on_reason.h
++++ b/include/linux/power/power_on_reason.h
+@@ -15,5 +15,10 @@
+ #define POWER_ON_REASON_XTAL_FAIL "crystal oscillator failure"
+ #define POWER_ON_REASON_BROWN_OUT "brown-out reset"
+ #define POWER_ON_REASON_UNKNOWN "unknown reason"
++#define POWER_ON_REASON_OVER_CURRENT "over current"
++#define POWER_ON_REASON_REGULATOR_FAILURE "regulator failure"
++#define POWER_ON_REASON_OVER_TEMPERATURE "over temperature"
++#define POWER_ON_REASON_EC_PANIC "EC panic"
++#define POWER_ON_REASON_EXTERNAL "external reset"
+ 
+ #endif /* POWER_ON_REASON_H */
+
 -- 
-Faruque Ansari <faruque.ansari@oss.qualcomm.com>
+2.34.1
 
 
