@@ -2,118 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E14D5606A684
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 06:31:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12EC4606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 06:43:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IRVnnd9G;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FYjhkNef
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WSKIYIrL;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GsvrN2LC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=DeJqV25DDy/+yJd/N2ivsL/EjItVZ6zSPTxtP7msWY8=; b=IRVnnd9GBXJ8uE
-	H2r/6GXRRQxxEGDHkRat9G3waq9QBCE/aPY1kDkLSEmhgqMobkYJOlmmpVFyGdzqZCnXflabnDO5F
-	fcuX05TYNpO68YLURheGzqNOl1TMNGXJFAX2KCiEY4N8H3oBWTb5VhDPzHpzdeWTGy9By8RGtkUwo
-	ANcSVeaOp2M6CCkJgnCbwPMbfGlHghXvPEiWEIibwU1zaqQacfAv+b2K4H5UOab+XZj4wvoSDwFWt
-	fvKgvlPiP1fSHgUEBPbE/4XD/G2fq6aq/H5wNLBqtwm5BA9dpxgn7+6E7E0k+w+5+opt4jVT+GdhS
-	Ua4hyqVPETsryLF/I3SQ==;
+	Content-Type:MIME-Version:References:In-Reply-To:Subject:Cc:To:From:
+	Message-ID:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=AT5vvljftcS5Rx/nMJgFkB3FxLSCt+BX5Ln3jw+Uqc4=; b=WSKIYIrL6GETW0nlMzjKp9doar
+	3hqbOllBVcr00Cy0jcRuCp1DZREhpAs42/amo/BzYxJxKg0MFbMd6m8a5NznAcQyKaND9XzAn8zfV
+	GJvOMTzDRf31yBuPm6+ivjUXcKn+G4zZvRH0fSmSjfHzI7KxTybTNLhxd8SXEKAxuzs6r6akeFzSM
+	wNCoymFhu8tENPjHWMS5J8IXEr/59wOkPsySGhZw7BcUL7lRFSZhGwSANEa/BKW75I4oJld5jkF4j
+	QJU6eiaTxEopDthPMs9XkU8jNXQD4XD82eaAUubeTAzqWV9ngfU/iUohas3EyOQrYSZ/iQ89eTvM9
+	uhzg/QYw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjseW-00000002B5R-3aWo;
-	Sat, 02 Jan 2027 06:31:44 +0000
-Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
+	id 1xjsqG-00000002BSv-170R;
+	Sat, 02 Jan 2027 06:43:52 +0000
+Received: from mail-dl1-x1234.google.com ([2607:f8b0:4864:20::1234])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjseU-00000002B4d-09u3
+	id 1xjsqD-00000002BSZ-0NVy
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 02 Jan 2027 06:31:43 +0000
-Received: by mail-wr1-x435.google.com with SMTP id ffacd0b85a97d-4f221208dadso203047f8f.2
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 01 Jan 2027 22:31:41 -0800 (PST)
+	Sat, 02 Jan 2027 06:43:50 +0000
+Received: by mail-dl1-x1234.google.com with SMTP id a92af1059eb24-1e1a25c75d3so2767945c88.1
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 01 Jan 2027 22:43:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798871500; x=1799476300; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DeJqV25DDy/+yJd/N2ivsL/EjItVZ6zSPTxtP7msWY8=;
-        b=FYjhkNefE1din3fZtBjDon0hhAXFoPqbhM6+HpT4PyrVBhmi9bgpAxLDkEYGlerwmE
-         6Ih6TTb+0s2jv0D3FQFRvF9Znv7rnDyYSrd6hWlxgKZoZyp4ZIR/bEWzCVaws+2LuhOZ
-         JLBQ0rNac6xU4z7UkEOcLR475nXdHWneSUvLbqe1pmMmfgXsvH5+XOs1VwX6Xx1PAgjM
-         RJQrmvOFTtyeK6LdCiOIPr9ty/MvXW+fokpHT2oJCbPYJ16IAclYrumkcNNZlOZiSTZ5
-         lwgmd7oT/79eacQIkHok6X1+dlohTl11gU3BKQ52MyAGbCD4uPRD8/0f09UJiyeawkdj
-         RiCQ==
+        d=gmail.com; s=20260707; t=1798872228; x=1799477028; darn=lists.infradead.org;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AT5vvljftcS5Rx/nMJgFkB3FxLSCt+BX5Ln3jw+Uqc4=;
+        b=GsvrN2LCtZgqpgeG8MZxeS7cOWiGNR5tCROyZVpX0KEqsbYUoKOs4Q97pjlg17LSZa
+         /F5yrBjb/V9WTPNFap+LDioQhRHK7THACJzvQs6g9bgGrkbaFVRQMdXHABQQxq+qjYUV
+         N/F/s0aR4d9c0xKQJdZyjzxql8Cp6gm0svVRAF4MfZ8S0hXYtuW0nTRB1rusyNnZnZrl
+         xjfp8DhFlvmMhYo1QMrF9O+6OjdT9ULnJ+Ndt6gms9AwQeYk1ivJUon0xDrFzQxBxeR6
+         PZDDWETkqvodSV8FynCOllbOvx34fzAmGE1l/49vK9M6+mfhGvW7d8CQnXp3A2SKH7lX
+         qGgA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798871500; x=1799476300;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DeJqV25DDy/+yJd/N2ivsL/EjItVZ6zSPTxtP7msWY8=;
-        b=JYtCDatnbTSECZp2I1QASTDEh07BvP/HrxUENlCkghU+fnIFQ0Dwzhllp4QsrejFb0
-         Fc/4YOYl2rTgFI4PIwjm3R0Uy0d3R9wYx9K6dFfd/0QiTWyDr/NQAg+T1HztTzqPLAjC
-         X9ctpkx354avoEctmmTtA+g7Gn0emyOU9Zyuz9ZfIzXH5ceO0fr9C9MV5aLC52kZfwSL
-         kRBId2b2WTc/5scDF9yeCr7COULcfPG0qbVQpkM2aO4aMhzjv6mLvvSDJj7o5MgPE8xU
-         ZB07kURZS2k5aR1xkemMsAwR/9yTI3sP39TI7tk6IEFZtM5xgKMb1s1gQr3PAkC5VH1S
-         SY+g==
-X-Forwarded-Encrypted: i=1; AL+hErGIUBpE8Sb1TlNdKlkIpfcxJAE91Sj5dbb2ABRn2Q79FQr5XM+cnRQyapsOrhmfcXS1UWVpqhPdPlXRtFmT+J0Z@lists.infradead.org
-X-Gm-Message-State: AB4q+uFzpv3FyOv3+icWgQ3ggLELBbOosqeLcTHzprRIvEUgIYzCb5gA
-	2L3bvSFTCaEmUZz5Zi8tMCK0qzGb2KRFVPmz+KqYVJDdxoE3xU7gsPCf
-X-Gm-Gg: AZFdTZcgckOovVUTI5Wqx7mTw1hoVPVhZwil5pBkul9RZ0X6uA4eJoNuiOrsSs8xpbZ
-	eFdeVFIvhxj9E8GcvUGPfaVovzJztOCY9uhuOEPuDgvum2pJfdWRSK9+4Q7gEzoxr1UPoIvFNMt
-	taksBMOEHnep7l9AL6F6Dp7dZW7LX+b6ciIWpttxsqShw7XJKZhkISGL1KWRCdGv0qOnkwXnfq7
-	wzuOSWniw4UImDpBGKH7AwD4TLM7BjZXcPXEgBDWwYzQPoU1rF5B0wEsBtQWBGI6mZHuWpb4H4j
-	GYLwwOm7achyfnXr+eFWTSedcHHO7TSBAchfX0zJQVB4LdCL0pjOO6b00IcSGF8WAG5sF2ZFpzt
-	dzFQJ1YmYSFgoO0+Trsk6nmNIWY38t9wChKxHuZLj3TjtBbH75jdzxbhY/LC3ulX7+n0koPeRc+
-	vueDK+Y2Cc+p/mF9zRq1LBTfsju9HLfLbUFlIdZQFcfSMDw+2oEjOwzy0pHUsZ12j1XoB/r4eM+
-	Kw+4fW0xPk4ltW9eNISgI3ZMW0lxbFBYUYZYY+sbPyCdgP0ZrPoAGyGItd7sKmlvCG7Lnlwbw4h
-	8d7KVaZs7tYML656mERsUMGU7qDiR4dcLcJDJSsqqLpu29qt2ZG7RrttOEro+ptuxvse/daZm9I
-	8wthxrNwGmUVJJQ==
-X-Received: by 2002:a5d:64c9:0:b0:4f0:42fa:8b5a with SMTP id ffacd0b85a97d-4f042fa8e31mr49081147f8f.3.1798871499844;
-        Fri, 01 Jan 2027 22:31:39 -0800 (PST)
-Received: from PKL-HASEEBA-LT.. ([39.36.16.242])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff6109d84sm68992526f8f.48.2027.01.01.22.31.31
+        d=1e100.net; s=20260707; t=1798872228; x=1799477028;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=AT5vvljftcS5Rx/nMJgFkB3FxLSCt+BX5Ln3jw+Uqc4=;
+        b=mqKPRuyo4C1+QmzJzcC9wtoPocFFesh74n1zDyaGi6snRffwRY7xEgphvV0y6Zsfc/
+         b6s11BfdSBakOR/jYaRh57dG+sxMerHiw9eWevht0Rduut7CwPv11TJ7kK9zsvpoMgin
+         KC2WqBD0UzRv/ATQfk4c7t59WPDhAYV8VOp0dDIUOUEooHetjcUpQSR0a/L2+nDfLDgS
+         sR4p683AI05ZC8+Kk8xSX5djuHu0cfecf40AXJ5CcoWAN8hyCTEQa3eM061kw+UKJYzs
+         T6udd3l/9ad/zx0dtt2RKHrRhAYq3fzBjT31Ap44jQ0rlICrtM1DeCmq0bsceG3K/O2O
+         o/Xw==
+X-Forwarded-Encrypted: i=1; AL+hErGZuqmFBaNIzPL/oE4CozvxQw+o/XBSfMM0X5lhKPlert1lK06ZNOB73BuvSqhv5AOX/NqH+Jcb0r8yIyqQoQXW@lists.infradead.org
+X-Gm-Message-State: AB4q+uFfsoNGFcVLBvSzkFpfG48Qa+tWX+flbY1nbiunakel+MrzIg+U
+	8rxzwFNmpd3kst2QDkYjA62eetOAiyPyrItVC8sCkTPAGiq0ILbaAvNe+rjcVA==
+X-Gm-Gg: AZFdTZfWGy3kUlUCGkzimevKaCQK/2As+94rW7sXHjIBvT28u4m2sDODrHbpFkCrb9W
+	YS2B1c93rN3gFe86FAT5jtmPq3yiZVxpT/ncErsoOjR7378O5Ak6Iz8TjsS2ZTbQBwaefP3K/HF
+	leU6x39AdguCVJtCp2k09dNHktDPZj4Pa101LkccpkQ+dqSV6mD/1t9MPgGGj/OK6i9wLbZDok0
+	Xct529Q/WITqT54FN1cLIeE2woaqDv6FEVD4P5d8sjeQVqKO677hb7h2aCudaAOpgxFOK1wXj5F
+	6pIbx7xI62q4ViPrI3qQ1sLtOjNdgL7O6THepVi4PdHNul1UMS7iKp1idcc2NJ3hylnNhCdg0kl
+	B7j+sj56JhB4efjYUKRLjAWC9F+37Gs6vGLKvLV4cRzlkeQZYlmHQ0hF5UH5JBq98OcBBT5BvPU
+	cxQ7GMowLDqNQqKbu1BHfCaF6opBgnq93alIB7ggw4vtIEwo4o6BhKl67YfpebZD8qA6S0BabUq
+	7lM0ONXxy/TEPssGXx5VVFO6yGNm9+Fr1hKFixZLf/C8qxSNGndiPjqZn3a5SJtxPepL/K0/5vn
+	/AtJw36Pwi8u38nb+sjQhiBakIbTqmDhujCYzeboho6sR9Jw2xpea+6BnJWnaBtzLlhFmiiffIL
+	GE6LJeSks4GKkcIc=
+X-Received: by 2002:a05:7023:c9e2:20b0:1a7:7160:ffc8 with SMTP id a92af1059eb24-1c9b6883eedmr32898374c88.10.1798872227673;
+        Fri, 01 Jan 2027 22:43:47 -0800 (PST)
+Received: from localhost ([2a00:79e0:2ebe:8:f140:d6db:d93e:6d3c])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160189a4csm120109449c88.13.2027.01.01.22.43.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 22:31:38 -0800 (PST)
-From: Haseeb Ashraf <haseebashraf091@gmail.com>
-To: sashiko-bot@kernel.org,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	kvmarm@lists.linux.dev
-Cc: Haseeb Ashraf <haseebashraf091@gmail.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Quentin Perret <qperret@google.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	D Scott Phillips <scott@os.amperecomputing.com>,
-	Zaid Alali <zaidal@os.amperecomputing.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Sean Christopherson <seanjc@google.com>,
-	haseeb.ashraf@siemens.com,
+        Fri, 01 Jan 2027 22:43:47 -0800 (PST)
+Date: Fri, 01 Jan 2027 22:43:46 -0800
+Message-ID: <11166a6e7d5d467ee18b92a08179dc6d@gmail.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Maoyi Xie <maoyixie.tju@gmail.com>
+Cc: linux-input@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-doc@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v3 3/4] KVM: arm64: pkvm: Let the host emulate the vtimer registers
-Date: Sat,  2 Jan 2027 11:31:28 +0500
-Message-ID: <20270102063128.319905-1-haseebashraf091@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <sashiko-outbox-292595@kernel.org>
-References: <sashiko-outbox-292595@kernel.org>
+	linux-stm32@st-md-mailman.stormreply.com,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>
+Subject: Re: [PATCH v3 0/2] Input: stmpe-keypad - fix out-of-bounds keymap accesses
+In-Reply-To: <20270101-stmpe-keypad-keymap-v3-0-62ca78e3e65d@gmail.com>
+References: <20270101-stmpe-keypad-keymap-v3-0-62ca78e3e65d@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_223142_093729_C21FBC81 
-X-CRM114-Status: GOOD (  10.17  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20270101_224349_222051_5144E9D8 
+X-CRM114-Status: GOOD (  13.51  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -124,27 +106,38 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In the pKVM guest configuration HCR_EL2.TGE is 0, and then an EL0 access
-that CNTKCTL_EL1.EL0VTEN denies traps to EL1, not to EL2, so the host is
-never asked to emulate it. Arm ARM DDI 0487 N.a, CNTV_CTL_EL0 (D24.10.25),
-MRS access, PDF page 11692: for an access from EL0 the EL0VTEN == '0'
-check comes first and calls AArch64_SystemAccessTraptoEL1orEL2(0x18). That
-helper takes the trap to EL1, or to EL2 only if HCR_EL2.TGE is 1
-(page 16414), which is not the case for these guests. The
-CNTHCTL_EL2.EL1TVT check is the following "elsif". CNTV_CVAL_EL0
-(page 11696) and CNTV_TVAL_EL0 (page 11700) have the same order, and the
-EL1TVT description says the trap to EL2 applies "unless they are trapped
-by CNTKCTL_EL1.EL0VTEN" (D24.10.2, pages 11584 and 11592).
+Hi Maoyi,
 
-D1.4.5.6 (rule RZFGJP) is consistent: a configurable trap routed to EL1
-(or to EL2 when HCR_EL2.TGE is 1) is priority 22 (page 7400), ahead of
-a CNTHCTL_EL2 trap to EL2 at priority 26 (page 7401).
+On Fri, Jan 01, 2027 at 02:09:23PM +0800, Maoyi Xie wrote:
+> The keymap of this driver has room for 8 rows, but STMPE2401 and
+> STMPE2403 support 12. Patch 1 sizes the keymap for 12 rows and rejects
+> a matrix larger than the chip supports. The code of patch 2 is
+> unchanged from v1. With patch 1 it ignores only rows 12 to 14.
+
+Applied both patches to next, thank you.
+
+While looking at this, I noticed a related pre-existing bug in how the
+driver indexes the keymap. matrix_keypad_build_keymap() uses
+get_count_order(cols) for the row shift, but
+stmpe_keypad_fill_used_pins() and stmpe_keypad_irq() hardcode
+STMPE_KEYPAD_ROW_SHIFT (3). If a device tree specifies 4 or fewer
+columns, the keymap is populated at a smaller stride than the driver
+reads.
+
+Could you please send a follow-up patch to use get_count_order(cols)
+instead of the hardcoded row shift, and validate row and col against the
+configured matrix dimensions in stmpe_keypad_irq()? That would also keep
+STMPE1601 from emitting bogus MSC_SCAN events for rows 8 to 11.
+
+Thanks.
+
+-- 
+Dmitry
 
