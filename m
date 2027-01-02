@@ -2,123 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B603606A683
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 12:50:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E226606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 12:55:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f2R1u9n1;
-	dkim=pass (2048-bit key, unprotected) header.d=astier.eu header.i=@astier.eu header.a=rsa-sha256 header.s=fm1 header.b=Rd4VkfOx;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=wj09OnLc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hMCdFC/0;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=P7BHSceX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=QXe0hE0BtwTewFiQoxO+r1eR7iinCPBv6beVYTl7JeU=; b=f2R1u9n1XMKXJY
-	SVEb9iaq9+VNJrAu5QNr2gjen8jC8rzoT6pgT8G9ps9EKDfHBFqqGZz+f8JCBW9FxhGNOF2eql9Al
-	7uDLBmDTUhQhN8l83U4qJk7OuPCPofC6iIbEOTe0ZwJfmhvImn6CaXVPtEpMpTnb519FZl7n1P97T
-	osIJRAmRoQNKjvCSb7PNAUFbefI7DNeWeQw/8FfwL2ZnvlEQxS7MX6GRGlSJYDPJ99K2OkETbbF/j
-	TYYnSam9/1bqBtBvRVQfJ25BUu6UMLvcdOIb+dU9N42fsYcsX0qu75B+LlsIQTwSLqXdtsAf3wxVy
-	7V5AsG9rw04y/6ozRS/Q==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=xIZdYMXG1Df2eTUBA0+wKkbXWuccbkiMesBncoBj6aU=; b=hMCdFC/05+9vlcpCeRoadktjql
+	8Uu+mU2R34vi5edswK3P6XEsxNCUL65ApV94hx4iPmCk6qaemvZpQMYq7wkcaHXpketSN6LKyASTi
+	5yn9klOgcLgE70UBGYPpvGido7U6sorHRigfQ8o06Q9p+6iB9yOPOrC6K3s71B2hq+p8Rso0IvO+n
+	iz/hvTzbn6BcZqe+op/B9RtJBB9YUqo1sy+0fyyGwi/dFlB04zCKVeYW/DbwPFKLJQlIveibu1ULM
+	uyWB1/cKnkADeR/4M4LtSZ/LxEr3tKUbXjcSyzli6iVgjDTXig0rq8ZJXtLxUIL5crS987oDQbIQF
+	RzOxLOEg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjyYk-00000002Vx4-1jpD;
-	Sat, 02 Jan 2027 12:50:10 +0000
-Received: from fhigh-a2-smtp.messagingengine.com ([103.168.172.153])
+	id 1xjyeD-00000002XbA-0jx5;
+	Sat, 02 Jan 2027 12:55:49 +0000
+Received: from m16.mail.163.com ([117.135.210.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjyYg-00000002Vwh-3G6C
+	id 1xjye8-00000002Xao-2k6w
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 02 Jan 2027 12:50:08 +0000
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 7A1AD1400284
-	for <linux-arm-kernel@lists.infradead.org>; Sat,  2 Jan 2027 07:50:04 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-01.internal (MEProxy); Sat, 02 Jan 2027 07:50:04 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=astier.eu; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1798894200;
-	 x=1798980600; bh=QXe0hE0BtwTewFiQoxO+r1eR7iinCPBv6beVYTl7JeU=; b=
-	Rd4VkfOx3lswanokUbQ+QMroGtzPqy/n6aMviEkhv5xFzxLvf7n/hrWO2ifnPOVi
-	iy2itGQnQxjTDOIOirmJiu8rKST6SUNDDef7JfTcJRsNOrH9eq8dP471/G5HWJEK
-	p/wZcy97TatU/B1+E9c6QbhxEMhGpPUIx/uxa/+l+/mOJP4wAJ97HPiDhZiQwH0e
-	7BbtPIxD48l/jhQs6pl0R2144tbvWTdXv83uxFGphbRyrazYEL2jzaLSEljJts+D
-	3xhj/rJCNTD0hjae/nQkZmGnNgtp3D00poeLKa+N7ksv7XkYUIIrFN+t6bVtIO9L
-	8l5dsddAopVw9A7hZxLhiQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798894200; x=
-	1798980600; bh=QXe0hE0BtwTewFiQoxO+r1eR7iinCPBv6beVYTl7JeU=; b=w
-	j09OnLc2NHJF9HUo1Gmr7e4rX9jTSRe3Qpaqj3DlLSl6ZYuHs5CncHJ63mQEEa15
-	Y4ZWWZczPHXoMwL0jaicnBwOAp1Mg9ZhqJg9LsUUQjceYnMBoueKYtzyt1tJaK/C
-	cfLf0HeRRzO9kR2qWUPhcZJWvjcLziFnZQm6SpzzcU+Xn0plCUI80Cq++mrU4e2o
-	tPw6elyUwY9J2AtOQvVB6VZHKnqqIgBel1OuSHGqO6inkqw12D2osrBRNwlbIJcO
-	LLpupBhkQaiYxSWiuQ1qXAN0FUV6A/To17Ki48GMDyC1186R/yR7QDv2N0srGhWx
-	BkOGtS+XNUvUl34cXaT9A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=astier.eu a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798894200; d=astier.eu;
-	mf=PGFuaXNzZUBhc3RpZXIuZXU+;
-	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
-	s=fm1:rsa-sha256:WHHPUcWBIfldbjpFRZ0NOQbSTnk5AGdDtnwxn3fg6pSSasp
-	LMQp9OpseUBYkTMpb/yIomej/V4zM6n7k9lSkp/a8gazOcHJceN7ekJx+LyrAlaf
-	u2/QCnrRO7vMN7mW5Mx6MTXWUD7W6jwJfyoMwBxiQHCMm99L7+EvxDzj8U1Nzfb0
-	tEK36geYaGQBrSWE0s0QOjTYKWl82FjU/L9aFFVg1SpI3xo25JB4FUlodc9ad/HB
-	cYmuB1iKVlG/1/zZ4iyLeUmy1FH03umt3+nghJSGcOaw9ki2J6AtjSDhW9k15R2b
-	lZ4AWU+2xOfqauYnbBCC5+DtZXQgk1ic6F4WPIQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:BY9Xo7azuTSn6qXsjgzli7X3rvBHPfuf99iTNRZUFfQ=:HK8jVUMrRsG18OtYIBqsIXl/du8jEu4uu0t+GohQnm0=;
-X-ME-Sender: <xms:cvI4a5kouZe5OQ91DYllIV3tPwfvQ9elZAdgKPLccGnLRO1pxmVCzw>
-    <xme:cvI4a_qS6uokmGEzO89utWlh2f4o1mohN_bCxA5-WdEaB6Y6Q8KDCwHACOruq4QvS
-    JqKRSW5vw7wxm7a_NYaKjEgepZit8gNTyhDcUwITijeoiwlw4oFKGiV>
-X-ME-Proxy-Cause: dmFkZTEsGgopr1RqaxMU6Lu0RNt5jciX1Iwv+Dll6J1jptSXQcWJtHx3jOWGlCRCvG1x5/
-    bsidlwQJ4hOSBR4xaZ5lN4bRS9L+3NhXTiSFedrCL6tbp9WCMCrin+hamMvCNfzv/3N3Ks
-    55peyx13GPVIzbuUeuAt9ZgQV4XArys/UCeZs7K4EIBn8/PSVVfx8wRz01bkUjIzBbMNzr
-    z32fNuGabwa/h+hdD+H2R02ssvM5tvv7Az1XZvDm64GsnH9BLIj0MIKtJBLHRDXSGhE8y7
-    QcdiwvgLkb7v85SudTmoNreplMwvH2TxbS7S4JGEGwVJd0MHaeZo2i692zwZwyDTEBdZGt
-    xmPzeFfBtoOipt+AwJow0EBGd9oM5jQzekn6IHsRjt7YBS4L//STk1QN3V4BDM2OMaGqEb
-    Vv55jio/Ow9GcvjcDFi3SsqVBm7eij2NWbIyXb59SysZ0Ts0FrnwcWnYhTzxkT7xAgcPSm
-    Ls7Xnw8vKeEMPu6V6Lb2GT2sGOBPo90RIXjwzRJN7J5pbBQK4Knr/loFT6h5Dd+sIG0GGH
-    nUuKVzeM5JoWg5vh5iP6qqTxjykadHFDQ8FO2T8hbOHS/BAOLcOqW68SzE/Fidvg3M6617
-    dcvQUdbxAX6C7JB3Qo6y9OB3rmcE6Zic3RlSJOj/Gc2eGHSk9EzQ+oTsSHvg
-X-ME-Proxy: <xmx:dfI4aySTCo7IFlSc56Nrn1K9LnYAWfedxJ3wp85XZhUuOUHLMvlg7g>
-    <xmx:dfI4a2CEWzpxvkYO89Xnr2HyzAEVJgFtB10Gn2bdcj4WI3BLYm1K_g>
-    <xmx:dfI4a5Lgs1EjSthG2OWEVte72Q3QDRyO8rOot9fp9ixbcVwp-6V3EA>
-    <xmx:dfI4axCd1v6g_aK1idp8NKjSw509cW00z1m-PHmF77Bd34I1PqxC_w>
-    <xmx:ePI4a4BwExaTSWpDt9oQKkAG-1NApHPxDsvZyQU8mLAy9tludnkFANah>
-Feedback-ID: iccec46d4:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id DF6C3F8009C; Sat,  2 Jan 2027 07:49:54 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	Sat, 02 Jan 2027 12:55:47 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=xI
+	ZdYMXG1Df2eTUBA0+wKkbXWuccbkiMesBncoBj6aU=; b=P7BHSceXOAp9YCbYGg
+	wzPv3wE2rjoy9x+cnA2EBviI7VXPUOvYwDfUaDAZMRdQwhjWXoB+35tPxT+6HLFg
+	W9A7Ekr5Q5nAYuXuVFMiQQjU0rACdWr0QWswhADXTUDz2oK2NTQc9VO5rh3fWKbB
+	tVZctwSQJtDy8qWsRWDFlrlxw=
+Received: from rog (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgAXQTWi8zhrhmhHPg--.6204S2;
+	Sat, 02 Jan 2027 20:54:59 +0800 (CST)
+From: Wenpeng He <zeknes@163.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Len Brown <lenb@kernel.org>
+Cc: Andrey Konovalov <andreyknvl@gmail.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Alexander Potapenko <glider@google.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-pm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	kasan-dev@googlegroups.com,
+	linux-kernel@vger.kernel.org,
+	syzbot+461576769f21a04b4bc0@syzkaller.appspotmail.com
+Subject: [PATCH] PM: hibernate: reset KASAN tags when copying snapshot pages
+Date: Sat,  2 Jan 2027 20:54:51 +0800
+Message-ID: <20270102125451.2187134-1-zeknes@163.com>
+X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: AWN_UsUO6IPR
-Date: Sat, 02 Jan 2027 13:49:34 +0100
-From: "Anisse Astier" <anisse@astier.eu>
-To: "Sven Peter" <sven@kernel.org>, "Janne Grunau" <j@jannau.net>,
- "Neal Gompa" <neal@gompa.dev>, "Sebastian Reichel" <sre@kernel.org>,
- "Luiz Augusto von Dentz" <luiz.von.dentz@intel.com>
-Cc: "Satya Benson" <satya@benson.earth>, stable@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-pm@vger.kernel.org
-Message-Id: <88a551c3-e314-40ba-9aca-9cbb7ab435f2@app.fastmail.com>
-In-Reply-To: <28ba115a-4665-4c61-8ec9-30af8e723a14@kernel.org>
-References: <20270102110544.354762-1-anisse@astier.eu>
- <28ba115a-4665-4c61-8ec9-30af8e723a14@kernel.org>
-Subject: Re: [PATCH v3] power: supply: macsmc-power: fix unit of charge counter
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: PigvCgAXQTWi8zhrhmhHPg--.6204S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Cw1xtr1UCFW8JFW8Jry5Jwb_yoW8tw4rpF
+	Z3AFWUGrWYyF18tFs2qF1qkry7Xas5Ga1UJrWay3yru34ayrn0vw1q9ryqvry8urWIyayU
+	JF4avrWYvan8JwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j02NtUUUUU=
+X-CM-SenderInfo: x2hn0vrv6rljoofrz/xtbC7QMOiWs486ObAwAA3y
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270102_045007_108346_8B34AF92 
-X-CRM114-Status: GOOD (  10.50  )
+X-CRM114-CacheID: sfid-20270102_045545_783976_009A1F35 
+X-CRM114-Status: GOOD (  11.98  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -130,55 +79,70 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Under CONFIG_KASAN_HW_TAGS (arm64 MTE), KASAN_SANITIZE_snapshot.o := n
+only suppresses compiler instrumentation and does not disable hardware
+tag checking. During swsusp_save(), safe_copy_page() passes
+page_address(s_page) to do_copy_page(). For slab or sub-page tagged pages,
+page_address(s_page) carries the page tag while individual granules in the
+page carry per-object or KASAN_TAG_INVALID (0xfe) tags, triggering a
+hardware tag check fault ("KASAN: invalid-access Read in swsusp_save").
 
+Similarly, during resume get_buffer() stores page_address(page) in
+pbe->orig_address, which architecture resume code writes directly when
+restoring pages that overlap live kernel memory.
 
-Le Sam 02 janv 2027 =C3=A0 13:40, Sven Peter a =C3=A9crit :
-> On 02.01.27 12:05, Anisse Astier wrote:
->> This unit seems to be in mA*s and not uAh, as it should be in kernel
->> uapi.
->>=20
->> This can be seen easily with a simple test:
->>=20
->>      cat /sys/class/power_supply/macsmc-battery/{capacity,charge_coun=
-ter}
->>=20
->> With 70 minutes of discharge (sleeping, mostly), I lose about 2% of
->> battery capacity, and charge_counter reduces by "333170"; if it were
->> uAh, it would mean I have a ~16Ah battery, while the current charge_f=
-ull
->> of my battery is 4.2Ah. As mA*s, I get an estimated battery size of
->> 4.6Ah instead (FYI: design size 5.1 Ah according to charge_full_desig=
-n).
->>=20
->> On a charge cycle of 10 minutes, I see capacity increasing by 10% and
->> "charge_counter" by "1591643"; and I get the same result: ~15.9Ah
->> battery as uAh, and ~4.4Ah as mA*s.
->>=20
->> After this patch, the reported unit is now coherent with document ker=
-nel
->> uapi.
->>=20
->> Fixes: 8a06127602de ("Bluetooth: hci_bcm4377: Add new driver for BCM4=
-377 PCIe boards")
->
-> Pretty sure that Fixes tag is a copy/paste error ;)
+Reset the KASAN pointer tags with kasan_reset_tag() in do_copy_page() and
+when populating pbe->orig_address so raw hibernation page copies bypass
+per-object tag checks.
 
-It definitely is!
+Fixes: 94ab5b61ee16 ("kasan, arm64: enable CONFIG_KASAN_HW_TAGS")
+Reported-by: syzbot+461576769f21a04b4bc0@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=461576769f21a04b4bc0
+Signed-off-by: Wenpeng He <zeknes@163.com>
+---
+ kernel/power/snapshot.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-This should read:
-Fixes: 0ebf821cf6c7 ("power: supply: Add macsmc-power driver for Apple S=
-ilicon")
+diff --git a/kernel/power/snapshot.c b/kernel/power/snapshot.c
+index 69e526319f2..c47a023bb6d 100644
+--- a/kernel/power/snapshot.c
++++ b/kernel/power/snapshot.c
+@@ -31,6 +31,7 @@
+ #include <linux/compiler.h>
+ #include <linux/ktime.h>
+ #include <linux/set_memory.h>
++#include <linux/kasan.h>
+ #include <linux/kfence.h>
+ 
+ #include <linux/uaccess.h>
+@@ -1420,6 +1421,8 @@ static inline bool do_copy_page(long *dst, long *src)
+ 	long z = 0;
+ 	int n;
+ 
++	dst = kasan_reset_tag(dst);
++	src = kasan_reset_tag(src);
+ 	for (n = PAGE_SIZE / sizeof(long); n; n--) {
+ 		z |= *src;
+ 		*dst++ = *src++;
+@@ -2769,7 +2772,7 @@ static void *get_buffer(struct memory_bitmap *bm, struct chain_allocator *ca)
+ 	pbe = chain_alloc(ca, sizeof(struct pbe));
+ 	if (!pbe)
+ 		return ERR_PTR(-ENOMEM);
+-	pbe->orig_address = page_address(page);
++	pbe->orig_address = kasan_reset_tag(page_address(page));
+ 	pbe->address = __get_safe_page(ca->gfp_mask);
+ 	if (!pbe->address)
+ 		return ERR_PTR(-ENOMEM);
+-- 
+2.98.0
 
-Will send v4 later.
-
-Regards,
-
-Anisse
 
