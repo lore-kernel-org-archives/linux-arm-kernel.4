@@ -2,76 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D816606A683
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 07:12:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43C30606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 07:12:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Fc2rwPPJ;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Boy5jTYN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z13IXnPN;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=boD443k4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=RjihZdbaVMKhDztLw0lJZU+ft3XjFxKGYBRzVY5jmMM=; b=Fc2rwPPJ6X47AM
-	mz3+/wA8WHhPR78QUuXQS2KZOU0S7qZQz7iyfrskWVMjlEkcQffoEuZJUuE/WrOkuSe26zBUr7a+T
-	aeJDhZX6/ZK7OhgySYXvpHux7VLC1FgnCdjEDhfbTGvbUYBxpsdZhwc1BftxloaRCRuDGn6CCvIBU
-	6B5+52MugGM8rTz7eg2Xxhxb9joCAnn1BffS3GAAjIFP4D+14whmHU90wrgJ0S1RMydSPA35TJ7LN
-	zxRJBQ6bhfE5tLl6NWdT13gWLFT18fLuksRfZ/ThokTs/d8lUauTpNw0vkWGVKP5f08zbOP2acHx+
-	KA8QlMDi0ZywZvTIN4pA==;
+	List-Owner; bh=circ1vesImZqjfXy9BNMTg5bMoLU3uTmFsIfHXc9RaQ=; b=z13IXnPNe9mCVI
+	/YM8WcqLj0/ej4WJfRMfEvWWDeqwnv5Jcs9KvtvVVo92HLrVs741kISzKAFqU7RIAUnqhOibWRYBz
+	VmcfPlo9SDrv/MxJsulznS3PyDx1X2lHIEqD+jPTIYoVH9VZk9swPwLWCJkPLEj1uW37/B3Z18F8q
+	B7Lzrl4OM30LUKIlQR6IYn5ndjYwaUNXk/ig+QnKMhg1V7f/2oQYafqf+swoNzr8CHWIZ0KGUlo2c
+	w7ucD+VAHiVPG4mDFfjtKCneeOQsUf7BrWiNWrgbNCSJjYbnjUQqVOXqxwfk/C4y1DUD8cUAADr5p
+	tSLKkT+pmWJjR9KPfRIw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjtHn-00000002BuH-2J5K;
-	Sat, 02 Jan 2027 07:12:19 +0000
-Received: from mail-wm1-x336.google.com ([2a00:1450:4864:20::336])
+	id 1xjtHt-00000002BwK-36YH;
+	Sat, 02 Jan 2027 07:12:25 +0000
+Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjtHk-00000002BtQ-32al
+	id 1xjtHq-00000002Bux-38X9
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 02 Jan 2027 07:12:18 +0000
-Received: by mail-wm1-x336.google.com with SMTP id 5b1f17b1804b1-4bf3a271d7aso39964495e9.3
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 01 Jan 2027 23:12:16 -0800 (PST)
+	Sat, 02 Jan 2027 07:12:24 +0000
+Received: by mail-wm1-x32d.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso69442265e9.1
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 01 Jan 2027 23:12:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798873935; x=1799478735; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798873941; x=1799478741; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RjihZdbaVMKhDztLw0lJZU+ft3XjFxKGYBRzVY5jmMM=;
-        b=Boy5jTYN9pvr7be5Du392C3ixKuxHUy1z9qTVe1SG5E//4YDKypg4f6IvcDfcTQMb1
-         ObDGftBvyHoEUrgTDST6hGQ3LZQXMzYq6Kf29sLFw4gopeJoHkbnOO6HETJYXMgssi9H
-         VIiD457uzoVe35m1F7S4D8APO7ThaWZ8HXXV5DQesLRfM7cDb+EG+8OQnR7hFGm1rhvF
-         aek6vPc1KF7TsDzCpxxkOtEif8poTb/HEy5F9ueCZ8hUSeqftcc3itBOJ9U+EM/2OVg8
-         S6t+iz7Sc8ZpPVKigg4+PIRJFCH04DBu4m6x+5Vi4iAoK7Q/RCIECyZlBCjnioJUYGLh
-         29VQ==
+        bh=circ1vesImZqjfXy9BNMTg5bMoLU3uTmFsIfHXc9RaQ=;
+        b=boD443k4K/BygvxcLqrHnz+e6vMK01FqVjtIlqiN6iCG9zb0Sbsw5WQpWr60XJmji5
+         pTuIDH/W52uDsxXJetHpkFK8Nyo/dxlMTln0mCHcswoUEpcPv5mV959h2xIsWQR7cVbU
+         HGSdnKZGBPxLwV2TmQ05j/3J+ZaqmiqR0Gev3p3NPSUkaA/MpjTYfK+/Kb4UxnY6Fb6B
+         rakqwipiGZthYKjNjyK8pwUBihnl13YGk42o2bKULugiNIITm8RGQstmf2RmtOnN5O4H
+         DSP3Jxugow+Syhiw+NCRc+uA9CsSBIiLddOpaaVDkxAv25GgVMlucTn46zAxKQEbNsE4
+         rVxQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798873935; x=1799478735;
+        d=1e100.net; s=20260707; t=1798873941; x=1799478741;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RjihZdbaVMKhDztLw0lJZU+ft3XjFxKGYBRzVY5jmMM=;
-        b=fCS+V4JeMWjR8wBRj3YLsrfhCLG7JALmnaV8bpZd8c8p4pD+WtX1PDIUQyKgIlaH6l
-         1N4ktVRY6gcjkw6tIcLTb+MGv5rDAdVGTAvf6ILhZMjJOk6kzfeMEMoQwtVGkz+dtHGf
-         venuqarg2Fb3ImwtGbzD9Wasrcq2iWzjnzToLtwP1Tns/kxZF5gaNKOUOTWR/t2XSCFH
-         PG4Uxc7ZvGxE9u2XjOrb2tmiCjn1d+Pa92j8UjtXRaMOmu4U+CDBWyH0Oknhf8vug0xz
-         WKWRLw3HdKY9KtavtgI2PUUsoiUwNfTIncpS9l284NJeF1ArlrefOhYF+Pu9DCWe2vS6
-         6I2w==
-X-Gm-Message-State: AB4q+uEam1uwTKUZxNplurm6UjZ7wiHDudUSrDFtJYXnaTaQ8SWQCNlZ
-	Q7tDF+52QEugWfwz5C1IANTd2ERVreiYYjTh59OlZnghUBRtVWpFP+LHKlSAj+/hC1E=
-X-Gm-Gg: AZFdTZfW8t7oU2OqemmNlrqa8jRn0D6S46yZ1Za3nWfWbaA9t4IA2iPHjAy2IKMDvln
-	pqdnTKBOH55KudS6NY86Smn2bFssGAY2Jb1xhk6pDVMVkRCpVMzvABCq7P5gQ64tEMbndxvriYK
-	gXfR/3VamGpITGdHDEMvI+YmLde24rd58TW53nOEeczsGsgp52DiCeXh0hmVS0vtHaW8jvaK3t6
-	w9mb4mpNkAW47lucQJROjekTn2CPyn/atGiLBc4jJWVPXLOCJcfIZQQSqU2NxpD9Deg/pfixOOn
-	EjYnrdH64kA7ihQO8OmofwnMUSBth3Ism3Wj2DyFwQaFYRx8QQU+6nV5T2d+zK7kqKVKK9mCo67
-	6gaQUTieshMbHnSfMju6tSdabtlXMKefo0BsB5Jg6/xCjVyG5zS3OWlH9GdIL3MGZRPvIOTvFSf
-	HYQFPSMlrGOkij3Lnvmx+RAwUFN3sn0D2UY8+J8OCUEzJ+jaFdrLPMxkm4oCTN6AjrHE5RN6Z89
-	4fMTXMM2N36UJ6tWj15W3BxpH51vdMgx39MuN8aDzFY/Dnm8dzLSf9UXVXhVTOkVOzDGTJk5lBW
-	mhtF1xP/NtaML6d5JqCpWXF+4enq91GOpdRZJ1qlpHxIwRW3audodoOZzOa9EQnV+/eTa5BYJKQ
-	WHWDgmTewyfoDxw==
-X-Received: by 2002:a05:600c:e546:b0:4bd:ad09:abff with SMTP id 5b1f17b1804b1-4bdcf8b0943mr380434625e9.19.1798873934640;
-        Fri, 01 Jan 2027 23:12:14 -0800 (PST)
+        bh=circ1vesImZqjfXy9BNMTg5bMoLU3uTmFsIfHXc9RaQ=;
+        b=N+QS2ckpT6XNoXtmKSqoYYNKb5Tvw4hhC1HTLrRtlnYgiQYHywkS+KLy2jl3KBNAdc
+         EHdvZu3IvURyjx2FYW37ZWgkYBkpT/2b5o3y02tVBIdmlo5O1S9dG2UbjtqmuMjdz1mV
+         qFBCH9huZxDMoc8aO5AldsAua76FS8QJ+hTYO29sH7g6OEGI/1smWrXsPvj7nI/rCIKO
+         UIhYOsPKxKdQUCQ60q03Xm8LEZZzmYlgrUK1ZapF4QOZLxkDkNeX29E5qM8yDBkpCOyh
+         uQ8KFJ4uAd/n9/67Cg78vRDnnL75tf3b0ikD1enYgSNT0JgfHzccETBx4G+VOYyQ4+44
+         egww==
+X-Gm-Message-State: AB4q+uGuaftwd/uZLOkEWy5a+cI1s08TK64tA67AvXt2zURkr4Fr4d21
+	/bwJL0915rvlC8/NkSCRbFrSDhcm/w6GpIZupYCUhjoQMNjW0TNhv1KI18PIdyrzgW4=
+X-Gm-Gg: AZFdTZeVi7SAwYbFsbVYe0VO2WPJwxTArFofdGYKrlYlliit4+GVl9RjXyh/K65ZLMD
+	X9KRY+9WlTWBMTIrQ0TYDgjZebI099oPhkq9Zo9TmUHdm2AZpr5bJCIIjQFpOKMqUvZWV5rybsJ
+	RDNPEsAsee/g7vaFwQ38Uy+yrm3Dtr/KqrMQL1pBH+3uqZPSHhlK+KQjHGZYJlM6FIcetLjSvwk
+	OwC1BR4XFQBqcuoQIvnj7lBp5NRdig224eNDSbxXZ72g22pIexVOS+mgqkmJR0g1U3sJ/Enkv+c
+	YitLpjgYyxKhRqbP99tMTAbiN//OL6EgyUxbnSKt4cPKGBLBBp8eLlptBKbzwMo/3ZHn1T2c5+L
+	+ARmRsR2eivdALEp5mpH4WMcvzI00z1ojexWnZVTIShraVlxqnys6qPtZ5ipeQC0La2rUshuVoV
+	k+Vx7fTq8MGZ9Zir4OKXO5ltPg7Qvy35cirhV8aNktQkFOm+5Cbr+RvCBaQnIJrKZtb8l5Xlhii
+	cE/DGeyJftuAePBwtZQyztBgDkto2/jCGHLW+GwciVrn2JCLdBDx7Z+i6Z2hg9ipUkIJnP2kHBh
+	f1b8sVEWnhdFYqDMLLGodf6PSQkjcarhp2iPcxsHkxhSXq+nDiOyVwQkJvAFY/522NJJ/80TZkl
+	uPSp404hv9+kvzA==
+X-Received: by 2002:a05:600c:470a:b0:4bc:23a9:d35e with SMTP id 5b1f17b1804b1-4bdcf8beb35mr531316315e9.10.1798873940658;
+        Fri, 01 Jan 2027 23:12:20 -0800 (PST)
 Received: from PKL-HASEEBA-LT.. ([39.36.16.242])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2a0125d5sm728456775e9.0.2027.01.01.23.12.07
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2a0125d5sm728456775e9.0.2027.01.01.23.12.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 23:12:14 -0800 (PST)
+        Fri, 01 Jan 2027 23:12:20 -0800 (PST)
 From: Haseeb Ashraf <haseebashraf091@gmail.com>
 To: linux-arm-kernel@lists.infradead.org,
 	Marc Zyngier <maz@kernel.org>,
@@ -98,9 +98,9 @@ Cc: Haseeb Ashraf <haseeb.ashraf@siemens.com>,
 	linux-doc@vger.kernel.org,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH v4 1/4] KVM: arm64: timer: Don't report an unexpired timer as expired
-Date: Sat,  2 Jan 2027 12:11:55 +0500
-Message-ID: <20270102071158.347246-2-haseebashraf091@gmail.com>
+Subject: [PATCH v4 2/4] KVM: arm64: Work around AmpereOne timer erratum AC04_CPU_14
+Date: Sat,  2 Jan 2027 12:11:56 +0500
+Message-ID: <20270102071158.347246-3-haseebashraf091@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20270102071158.347246-1-haseebashraf091@gmail.com>
 References: <20270102071158.347246-1-haseebashraf091@gmail.com>
@@ -108,8 +108,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_231216_797020_5327A667 
-X-CRM114-Status: GOOD (  16.27  )
+X-CRM114-CacheID: sfid-20270101_231222_977863_15322A30 
+X-CRM114-Status: GOOD (  31.76  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -131,86 +131,409 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 
-kvm_counter_compute_delta() returns the time left before a guest
-deadline in ns, and 0 means that the timer has expired:
-kvm_hrtimer_expire() raises the interrupt, read_timer_ctl() sets
-ISTATUS, and kvm_bg_timer_expire() wakes the vCPU.
+AmpereOne AC04 and AC04_1 r0p0 can invert the timer condition when the
+compare value differs from the counter by 2^63 counts or more. An
+enabled timer with an all-ones compare value can therefore assert its
+interrupt instead of remaining pending.
 
-cyclecounter_cyc2ns() multiplies the distance by mult in 64 bits. When
-the deadline is further than 2^(64 - shift) ns away (about 37 minutes
-with a 1GHz counter), such as an all-ones CVAL, the product wraps and
-the result is the remaining time modulo that period. This is only ever
-too short, and the callers cope by checking the deadline again and
-rearming the timer. But it is 0 when the distance is a multiple of the
-period, and the timer is then taken for expired. With a 1GHz counter
-and an all-ones CVAL this happens for one counter tick every 2^41
-ticks.
+Reuse the emulation that KVM has for a broken CNTVOFF_EL2 and a missing
+CNTPOFF_EL2, and force it on these CPUs, also with a zero offset: the
+timer registers trap, the vCPU keeps the guest's CVAL, and the hardware
+gets a value derived from it by timer_apply_offset(). As for a broken
+CNTVOFF_EL2, WFxT is hidden from the guests.
 
-Do the conversion in 128 bits, so that it cannot wrap, and keep the
-fractional ns carried in ns_frac as before. Limit the result to
-S64_MAX, and make soft_timer_start() saturate when it adds the delay to
-the current time: an all-ones CVAL is further away than a ktime_t can
-hold. A result that did not wrap is unchanged.
+The new part is a distance limit in timer_apply_offset(). The hardware
+gets the current counter if the deadline has passed, the deadline if it
+is less than 2^63 counts ahead, and the counter plus 2^63 - 1 if it is
+further (all ones if that wraps, as without the erratum). The value is
+derived again whenever the timer is loaded or accessed. Counter wrap is
+not covered: if the guest counter wraps while a derived value is
+loaded, the timer may be seen as met until the next trapped access.
 
-Fixes: 1c5631c73fc2 ("KVM: arm/arm64: Handle forward time correction gracefully")
-Suggested-by: Marc Zyngier <maz@kernel.org>
+A guest hypervisor leaves the workaround to L0, as for a broken
+CNTVOFF_EL2: only match CPUs with FEAT_VHE and FEAT_E2H0, which KVM does
+not expose together to a guest hypervisor. This is a CPU capability as
+has_cntpoff() needs it before kvm_timer_hyp_init(). Protected KVM is
+handled in the next patch.
+
 Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 ---
- arch/arm64/kvm/arch_timer.c | 27 ++++++++++++++++++++-------
- 1 file changed, 20 insertions(+), 7 deletions(-)
+ Documentation/arch/arm64/silicon-errata.rst |  2 +
+ arch/arm64/Kconfig                          | 21 +++++++
+ arch/arm64/kernel/cpu_errata.c              | 34 +++++++++++
+ arch/arm64/kvm/arch_timer.c                 | 46 +++++++++++----
+ arch/arm64/kvm/hyp/nvhe/timer-sr.c          | 12 +++-
+ arch/arm64/kvm/hyp/vhe/switch.c             |  8 ++-
+ arch/arm64/tools/cpucaps                    |  1 +
+ include/kvm/arm_arch_timer.h                | 63 +++++++++++++++++++--
+ 8 files changed, 167 insertions(+), 20 deletions(-)
 
+diff --git a/Documentation/arch/arm64/silicon-errata.rst b/Documentation/arch/arm64/silicon-errata.rst
+index bffaa46..e4074f5 100644
+--- a/Documentation/arch/arm64/silicon-errata.rst
++++ b/Documentation/arch/arm64/silicon-errata.rst
+@@ -62,6 +62,8 @@ stable kernels.
+ +----------------+-----------------+-----------------+-----------------------------+
+ | Ampere         | AmpereOne AC04  | AC04_CPU_10     | AMPERE_ERRATUM_AC03_CPU_38  |
+ +----------------+-----------------+-----------------+-----------------------------+
++| Ampere         | AmpereOne AC04  | AC04_CPU_14     | AMPERE_ERRATUM_AC04_CPU_14  |
+++----------------+-----------------+-----------------+-----------------------------+
+ | Ampere         | AmpereOne AC04  | AC04_CPU_23     | AMPERE_ERRATUM_AC04_CPU_23  |
+ +----------------+-----------------+-----------------+-----------------------------+
+ | Ampere         | AmpereOne AC04  | AC04_CPU_29     | N/A                         |
+diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
+index dc4292f..146bb70 100644
+--- a/arch/arm64/Kconfig
++++ b/arch/arm64/Kconfig
+@@ -440,6 +440,27 @@ config AMPERE_ERRATUM_AC03_CPU_38
+ 
+ 	  If unsure, say Y.
+ 
++config AMPERE_ERRATUM_AC04_CPU_14
++	bool "AmpereOne: AC04_CPU_14: Incorrect timer condition for far away compare values"
++	default y
++	help
++	  This option adds a workaround for Ampere erratum AC04_CPU_14 on
++	  AmpereOne AC04 and AC04_1 r0p0.
++
++	  The generic timer can invert its condition when the compare value
++	  is 2^63 or more counts away from the counter, so that a guest
++	  that programs CNTV_CVAL_EL0 to UINT64_MAX and enables the timer
++	  gets an interrupt that never goes away.
++
++	  The workaround makes KVM trap the guest accesses to the timer
++	  registers, keep the guest's compare value in the vcpu, and give
++	  the hardware a value derived from it, as it does for a broken
++	  CNTVOFF_EL2, including the virtual counter when the VM has a
++	  counter offset. Accesses to the timer registers are slower in a
++	  guest with the workaround.
++
++	  If unsure, say Y.
++
+ config AMPERE_ERRATUM_AC04_CPU_23
+         bool "AmpereOne: AC04_CPU_23:  Failure to synchronize writes to HCR_EL2 may corrupt address translations."
+ 	default y
+diff --git a/arch/arm64/kernel/cpu_errata.c b/arch/arm64/kernel/cpu_errata.c
+index 0ded97d..d66079e 100644
+--- a/arch/arm64/kernel/cpu_errata.c
++++ b/arch/arm64/kernel/cpu_errata.c
+@@ -716,6 +716,31 @@ static const struct midr_range erratum_ac03_cpu_38_list[] = {
+ };
+ #endif
+ 
++#ifdef CONFIG_AMPERE_ERRATUM_AC04_CPU_14
++static const struct midr_range erratum_ac04_cpu_14_list[] = {
++	/* AmpereOne AC04 A0 and AC04_1 A0 */
++	MIDR_REV(MIDR_AMPERE1A, 0, 0),
++	{},
++};
++
++static bool
++has_ampere_ac04_cpu_14(const struct arm64_cpu_capabilities *entry, int scope)
++{
++	u64 mmfr1 = read_sysreg_s(SYS_ID_AA64MMFR1_EL1);
++	u64 mmfr4 = read_sysreg_s(SYS_ID_AA64MMFR4_EL1);
++
++	/*
++	 * As for the broken CNTVOFF_EL2 erratum, leave the erratum to L0 in a
++	 * guest hypervisor rather than trapping at every level. The affected
++	 * CPUs implement FEAT_VHE and FEAT_E2H0, which KVM never exposes
++	 * together to a guest hypervisor.
++	 */
++	return is_affected_midr_range_list(entry, scope) &&
++	       SYS_FIELD_GET(ID_AA64MMFR1_EL1, VH, mmfr1) &&
++	       !SYS_FIELD_GET(ID_AA64MMFR4_EL1, E2H0, mmfr4);
++}
++#endif
++
+ #ifdef CONFIG_AMPERE_ERRATUM_AC04_CPU_23
+ static const struct midr_range erratum_ac04_cpu_23_list[] = {
+ 	MIDR_ALL_VERSIONS(MIDR_AMPERE1A),
+@@ -1086,6 +1111,15 @@ const struct arm64_cpu_capabilities arm64_errata[] = {
+ 		ERRATA_MIDR_RANGE_LIST(erratum_ac03_cpu_38_list),
+ 	},
+ #endif
++#ifdef CONFIG_AMPERE_ERRATUM_AC04_CPU_14
++	{
++		.desc = "AmpereOne erratum AC04_CPU_14",
++		.capability = ARM64_WORKAROUND_AMPERE_AC04_CPU_14,
++		.type = ARM64_CPUCAP_LOCAL_CPU_ERRATUM,
++		.matches = has_ampere_ac04_cpu_14,
++		.midr_range_list = erratum_ac04_cpu_14_list,
++	},
++#endif
+ #ifdef CONFIG_AMPERE_ERRATUM_AC04_CPU_23
+ 	{
+ 		.desc = "AmpereOne erratum AC04_CPU_23",
 diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
-index b2c5ba4..942720e 100644
+index 942720e..cff273f 100644
 --- a/arch/arm64/kvm/arch_timer.c
 +++ b/arch/arm64/kvm/arch_timer.c
-@@ -198,7 +198,7 @@ static inline bool userspace_irqchip(struct kvm *kvm)
+@@ -544,7 +544,7 @@ static void timer_save_state(struct arch_timer_context *ctx)
+ 	case TIMER_VTIMER:
+ 	case TIMER_HVTIMER:
+ 		timer_set_ctl(ctx, read_sysreg_el0(SYS_CNTV_CTL));
+-		if (!has_broken_cntvoff() || !timer_get_offset(ctx))
++		if (!vtimer_cval_translated(timer_get_offset(ctx)))
+ 			timer_set_cval(ctx, read_sysreg_el0(SYS_CNTV_CVAL));
  
- static void soft_timer_start(struct hrtimer *hrt, u64 ns)
+ 		/* Disable the timer */
+@@ -573,9 +573,10 @@ static void timer_save_state(struct arch_timer_context *ctx)
+ 		timer_set_ctl(ctx, read_sysreg_el0(SYS_CNTP_CTL));
+ 		/*
+ 		 * With an offset, memory already holds the guest's CVAL (the
+-		 * trap handler or __deactivate_traps() wrote it).
++		 * trap handler or __deactivate_traps() wrote it), and it
++		 * does with AC04_CPU_14 as well.
+ 		 */
+-		if (!timer_get_offset(ctx))
++		if (!has_broken_timer_cval() && !timer_get_offset(ctx))
+ 			timer_set_cval(ctx, read_sysreg_el0(SYS_CNTP_CVAL));
+ 
+ 		/* Disable the timer */
+@@ -655,7 +656,7 @@ static void timer_restore_state(struct arch_timer_context *ctx)
+ 		offset = timer_get_offset(ctx);
+ 		if (has_broken_cntvoff()) {
+ 			set_cntvoff(0);
+-			if (offset)
++			if (vtimer_cval_translated(offset))
+ 				cval = timer_apply_offset(cval, offset, kvm_phys_timer_read());
+ 		} else {
+ 			set_cntvoff(offset);
+@@ -669,7 +670,7 @@ static void timer_restore_state(struct arch_timer_context *ctx)
+ 		cval = timer_get_cval(ctx);
+ 		offset = timer_get_offset(ctx);
+ 		set_cntpoff(offset);
+-		if (offset)
++		if (offset || has_broken_timer_cval())
+ 			cval = timer_apply_offset(cval, offset, kvm_phys_timer_read());
+ 		write_sysreg_el0(cval, SYS_CNTP_CVAL);
+ 		isb();
+@@ -791,7 +792,7 @@ static void kvm_timer_vcpu_load_nested_switch(struct kvm_vcpu *vcpu,
+ static void timer_set_traps(struct kvm_vcpu *vcpu, struct timer_map *map)
  {
--	hrtimer_start(hrt, ktime_add_ns(ktime_get(), ns),
-+	hrtimer_start(hrt, ktime_add_safe(ktime_get(), ns_to_ktime(ns)),
- 		      HRTIMER_MODE_ABS_HARD);
- }
+ 	bool tvt, tpt, tvc, tpc, tvt02, tpt02;
+-	u64 clr, set;
++	u64 clr, set, poff, voff;
  
-@@ -239,19 +239,32 @@ static irqreturn_t kvm_arch_timer_handler(int irq, void *dev_id)
- 	return IRQ_HANDLED;
- }
+ 	/*
+ 	 * No trapping gets configured here with nVHE. See
+@@ -838,16 +839,26 @@ static void timer_set_traps(struct kvm_vcpu *vcpu, struct timer_map *map)
+ 	 * - or neither of these condition apply:
+ 	 *   we trap accesses to the HW, but still use it
+ 	 *   after correcting the physical offset
++	 *
++	 * AC04_CPU_14 also traps the registers, with a zero offset too.
+ 	 */
+-	if (!has_cntpoff() && timer_get_offset(map->direct_ptimer))
+-		tpt = tpc = true;
++	poff = timer_get_offset(map->direct_ptimer);
++	if (ptimer_cval_translated(poff))
++		tpt = true;
++	if (!has_cntpoff() && poff)
++		tpc = true;
  
-+/* A copy of cyclecounter_cyc2ns() that cannot wrap, using 128bit math */
-+static u128 cyclecounter_cyc2ns_u128(const struct cyclecounter *cc,
-+				     u64 cycles, u64 mask, u64 *frac)
-+{
-+	u128 ns = cycles;
+ 	/*
+ 	 * For the poor sods that could not correctly subtract one value
+ 	 * from another, trap the full virtual timer and counter.
++	 * AC04_CPU_14 traps the timer registers with any offset, and the
++	 * counter with a non-zero one, as for a broken CNTVOFF_EL2.
+ 	 */
+-	if (has_broken_cntvoff() && timer_get_offset(map->direct_vtimer))
+-		tvt = tvc = true;
++	voff = timer_get_offset(map->direct_vtimer);
++	if (vtimer_cval_translated(voff))
++		tvt = true;
++	if (has_broken_cntvoff() && voff)
++		tvc = true;
+ 
+ 	/*
+ 	 * Apply the enable bits that the guest hypervisor has requested for
+@@ -1452,6 +1463,19 @@ static void kvm_timer_handle_errata(void)
+ 		static_branch_enable(&broken_cntvoff_key);
+ 		kvm_info("Broken CNTVOFF_EL2, trapping virtual timer\n");
+ 	}
 +
-+	ns = (ns * cc->mult) + *frac;
-+	*frac = ns & mask;
-+	return ns >> cc->shift;
++	/*
++	 * AC04_CPU_14 is mitigated with the same emulation, even though
++	 * CNTVOFF_EL2 works on these CPUs. The capability only matches where L0
++	 * has to mitigate it, so there is nothing else to check here.
++	 */
++	if (has_broken_timer_cval()) {
++		static_branch_enable(&broken_cntvoff_key);
++		kvm_info("AmpereOne AC04_CPU_14, trapping the timers\n");
++	} else if (IS_ENABLED(CONFIG_AMPERE_ERRATUM_AC04_CPU_14) &&
++		   cpus_have_final_cap(ARM64_WORKAROUND_AMPERE_AC04_CPU_14)) {
++		kvm_err("AmpereOne AC04_CPU_14: workaround not available in protected mode\n");
++	}
+ }
+ 
+ int __init kvm_timer_hyp_init(bool has_gic)
+@@ -1654,7 +1678,7 @@ no_vgic:
+ /* If we have CNTPOFF, permanently set ECV to enable it */
+ void kvm_timer_init_vhe(void)
+ {
+-	if (cpus_have_final_cap(ARM64_HAS_ECV_CNTPOFF))
++	if (has_cntpoff())
+ 		sysreg_clear_set(cnthctl_el2, 0, CNTHCTL_ECV);
+ }
+ 
+diff --git a/arch/arm64/kvm/hyp/nvhe/timer-sr.c b/arch/arm64/kvm/hyp/nvhe/timer-sr.c
+index 9930657..ef46b05 100644
+--- a/arch/arm64/kvm/hyp/nvhe/timer-sr.c
++++ b/arch/arm64/kvm/hyp/nvhe/timer-sr.c
+@@ -41,6 +41,7 @@ void __timer_disable_traps(struct kvm_vcpu *vcpu)
+ void __timer_enable_traps(struct kvm_vcpu *vcpu)
+ {
+ 	u64 clr = 0, set = 0;
++	u64 voff;
+ 
+ 	/*
+ 	 * Disallow physical timer access for the guest
+@@ -61,10 +62,15 @@ void __timer_enable_traps(struct kvm_vcpu *vcpu)
+ 
+ 	/*
+ 	 * Trap the virtual counter/timer if we have a broken cntvoff
+-	 * implementation and non zero offset as in timer_set_traps()
++	 * implementation and non zero offset as in timer_set_traps().
++	 * AC04_CPU_14 traps the timer registers with any offset, and the
++	 * counter with a non-zero one, as for a broken CNTVOFF_EL2.
+ 	 */
+-	if (has_broken_cntvoff() && timer_get_offset(vcpu_vtimer(vcpu)))
+-		set |= CNTHCTL_EL1TVT | CNTHCTL_EL1TVCT;
++	voff = timer_get_offset(vcpu_vtimer(vcpu));
++	if (vtimer_cval_translated(voff))
++		set |= CNTHCTL_EL1TVT;
++	if (has_broken_cntvoff() && voff)
++		set |= CNTHCTL_EL1TVCT;
+ 
+ 	sysreg_clear_set(cnthctl_el2, clr, set);
+ }
+diff --git a/arch/arm64/kvm/hyp/vhe/switch.c b/arch/arm64/kvm/hyp/vhe/switch.c
+index 5f7a46c..717d3b4 100644
+--- a/arch/arm64/kvm/hyp/vhe/switch.c
++++ b/arch/arm64/kvm/hyp/vhe/switch.c
+@@ -304,7 +304,9 @@ static bool kvm_hyp_handle_timer(struct kvm_vcpu *vcpu, u64 *exit_code)
+ 		break;
+ 	case SYS_CNTP_CVAL_EL0:
+ 		if (vcpu_el2_e2h_is_set(vcpu)) {
+-			if (!has_cntpoff() && timer_get_offset(vcpu_hptimer(vcpu)))
++			u64 offset = timer_get_offset(vcpu_hptimer(vcpu));
++
++			if (ptimer_cval_translated(offset))
+ 				val = __vcpu_sys_reg(vcpu, CNTHP_CVAL_EL2);
+ 			else
+ 				val = read_sysreg_el0(SYS_CNTP_CVAL);
+@@ -330,7 +332,9 @@ static bool kvm_hyp_handle_timer(struct kvm_vcpu *vcpu, u64 *exit_code)
+ 		break;
+ 	case SYS_CNTV_CVAL_EL0:
+ 		if (vcpu_el2_e2h_is_set(vcpu)) {
+-			if (has_broken_cntvoff() && timer_get_offset(vcpu_hvtimer(vcpu)))
++			u64 offset = timer_get_offset(vcpu_hvtimer(vcpu));
++
++			if (vtimer_cval_translated(offset))
+ 				val = __vcpu_sys_reg(vcpu, CNTHV_CVAL_EL2);
+ 			else
+ 				val = read_sysreg_el0(SYS_CNTV_CVAL);
+diff --git a/arch/arm64/tools/cpucaps b/arch/arm64/tools/cpucaps
+index a0a0ee3..2645bb4 100644
+--- a/arch/arm64/tools/cpucaps
++++ b/arch/arm64/tools/cpucaps
+@@ -111,6 +111,7 @@ WORKAROUND_2658417
+ WORKAROUND_4193714
+ WORKAROUND_4311569
+ WORKAROUND_AMPERE_AC03_CPU_38
++WORKAROUND_AMPERE_AC04_CPU_14
+ WORKAROUND_AMPERE_AC04_CPU_23
+ WORKAROUND_TRBE_OVERWRITE_FILL_MODE
+ WORKAROUND_TSB_FLUSH_FAILURE
+diff --git a/include/kvm/arm_arch_timer.h b/include/kvm/arm_arch_timer.h
+index 80f96ea..891ff45 100644
+--- a/include/kvm/arm_arch_timer.h
++++ b/include/kvm/arm_arch_timer.h
+@@ -157,9 +157,40 @@ static inline bool has_broken_cntvoff(void)
+ 	return static_branch_unlikely(&broken_cntvoff_key);
+ }
+ 
++/*
++ * AmpereOne AC04_CPU_14: the HW inverts the timer condition when CVAL is 2^63
++ * or more counts away from the counter. It is mitigated like a broken
++ * CNTVOFF_EL2 and a missing CNTPOFF_EL2, even with a zero offset: the timer
++ * registers trap, the vcpu holds the guest's CVAL, and the HW gets a value
++ * derived from it by timer_apply_offset().
++ */
++static inline bool has_broken_timer_cval(void)
++{
++	return IS_ENABLED(CONFIG_AMPERE_ERRATUM_AC04_CPU_14) &&
++	       !is_protected_kvm_enabled() &&
++	       cpus_have_final_cap(ARM64_WORKAROUND_AMPERE_AC04_CPU_14);
 +}
 +
- static u64 kvm_counter_compute_delta(struct arch_timer_context *timer_ctx,
- 				     u64 val)
+ static inline bool has_cntpoff(void)
  {
- 	u64 now = kvm_phys_timer_read() - timer_get_offset(timer_ctx);
- 
- 	if (now < val) {
--		u64 ns;
-+		u128 ns;
+-	return (has_vhe() && cpus_have_final_cap(ARM64_HAS_ECV_CNTPOFF));
++	return has_vhe() && cpus_have_final_cap(ARM64_HAS_ECV_CNTPOFF) &&
++	       !has_broken_timer_cval();
++}
 +
-+		ns = cyclecounter_cyc2ns_u128(timecounter->cc,
-+					      val - now,
-+					      timecounter->mask,
-+					      &timer_ctx->ns_frac);
++/*
++ * Whether KVM applies the offset to the CVAL of a timer itself, and so holds
++ * the guest's CVAL: a broken CNTVOFF_EL2 or a missing CNTPOFF_EL2 with an
++ * offset, and AC04_CPU_14 with any offset. 'offset' is the offset of the
++ * timer, see timer_get_offset().
++ */
++static inline bool vtimer_cval_translated(u64 offset)
++{
++	return has_broken_timer_cval() || (has_broken_cntvoff() && offset);
++}
++
++static inline bool ptimer_cval_translated(u64 offset)
++{
++	return has_broken_timer_cval() || (!has_cntpoff() && offset);
+ }
  
--		ns = cyclecounter_cyc2ns(timecounter->cc,
--					 val - now,
--					 timecounter->mask,
--					 &timer_ctx->ns_frac);
--		return ns;
-+		/* Cap the delta to the largest ns range we handle */
-+		return (u64)min_t(u128, ns, S64_MAX);
- 	}
+ #ifdef __KVM_NVHE_HYPERVISOR__
+@@ -199,13 +230,37 @@ static inline void timer_set_offset(struct arch_timer_context *ctxt, u64 offset)
+  * CVAL to program when the hardware won't apply the timer's offset, so that
+  * its compare against the raw counter matches the guest's at 'now'. An
+  * expired timer stays expired; one past the wrap never fires.
++ *
++ * AC04_CPU_14: the HW only compares CVAL with the counter correctly when
++ * they are less than 2^63 counts apart. So limit the distance:
++ *
++ * - expired: the current counter, which is met at once and stays met for
++ *   2^63 counts;
++ * - less than 2^63 counts ahead: the deadline itself;
++ * - further: the counter + 2^63 - 1, which is not met in the meantime. The
++ *   value is derived again on each load and trapped access, so it never gets
++ *   close to being reached.
++ *
++ * If the result would wrap, use all ones, as without the erratum.
++ *
++ * Counter wrap is not covered.
+  */
+ static inline u64 timer_apply_offset(u64 cval, u64 offset, u64 now)
+ {
+-	u64 hw = cval + offset;
++	bool expired = now - offset >= cval;
++	u64 hw;
++
++	if (has_broken_timer_cval()) {
++		if (expired)
++			return now;
  
- 	return 0;
+-	if (now - offset >= cval)
+-		return 0;
++		hw = now + min_t(u64, cval - (now - offset), S64_MAX);
++	} else {
++		if (expired)
++			return 0;
++
++		hw = cval + offset;
++	}
+ 
+ 	return hw > now ? hw : U64_MAX;
+ }
 -- 
 2.43.0
 
