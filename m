@@ -2,115 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C28606A683
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 08:42:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFCF7606A688
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 08:51:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=b0D5/qEW;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mqti+b8b
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rJea9HyI;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZL2clsHs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=/DCc45/yT0iKYY3PAGgJN3PQknPvyN19B/BQ6tD6aS4=; b=b0D5/qEWVgLThe
-	yypSlZfLolyDrGpNLvuIOjZU7fNY6FWPrTKP7/41XEYrL6uM8hZfxN+Vc1qMwgfzuNmz8d4SRl+So
-	c9nqlGRYjWmP5qyP0eHCO+bdmEHcojqHSkoqqjKpemkV8u4zlznWNLuywWkjh95XWGPqYrgozhRcA
-	WbdCKnaJyWUaEWokdQWWXt/zcDUyu1u72WNkIatEjT5IvZ9tcrQqjEO7jpHobjRCanSr6oIwm5l5E
-	ACjlQWxND2b3815Bp1qdSBHAAC21DhJPWcOZLJCJ1Zj0JFbjhqZzd/Jog3ZVeBThB2qGmXYZ1rttw
-	5lP4CvpkjzQRR302g8HA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=zzW0pdkXqwIhoYTVkMdhMibPcmdUxvXvWexqczWfEwE=; b=rJea9HyID18bdR0M1BT7aION4o
+	3hYzdpLAnRMPINyYB9FIBZt1FJ3D497RDzINONJrqP+kxqRrDkrWuRxyp357IDQGFqZnKTTfRIJg5
+	K4X0bUmMtH8EnhPsYTH55wOb5Rgvl3jnslzqNtwoGGePv9zet2AnKUU7alCNIyQu+ggoBQAZLYhKS
+	BJkLXjAX/rLGfhX0OdHkPtIG0Iz1bWqZh+PK9Ry2EJb5q6ncFiodGQuudoVFn3V+43oslzeOaz3Zo
+	fH3rwKY5w10WlLVC8q71Zg0pwG/fhP3y1RbFMlGkQMd3gjiFfD9Ay48gk1CUEkRp8hz8O/kkuoPb/
+	edS93MCw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjuh7-00000002G6X-1Kgn;
-	Sat, 02 Jan 2027 08:42:33 +0000
+	id 1xjupu-00000002GQP-1iRd;
+	Sat, 02 Jan 2027 08:51:38 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjuh5-00000002G6Q-1HbI
+	id 1xjupt-00000002GQD-2AMV
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 02 Jan 2027 08:42:31 +0000
+	Sat, 02 Jan 2027 08:51:37 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8928940BBC;
-	Sat,  2 Jan 2027 08:42:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2173B1F000C4;
-	Sat,  2 Jan 2027 08:42:23 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id C23B744344;
+	Sat,  2 Jan 2027 08:51:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 740EA1F000D0;
+	Sat,  2 Jan 2027 08:51:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798879350;
-	bh=/DCc45/yT0iKYY3PAGgJN3PQknPvyN19B/BQ6tD6aS4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Mqti+b8bbi29gJuCqKwuTupvO57SfsMgrW/LlNYh4BdKTfB3BY0xhgijv0F6nlPy0
-	 jdGwJcCCZVwjZCHbgCeNeNjyYfkxyfGQ1dYzFUrvRTAVYGl5bSdkeNE1nd5OGh4Yfw
-	 hPFeJeVKenZtoMRYJfMyjT+uGHc5rSdK2mjBLCUkQfvSnCxY5z+N9QU0e0nMHQw5UO
-	 j3dZcBhIpUR+IFffI+n+kPCK1LxY6/WRAwEMQzmCebu1L42Efh80d7dMPkJSFVJ6PN
-	 8qdGd5ZMe8Ou5IuZIvGthFObgj2dID6JtE2Y1PQggmwlGP6Sdv2OiIl5v5aHxyLqot
-	 CCUPCmOQ/5njw==
-Message-ID: <4cab71ac-4585-4b8d-85b8-7fde65487a98@kernel.org>
-Date: Sat, 2 Jan 2027 09:42:21 +0100
+	s=k20260515; t=1798879896;
+	bh=zzW0pdkXqwIhoYTVkMdhMibPcmdUxvXvWexqczWfEwE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZL2clsHssDXeM7OMmKINZaTzjAlXu/68XfCIiqIgzEWQ+SQfcC3uIqlIKYa4r0kRi
+	 2YgNpEfifNqXJs907pxGcGJ4sIUjgK1X8sZ+e4xwhYiHN6U5sFiRfl72Qmen/gwKDI
+	 BlSbd9166dI6AedabtQ1abiCmeVx2m2wpbMAxQXlun95wEbjtU8FJ37u5JpXh2+AXo
+	 HAdIrSfXHti4WZUUYgBWbivE7zBpUeeMuLd2cIjQA9HF+2wS5w9W1f6wcBIJinCWlT
+	 DgHUnJVuhYATMBZKW9XUmIX4oNBczjKBu0XPDgFZ4ZjD6juIbsJMzvM+fbiV7CytpG
+	 hpZanMFoHgGsg==
+Date: Sat, 2 Jan 2027 09:51:32 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: =?utf-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>
+Cc: Conor Dooley <conor+dt@kernel.org>, 
+	Alim Akhtar <alim.akhtar@samsung.com>, Alexey Klimov <alexey.klimov@linaro.org>, 
+	Tudor Ambarus <tudor.ambarus@linaro.org>, linux-arm-kernel@lists.infradead.org, 
+	linux-samsung-soc@vger.kernel.org, Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Peter Griffin <peter.griffin@linaro.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v10 2/3] dt-bindings: soc: samsung: exynos-pmu: split out
+ google,gs101-pmu
+Message-ID: <20270102-therapeutic-quaint-macaw-3bbe9a@quoll>
+References: <20261228-b4-gs101-pmu-bindings-v10-0-7147996543f4@linaro.org>
+ <20261228-b4-gs101-pmu-bindings-v10-2-7147996543f4@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/7] dt-bindings: usb: add GPIO-controlled 2:1 USB HS
- switch
-To: Yating Zhou <tingsyscl@icloud.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>,
- Matthias Kaehlcke <mka@chromium.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Wei Xu <xuwei5@hisilicon.com>
-Cc: Michal Simek <michal.simek@amd.com>,
- Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
- linux-usb@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261231100313.16933-1-tingsyscl@icloud.com>
- <20261231100313.16933-5-tingsyscl@icloud.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261231100313.16933-5-tingsyscl@icloud.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261228-b4-gs101-pmu-bindings-v10-2-7147996543f4@linaro.org>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -121,26 +74,43 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 31/12/2026 11:03, Yating Zhou wrote:
-> Add DT bindings for GPIO-controlled 2:1 USB 2.0 High-Speed (D+/D-) analog
-> switches such as the onsemi FSUSB30, which multiplex a dual-role USB
-> controller between an external USB connector and an alternate USB path
-> while relaying USB role changes.
-> 
-> Signed-off-by: Yating Zhou <tingsyscl@icloud.com>
-> ---
 
-Looks like doing the same as:
-20261229032908.1239380-2-xiaqinghuan@mail.ustc.edu.cn
+On Mon, 28 Dec 2026 16:46:27 +0000, Andr=C3=A9 Draszik wrote:
+> The google,gs101-pmu binding is going to acquire additional (pattern)
+> properties that do not apply to other PMUs supported by exynos-pmu.yaml.
+>=20
+> Split google,gs101-pmu, along with its google,pmu-intr-gen-syscon and
+> reboot-mode restrictions, into a separate binding file.
+>=20
+> Omit the following exynos-pmu.yaml properties that do not apply to
+> GS101:
+> - clocks, clock-names, and #clock-cells: specific to the legacy
+>   Exynos3/4/5 PMU CLKOUT provider and not used on GS101.
+> - interrupt-controller and #interrupt-cells: only used by older
+>   Exynos3/4/5 PMUs acting as a wakeup interrupt controller. On GS101,
+>   PMU interrupt generation uses the separate google,gs101-pmu-intr-gen
+>   syscon, and wakeup interrupts are handled by the ALIVE pinctrl nodes.
+> - dp-phy and mipi-phy: already disallowed for google,gs101-pmu in
+>   exynos-pmu.yaml (specific to older Exynos3/4/5/7870 SoCs).
+>=20
+> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+> Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
+> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
+> [...]
+
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
+
 
