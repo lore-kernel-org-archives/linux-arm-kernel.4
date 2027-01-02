@@ -2,85 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33B29606A683
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 14:34:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2160606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 14:34:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jvjAhku5;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n3fT7E22
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MPwalDUc;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OP6yK+zj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Z6q0hs5mpkCw1OMCHuhn30StZPUPGDPw1oDooQR7yRs=; b=jvjAhku5YcirEY
-	ZinkhEPZOGXxf7D+j+5CDuRl5S/nLgl4kRhYUdATqHStsvPRqfG0sPPF/aS8PeumV/AU/zrwRWR2G
-	AZJBJ1Xxy4mrHMDOnLXtcyHlc6XXZcPuu8dyx+fzngm3CS2TiJKaCWvJFGOoAvlbqepJYPeG2OMxs
-	Z8A8hOf+8oMUvpOqgyoFHT0QFwt/pebHkgixDPrRze7s33IuWKmcXQox9LyJccNMjaggmMakICTv8
-	wiJ+KUkmfWID+pW7uHt6jyF0mWA5T9HWZlg8sZnNYWGlQDWVv+xXiHxM8G3jpwsyFGByO5fZqZd/c
-	MTmonjzBu8QiwompyFnA==;
+	List-Owner; bh=hKqt32xAEMMFgya7nfrd2E7MDgGbdYpw9WrJnxXMr3A=; b=MPwalDUcMo/QgU
+	ht/isfMlj/ws3owqRyVZ4CDJsB9hKF1uz2hdvWDA1mueHw373DqXxdBpGi4mDWqNfFWJ8E+nV+TLv
+	prLxsq2nBq3Osxfx/OnTKLz9jnpIBgIUzoPzH4lxu4PFokVsE5UrpuvdcFGRNMwy/+WipZzMzlWjF
+	xtXOFPhws8kvXCHh8ulKYYmBMq5btRTcAoinR40PnXTKVunTXZ1MIGRYEx2RUt8marg90iD8Z0sbU
+	4LsRY14vusKTo8th4fC9SQB6k2Z369pG8oS9rjx1rDHXH/Hw3SZAqmACpIVYa0YmpYGZ72fAZ4c92
+	j50Wixb5jrl49SNvojbQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xk0BI-00000002dmU-0kY5;
-	Sat, 02 Jan 2027 14:34:04 +0000
-Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
+	id 1xk0BJ-00000002dnq-2tsa;
+	Sat, 02 Jan 2027 14:34:05 +0000
+Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xk0BF-00000002dkG-2BfQ
+	id 1xk0BG-00000002dkp-1p5l
 	for linux-arm-kernel@lists.infradead.org;
 	Sat, 02 Jan 2027 14:34:03 +0000
-Received: by mail-wm1-x32b.google.com with SMTP id 5b1f17b1804b1-4bf4c2d96e1so15573035e9.3
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 02 Jan 2027 06:34:00 -0800 (PST)
+Received: by mail-wm1-x331.google.com with SMTP id 5b1f17b1804b1-4bf379eea15so33219885e9.2
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 02 Jan 2027 06:34:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798900439; x=1799505239; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798900441; x=1799505241; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Z6q0hs5mpkCw1OMCHuhn30StZPUPGDPw1oDooQR7yRs=;
-        b=n3fT7E22ksCiIRNI/V0NxZ8fFiDqtxAZ4U7KnrZXQBCohk8V/0y5N777dFejX0plho
-         venSXJfU7pBDANgMVWDP3hZPSMbt+qHqFA6vggs7eBcZJgBYg4agM2PTxN0V300yDGNB
-         Mpi/cqmWs5Eh356EngGkHfLbL7vTnMkWWnLogRdj7z8gakCv521HmDKmuyeU5FSCFVGy
-         p+Ra+Xky4AhpO0hA7mPs2g41qpm7tCTiR04/1F/TLfOBvJMCODDbZtVdV45kovMeq1Qq
-         HRqd1TEW5XjLIfUOgGW6AmODrzyvSdUmHLGVLh/YMGG3LpKxhWZofwD/mSoQ6LfKiC8d
-         Aotg==
+        bh=hKqt32xAEMMFgya7nfrd2E7MDgGbdYpw9WrJnxXMr3A=;
+        b=OP6yK+zjuWquMzcEY+yFUHrfOonq98ue0yKbNGnEWO9a1xlr4/r0XPkUY+b/T+Xf9d
+         KxbEn0OnUJVxmhS0jm2RpH4ZBWZ2L1PYI/NfGt2Av/EH/NPdSenTlQcBJGVkK4s3BFh3
+         J6Rids1rAI0VG37qFjVrNhzbVdhfGXxzPSETE/GYUxo0NINGBFvREfsNf6R8vGH/yy0S
+         H6l5D+4gd4wYhcNYYXOU0C8O3ETn1HxdQe4PKsLpOsIFbm7wPZ0Ra+Z9wPVMh5RHxWEf
+         BkS0Sfpuz/faqFX7rueuEhau09d5KTmQJs9P9+VpdNelxrl2mpZmy/fu9O90H/wvSA04
+         kITQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798900439; x=1799505239;
+        d=1e100.net; s=20260707; t=1798900441; x=1799505241;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Z6q0hs5mpkCw1OMCHuhn30StZPUPGDPw1oDooQR7yRs=;
-        b=momD5l6+h9xUbu/qlui1Avi46MottcLP7y7uyWADYMpeJO0j0fkInuc9NNkJC17MVG
-         ln4gFhwU6M0Wa5nim8R3EZXROx4VLzQ4R+IbCHaZnIsidTBsrnpwXW4bicS7y3ax6sYJ
-         /iSoc4ZVwANl20d4k+YM1eVBTMXqiK/jMqAsM3G0SL2Iuem3duVrauSdGalDha/MvZjp
-         v4L5YbYIdCXkBNSkRgxIl4OuQt6nKNyWHe5QLcut19/aNo+SxOGi0nEjzf+ahzJwN+lH
-         WQZY2VxDJ3JMuq5UlVkKIe4futnHIIPUN++22nA1vtZeZqlT1m1encbEFz9leRBXRP1x
-         ICHQ==
-X-Forwarded-Encrypted: i=1; AL+hErH6axMjF2HzngHDtU0PkxxGkUERp7w3KHTBv7Ywelshy5byFXPF7Aa9vvyomjtwup/P7Qqt9gLVUD6RA4zFzJqb@lists.infradead.org
-X-Gm-Message-State: AB4q+uFNAGOZj1Cu6jfQirBlPCHLCS46zpyAlHB609+sTGHWJjssHGzN
-	CF2hQCsC7fTBkGPLPbtyC3ZBUxkY5fo4U9M9wkGKd2pkivCxnN+ydxJF
-X-Gm-Gg: AZFdTZeNia+CPvIilau5rHUjqFy5lkjXmjNWlV96iV40eWwrxlUqUEJ+Oidg3qXyMTe
-	l+/eA0k8O9TAb05I7PDih8wrdoiatT6vwN4uPRZ7fwlF9U5veL8TvuGmUG00YPpLPpx3xHtJtAP
-	ks1NbBvnzNDIAKB8DU3T28J+R6ltX8TAlZCTKwQyfELIAoxDA0MvtusHaxvaSUqaM9r8zVAfXLc
-	s/C6FltW3/lapNuc2mIIzHHK3aQ5FVfaGCZpEdL/gTx5hf9dvS0p8qbQFeks0WkuWCsFx80syv+
-	Wc5VCVjravNT1UQYqpdD9i4WkiGyZlH8a4aJUv5XQyW9WTlkXUD2lwlUdhMYQUWQjqSQPOJJWy/
-	tGp/TTdJYBmx73yi0/1ai6l5kfCW6EgB6gQbxYK2E8xVBws5cHaAcG00SpihHGTZLnBM9WZ+COG
-	5cQYqMB/I8De2286jvhO8Ky8RgHOoFLgzXmf7f1IRQDWkuGw2vU554Bm9XoqoY0WfI6NqzTXjEH
-	2y1qf9e9FnjXoqgRYk+DAjwiDd3sE8iJnBETcEreZYSO0GO5Ql0N8h1dDngBIv3upS29An0tJic
-	jNrNI5TWiR9NvFmSCkcCV/JluGpxKi07Lnd5QyeT2gvJvMf/5A==
-X-Received: by 2002:a05:600c:8b6e:b0:4bf:47a0:a121 with SMTP id 5b1f17b1804b1-4bf47a0a3e0mr129750915e9.26.1798900439558;
-        Sat, 02 Jan 2027 06:33:59 -0800 (PST)
+        bh=hKqt32xAEMMFgya7nfrd2E7MDgGbdYpw9WrJnxXMr3A=;
+        b=vIpNf7nDXJpFrbXZWi7iuAbSweoRcHWxj5sjRQ+psEtek8I8Q7WT/ZuzpGc17505oT
+         qnR3wy2F15zKM12f4Wd7ogguTR1K96imrKW2iJClrUrz1tOVCnRabZ68/5I2NGLi+6+0
+         taCYGurNb6+GQSpNYH9us4dnpxwkuEfCMG50wahsNdVB8xEY1T9tKzPBG5enbvQZOtc/
+         fmeRMiVW84QhWuL7DLX02PdEeNCdsVYtQYOPaffR+jp56Ld26qYZpCOLntivora6+UlJ
+         xJaEWetcr2HMZ6/JijULaPwD0udlL7WtG3hObxVv6DkUq2Z0ukXlLMuQ0LF8Fu7gll+r
+         kDzg==
+X-Forwarded-Encrypted: i=1; AL+hErGdqqfmAgKNdfIFF3WraZ/xR/+y5iwx7+C70FjV9z3hzMKLMH7EKmfy8+V48Rp5XC60c6VXPu/NQ6oYTjFYy11a@lists.infradead.org
+X-Gm-Message-State: AB4q+uG7f50LyXXiJRYLKwzps2asn+5pDO5fl3oXJCam6zmgy/imC86T
+	v8sRWCywWUWaiI/d3rCbNNzxnXR7zMUVbd446e1ACXxG9YObutQGlOa8
+X-Gm-Gg: AZFdTZeHsaJ9l7vDndomBxY78+gAUQRVUmD5gEQTnCozQVl67u6ZwttgkfFOj+WqFme
+	8mXxTxSEc7Ccc8Ky9KFe3wYCsbth5P1ZpItANH1WRxJZyfFUBrkfvZCjrRSGS4mbm89FmGwlZCx
+	QgwIovttkYbwjYGa6huMmizGxXMBFtgdiSJ/ILWBle4pLdd08J03nZHDzdNq/iOk5Wf3iir4hHA
+	zlJl8/iu4IqFNQvVBnpZbm3c1p9+qLdbzuJEAyNIepeFNoQCEAxXfwv52qdf/+m6TY6e3wkpVVI
+	pzbl3nR5eq3N6LzKtzltsdHTy1dHU8xRCBJ2wnb5jdtCbFsMwP4qeaSkbvGc/+jTsBUErkYA2Uk
+	pOTt8QspbTA70mPhuvNdOhZm8PSLg/gpKm9qG2/i6T3YjD0MfDDBAB2sl9QUWsxx5gwTX0oFJFw
+	890KSFObsLw9oJVYZdFhNsQryBlWL8ri288quTSH/W+cKZsNz8RxX28MtVYMKwqNAJn9hOCodgC
+	7jjkCjsySawfuvhL05sjvp80MN57+DMXRPlixbDbr1HYFMbSajHTIZuO6VDwO0MF88a7KZ753ab
+	Vx7xghzqF3XfH8bpp35tpwzxwmvT6//3NaOlCK0vyfh/vFtTlugi7MlejCmZPZ7Kr32bJA==
+X-Received: by 2002:a05:600c:4e55:b0:4bf:47ed:6fd2 with SMTP id 5b1f17b1804b1-4bf47ed7361mr113981635e9.14.1798900440809;
+        Sat, 02 Jan 2027 06:34:00 -0800 (PST)
 Received: from [127.0.1.1] ([79.117.201.4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102b098sm916980685e9.7.2027.01.02.06.33.58
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102b098sm916980685e9.7.2027.01.02.06.33.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 06:33:58 -0800 (PST)
+        Sat, 02 Jan 2027 06:34:00 -0800 (PST)
 From: Jose Manuel Delgado <jomadeto@gmail.com>
-Date: Sat, 02 Jan 2027 15:33:45 +0100
-Subject: [PATCH v6 1/3] dt-bindings: vendor-prefixes: add Magicsee
+Date: Sat, 02 Jan 2027 15:33:46 +0100
+Subject: [PATCH v6 2/3] dt-bindings: arm: amlogic: add Magicsee C400 Plus
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20270102-magicsee-c400-plus-v6-1-e090d6a74d53@gmail.com>
+Message-Id: <20270102-magicsee-c400-plus-v6-2-e090d6a74d53@gmail.com>
 References: <20270102-magicsee-c400-plus-v6-0-e090d6a74d53@gmail.com>
 In-Reply-To: <20270102-magicsee-c400-plus-v6-0-e090d6a74d53@gmail.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -92,16 +92,16 @@ Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
  Jose Manuel Delgado <jomadeto@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798900436; l=859;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798900436; l=810;
  i=jomadeto@gmail.com; s=20270102; h=from:subject:message-id;
- bh=Nym1vbb7cFzgfgqwTvm8CqMmej9Hi6w66EPti4Ja0y0=;
- b=96gqZRqeDKxGXWVHV3qiray2p5wUY+zmleiSHXg/8pk24ayAEgMLRau5crSuG2Wfy7A91ELNG
- mGiQWI6aFgoDpohajwBy+ph/ntYN6vwGIU60xLBgbn/HFCXCqvuv3KE
+ bh=hjEsxWRj/UTGHTRC/lPd5MGF+sPA7bcRHFs26N3obY4=;
+ b=jtZp4JUGLX8Fx8gra+8MP12LGNO7VnJdteW5jgd9DpoYdl9/99BqbZZacntggUnlkh7Vz1ap+
+ G5C9ArArkfYBKxNsofGfXyDyKplykmo3cxVu8zLPXrlMciT+ZWS0lhv
 X-Developer-Key: i=jomadeto@gmail.com; a=ed25519;
  pk=6rbeOYZ5L5xTv+UcgGvzqAev1CQDmqqEb+7hwO9nPJ4=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270102_063401_594366_909B9A0A 
-X-CRM114-Status: UNSURE (   9.01  )
+X-CRM114-CacheID: sfid-20270102_063402_491695_2FAC915B 
+X-CRM114-Status: UNSURE (   9.20  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -122,27 +122,26 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add vendor prefix for Magicsee Technology Co., Ltd., manufacturer of
-the Magicsee C400 Plus TV box.
+Add the board compatible for the Magicsee C400 Plus, an Amlogic S912
+(GXM) based TV box.
 
 Signed-off-by: Jose Manuel Delgado <jomadeto@gmail.com>
 ---
- Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+ Documentation/devicetree/bindings/arm/amlogic.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-index 5471a06f93f1..d50862e7e9bf 100644
---- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-+++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-@@ -1035,6 +1035,8 @@ patternProperties:
-     description: M5Stack
-   "^macnica,.*":
-     description: Macnica Americas
-+  "^magicsee,.*":
-+    description: Magicsee Technology Co., Ltd.
-   "^mantix,.*":
-     description: Mantix Display Technology Co.,Ltd.
-   "^mapleboard,.*":
+diff --git a/Documentation/devicetree/bindings/arm/amlogic.yaml b/Documentation/devicetree/bindings/arm/amlogic.yaml
+index 3c732230bfa1..5e734be14b45 100644
+--- a/Documentation/devicetree/bindings/arm/amlogic.yaml
++++ b/Documentation/devicetree/bindings/arm/amlogic.yaml
+@@ -133,6 +133,7 @@ properties:
+               - khadas,vim2
+               - kingnovel,r-box-pro
+               - libretech,aml-s912-pc
++              - magicsee,c400-plus
+               - minix,neo-u9h
+               - nexbox,a1
+               - oranth,tx9-pro
 
 -- 
 2.98.0
