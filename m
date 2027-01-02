@@ -2,115 +2,170 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64495606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 07:12:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36B28606A689
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 07:18:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NGUvSM6m;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WlUrSR0B
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rde8ar+l;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mJnXmweJ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XqytqSkQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=CqYDTf+MHSGGE354uAa/aLTxaRNUZlhEGH4uk9uz6J8=; b=NGUvSM6m2vRBVW
-	ZMiK+5Aoqo3YjZU6hYvST/ogYQmq01rDNN+anAxIFdzPRo6TKVG2yEQykJ8Xj9FCnsMkvkz2GJfHL
-	DQYKxYg7Ny0sL4xWC5+mgyMNcQ6ygnGf4xTrkDDmQUL+i1VfsVHc3VqU08xtjUr13XnFOJ8Y7IOhm
-	7XJ5dcL8TrZA3YueSNXyger5Nh4n7cHGhH7VUoekmHtUA1rFIwrxeYL0OJykTGfT3ZvnEqmSVRppR
-	2D8kuMzufD6Vo2Txnt0Nxcx8PguIjRd3NZ72fZvK1a2OYLgtHTCNhhVNRWSwdB9uLSjBe/5dC6w+a
-	Dn1/GeovMtnwXus775lA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=qJ1NwRPe2ZeRfeCGHHwyKpvvDvv6sq9JQITxmgnlq9c=; b=rde8ar+lQovb4gLg6fJs+I9WHG
+	kxv7Tltx9lYc4EMV6v/p/LZjV3DrH3ukhGYVpPSLLLW/+Usc7Tw1sMcXsgXmmy+L2AUM/aut1ov09
+	hB13iZZPuOwpJPyjqKTfVlAL6e+VCgOKEwxvH/JP0zmvM/PJwZ+JefiMozLuNhUs0rvVJn0uaAq2R
+	7OiYdNvSPYCJ4psL2ygS/MYMlP135guEOEhe+gfciTXmW5Wkvw0O0lqpOjiiYSpQssipEAWuaUGEJ
+	+ir919W/G2Uj4j3qM/15AEosDPaMfSZRzMskBK77b0MMroJMePqBvQVUHWO1w3uyf9o4JPIuOCGLA
+	Jveg4hgg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjtI6-00000002C3M-06Sm;
-	Sat, 02 Jan 2027 07:12:38 +0000
-Received: from mail-wm1-x32c.google.com ([2a00:1450:4864:20::32c])
+	id 1xjtNa-00000002CR7-2jKa;
+	Sat, 02 Jan 2027 07:18:18 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjtI3-00000002C0m-1mOl
+	id 1xjtNX-00000002CQk-28Qs
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 02 Jan 2027 07:12:36 +0000
-Received: by mail-wm1-x32c.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so83251455e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 01 Jan 2027 23:12:34 -0800 (PST)
+	Sat, 02 Jan 2027 07:18:17 +0000
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 7026kEKY2845327
+	for <linux-arm-kernel@lists.infradead.org>; Sat, 2 Jan 2027 07:18:14 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=qJ1NwRPe2ZeRfeCGHHwyKp
+	vvDvv6sq9JQITxmgnlq9c=; b=mJnXmweJ/TvPw73Qpc8Y/nKzM1afjgwhk/N58r
+	av/AwQpb1xtHXYZnUZ1UfMfU4wqVVOUQ4DAVrSCuG7AKxNHAmuEoIhyfq41GdiV4
+	XtT/+4qFzb5xulanVfULKZLCqaj/Xo+SIbM7e+7VgaDiTKYZO6WADCwcl2MzWfMf
+	aB06c+55z6ntCXcUnGzSXDOdz1txjoHm+Rha7wM7VZRqH0/Qp9e4DQ7pEvy0DCem
+	LMTLL7GDQa+J4KdGgHLEaYp1vQlD+6pc8Gd2Kz8rMTrfreMTnXmy0je9gwkAHk7M
+	E5UzVu0ILuOz+kPfg2RvacxGrqbKQgt5Zp7goGjJuie5LQZQ==
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jxrtygb2c-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Sat, 02 Jan 2027 07:18:13 +0000 (GMT)
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8eab13d75efso5170006b3a.3
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 01 Jan 2027 23:18:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798873953; x=1799478753; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CqYDTf+MHSGGE354uAa/aLTxaRNUZlhEGH4uk9uz6J8=;
-        b=WlUrSR0B6liy3YBp676DMik7rsecLw0xGgN4ZJyNB9cmPXda77Hxe+8xX0rzS7pbFG
-         AKV+M6uHnwxljSJqqbJqve4OrQ3Mx0cXc9W9ETDqWDcl9VlzUKD0CkKQbqlYZDPjf50W
-         g2NElx/CZzfq8S5UJlJiUhL/KHlDfZ29wUPdLogCu3DycXe/toc2SHxgXf3ODmnGEJN0
-         bHy/QaoVrVFoK+JnxgsHy0yuMr5fjhSwpWkHhwDkbb4UF294J+TR1R7KVb8dCOP2ZRjI
-         sxYe/KP587m8zpNq3SFeJuTMV382NQtjiJDot1HJ1njK1Ymzn+auQYrKzflAAMV5EyyR
-         wi3g==
+        d=oss.qualcomm.com; s=google; t=1798874293; x=1799479093; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=qJ1NwRPe2ZeRfeCGHHwyKpvvDvv6sq9JQITxmgnlq9c=;
+        b=XqytqSkQ2++RqQUusy4EklXIE/ipdsSHdbRk5cFy9Y1tZz0U+j4e/tuH0huF8GoF8O
+         sABwY/EHqre3iA9uXcTCxKEQYUV12beMZh2YPiiQHztc9/G1PfCAcpujXJYyey391Sln
+         5Km/HTDJZPQExHVSYT+wmy0mD7rKc3PqW59yB0h5eNvPDbsmBN+QJyzugRVLgxo+d0t7
+         fna5whFdhI5Ldc+z7U8xgls68pnF+wMzw/H7L7RD54d7SMArbUL96QhgFR2pjUS40FLi
+         tvFrsV1iS5LGNoJn8wo/4dAkjZIZeMgYV/WkS14lUMIafi+h9uHIqwT3jp3VncZzOFpb
+         X+PA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798873953; x=1799478753;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CqYDTf+MHSGGE354uAa/aLTxaRNUZlhEGH4uk9uz6J8=;
-        b=YFw08i5qjoe66l+TXv8pj+pSdrOLomYZAn1LdCapV2yTQNfYa/Pl6ZNavREholh7Up
-         fK/TJEtFidzwTS6FMhLj93uIypBr34Aky0k01e2gPkfCNfjUdn//nWpcGJ+YfQHUcZLI
-         g0OJJm0VjyxNDf9/qSmnDrfVEjYD6aFgliaogafuk9YSANDrCR3fO+fuM+x6ZsLn9Jm8
-         TRR5xqwJ1lSTF+My+uCKfbUbrY8kPxfiulerh8E4Ef0r5YRR22gnHLN3XGSIDNGSJKoT
-         okFnrINBWbRBLWTpmYSr9Y9eVDyBR4PRKXo4mBSOt7z6GxMvnGTQGIMmK2qJwRsR5IZ7
-         zURg==
-X-Gm-Message-State: AB4q+uFhhOdGiNCwhIplLF79bkaphaMcsg1rxpCXurMAyK2v5FfT7Z3g
-	oXeOlA+Y8CdfXdFc8KywVMUeHiKmtbdzMWW/Pn3Q5nGTB1ccWlyAHHXd2t9aWqbJ2Nw=
-X-Gm-Gg: AZFdTZcYW14CRvKA3tgv11U1gWmQXiu22jBLNAVQtccOc5YXWNG8CRKf7F08Ek7bO6y
-	QYWhEZJUnu+z0WN0DxdNUXVLNznRoR4I5Mar+OVsIcuPbVxAw9BFSHQl7RGZrt29kDT59J522tf
-	he80AH2b43E9EnqRm/rj4H1qZHFsXL7d8RIn5k4KZqngtxi36NQy8/g5XzJcya1SNccRGVS7dQq
-	ZJlfwIMdBUEZsWonxNZ8dLPvY54SI4wHuGdQGY1GYwlcgioevXstyrNDU/Pf8xpDSpZxbi2VGt+
-	EYnuyE0MMlrYi1rthiRZviT4YweO9YvVfDCoJdBbW5+vlPOrtqE//TxlnIHtMthCyubXKkZJ6yk
-	IvzKD+kZEShEAKsRDAzcYtrEXw02oDJ86HCnDgpMZnjHRkbTaA6+EjsFNSaor4pUTK63heGNvuf
-	PRx5DBvqr/juNPWMp9X2dBqIjekHRgCETqQZeS6QkHu9H8zrz0vCRt13xY/sVD5lpLvERJVXX+z
-	J/dD/9bmY7iEQKl88HmRrP2/qX3U9/nJ1uav/qKOFcDwMNqdSehjwwNxwK3CE/cd3h+5WrhEWrk
-	k6K3qtj3KgOwD3JQfLEIlBPajat/fWorh2kqxeMEWYMc+Rl9utllQd2UC+g/VnS3vl8CQk/joSS
-	Nmn8m9vhNeOhTZ1Y=
-X-Received: by 2002:a05:600c:3111:b0:4bf:4458:fe7f with SMTP id 5b1f17b1804b1-4bf4459027dmr141531725e9.3.1798873953435;
-        Fri, 01 Jan 2027 23:12:33 -0800 (PST)
-Received: from PKL-HASEEBA-LT.. ([39.36.16.242])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2a0125d5sm728456775e9.0.2027.01.01.23.12.27
+        d=1e100.net; s=20260707; t=1798874293; x=1799479093;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=qJ1NwRPe2ZeRfeCGHHwyKpvvDvv6sq9JQITxmgnlq9c=;
+        b=zGnm+O/OjIag+DfOosDjJmEp3zsnKUKObCmaiSRT13SjoWcx7+IL4nsUc4KYpL4+t4
+         LLd9YBYJFzFgo2Pdqxo+li9czvtydweqJNyfwjPu1cFiD0PMv8DeXuobMoc/qiwfStLT
+         OQDB/9T4J1XDdm3YJlxXTx/ocBtlTw5NOZAELF2TXfcLDcgYZCPEnkZg8+/A3RguSGHd
+         PmGFRBRnwS+VPE3ZXSTPVNunNFpds2A3EJHhF1iFyp8enxiY8ySmOCPBuspAPZHhS2WH
+         2jRm66vYO+/IrCgGqxmcxEKqNK0bcyWzudj4TxIp04SzPbg0AyHanqREEpFoog/JhHVr
+         PRTw==
+X-Forwarded-Encrypted: i=1; AL+hErE1rq85IV4znmkVOkVJ2xfN+po0w72h6ugZl2DThoKg0LhuiQ0Z3WYfJohP7+bupKq9ZH2JxJa1jYYwyTOaZjhe@lists.infradead.org
+X-Gm-Message-State: AB4q+uGHU60cYB57hTmWENwj3qiCex5FQJRb/7TmYX+6K5hjRa1fy3A+
+	i9d9tYQXyMhKJV3jzSiK+deDdH+aOZFun3ye3BEqmnVnjDxrEcyIedxwCDjK7AX+QsIiNlLueAe
+	LEBkAQtI011hmFLZqSYPUDK1Yl3Wahk8ACkUfVES5ADJdv32spA2eIbqXpefMxmrFgjWrn3ZcI4
+	GJ
+X-Gm-Gg: AZFdTZciaS2xOfbogLxPpnN8MMVuFsKT42hG6HIOtBRfYhmLryZDccBVpEtaJtMAlWf
+	ImBo78x1Z9l3OwYL8OaSnjeYnDDFkowMXLzsaQ7s2rBeTCWT2vpHx/lqDaPiwJVbtioOMeHF+Sj
+	tWf2aScoJeoxKRhO3t5Q+Cq28819hdfaey7qkzr2iaDzkFPl5PfaedaVlI+SYtwaV0oODDJopbP
+	6sibxVy1KtIDOqeHwhkUOxYgdUmmgshcTj+S1Q2CnQIBaqqUoks6O/lAd1F+VRVf0AjcQ6V5U13
+	V/sBtKxWmn+qfmKSzjv4N+cyRFeVsbIGYrfz6PyVjGVhYxw9GPqBLh8ePboC8tNQh/P/ADvNHFr
+	dAwDbfBLXt84cO0/L5loFn252uUin6WsukPtJofPWMWtnDI70S93z65c7dsgg6VZkSEsQk1Gb+E
+	VxuKwdJ7jP07Nihyrnag==
+X-Received: by 2002:a05:6a00:a1b:b0:8dc:cd0c:9197 with SMTP id d2e1a72fcca58-8f274bc8144mr25909742b3a.8.1798874292500;
+        Fri, 01 Jan 2027 23:18:12 -0800 (PST)
+X-Received: by 2002:a05:6a00:a1b:b0:8dc:cd0c:9197 with SMTP id d2e1a72fcca58-8f274bc8144mr25909726b3a.8.1798874291831;
+        Fri, 01 Jan 2027 23:18:11 -0800 (PST)
+Received: from hu-ffaruque-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628fc32sm29602822b3a.49.2027.01.01.23.18.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 23:12:32 -0800 (PST)
-From: Haseeb Ashraf <haseebashraf091@gmail.com>
-To: linux-arm-kernel@lists.infradead.org,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	kvmarm@lists.linux.dev
-Cc: Haseeb Ashraf <haseeb.ashraf@siemens.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Quentin Perret <qperret@google.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	D Scott Phillips <scott@os.amperecomputing.com>,
-	Zaid Alali <zaidal@os.amperecomputing.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Sean Christopherson <seanjc@google.com>,
-	linux-doc@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH v4 4/4] KVM: selftests: arm64: Test timer deadlines 2^63 counts ahead
-Date: Sat,  2 Jan 2027 12:11:58 +0500
-Message-ID: <20270102071158.347246-5-haseebashraf091@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20270102071158.347246-1-haseebashraf091@gmail.com>
-References: <20270102071158.347246-1-haseebashraf091@gmail.com>
+        Fri, 01 Jan 2027 23:18:11 -0800 (PST)
+From: Faruque Ansari <faruque.ansari@oss.qualcomm.com>
+Subject: [PATCH v18 0/6] power: reset: Introduce the Power State Change
+ Reasons Recording (PSCRR) framework
+Date: Sat, 02 Jan 2027 12:47:40 +0530
+Message-Id: <20270102-pscrr-framework-v18-0-51cecce4faf5@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAJSkOGsC/23NQQ6CMBAF0KuQri3pFJiKK+9hXLSllUah2CpqC
+ He3sDKRzST/Z+bNRKIJzkRyyCYSzOii830KsN9lRLeyvxjqmlQQzjiympd0iDoEaoPszMuHK21
+ soQERKqwUSVdDMNa9V/J0Trl18eHDZ/0wAi71igFj4g9LC5TRAkuuuRDKKHX0Meb3p7xp33V5G
+ mRBRxA/ENQbkEgQ1kaibmwpCtiA5nn+AgClucQBAQAA
+X-Change-ID: 20260924-pscrr-framework-df3c1661565b
+To: Sebastian Reichel <sre@kernel.org>, Benson Leung <bleung@chromium.org>,
+        Tzung-Bi Shih <tzungbi@kernel.org>,
+        Guenter Roeck <groeck@chromium.org>,
+        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+        Matti Vaittinen <mazziesaccount@gmail.com>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Daniel Lezcano <daniel.lezcano@kernel.org>,
+        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+        Oleksij Rempel <o.rempel@pengutronix.de>,
+        Pengutronix Kernel Team <kernel@pengutronix.de>,
+        Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>,
+        Neal Gompa <neal@gompa.dev>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, chrome-platform@lists.linux.dev,
+        avaneesh.dwivedi@oss.qualcomm.com,
+        Umang Chheda <umang.chheda@oss.qualcomm.com>,
+        Ulf Hansson <ulfh@kernel.org>,
+        Sebastian Reichel <sebastian.reichel@collabora.com>,
+        asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+        Faruque Ansari <faruque.ansari@oss.qualcomm.com>,
+        Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
+        kernel test robot <lkp@intel.com>,
+        Francesco Valla <francesco@valla.it>,
+        Daniel Lezcano <daniel.lezcano@kernel.org>,
+        Bradley Morgan <bradley.morgan@linux.dev>
+X-Mailer: b4 0.14.3
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAyMDAyOCBTYWx0ZWRfX+pUXo/mOh72v
+ rk0IhxjjoSYko1nHm+JeoPUo9H3xXgjAgYmKEkA5EJ0JIkINwOaYiLQctnet/bAyO6yBq16Q/xn
+ /16/15mUVLGC0vEjGrigDcWPwsdUdAZbhsmLX/WEODlHVLuTXKC0cuuYvOFXZQV38yocqX97EME
+ t3JERHh7b2HFU5qcvXLX8QJ8/1xd4N0D076dF7atFOoeq7NB/1YtgDomKhGzDeQcknAze1un6nD
+ KfZG6kMw9eYH+0wQmCazsmtCcmqpVudN92tOHaXOMwn3ympQRaMEzrYhLNLOAZIq9VG5dhtgSaK
+ Ztn1B98Wq865bYoPF4hCKVplEMO8AvSyIAkfqdUro/y4rreiwOOLA3bOEkANPF23uIIHtokELUM
+ xBwROJhSZyUPbgEmmsAh82JVG2+okHMZec3SlEnGXgah7aWQyM1vF7fgMzxa3wQ/vHNcPYPca5X
+ ocubviXYWX+BcdrImfg==
+X-Proofpoint-GUID: YO_mn9gMVjN1nIcrTIxfPgCyPgZUqh5r
+X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAyMDAyOCBTYWx0ZWRfXw/cXnOVwxIGv
+ GU7LwEoSaotGAb8MOSq9o/2Dyb8xi6hJYbcjfeHQqld/a3nYYbt4l6imGy/KyKntX01hN9ya8tj
+ X/49nyewIUjUx3hlf2Xx81bqp9sksiY=
+X-Proofpoint-ORIG-GUID: YO_mn9gMVjN1nIcrTIxfPgCyPgZUqh5r
+X-Authority-Analysis: v=2.4 cv=K9W3jCWI c=1 sm=1 tr=0 ts=6b38a4b5 cx=c_pps
+ a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=YY_-XKmoFe4A:10 a=s4-Qcg_JpJYA:10 a=6gVrcd9FczAA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=NEAV23lmAAAA:8 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=QyXUC8HyAAAA:8
+ a=CLK3zoHpSqvGHLCE9XYA:9 a=QEXdDO2ut3YA:10 a=OpyuDcXvxspvyRM73sMx:22
+ a=NWVoK91CQySWRX1oVYDe:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2027-01-02_01,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 priorityscore=1501 malwarescore=0 clxscore=1011 phishscore=0
+ bulkscore=0 impostorscore=0 lowpriorityscore=0 adultscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701020028
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_231235_504181_43FF951C 
-X-CRM114-Status: GOOD (  22.43  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20270101_231815_673386_8D795B2B 
+X-CRM114-Status: GOOD (  25.64  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -121,228 +176,168 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+X-Spam-Status: No, score=-25.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+Hello all,
 
-CVAL is compared with the counter as an unsigned 64-bit value, so a
-deadline is not met before the counter reaches it, however far away it
-is. AmpereOne erratum AC04_CPU_14 inverts the condition when CVAL is
-2^63 or more counts ahead, so that, for example, an all-ones CVAL fires
-at once.
+A system power-state transition - a shutdown or a reboot - rarely has a
+single, unambiguous cause, and no one component sees the whole picture: the
+PMIC, the watchdog, the SoC reset registers, the bootloader and software each
+only know their own part, so there is no single source of truth.
 
-Program enabled, unmasked timers just below and above 2^63 counts ahead
-and at all ones, with the counter at 0 and at 2^55. Check that CVAL
-reads back, that ISTATUS stays clear, and that no interrupt is taken
-when the vCPU is migrated to another physical CPU and reloaded. The
-condition is evaluated as soon as the timer is enabled, so the test
-does not wait.
+PSCRR gives these sources one central place to report side by side. Every
+provider keeps its own view - several providers, and several reasons within a
+provider, can be reported at once and are deliberately not collapsed into a
+single "winning" cause (a bit of a minority report). On top of that it adds a
+software-backed recorder, so software-detected reasons - under-voltage,
+over-temperature, a watchdog pretimeout, a panic, a controlled reboot - are
+captured too and survive into the next boot.
 
-When the host supports NV, the selftest library runs the guest at EL2,
-so this also covers the timers of a guest hypervisor.
+The NVMEM-cell binding a recorder needs to pick its storage is still
+deadlocked, and several projects already need the framework, so this v13
+posts the framework, its reboot/reason infrastructure and the sysfs
+documentation only; the provider drivers (NVMEM, PMIC, ...) and the tests
+follow separately once the binding is resolved. One built-in provider,
+reporting the bootloader's device-tree /chosen/reset-source, is kept so the
+framework is useful on its own without a new binding.
 
-The test is skipped if CVAL reads back narrower than 64 bits, which the
-architecture permits for a counter that is narrower.
+For followup drivers, see:
+ https://github.com/olerem/linux-2.6/tree/v7.2/topic/pscr-v12
 
-Also run it in a VM whose counter offsets are set to zero with
-KVM_ARM_SET_COUNTER_OFFSET, as AC04_CPU_14 has code of its own for that
-case. The virtual counter offset is not zero by default.
+Changes in v18:
+- regulator: core: fix regulator_handle_critical() triggering an emergency
+  shutdown on non-fatal events, default case now returns (Sashiko).
+- reboot: latch psc_first_reason atomically with try_cmpxchg() (Sashiko).
+- Documentation: ABI: bump Date: fields to January 2027 (Sebastian Reichel).
+- Update copyright years to 2025-2027 (Sebastian Reichel)
+- Link to v17: https://lore.kernel.org/r/20261019-pscrr-framework-v17-0-69ea6cdf4731@oss.qualcomm.com
 
-Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+Changes in v17:
+- Fix macsmc-power build failure reported by Kernel Test Robot due to
+  hw_protection_trigger() API change.
+- Add Reviewed-by tags from Bradley Morgan and Daniel Lezcano on the
+  PSCRR framework patch.
+- Link to v16: https://lore.kernel.org/r/20261007-pscrr-framework-v16-0-3642c277bebb@oss.qualcomm.com
+
+Changes in v16:
+- Add Reviewed-by tags from Bradley Morgan (patches 2-4) and Daniel
+  Lezcano (patches 1-3).
+- Drop the unused PSCR_MAX_REASON macro - Daniel Lezcano.
+- Rename from "Invalid" to "Invalid reason" - Daniel Lezcano.
+- Link to v15: https://lore.kernel.org/r/20260924-pscrr-framework-v15-0-7af87107e0d3@oss.qualcomm.com
+
+Changes in v15:
+- Add static_assert() to keep psc_reason_descs and PSCR_REASON_COUNT in sync.
+- Fix pscrr error codes: use -EOPNOTSUPP for unsupported recording and -EINVAL
+  for unsupported reasons.
+- pscrr: add comments explaining safe lockless provider access in sysfs
+  callbacks (Matti Vaittinen)
+- Add Reviewed-by tags from Matti Vaittine.
+- Link to v14: https://lore.kernel.org/r/20260921-pscrr-framework-v14-0-a16290003b7c@oss.qualcomm.com
+
+Changes in v14:
+- Ignore v13, it was mistakenly posted as a reply to Oleksij's v12
+  patch series.
+
+Changes in v13:
+- Rework pscrr_provider_register() based on review feedback from Francesco Valla:
+  move the pscrr_root check before allocation and narrow pscrr_lock scope.
+- Carry the series forward with Faruque Ansari as author and Oleksij
+  Rempel as co-developer, and vice versa where required.
+- Link to v12: https://lore.kernel.org/r/20260731095959.296056-1-o.rempel@pengutronix.de
+
+Changes in v12:
+- Drop all provider drivers and their tests; post the framework alone. The
+  NVMEM-cell binding a recorder needs to pick its storage is still
+  deadlocked, and several projects already need the framework - so unblock
+  the core now and let the providers (NVMEM, PMIC, ...) follow separately.
+- Rework into a multi-provider design (per-provider /sys/kernel/pscrr/
+  directories); add reason tokens and a built-in /chosen/reset-source
+  provider.
+
+Changes in v11:
+- add missing break reported by kernel test robot <lkp@intel.com>
+
+Changes in v10:
+- add some add Reviewed-by tags
+- regulator_handle_critical: set pscr = PSCR_UNKNOWN for default case
+- make g_pscrr static
+
+Changes in v9:
+- Remove redundant pr_crit() messages before hw_protection_trigger()
+- Replace psc_reason_to_str() switch with static const string array
+- Mark psc_last_reason as static
+
+Changes in v8:
+- Use DEFINE_GUARD() and guard(g_pscrr) for scoped locking of the global
+  pscrr_core struct
+- Replace manual mutex_lock/unlock with automatic cleanup-based guard() usage
+- Centralize backend and locking state in struct pscrr_core
+- Prepare for future multi-backend support with clean encapsulation
+- Improve sysfs documentation
+
+Changes in v7:
+- document expected values in sysfs documentation
+- make write support optional
+
+Changes in v6:
+- add sysfs documentation
+- push core part of the reset reason into kernel/reboot.c
+
+Changes in v5:
+- fix compile with NVMEM=n and potential issues with NVMEM=m
+
+Changes in v4:
+- fix compile with CONFIG_PSCRR=n
+
+Changes in v3:
+- rework to remove devicetree dependencies
+- extend NVMEM to search devices and cells by names
+
+Changes in v2:
+- rename the framework from PSCR to PSCRR (last R is for Recorder)
+- extend the power-on reason header and reuse it for the detected reason
+- rebase on top of v6.8-rc1
+
+Signed-off-by: Faruque Ansari <faruque.ansari@oss.qualcomm.com>
 ---
- .../kvm/arm64/arch_timer_edge_cases.c         | 114 ++++++++++++++++--
- 1 file changed, 107 insertions(+), 7 deletions(-)
+Faruque Ansari (6):
+      power: Extend power_on_reason.h for upcoming PSCRR framework
+      reboot: hw_protection_trigger: use standardized numeric shutdown/reboot reasons instead of strings
+      reboot: add parsable tokens for power state change reasons
+      reboot: extend psc_reason with power-on and reset causes
+      power: reset: Introduce PSCR Recording Framework for Non-Volatile Storage
+      Documentation: Add sysfs documentation for PSCRR
 
-diff --git a/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c b/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
-index d46799f..6d9fb71 100644
---- a/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
-+++ b/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
-@@ -605,6 +605,73 @@ static void test_set_cnt_after_tval_max(enum arch_timer timer, irq_wait_method_t
- 	local_irq_enable();
- }
- 
-+/* Enable the timer with 'cval', which must not be met, and check it holds */
-+static void check_cval_unmet(enum arch_timer timer, u64 cval)
-+{
-+	set_cval_irq(timer, cval, CTL_ENABLE);
-+	isb();
-+	GUEST_ASSERT_EQ(timer_get_cval(timer), cval);
-+	GUEST_ASSERT(!(timer_get_ctl(timer) & CTL_ISTATUS));
-+
-+	/*
-+	 * Exit and reload the timer on another physical CPU. A HW timer that
-+	 * wrongly fired is injected on the way back, and taken as soon as IRQs
-+	 * are unmasked.
-+	 */
-+	local_irq_enable();
-+	userspace_migrate_vcpu();
-+	isb();
-+	assert_irqs_handled(0);
-+	GUEST_ASSERT_EQ(timer_get_cval(timer), cval);
-+	GUEST_ASSERT(!(timer_get_ctl(timer) & CTL_ISTATUS));
-+	timer_set_ctl(timer, CTL_IMASK);
-+}
-+
-+/*
-+ * CVAL is compared with the counter as an unsigned 64-bit value, so a
-+ * deadline is not met before the counter reaches it, however far away it
-+ * is. Some HW (AmpereOne AC04_CPU_14) inverts the condition when CVAL is
-+ * 2^63 or more counts ahead. That is visible as soon as the timer is
-+ * enabled, so nothing needs to wait here.
-+ */
-+static void check_far_ahead(enum arch_timer timer)
-+{
-+	u64 margin = msec_to_cycles(1000);
-+	u64 cnt;
-+
-+	/* CVAL may be narrower than 64 bits if the counter is: nothing to test */
-+	timer_set_cval(timer, UINT64_MAX);
-+	if (timer_get_cval(timer) != UINT64_MAX)
-+		return;
-+
-+	/* Just below 2^63 counts ahead */
-+	local_irq_disable();
-+	cnt = timer_get_cntct(timer);
-+	check_cval_unmet(timer, cnt + BIT_ULL(63) - margin);
-+
-+	/* Just above */
-+	local_irq_disable();
-+	cnt = timer_get_cntct(timer);
-+	check_cval_unmet(timer, cnt + BIT_ULL(63) + margin);
-+
-+	/* All ones */
-+	local_irq_disable();
-+	check_cval_unmet(timer, UINT64_MAX);
-+}
-+
-+static void test_timers_far_ahead(enum arch_timer timer)
-+{
-+	/* Valid counter values for any counter width */
-+	u64 cnts[] = { 0, BIT_ULL(55) };
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(cnts); i++) {
-+		local_irq_disable();
-+		reset_timer_state(timer, cnts[i]);
-+		check_far_ahead(timer);
-+	}
-+}
-+
- /* Test timers set for: cval = now + TVAL_MAX + wait_ms / 2 */
- static void test_timers_above_tval_max(enum arch_timer timer)
- {
-@@ -831,6 +898,7 @@ static void guest_run_iteration(enum arch_timer timer)
- 	test_timers_sanity_checks(timer);
- 
- 	test_timers_past_counter_wrap(timer);
-+	test_timers_far_ahead(timer);
- 	test_timers_above_tval_max(timer);
- 	test_timers_in_the_past(timer);
- 
-@@ -844,10 +912,8 @@ static void guest_run_iteration(enum arch_timer timer)
- 	test_timer_control_masks(timer);
- }
- 
--static void guest_code(enum arch_timer timer)
-+static void guest_init(void)
- {
--	int i;
--
- 	local_irq_disable();
- 
- 	gic_init(GIC_V3, 1);
-@@ -858,6 +924,13 @@ static void guest_code(enum arch_timer timer)
- 	gic_irq_enable(vtimer_irq);
- 	gic_irq_enable(ptimer_irq);
- 	local_irq_enable();
-+}
-+
-+static void guest_code(enum arch_timer timer)
-+{
-+	int i;
-+
-+	guest_init();
- 
- 	for (i = 0; i < test_args.iterations; i++) {
- 		GUEST_SYNC(i);
-@@ -868,6 +941,15 @@ static void guest_code(enum arch_timer timer)
- 	GUEST_DONE();
- }
- 
-+/* AC04_CPU_14 has code of its own for a zero counter offset */
-+static void guest_code_zero_offset(enum arch_timer timer)
-+{
-+	guest_init();
-+
-+	check_far_ahead(timer);
-+	GUEST_DONE();
-+}
-+
- static cpu_set_t default_cpuset;
- 
- static u32 next_pcpu(void)
-@@ -958,9 +1040,9 @@ static void test_init_timer_irq(struct kvm_vm *vm, struct kvm_vcpu *vcpu)
- }
- 
- static void test_vm_create(struct kvm_vm **vm, struct kvm_vcpu **vcpu,
--			   enum arch_timer timer)
-+			   enum arch_timer timer, void *guest_fn)
- {
--	*vm = vm_create_with_one_vcpu(vcpu, guest_code);
-+	*vm = vm_create_with_one_vcpu(vcpu, guest_fn);
- 	TEST_ASSERT(*vm, "Failed to create the test VM\n");
- 
- 	vm_init_descriptor_tables(*vm);
-@@ -982,6 +1064,22 @@ static void test_vm_cleanup(struct kvm_vm *vm)
- 	kvm_vm_free(vm);
- }
- 
-+/* The virtual counter offset is not zero by default, so set both to zero */
-+static void test_zero_offset(enum arch_timer timer)
-+{
-+	struct kvm_arm_counter_offset offset = {};
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+
-+	if (!kvm_has_cap(KVM_CAP_COUNTER_OFFSET))
-+		return;
-+
-+	test_vm_create(&vm, &vcpu, timer, guest_code_zero_offset);
-+	vm_ioctl(vm, KVM_ARM_SET_COUNTER_OFFSET, &offset);
-+	test_run(vm, vcpu);
-+	test_vm_cleanup(vm);
-+}
-+
- static void test_print_help(char *name)
- {
- 	pr_info("Usage: %s [-h] [-b] [-i iterations] [-l long_wait_ms] [-p] [-v]\n"
-@@ -1068,15 +1166,17 @@ int main(int argc, char *argv[])
- 	set_counter_defaults();
- 
- 	if (test_args.test_virtual) {
--		test_vm_create(&vm, &vcpu, VIRTUAL);
-+		test_vm_create(&vm, &vcpu, VIRTUAL, guest_code);
- 		test_run(vm, vcpu);
- 		test_vm_cleanup(vm);
-+		test_zero_offset(VIRTUAL);
- 	}
- 
- 	if (test_args.test_physical) {
--		test_vm_create(&vm, &vcpu, PHYSICAL);
-+		test_vm_create(&vm, &vcpu, PHYSICAL, guest_code);
- 		test_run(vm, vcpu);
- 		test_vm_cleanup(vm);
-+		test_zero_offset(PHYSICAL);
- 	}
- 
- 	return 0;
+ Documentation/ABI/testing/sysfs-kernel-pscrr | 108 +++++
+ MAINTAINERS                                  |  10 +
+ drivers/platform/chrome/cros_ec_lpc.c        |   2 +-
+ drivers/power/reset/Kconfig                  |   2 +
+ drivers/power/reset/Makefile                 |   1 +
+ drivers/power/reset/pscrr/Kconfig            |  33 ++
+ drivers/power/reset/pscrr/Makefile           |   2 +
+ drivers/power/reset/pscrr/pscrr.c            | 640 +++++++++++++++++++++++++++
+ drivers/power/supply/macsmc-power.c          |   2 +-
+ drivers/regulator/core.c                     |  16 +-
+ drivers/regulator/irq_helpers.c              |   9 +-
+ drivers/thermal/thermal_core.c               |   3 +-
+ include/linux/power/power_on_reason.h        |   5 +
+ include/linux/pscrr.h                        | 108 +++++
+ include/linux/reboot.h                       | 108 ++++-
+ kernel/reboot.c                              | 172 ++++++-
+ 16 files changed, 1198 insertions(+), 23 deletions(-)
+---
+base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
+change-id: 20260924-pscrr-framework-df3c1661565b
+
+Best regards,
 -- 
-2.43.0
+Faruque Ansari <faruque.ansari@oss.qualcomm.com>
 
 
