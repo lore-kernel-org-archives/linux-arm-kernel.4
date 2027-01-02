@@ -2,75 +2,99 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E963606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 12:02:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E72AC606A683
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 12:25:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2GfBZbBM;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=MnaVyFtC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ds/WzkSP;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i3UyHZN+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=IMuyLiZ6CmDkHf+w5AWJ2bU0JH350owINJI9NdV2yjc=; b=2GfBZbBMbw5ARl
-	ezOhTy1Vp0pDUsTRhzbVNlQUhfUeoGPDA4omZP7fMMxtERBCeZt5Eo0F2GcLHh+x1gGHkwzjD//je
-	GuROp1Z9Iu1jmQxVNO+nEMAvUfX5GtYVmP+xWgat95Ba4UJCswNpHvHM2ASRvp4zmot/YQJd/8qms
-	xvu9xmYYQTKn15GAk+HzGgSO3aHWXnvMBsfeUhr81hmmboFm1kj4lSqtt6ODcDm6ZkGXL5TPWHoz1
-	eUgRKtbjpsBBs62NKVoJhfsAdhm1ncwncGWKpKnZEOSXzX8wpIrIQGkNZZlPkne4R5WmD5FS0gF6f
-	uEv1u82DbwJjU2r41xhA==;
+	List-Owner; bh=cEMqrPgpqa29lRUlp7dCuyu/iVRdlb/kX9o0dNDz1WM=; b=Ds/WzkSPO/odfy
+	iDuUcVUIvY1vDG89hQRVaCDWIasA+8zTVa1ABO0VD/C3P0F7dsH2GQw+rtBX/LJrK2PS37ZuRQG8C
+	jVpbqptBw2leouxjJi90opTEMVS3MKxGAAvpVLBBA5YL6f+gHJFbV3vRbsscWPpZZZZyu3yRT9BYR
+	JhrVqb8shP+taHDXJMOBCmmwSOB6k4caqTUCnnnXzDYeyxhfo8ctI9p7puTyd+/3deF0wPL3aoxrT
+	b9dFTv2tT7f6GJt40zvzVmxBYPb0Q6GXjNZcYQgRFNmVfTAdXZSNmgBKcmMbxZ7z+7CNZXUnijUQ3
+	aK8+AhMljkp1efzZ6FSw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjxoG-00000002USH-2TDu;
-	Sat, 02 Jan 2027 12:02:08 +0000
-Received: from mail-m60107.netease.com ([210.79.60.107])
+	id 1xjyB8-00000002VLf-32yZ;
+	Sat, 02 Jan 2027 12:25:46 +0000
+Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjxoC-00000002URK-3ge9;
-	Sat, 02 Jan 2027 12:02:07 +0000
-Received: from [172.16.12.74] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7300d1743;
-	Sat, 2 Jan 2027 20:01:59 +0800 (GMT+08:00)
-Message-ID: <0a2e78c1-f6ae-4c15-8890-f217461f09f2@rock-chips.com>
-Date: Sat, 2 Jan 2027 20:01:59 +0800
+	id 1xjyB6-00000002VL0-0XwT
+	for linux-arm-kernel@lists.infradead.org;
+	Sat, 02 Jan 2027 12:25:45 +0000
+Received: by mail-wm1-x32b.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so78386475e9.2
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 02 Jan 2027 04:25:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798892742; x=1799497542; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cEMqrPgpqa29lRUlp7dCuyu/iVRdlb/kX9o0dNDz1WM=;
+        b=i3UyHZN+/nCCGmtpyVvUGgmr/1IB6lg9t/fxm9Ehotg6x1xSDh08fGHUCfuj4Yxzq9
+         hlLO6/FojwsDd66/v65/5HiowHq2LWU6nNXUW9gUikwTHyb/Ulg/uvW9VbSRKlGHu/KO
+         6KCa0s/GU4VUhh7e8Zq8+cgIUgoCIxcU6ybwZffeRKccduqBG722zCTiDuxc7COjnLJi
+         cW9Wu+jg7h7+zimZIOBkROCAQYuJaBHjBxe+oHv7p/3h51dgt0CLnaMCcyQitV/8PVcZ
+         zxMuCHgsfPr5pmCvMm9IY8rkevzVPGOHums7DBxQB0Kx7BxHYiKb9X9rcifoWclkC1Iq
+         fvpw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798892742; x=1799497542;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cEMqrPgpqa29lRUlp7dCuyu/iVRdlb/kX9o0dNDz1WM=;
+        b=ItIVs50tDmZvUb7A4pQueMd/e31L2ytK3NcqexPSIQ539t1SRdj4qlhy5fLW47TV8E
+         jFBzxKX69tgiAx1qQifuFqNT8lLw7wy+BWw0+1Rq/J7WMYnXPCZUyxqDlyh31ukmz60c
+         oNAhfUeNZ8aeKMa/Yu6cbaYrCAblU1lsYGHmn8m+SOX7/X5YhObiCoEX+H8F3aVaIst9
+         2UER03LB30ZFAndc477v3mDDO7QhW7Q+C8CFPcOj1JUgZbO4IWZ8WIauG9KoTnxitlqp
+         14JJ4yqjxdsMwUxEV8PriGG9U48fkKG2E99K24yhsy7xT5lw5S3TxXJfwWiV9rN3Km1K
+         hn3g==
+X-Forwarded-Encrypted: i=1; AL+hErF94/nKGFd6xdRBnveajGcns6pFzv+KP4yK76RJO3FuJ29R2pgGdmmPGL5lh35fnOy5JBCAN4IXYy9rBsQEd99u@lists.infradead.org
+X-Gm-Message-State: AB4q+uH1Q881ePHnOLB4zViu+FXuvl05FLxg3KA427Dzjeibk2Rk28LY
+	yeBxcymfhbN5Gq4l2puSx9l8l/NCrDoirHm2Ou/S8jv6NtTgXVEbX2Sc
+X-Gm-Gg: AZFdTZe3isNmaQ6nNvSkLSOynn9pamhNI67hIfDfv4DOa5xhCjB5l+hwc4DamTdNUIq
+	NKu5HnL4M9fQHxMM2p+u3gMtr94Pj4ZefkhKJ+QV9v2axskTtQ3h8+DImWIGEPXmJq0u1q//vZG
+	/NzFziNfx+5HQYq5SFDA9YjSmC4adx39sD6aoQX7GT33pd9qpOado9HhvucK3BP6zy4frTS54o+
+	WZw+mDz2pX3YG58WFrspD1Q28qNC9YeED2HYdvprqtY9jPI1HKSwBvPqFpHSf4XlZrtP+ESwjYn
+	lGIWBa8XR6iNWsVYykDI0mhmGv5aUnuBZrawPfT93Hu3iGHhYsNo/vSDd1YnVnKaX8EpEWxuIQJ
+	PrD4Pzkpufy0w+SLfb7kRyCQlk6ECnoLX+FlClvqqruwgepjbt2cJJBUpvQ4VaiGQUibNn/KPhs
+	k/uhgjHs+BE7BVn7+gPD5tRmDkyAbRUmajwYGJeIdCPGrKGAgmPLjD21k8mdzacus0l5wGncrrX
+	XhEalv1tAg4X/XG+aDeMPafAJIu18KkULYJsCy5WZPAhwfeDBK2B7XFv49Ggt4XQHABEHZjqdPM
+	j2cZdd45ku3TmwmKfYTYneLiLX94Eu19NnXumrxN4/AVGgIeEcxnKJ6vJNPSaWP6TNRWLfX9z86
+	vDh1O0LaDoQ==
+X-Received: by 2002:a05:600d:650f:20b0:4bd:972f:d351 with SMTP id 5b1f17b1804b1-4bdcf891513mr334964995e9.7.1798892741684;
+        Sat, 02 Jan 2027 04:25:41 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4edd25sm1061796925e9.11.2027.01.02.04.25.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 04:25:41 -0800 (PST)
+Date: Sat, 2 Jan 2027 12:25:40 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Jingyi Sun <1045704958@qq.com>
+Cc: Chaotian Jing <chaotian.jing@mediatek.com>, Ulf Hansson
+ <ulfh@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Thorsten Blum <thorsten.blum@toblux.com>, linux-mmc@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] mmc: mtk-sd: use min_t(u64, ...) when setting timeouts
+Message-ID: <20270102122540.179a6110@pumpkin>
+In-Reply-To: <tencent_B967DC0D74D72B1C8598E1B1D0725BF84E09@qq.com>
+References: <tencent_B967DC0D74D72B1C8598E1B1D0725BF84E09@qq.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] dt-bindings: phy: rockchip: usbdp: Reference
- common PHY polarity properties
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Vinod Koul <vkoul@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>,
- Chaoyi Chen <chaoyi.chen@rock-chips.com>, Sandy Huang <hjc@rock-chips.com>,
- Zhang Yubing <yubing.zhang@rock-chips.com>,
- Frank Wang <frank.wang@rock-chips.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>,
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <20270102022628.832120-1-damon.ding@rock-chips.com>
- <20270102022628.832120-2-damon.ding@rock-chips.com>
- <20270102-rare-agile-mosquito-e3fe3d@quoll>
-Content-Language: en-US
-From: Damon Ding <damon.ding@rock-chips.com>
-In-Reply-To: <20270102-rare-agile-mosquito-e3fe3d@quoll>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa2d64730ba03a8kunmd7a0aefd2049c9
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSB5IVh4YGR8dGhpKHxlOGVYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
-	5KVUpLS1VKQktCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=MnaVyFtCXoN9GlhSudCenVTKN7rmbalibDjnQ1T0mh9iYRKznRhcu21keVelXqJEvYNBHBr/Mpf3CGnSvTZm21f6Ft/RFAjwAwAJJOmYo3o2EQFWHnnKG6weL4uhBYumUDJAczCzcNUilG1dWbIkxzyTQvdul4FjbLl48biQCJY=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=IMuyLiZ6CmDkHf+w5AWJ2bU0JH350owINJI9NdV2yjc=;
-	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270102_040205_575245_C7DA7945 
-X-CRM114-Status: GOOD (  17.19  )
+X-CRM114-CacheID: sfid-20270102_042544_232823_3147A2F6 
+X-CRM114-Status: GOOD (  18.89  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -82,115 +106,65 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_2 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Krzysztof,
+On Sat,  2 Jan 2027 18:13:25 +0800
+Jingyi Sun <1045704958@qq.com> wrote:
 
-On 1/2/2027 5:56 PM, Krzysztof Kozlowski wrote:
-> On Sat, Jan 02, 2027 at 10:26:27AM +0800, Damon Ding wrote:
->> Reference phy-common-props.yaml so boards can describe DisplayPort TX
->> lane polarity using the generic tx-polarity and tx-polarity-names
->> properties.
+> msdc_timeout_cal() returns a u64 timeout value. Commit e634d9873bb1
+> ("mmc: mtk-sd: Improve data type in msdc_timeout_cal()") replaced the
+> 64-bit comparisons `(u32)(timeout > 255 ? 255 : timeout)` and
+> `(u32)(timeout > 8191 ? 8191 : timeout)` with `min_t(u32, timeout, 255)`
+> and `min_t(u32, timeout, 8191)`.
 > 
-> But why? What exactly in the hardware are you describing? Does your
-> hardware simply change the lanes instead?
+> Because min_t(u32, ...) casts both operands to u32 before comparing, any
+> u64 timeout exceeding U32_MAX has its upper 32 bits silently truncated
+> prior to clamping, which can wrap a large timeout into a small value (or
+> zero) instead of saturating at 255 or 8191.
 > 
+> Use min_t(u64, ...) so the comparison is performed in 64-bit width before
+> passing the bounded value to sdr_set_field().
 
-On this custom board, the routing from SoC TX to full-size DP connector
-is:
+Just use min().
 
-SoC PHY TX       Full-size DP Connector
-Lane0 TX+   ->   Lane1 RX-
-Lane0 TX-   ->   Lane1 RX+
-Lane1 TX+   ->   Lane0 RX-
-Lane1 TX-   ->   Lane0 RX+
+David
 
-This design intentionally combines lane swap and P/N inversion to
-validate both features at the same time.
-
->>
->> Use unevaluatedProperties: false so properties from the referenced
->> schema are accepted while unknown properties remain rejected, and
->> update the example accordingly.
 > 
-> Don't paste LLM reasoning here.
+> Fixes: e634d9873bb1 ("mmc: mtk-sd: Improve data type in msdc_timeout_cal()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jingyi Sun <1045704958@qq.com>
+> ---
+>  drivers/mmc/host/mtk-sd.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
-
-Will drop in v3.
-
->>
->> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
->>
->> ---
->>
->> Changes in v2:
->> - Replace the vendor-specific rockchip,dp-lane-polarity-inverse
->>    property with the generic tx-polarity/tx-polarity-names properties
->>    by referencing phy-common-props.yaml. (Sashiko)
->> - Switch additionalProperties to unevaluatedProperties so properties
->>    provided by the referenced schema are allowed while unknown
->>    properties are still rejected.
->> - Update the example to include phy.h and use
->>    tx-polarity/tx-polarity-names.
->> ---
->>   .../devicetree/bindings/phy/phy-rockchip-usbdp.yaml       | 8 +++++++-
->>   1 file changed, 7 insertions(+), 1 deletion(-)
->>
->> diff --git a/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml b/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
->> index 89efaf005a7b..5595582b43b6 100644
->> --- a/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
->> +++ b/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
->> @@ -10,6 +10,9 @@ maintainers:
->>     - Frank Wang <frank.wang@rock-chips.com>
->>     - Zhang Yubing <yubing.zhang@rock-chips.com>
->>   
->> +allOf:
->> +  - $ref: /schemas/phy/phy-common-props.yaml#
->> +
->>   properties:
->>     compatible:
->>       enum:
->> @@ -147,11 +150,12 @@ required:
->>     - reset-names
->>     - "#phy-cells"
->>   
->> -additionalProperties: false
->> +unevaluatedProperties: false
-> 
-> Your device does not allow rx polarity, so this should stay as was and
-> list only applicable properties with :true.
-> 
-
-Yes, will fix in the next version.
-
->>   
->>   examples:
->>     - |
->>       #include <dt-bindings/clock/rockchip,rk3588-cru.h>
->> +    #include <dt-bindings/phy/phy.h>
->>       #include <dt-bindings/reset/rockchip,rk3588-cru.h>
->>   
->>       usbdp_phy0: phy@fed80000 {
->> @@ -173,4 +177,6 @@ examples:
->>         rockchip,usb-grf = <&usb_grf>;
->>         rockchip,usbdpphy-grf = <&usbdpphy0_grf>;
->>         rockchip,vo-grf = <&vo0_grf>;
->> +      tx-polarity = <PHY_POL_INVERT>;
->> +      tx-polarity-names = "dp";
->>       };
->> -- 
->> 2.34.1
->>
-> 
-> 
-
-Best regards,
-Damon
+> diff --git a/drivers/mmc/host/mtk-sd.c b/drivers/mmc/host/mtk-sd.c
+> index c9c636755388..a8eece861ff0 100644
+> --- a/drivers/mmc/host/mtk-sd.c
+> +++ b/drivers/mmc/host/mtk-sd.c
+> @@ -930,7 +930,7 @@ static void msdc_set_timeout(struct msdc_host *host, u64 ns, u64 clks)
+>  
+>  	timeout = msdc_timeout_cal(host, ns, clks);
+>  	sdr_set_field(host->base + SDC_CFG, SDC_CFG_DTOC,
+> -		      min_t(u32, timeout, 255));
+> +		      min_t(u64, timeout, 255));
+>  }
+>  
+>  static void msdc_set_busy_timeout(struct msdc_host *host, u64 ns, u64 clks)
+> @@ -939,7 +939,7 @@ static void msdc_set_busy_timeout(struct msdc_host *host, u64 ns, u64 clks)
+>  
+>  	timeout = msdc_timeout_cal(host, ns, clks);
+>  	sdr_set_field(host->base + SDC_CFG, SDC_CFG_WRDTOC,
+> -		      min_t(u32, timeout, 8191));
+> +		      min_t(u64, timeout, 8191));
+>  }
+>  
+>  static void msdc_gate_clock(struct msdc_host *host)
 
 
