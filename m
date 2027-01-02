@@ -2,77 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36DBB606A688
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 02:27:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0502606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  2 Jan 2027 02:55:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=otxqhvV0;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=jnHWbVrs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rd7AHvk5;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RZvy2zmG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=JK/7loWGeS19XmzyG3J3ARnSxeOtZ36Ww84lkCU3FcM=; b=otxqhvV0PV8C7g
-	kXWNbOszHKirihSF9D+q5zP4t5mmU0EtJDEsVq1PJMKA/tCudnEezdHZwwZ6TrUb2zb7sgRtcDwA0
-	OXhFaOKLmqEI7nc9IXewhYS+9izFk9OQEthhWk+qSIoTO7/7km4b4qWXoUwsOm6inJR6WctskklDz
-	qZa3VRvJkWa7UEnuH5pvIpgS63Lj7gBlgZgUXMBSZuQdOf1pWp2nqlspHb6F/aTyTl6qm5+CSZJN7
-	O6jS24XBBL1eIRFsWE6ak0V6dZOpjX5/h9DqJnUhg0s1Ua14plhQtxFNPPXxF4uvUb6kunUsYXUne
-	+X+iASSeCAYYsWcW+FpQ==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Zu9GKdE1zf8W1+DOYFGkHYJN9kmglgJlKQcIggRFEbQ=; b=rd7AHvk5fJ2Rfvf+FyeC83yC4G
+	9vlevWnX5mjKlxOOhhcpn+fCtHRGvJRcf62WiW83XVmcePWxF7dbRiWDW85WAVxhaIRK4w1e/6J0K
+	UMTjIH4ZWOtweWyDSskgR8LAeahqm/AMgtIkABMHSqPk77Jk/Tl2amnvBXRQqCIQ4I/wiKeNXvqqa
+	XZLKLpVR7paEezse6YFj9vwOJ24VNXCptmjBrKCHDXcGmtRlHTRUkJYm66HNGuzAMpeUwQOUBGoJb
+	RKqQWTJ+C+YTyNhqXardiwmmsBLsANMXb6YKvLBkXbYfuQHOfuKGo8/2kmfTUtwNciuAT+ANTXlpv
+	KjO5GL/Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjopg-000000024QC-41GS;
-	Sat, 02 Jan 2027 02:27:00 +0000
-Received: from mail-m16023653216.xmail.ntesmail.com ([160.236.53.216])
+	id 1xjpHD-000000025CH-0jF1;
+	Sat, 02 Jan 2027 02:55:27 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjopc-000000024MZ-1F7x;
-	Sat, 02 Jan 2027 02:26:59 +0000
-Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [58.22.7.114])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 72fbde16a;
-	Sat, 2 Jan 2027 10:26:45 +0800 (GMT+08:00)
-From: Damon Ding <damon.ding@rock-chips.com>
-To: Vinod Koul <vkoul@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Sandy Huang <hjc@rock-chips.com>,
-	Zhang Yubing <yubing.zhang@rock-chips.com>,
-	Frank Wang <frank.wang@rock-chips.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v2 1/2] dt-bindings: phy: rockchip: usbdp: Reference common PHY polarity properties
-Date: Sat,  2 Jan 2027 10:26:27 +0800
-Message-Id: <20270102022628.832120-2-damon.ding@rock-chips.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20270102022628.832120-1-damon.ding@rock-chips.com>
-References: <20270102022628.832120-1-damon.ding@rock-chips.com>
+	id 1xjpHB-000000025C9-2ZRZ
+	for linux-arm-kernel@lists.infradead.org;
+	Sat, 02 Jan 2027 02:55:25 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id BAEF360CA9;
+	Sat,  2 Jan 2027 02:55:24 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798858524;
+	b=u4FD1y+QiF/nPghmoeYvxKkcmVvvGmhg4CFqMDaBp/IWo5IpmuRDf6XPyConDdolFkNV
+	 yDvOp9ortVS0T33EBWn2uMymeR6JWHXkwQ4ZwSR58ZKKaLXdx20rJXKBbjhEl4Q7MJcpj
+	 wRKfAuOTTFmRWnqMejuT6ocNRj+FgiEGV6ONTXuUqAHHO6VvApIrAkGpNcO52zPnQpXYx
+	 ow190uGxlWk36b7EQh2zvkljmuXMnZw0jFkHmYXsu9XdJbrLmUg+M4EbE1gt7lpbfbj8e
+	 W1SGh/bTZv6CoDPDO+gprxxbgGLphu6iwarDqY85Cqwy2UEau7GmLRFesLqqQZARaPg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798858524;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Zu9GKdE1zf8W1+DOYFGkHYJN9kmglgJlKQcIggRFEbQ=;
+	b=1VU9QxM7NY2T2iHA55/o5r/mgCiwcw5kF5gSz+0XhY6+Ewcg4EA+Sk9e2forbdZp9O4d
+	 jSLjUrXuXUI1cYZ/xU7HHZG+mH8w6OEPA36pRKoq3SelVbKere+ZNVEpNUYM4Issi4QQd
+	 FJTFWhwN8eB58OF9MVV4n9HrDc+n1AFSeAOidFCxe+mQENRHaxwlOpo847i225HrrGEYs
+	 4mzcdjXdHhn/nl/84HrGjj1HhVtvxI5BrtaYSz1B/Xs3TNePwUSGXPWykEdwl/WHGiD95
+	 rBEHkyeu0+qLkpP7td7xbUQqGD3D/1Xiatk6fKUCneKZqvSPIjS15hMuxIXn8RuHmSQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id F18891F000C4;
+	Sat,  2 Jan 2027 02:55:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798858524;
+	bh=Zu9GKdE1zf8W1+DOYFGkHYJN9kmglgJlKQcIggRFEbQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=RZvy2zmGO6cj5aiTrTRbKmoUKW2fbvSGNhytXZgRr6St1I9xWxxb4p2Oj2A8pT7Ze
+	 HOW4cIHzj/GDdW0CWpykz7nluO6ICRwQdL+b6jE88v1Ihk845VfOA0i4ltmAOCeu6l
+	 vIyyscQYF1+OQoFXM17y/+zke9katR2pHUsFw3/gNXxjKMBJONEcP0lqYNx1lkpet8
+	 UW3alKA8dXKwZDWHKtdku15pehMmoKM+/az2IZqYKSuoxFeBJDRErz5vhqtrqgbRvm
+	 o7XZ9+2vTzvhtV22yb8Jx6JZfW3cF1aX/5Kt1IQXhn+fTrJvbL9ovKUQYK0B0FRfwV
+	 ZlL0Zzz8348XA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4DBF8593DB;
+	Sat,  2 Jan 2027 02:55:23 +0000 (UTC)
+From: Edward Jessen via B4 Relay <devnull+edwardjessen.gmail.com@kernel.org>
+Date: Fri, 01 Jan 2027 20:55:23 -0600
+Subject: [PATCH] iommu/arm-smmu-qcom: Fix A2NOC SMMU context bank count on
+ SDM630
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2d4388b5303a8kunm9ac838281da4ba
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZQktPSFZPTk4YQ0sZHx
-	1PHUhWFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
-	tIVUpLSEtNT01VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=jnHWbVrsrtp/DE+ne3N0KIxS3qCUeG/xocGl4WLF3bCQ92EnCbWhJ9KgXnMnvfa0fH8ozQaRQIM/lS0os5ileu49OgKVkWJ6WNpXY+x86VpCgyI1hf9chlztZU0CHPll8bbdMUyJ1k6Qi0X8ydr826Eo79dJKT8eI4zh2ifT1jI=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=JK/7loWGeS19XmzyG3J3ARnSxeOtZ36Ww84lkCU3FcM=;
-	h=date:mime-version:subject:message-id:from;
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_182656_609425_62E82E88 
-X-CRM114-Status: UNSURE (   9.54  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-sdm630-a2noc-smmu-cb-v1-1-ef7b412e1618@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBCF4avIrB1IomjxKsVFHMd2CokloyKId
+ ze2y4/H+w9QTsIKXXFA4k1U5phhywLo7eOLUcZscMa1xhqLOoamMuhdnAk1hBVpQKa8uto/pqa
+ FfP0mnmT/ZZ/937oOH6blbsF5XmXOfCV4AAAA
+X-Change-ID: 20270101-sdm630-a2noc-smmu-cb-ec27024a8f67
+To: Rob Clark <robin.clark@oss.qualcomm.com>, Will Deacon <will@kernel.org>, 
+ Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+ Dmitry Baryshkov <lumag@kernel.org>, Bjorn Andersson <andersson@kernel.org>
+Cc: iommu@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ Edward Jessen <edwardjessen@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798858523; l=2566;
+ i=edwardjessen@gmail.com; h=from:subject:message-id;
+ bh=BqWeCQ6EYzL2xn284OVBYJRki6Oq+uk0F3l90pw5LEU=;
+ b=9PEjiT6/NQR1kr8/gV6xRsxfq1gZ0emnz+npjUoU74LVaADKUMHVgEc3YeDnpphLAjrWKKxSE
+ 7ZRACiqb5huDTqghx+jEZZSyHk1sKfuNbn5Xh9KTvHv+QvU2andnpgC
+X-Developer-Key: i=edwardjessen@gmail.com; a=ed25519;
+ pk=i/CaLjB/3M5LmIrYjEEcl4NadtmQXb5CS2fgn8A5PkQ=
+X-Endpoint-Received: by B4 Relay for edwardjessen@gmail.com/default with
+ auth_id=2081
+X-Original-From: Edward Jessen <edwardjessen@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,6 +112,7 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: edwardjessen@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
@@ -91,67 +122,64 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Reference phy-common-props.yaml so boards can describe DisplayPort TX
-lane polarity using the generic tx-polarity and tx-polarity-names
-properties.
+From: Edward Jessen <edwardjessen@gmail.com>
 
-Use unevaluatedProperties: false so properties from the referenced
-schema are accepted while unknown properties remain rejected, and
-update the example accordingly.
+On actual Qualcomm SDM630 silicon (tested on Motorola Moto X4 / payton),
+the A2NOC SMMU (16c0000.iommu, compatible "qcom,sdm630-smmu-v2") reports
+11 context banks in IDR1.NUMCB rather than the 21 context banks reported
+on SDM660 / SDM636.
 
-Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+Inspection of the QHEE hypervisor (hyp.mbn) Stage-2 MMIO page tables on
+SDM630 confirms that, just like SDM660, only the first 7 context banks
+(CB 0..6, 0x016e0000..0x016e6fff) are mapped to HLOS, while CB 7..10
+(0x016e7000..0x016eafff) are unmapped/protected.
+
+Because qcom_smmu_cfg_probe() previously only checked for
+num_context_banks == 21, SDM630 fell through unclamped and selected
+bypass_cbndx = 10 (11 - 1) for the S2CR bypass quirk, causing an
+immediate CPU hard-lockup on the first write to CB 10's SCTLR register
+during arm_smmu_init.
+
+Clamp num_context_banks to 7 when num_context_banks == 11 as well,
+allowing all four SDM630 SMMUs (A2NOC, KGSL/Adreno 508, LPASS, and MMSS)
+to probe cleanly.
+
+Fixes: 19eb465c969f ("iommu/arm-smmu-qcom: apply num_context_bank fixes for SDM630 / SDM660")
+Signed-off-by: Edward Jessen <edwardjessen@gmail.com>
+---
+Tested on Motorola Moto X4 (XT1900-1, SDM630): all four SDM630 SMMUs
+(A2NOC, KGSL, LPASS, MMSS) probe cleanly without hard-locking on
+bypass_cbndx = 10.
+
+Tool-Generated Content Disclosure: Patch analysis and commit message
+drafted with assistance from Google Antigravity and reviewed,
+hardware-tested, and signed off by Edward Jessen.
+---
+ drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+index 795e8ec7e8fa..714c28e470a1 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+@@ -464,7 +464,8 @@ static int qcom_smmu_cfg_probe(struct arm_smmu_device *smmu)
+ 	    smmu->num_context_banks == 13) {
+ 		smmu->num_context_banks = 12;
+ 	} else if (of_device_is_compatible(smmu->dev->of_node, "qcom,sdm630-smmu-v2")) {
+-		if (smmu->num_context_banks == 21) /* SDM630 / SDM660 A2NOC SMMU */
++		if (smmu->num_context_banks == 21 ||
++		    smmu->num_context_banks == 11) /* SDM630 / SDM660 A2NOC SMMU */
+ 			smmu->num_context_banks = 7;
+ 		else if (smmu->num_context_banks == 14) /* SDM630 / SDM660 LPASS SMMU */
+ 			smmu->num_context_banks = 13;
 
 ---
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+change-id: 20270101-sdm630-a2noc-smmu-cb-ec27024a8f67
 
-Changes in v2:
-- Replace the vendor-specific rockchip,dp-lane-polarity-inverse
-  property with the generic tx-polarity/tx-polarity-names properties
-  by referencing phy-common-props.yaml. (Sashiko)
-- Switch additionalProperties to unevaluatedProperties so properties
-  provided by the referenced schema are allowed while unknown
-  properties are still rejected.
-- Update the example to include phy.h and use
-  tx-polarity/tx-polarity-names.
----
- .../devicetree/bindings/phy/phy-rockchip-usbdp.yaml       | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Best regards,
+--  
+Edward Jessen <edwardjessen@gmail.com>
 
-diff --git a/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml b/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
-index 89efaf005a7b..5595582b43b6 100644
---- a/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
-+++ b/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
-@@ -10,6 +10,9 @@ maintainers:
-   - Frank Wang <frank.wang@rock-chips.com>
-   - Zhang Yubing <yubing.zhang@rock-chips.com>
- 
-+allOf:
-+  - $ref: /schemas/phy/phy-common-props.yaml#
-+
- properties:
-   compatible:
-     enum:
-@@ -147,11 +150,12 @@ required:
-   - reset-names
-   - "#phy-cells"
- 
--additionalProperties: false
-+unevaluatedProperties: false
- 
- examples:
-   - |
-     #include <dt-bindings/clock/rockchip,rk3588-cru.h>
-+    #include <dt-bindings/phy/phy.h>
-     #include <dt-bindings/reset/rockchip,rk3588-cru.h>
- 
-     usbdp_phy0: phy@fed80000 {
-@@ -173,4 +177,6 @@ examples:
-       rockchip,usb-grf = <&usb_grf>;
-       rockchip,usbdpphy-grf = <&usbdpphy0_grf>;
-       rockchip,vo-grf = <&vo0_grf>;
-+      tx-polarity = <PHY_POL_INVERT>;
-+      tx-polarity-names = "dp";
-     };
--- 
-2.34.1
 
 
